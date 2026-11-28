@@ -20,6 +20,7 @@
  *  Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
  */
 
+#include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -66,24 +67,15 @@ static dynArr_t configFiles_da;
 static char *
 CreateTempDirectory()
 {
-	char* dir;
-#ifdef WINDOWS
-	struct _stat fileStatus;
-#else
+	// wGetTempPath() returns its own buffer, keep a copy
+	char* dir = MyStrdup(wGetTempPath());
 	struct stat fileStatus;
-#endif
 
-	dir = wGetTempPath();
-
-	if (!stat(dir, (struct stat *const) &fileStatus)) {
-		if (fileStatus.st_mode & S_IFDIR) {
-			return(dir);
-		}
-	} else {
+	if (stat(dir, &fileStatus) != 0) {
 		mkdir(dir, 0700);
 	}
 
-	return MyStrdup(dir);
+	return(dir);
 }
 
 /**
@@ -103,15 +95,43 @@ SaveSystemInfo(char* dir)
 		FILE* fh;
 		fh = fopen(fileName, "w");
 
-		fprintf(fh, "XTrackCAD: %s\n", VERSION);
-		fprintf(fh, "OS: %s\n", wGetOSVersion());
+		if (fh) {
+			fprintf(fh, "XTrackCAD: %s\n", VERSION);
+			fprintf(fh, "OS: %s\n", wGetOSVersion());
+			fprintf(fh, "Platform: %s\n", wGetPlatformVersion());
 
-		// get gtk version
-		fprintf(fh, "GTK Version: %s", wGetPlatformVersion() );
-
-		fclose(fh);
+			fclose(fh);
+		} else {
+			ProblemrepUpdateW(_("Can't create %s\n"), fileName);
+		}
 	}
 	free(fileName);
+}
+
+/**
+ * Check whether \a path starts with the directory \a dir. On Windows the case
+ * doesn't matter, and / and \ are the same.
+ *
+ * \param path	path to check
+ * \param dir	directory
+ * \return		true if \a path starts with \a dir
+ */
+
+static bool
+IsPathPrefix(const char* path, const char* dir)
+{
+#ifdef WINDOWS
+	for (; *dir; path++, dir++) {
+		char p = (*path == '/') ? '\\' : (char)tolower((unsigned char)*path);
+		char d = (*dir == '/') ? '\\' : (char)tolower((unsigned char)*dir);
+		if (p != d) {
+			return false;
+		}
+	}
+	return true;
+#else
+	return strncmp(path, dir, strlen(dir)) == 0;
+#endif
 }
 
 /**
@@ -130,20 +150,15 @@ static bool
 ReplaceDirectoryName(DynString *result, char* in, const char* dir,
                      char* replace)
 {
-	bool rc = false;
+	bool rc;
 
 	DynStringClear(result);
 
-#ifdef WINDOWS
-	rc = strnicmp(in, dir, strlen(dir));
-#else
-	rc = strncmp(in, dir, strlen(dir));
-#endif // WINDOWS
-
-	if(!rc) {
+	rc = IsPathPrefix(in, dir);
+	if (rc) {
 		DynStringCatCStrs(result, replace, in + strlen(dir), NULL);
 	}
-	return(!rc);
+	return(rc);
 }
 
 /**
@@ -158,14 +173,16 @@ ReplaceDirectoryName(DynString *result, char* in, const char* dir,
 static bool
 ReplaceUserID(DynString* result, char* in, char* replace)
 {
-	char* user = strstr(in, wGetUserID());
+	const char* userID = wGetUserID();
+	// An empty user id would match at the start of every string
+	char* user = *userID ? strstr(in, userID) : NULL;
 	bool rc = false;
 	DynStringClear(result);
 
 	if (user) {
 		DynStringNCatCStr(result, user - in, in);
 		// The rest after the name, not after the line
-		DynStringCatCStrs(result, replace, user + strlen(wGetUserID()), NULL);
+		DynStringCatCStrs(result, replace, user + strlen(userID), NULL);
 		rc = true;
 	}
 
@@ -316,7 +333,7 @@ FilterDirectoryName(DynString* result, char* dir, const char* search,
                     char* replace)
 {
 	bool rc = false;
-	if (!strnicmp(dir, search, strlen(search))) {
+	if (IsPathPrefix(dir, search)) {
 		DynStringReset(result);
 		DynStringCatCStrs(result, replace, dir + strlen(search), NULL);
 		rc = true;
@@ -583,13 +600,16 @@ PickupUndoLog(char* dest)
 	}
 	ProblemrepUpdateW(_("Get command log file %s\n"), outFile);
 	Rdump(fDump);
+	// Rdump() doesn't close it, and an open file can't be deleted on Windows
+	fclose(fDump);
 	free(outFile);
 	return(true);
 }
 
 /**
  * Create a zip file from the collected information. The zip file is created
- * in the same directory as the layout design. A unique name is generated from
+ * in the work directory, where the settings are: the layout's directory may
+ * not be writable, eg. for an example layout. A unique name is generated from
  * the current date and time.
  *
  * \param src	directory with collected information
@@ -598,9 +618,7 @@ PickupUndoLog(char* dest)
 static void
 ZipProblemData(const char* src)
 {
-	char* dest = MyStrdup(GetLayoutFullPath());
 	char* out;
-	char *filename = strrchr(dest, PATH_SEPARATOR[0]) + 1;
 	const struct tm* currentTime;
 	time_t clock;
 	char timestamp[80];
@@ -609,9 +627,7 @@ ZipProblemData(const char* src)
 	currentTime = gmtime(&clock);
 	strftime(timestamp, 80, "pd-%y%m%dT%H%M%S.zip", currentTime);
 
-	*filename = '\0';
-
-	MakeFullpath(&out, dest, timestamp, NULL);
+	MakeFullpath(&out, wGetAppWorkDir(), timestamp, NULL);
 	ProblemrepUpdateW(_("Create zip archive %s\n"), out);
 
 	CreateArchive(src, out);
@@ -690,6 +706,7 @@ ProblemDataCollect()
 
 		DeleteDirectory(tempDirectory);
 	}
+	MyFree(tempDirectory);
 
 	DYNARR_FREE(char*, configFiles_da);
 }

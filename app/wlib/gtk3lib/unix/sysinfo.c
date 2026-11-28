@@ -20,17 +20,25 @@
  *  Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
  */
 
+#include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <sys/utsname.h>
+#include <unistd.h>
 
 #include <wlib.h>
 #include "../gtkint.h"
 
-static char *buffer;
+#ifndef PATH_MAX
+#define PATH_MAX 4096
+#endif
+
+// Each function has a buffer of its own, so a result stays valid when another
+// of these functions is called
 
 /**
  * Return the path to a temporary directory. The directory is not created.
- * The result is put into a buffer and is only valid immediately after the call.
+ * The result is put into a buffer and is valid until the next call.
  *
  * \return pointer to fully qualified directory path
  */
@@ -38,27 +46,19 @@ static char *buffer;
 char *
 wGetTempPath()
 {
-	gchar const *tempDir = g_get_tmp_dir();
-	gchar *path;
-	gchar pidString[20];
+	static char tempPath[PATH_MAX];
 
-	g_snprintf(pidString, 20, "xtc%d", getpid());
-	path = g_build_path("/", tempDir, pidString, (char *)0);
+	g_snprintf(tempPath, sizeof(tempPath), "%s/xtc%d", g_get_tmp_dir(),
+	           (int)getpid());
 
-	if(buffer) {
-		g_free(buffer);
-	}
-
-	buffer = g_strdup(path);
-	g_free(path);
-
-	return(buffer);
+	return(tempPath);
 }
 
 /**
- * Get the Windows version. This function uses the Windows ver command to
- * retrieve the OS version. The result is put into a buffer and is only
- * valid immediately after the call.
+ * Get the operating system version, eg. "Fedora Linux 44 (Linux 7.0.10)".
+ * The distribution's name is taken from os-release where there is one, the
+ * kernel from uname(). The result is put into a buffer and is valid until the
+ * next call.
  *
  * \return buffer containing the zero terminated string
  *
@@ -67,27 +67,27 @@ wGetTempPath()
 char *
 wGetOSVersion()
 {
-	FILE* pPipe;
-	size_t bufferSize = 80;
+	static char osVersion[256];
+	struct utsname name;
+	gchar *pretty = NULL;
 
-	if(buffer) {
-		free(buffer);
-		buffer = NULL;
+#if GLIB_CHECK_VERSION(2, 64, 0)
+	pretty = g_get_os_info(G_OS_INFO_KEY_PRETTY_NAME);
+#endif
+
+	if (uname(&name) != 0) {
+		g_strlcpy(osVersion, pretty ? pretty : "Unknown operating system",
+		          sizeof(osVersion));
+	} else if (pretty) {
+		g_snprintf(osVersion, sizeof(osVersion), "%s (%s %s)", pretty,
+		           name.sysname, name.release);
+	} else {
+		g_snprintf(osVersion, sizeof(osVersion), "%s %s", name.sysname,
+		           name.release);
 	}
+	g_free(pretty);
 
-	buffer = malloc(bufferSize);
-//	pPipe = _popen("cat /etc/*-release | grep "PRETTY_NAME" | sed 's/PRETTY_NAME=//g'", "r");
-	pPipe = popen("uname -sr", "r");
-
-	while (fgets(buffer, bufferSize, pPipe))
-		;
-
-	if (buffer[strlen(buffer) -1]  == '\n') {
-		buffer[strlen(buffer) -1 ] = '\0';
-	}
-	pclose(pPipe);
-
-	return(buffer);
+	return(osVersion);
 }
 
 
@@ -101,19 +101,17 @@ wGetOSVersion()
 char *
 wGetProfileFilename()
 {
-	gchar* profile;
+	static char profileName[PATH_MAX];
 
-	profile = g_strdup_printf("%s/%s.ini",  wGetAppWorkDir(), wConfigName);
-	buffer = g_strdup(profile);
+	g_snprintf(profileName, sizeof(profileName), "%s/%s.ini",
+	           wGetAppWorkDir(), wConfigName);
 
-	g_free(profile);
-
-	return(buffer);
+	return(profileName);
 }
 
 /**
- * Get the name of the current user. The result is put into a buffer and is only
- * valid immediately after the call.
+ * Get the name of the current user. The result is put into a buffer and is
+ * valid until the next call.
  *
  * \return buffer containing the zero terminated string
  *
@@ -122,15 +120,11 @@ wGetProfileFilename()
 char *
 wGetUserID()
 {
-	const gchar *name;
+	static char userID[256];
 
-	name = g_get_user_name();
+	g_strlcpy(userID, g_get_user_name(), sizeof(userID));
 
-	if(buffer) {
-		g_free(buffer);
-	}
-	buffer = g_strdup( name );
-	return(buffer);
+	return(userID);
 }
 
 /** Get the user's profile directory. Other than on UNIX Windows differentiates
@@ -146,12 +140,11 @@ const char* wGetUserHomeRootDir(void)
 
 const char* wGetPlatformVersion()
 {
-	if(buffer) {
-		g_free(buffer);
-	}
+	static char platformVersion[40];
 
-	buffer = g_strdup_printf("%d.%d.%d", gtk_major_version, gtk_minor_version,
-	                         gtk_micro_version );
-	return(buffer);
+	g_snprintf(platformVersion, sizeof(platformVersion), "GTK %u.%u.%u",
+	           gtk_get_major_version(), gtk_get_minor_version(),
+	           gtk_get_micro_version());
+
+	return(platformVersion);
 }
-

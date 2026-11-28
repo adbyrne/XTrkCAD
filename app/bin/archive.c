@@ -187,11 +187,17 @@ BOOL_T AddDirectoryToArchive(
 
 		// recursively add a nested directory
 		if (S_ISDIR(stat_entry.st_mode) != 0) {
-			if (zip_dir_add(za, arch_path, 0) < 0) {
+			zip_int64_t index = zip_dir_add(za, arch_path, 0);
+			if (index < 0) {
 				zip_error_t  *ziperr = zip_get_error(za);
 				buf = zip_error_strerror(ziperr);
 				NoticeMessage(MSG_ZIP_DIR_ADD_FAIL,
 				              _("Continue"), NULL, arch_path, buf);
+			} else {
+				// Give every entry its time explicitly: without it libzip
+				// 1.11 reads an uninitialized variable for a directory
+				// entry in zip_close() (add_data(), have_dos_time)
+				zip_file_set_mtime(za, index, stat_entry.st_mtime, 0);
 #if DEBUG
 				printf("Added Directory %s \n", arch_path);
 #endif
@@ -213,8 +219,10 @@ BOOL_T AddDirectoryToArchive(
 			fullPathUtf8 = Convert2UTF8(fullPathUtf8);
 			ConvertPathForward(archPathUtf8);
 #endif // UTFCONVERT
+			zip_int64_t index;
 			zt = zip_source_file(za, fullPathUtf8, 0, -1);
-			if (zip_file_add(za, archPathUtf8, zt, ZIP_FL_ENC_UTF_8) == -1) {
+			index = zip_file_add(za, archPathUtf8, zt, ZIP_FL_ENC_UTF_8);
+			if (index == -1) {
 				zip_error_t  *ziperr = zip_get_error(za);
 				buf = zip_error_strerror(ziperr);
 				NoticeMessage(MSG_ZIP_FILE_ADD_FAIL, _("Continue"), NULL, full_path, arch_path,
@@ -226,6 +234,7 @@ BOOL_T AddDirectoryToArchive(
 				closedir(dir);
 				return FALSE;
 			}
+			zip_file_set_mtime(za, index, stat_entry.st_mtime, 0);
 			MyFree(fullPathUtf8);
 			MyFree(archPathUtf8);
 #if DEBUG

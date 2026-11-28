@@ -38,11 +38,12 @@
 
 extern char  wConfigName[];
 
-static char buffer[MAX_PATH + 1];
+// Each function has a buffer of its own, so a result stays valid when another
+// of these functions is called
 
 /**
  * Return the path to a temporary directory. The directory is not created.
- * The result is put into a buffer and is only valid immediately after the call.
+ * The result is put into a buffer and is valid until the next call.
  *
  * \return pointer to fully qualified directory path
  */
@@ -50,24 +51,30 @@ static char buffer[MAX_PATH + 1];
 char *
 wGetTempPath()
 {
-	unsigned retChars;
+	static char tempPath[MAX_PATH + 1];
+	DWORD retChars;
 
-	retChars = GetTempPath(MAX_PATH + 1, buffer);
+	retChars = GetTempPath(sizeof(tempPath), tempPath);
 
-	if (retChars <= MAX_PATH + 1) {
-		char str[20];
-		strcat(buffer, "xtc");
-		itoa(getpid(), str, 10);
-		strcat(buffer, str);
+	if (retChars == 0 || retChars >= sizeof(tempPath)) {
+		// no temp directory, or the name doesn't fit: use the work directory
+		g_strlcpy(tempPath, wGetAppWorkDir(), sizeof(tempPath));
+		g_strlcat(tempPath, "\\", sizeof(tempPath));
 	}
+	g_snprintf(tempPath + strlen(tempPath), sizeof(tempPath) - strlen(tempPath),
+	           "xtc%d", getpid());
 
-	return(buffer);
+	return(tempPath);
 }
 
 /**
- * Get the Windows version. This function uses the Windows ver command to
- * retrieve the OS version. The result is put into a buffer and is only
- * valid immediately after the call.
+ * Get the Windows version, eg. "Microsoft Windows [Version 10.0.26200.1234]"
+ * like the ver command shows it. The result is put into a buffer and is valid
+ * until the next call.
+ *
+ * RtlGetVersion() reports the true version, GetVersionEx() would report the
+ * one in the manifest. Running ver in a pipe doesn't work reliably from a GUI
+ * program.
  *
  * \return buffer containing the zero terminated string
  *
@@ -76,18 +83,36 @@ wGetTempPath()
 char *
 wGetOSVersion()
 {
-	FILE* pPipe;
-	pPipe = _popen("ver", "r");
+	typedef LONG(WINAPI * RtlGetVersion_t)(PRTL_OSVERSIONINFOW);
+	static char osVersion[100];
+	RTL_OSVERSIONINFOW info = { sizeof(info) };
+	RtlGetVersion_t rtlGetVersion = NULL;
+	HMODULE ntdll = GetModuleHandleW(L"ntdll.dll");
+	DWORD ubr = 0;
+	DWORD size = sizeof(ubr);
 
-	while (fgets(buffer, sizeof(buffer), pPipe))
-		;
-
-	if (buffer[strlen(buffer) -1]  == '\n') {
-		buffer[strlen(buffer) -1 ] = '\0';
+	if (ntdll) {
+		rtlGetVersion = (RtlGetVersion_t)(void (*)(void))GetProcAddress(ntdll,
+		                "RtlGetVersion");
 	}
-	_pclose(pPipe);
+	if (!rtlGetVersion || rtlGetVersion(&info) != 0) {
+		g_strlcpy(osVersion, "Microsoft Windows (unknown version)",
+		          sizeof(osVersion));
+		return(osVersion);
+	}
 
-	return(buffer);
+	// The update build revision, the last part of the version ver shows
+	if (RegGetValueW(HKEY_LOCAL_MACHINE,
+	                 L"SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion", L"UBR",
+	                 RRF_RT_REG_DWORD, NULL, &ubr, &size) != ERROR_SUCCESS) {
+		ubr = 0;
+	}
+
+	g_snprintf(osVersion, sizeof(osVersion),
+	           "Microsoft Windows [Version %lu.%lu.%lu.%lu]",
+	           info.dwMajorVersion, info.dwMinorVersion, info.dwBuildNumber, ubr);
+
+	return(osVersion);
 }
 
 /**
@@ -100,32 +125,33 @@ wGetOSVersion()
 char *
 wGetProfileFilename()
 {
-	gchar* profile;
+	static char profileName[MAX_PATH + 1];
 
-	profile = g_strdup_printf("%s/%s.ini",  wGetAppWorkDir(), wConfigName);
-	g_strlcpy(buffer, profile, MAX_PATH);
+	g_snprintf(profileName, sizeof(profileName), "%s\\%s.ini", wGetAppWorkDir(),
+	           wConfigName);
 
-	g_free(profile);
-
-	return(buffer);
+	return(profileName);
 }
 
 /**
- * Get the name of the current user. The result is put into a buffer and is only
- * valid immediately after the call.
+ * Get the name of the current user. The result is put into a buffer and is
+ * valid until the next call.
  *
- * \return buffer containing the zero terminated string
+ * \return buffer containing the zero terminated string, empty if unknown
  *
  */
 
 char *
 wGetUserID()
 {
-	DWORD bufferSize = sizeof(buffer);
+	static char userID[256 + 1];		// UNLEN + 1
+	DWORD bufferSize = sizeof(userID);
 
-	GetUserName(buffer, &bufferSize);
+	if (!GetUserName(userID, &bufferSize)) {
+		userID[0] = '\0';
+	}
 
-	return(buffer);
+	return(userID);
 }
 
 /** Get the user's profile directory. Other than on UNIX Windows differentiates
@@ -136,25 +162,25 @@ wGetUserID()
 
 const char* wGetUserHomeRootDir(void)
 {
-	if (SHGetSpecialFolderPath(NULL, buffer, CSIDL_PROFILE, 0) == 0) {
+	static char profileDir[MAX_PATH + 1];
+
+	if (SHGetSpecialFolderPath(NULL, profileDir, CSIDL_PROFILE, 0) == 0) {
 		wNoticeWithIcon(NT_ERROR, "Cannot get user's profile directory", "Exit", NULL);
 		wExit(0);
 		return(NULL);
 	} else {
-		return(buffer);
+		return(profileDir);
 	}
 }
 
 const char *
 wGetPlatformVersion(void)
 {
-	gchar* version;
-	version = g_strdup_printf( "GTK %d.%d.%d", gtk_get_major_version(),
-	                           gtk_get_minor_version(), gtk_get_micro_version());
+	static char platformVersion[40];
 
-	g_strlcpy(buffer, version, MAX_PATH);
+	g_snprintf(platformVersion, sizeof(platformVersion), "GTK %d.%d.%d",
+	           gtk_get_major_version(), gtk_get_minor_version(),
+	           gtk_get_micro_version());
 
-	g_free(version);
-
-	return(buffer);
+	return(platformVersion);
 }
