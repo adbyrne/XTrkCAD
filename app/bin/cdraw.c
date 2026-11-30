@@ -2970,9 +2970,13 @@ static drawContext_t drawCmdContext = {
 static long benchChoice;
 static long benchOrient;
 static wIndex_t dimArrowSize;
+/** Color of the object being drawn; set from the active style group */
 wDrawColor lineColor = 1;
 LWIDTH_T lineWidth = 0;
 wDrawColor benchColor;
+/** Backing variables of the line and fill color controls (SF #687) */
+static wDrawColor drawLineColor;
+static wDrawColor fillColor;
 
 // fields used before drawing starts (during C_START)
 static paramGroup_t linestylePG;
@@ -2980,7 +2984,7 @@ static paramGroup_t linestylePG;
 // if the name is linewidth, special parsing of the entered value is used: negative values stand for width in pixels
 static paramData_t linestylePLs[] = {
 	{ PD_FLOAT, &lineWidth, "linewidth", PDO_DIM, &r100_100, .group =&linestylePG},
-	{ PD_COLORLIST, &lineColor, "linecolor", 0, NULL, .group = &linestylePG },
+	{ PD_COLORLIST, &drawLineColor, "linecolor", 0, NULL, .group = &linestylePG },
 };
 static paramGroup_t linestylePG = { "linestyle", PGO_FULLDIALOGFROMBUILDER, linestylePLs, COUNT(linestylePLs) };
 
@@ -2993,7 +2997,7 @@ static paramGroup_t dimensionlinePG = { "dimensionstyle", PGO_FULLDIALOGFROMBUIL
 
 static paramGroup_t filledobjectPG;
 static paramData_t filledobjectPLs[] = {
-	{ PD_COLORLIST, &lineColor, "fillcolor", 0, NULL, .group = &filledobjectPG },
+	{ PD_COLORLIST, &fillColor, "fillcolor", 0, NULL, .group = &filledobjectPG },
 };
 static paramGroup_t filledobjectPG = { "filledobject", PGO_FULLDIALOGFROMBUILDER, filledobjectPLs, COUNT(filledobjectPLs) };
 
@@ -3321,6 +3325,14 @@ static void UpdateBenchOrientation(void)
 static void ConfigureLineColor(void)
 {
 	switch (drawCmdContext.Op) {
+	case OP_FILLCIRCLE1:
+	case OP_FILLCIRCLE2:
+	case OP_FILLCIRCLE3:
+	case OP_FILLBOX:
+	case OP_FILLPOLY:
+		lineColor = fillColor;
+		break;
+
 	case OP_BENCH:
 		drawCmdContext.benchOption = GetBenchData(VP2L(wListGetItemContext(
 		                                     benchstylePLs[BENCH_CHOICE].control, benchChoice)), benchOrient);
@@ -3337,7 +3349,7 @@ static void ConfigureLineColor(void)
 		break;
 
 	default:
-		// lineColor remains unchanged
+		lineColor = drawLineColor;
 		break;
 	}
 }
@@ -3623,6 +3635,8 @@ EXPORT void InitCmdDraw( wMenu_p menu )
 	wIcon_p icon;
 
 	lineColor = wDrawColorBlack;
+	drawLineColor = wDrawColorBlack;
+	fillColor = wDrawColorBlack;
 	benchColor = wRGB(255,192,0);
 	//FormCreateControls( &drawPG, DrawDlgUpdate );
 

@@ -1842,7 +1842,45 @@ static void DrawXingTurnout(
 }
 
 /**
+ * Find the lateral (y) position of a path at a given x position, both in
+ * turnout base coordinates. The path is treated as the polyline of its
+ * dto[].base points, which need not be ordered by x.
+ *
+ * \param path IN The dto path index
+ * \param px IN The x position
+ * \param py OUT The y position of the path at px
+ * \return TRUE if px lies within the x extent of the path
+ */
+static BOOL_T GetCrossPathY(int path, DIST_T px, DIST_T * py)
+{
+	int j;
+	for (j = 0; j < dto[path].n - 1; j++) {
+		coOrd b0 = dto[path].base[j];
+		coOrd b1 = dto[path].base[j + 1];
+		DIST_T xlo = fmin(b0.x, b1.x);
+		DIST_T xhi = fmax(b0.x, b1.x);
+		if ((px < xlo) || (px > xhi)) {
+			continue;
+		}
+		if (xhi - xlo < EPSILON) {
+			*py = (b0.y + b1.y) / 2.0;
+		} else {
+			*py = b0.y + (px - b0.x) * (b1.y - b0.y) / (b1.x - b0.x);
+		}
+		return TRUE;
+	}
+	return FALSE;
+}
+
+/**
  * Draw Crossover (Two Origin) Turnout Bridge and Ties. Uses the static dto and dtod structures.
+ *
+ * The ties are laid square to the two parallel straight tracks across the
+ * whole length of the crossover. At each tie position the lateral position
+ * of every path present there is collected; paths closer together than one
+ * tie length share a single, lengthened tie. This handles crossovers whose
+ * straight tracks are staggered (different start and end positions), and
+ * either side (the second straight above or below the first) (SF #628).
  *
  * \param d The drawing object
  * \param scaleInx The layout/track scale index
@@ -1855,13 +1893,7 @@ static void DrawCrossTurnout(
         BOOL_T omitTies,
         wDrawColor color)
 {
-	DIST_T len, dx;
-	coOrd pos;
-	int cnt;
-	ANGLE_T angle;
-
-
-//	struct extraDataCompound_t* xx = dtod.xx;
+	struct extraDataCompound_t* xx = dtod.xx;
 
 	DrawDtoInit();
 
@@ -1871,14 +1903,6 @@ static void DrawCrossTurnout(
 #endif
 
 	int strPath = dtod.strPath, str2Path = dtod.str2Path;
-	// Bad assumption
-	int secPath = 2;
-	if (dtod.pathCnt == 4) { secPath = 3; }
-
-	//if (dto[str2Path].base[0].y < dto[strPath].base[0].y) {
-	//	// swap paths
-	//	swapInt( &strPath, &str2Path );
-	//}
 
 	dto[strPath].angle = FindAngle(dto[strPath].pts[0], dto[strPath].ptsLast);
 	dto[str2Path].angle = FindAngle(dto[str2Path].pts[0], dto[str2Path].ptsLast);
@@ -1892,163 +1916,57 @@ static void DrawCrossTurnout(
 		return;
 	}
 
-	coOrd s1, s2, t1;
-//	coOrd t2, p1, p2, q1, q2;
-
-	s1 = dto[strPath].pts[0];
-	s2 = dto[strPath].ptsLast;
-	t1 = dto[str2Path].pts[0];
-//	t2 = dto[str2Path].ptsLast;
-	angle = dto[strPath].angle;
-
-//	p1 = dto[othPath].base[0];
-//	p2 = dto[othPath].baseLast;
-//	q1 = dto[secPath].base[0];
-//	q2 = dto[secPath].baseLast;
-
-	len = FindDistance(s1, s2);
-
-	cnt = (int)floor(len / dtod.td.spacing + 0.5);
-	if (cnt > 0) {
-		DIST_T px = 0;
-		DIST_T dy;
-		dy = dto[str2Path].base[0].y - dto[strPath].base[0].y;
-
-		dx = len / cnt;
-		int othPath = 2;
-		int s0 = 0, t0 = 0, p0 = 0, q0 = 0;
-		int sn = dto[strPath].n;
-		int tn = dto[str2Path].n;
-		int pn = dto[othPath].n;
-		int qn = dto[secPath].n;
-		DIST_T tdwid = dtod.td.width;
-		DIST_T dlenx = dx / 2;
-
-		DIST_T px1 = len / 2 - dlenx * 5,
-		       px2 = len / 2 + dlenx * 4;
-
-		for (px = dlenx; cnt; cnt--, px += dx) {
-			DIST_T dy1, dy2;
-			int cflag;
-			DIST_T tdlen;
-			if (px >= dto[strPath].base[s0 + 1].x) { s0++; }
-			if (px >= dto[str2Path].base[t0 + 1].x) { t0++; }
-			if (px >= dto[othPath].base[p0 + 1].x) { p0++; }
-			if (px >= dto[secPath].base[q0 + 1].x) { q0++; }
-			if (s0 >= sn || t0 >= tn || p0 >= pn || q0 >= qn) {
-				break;
-			}
-
-			if ((px >= dto[strPath].baseLast.x)
-			    || (px >= dto[str2Path].baseLast.x)) {
-				break;
-			}
-
-			dy1 = dy2 = 0;
-			cflag = 0;
-			if (px < px1) {
-				switch (dtod.toType) {
-				case DTO_DCROSS:
-					dy1 = dto[othPath].base[p0].y + (px - dto[othPath].base[p0].x) *
-					      dto[othPath].dy[p0];
-					dy2 = dy - dto[secPath].base[q0].y - (px - dto[secPath].base[q0].x) *
-					      dto[secPath].dy[q0];
-					break;
-				case DTO_LCROSS:
-					dy1 = dto[othPath].base[p0].y + (px - dto[othPath].base[p0].x) *
-					      dto[othPath].dy[p0];
-					dy2 = 0;
-					break;
-				case DTO_RCROSS:
-					dy1 = 0;
-					dy2 = dy - dto[secPath].base[q0].y - (px - dto[secPath].base[q0].x) *
-					      dto[secPath].dy[q0];
-					break;
-				default:
-					break;
-				}
-			} else if (px < px2) {
-				dy1 = (dto[str2Path].base[s0].y - dto[strPath].base[t0].y);
-				dy2 = 0;
-				cflag = 1;
-			} else {
-				switch (dtod.toType) {
-				case DTO_DCROSS:
-					dy1 = dto[secPath].base[q0].y + (px - dto[secPath].base[q0].x) *
-					      dto[secPath].dy[q0];
-					dy2 = dy - dto[othPath].base[p0].y - (px - dto[othPath].base[p0].x) *
-					      dto[othPath].dy[p0];
-					break;
-				case DTO_LCROSS:
-					dy1 = 0;
-					dy2 = dy - dto[secPath].base[q0].y - (px - dto[secPath].base[q0].x) *
-					      dto[secPath].dy[q0];
-					break;
-				case DTO_RCROSS:
-					dy1 = dto[othPath].base[p0].y + (px - dto[othPath].base[p0].x) *
-					      dto[othPath].dy[p0];
-					dy2 = 0;
-					break;
-				default:
-					break;
-				}
-			}
-
-			if (fabs(dy1) + fabs(dy2) >= dy) {
-				dy1 = (dto[str2Path].base[s0].y - dto[strPath].base[t0].y);
-				dy2 = 0;
-				cflag = 1;
-			}
-
-			tdlen = dtod.td.length + fabs(dy1);
-			Translate(&pos, s1, angle, px);
-			Translate(&pos, pos, (angle - 90.0), dy1 / 2);
-			DrawTie(d, pos, angle, tdlen, tdwid, color, tieDrawMode == TIEDRAWMODE_SOLID);
-
-			if (!cflag) {
-				tdlen = dtod.td.length + fabs(dy2);
-				Translate(&pos, t1, angle, px);
-				Translate(&pos, pos, (angle - 90.0), -dy2 / 2);
-				DrawTie(d, pos, angle, tdlen, tdwid, color, tieDrawMode == TIEDRAWMODE_SOLID);
-			}
-		}
+	// Overall extent of the two straight tracks along the base x axis
+	DIST_T xmin = fmin(fmin(dto[strPath].base[0].x, dto[strPath].baseLast.x),
+	                   fmin(dto[str2Path].base[0].x, dto[str2Path].baseLast.x));
+	DIST_T xmax = fmax(fmax(dto[strPath].base[0].x, dto[strPath].baseLast.x),
+	                   fmax(dto[str2Path].base[0].x, dto[str2Path].baseLast.x));
+	DIST_T len = xmax - xmin;
+	int cnt = (int)floor(len / dtod.td.spacing + 0.5);
+	if (cnt <= 0) {
 		return;
+	}
 
-		// Draw remaining ties, if any
-		// Currently by definition, there won't be any
-		/*
-		if (px + dx < dto[strPath].baseLast.x) {
-			p1 = dto[strPath].pts[p0];
-			p2 = dto[strPath].ptsLast;
-			angle = FindAngle(p1, p2);
-			a0 = FindAngle(dto[strPath].base[p0], dto[strPath].baseLast);
-			DIST_T lenr = (dto[strPath].baseLast.x - px + dlenx) / cos(D2R(90.0 - a0));
-			Translate(&p1, p2, angle, -lenr);
-			DrawStraightTies(d, dtod.td, p1, p2, color);
-		}
-		else {
-			p1 = dto[strPath].pts[pn - 2];
-			a0 = FindAngle(p1, p2);
-			Translate(&pos, p2, a0, -dx / 2);
-			DrawTie(d, pos, a0, td->length, tdwid, color, tieDrawMode == TIEDRAWMODE_SOLID);
+	DIST_T dx = len / cnt;
+	DIST_T tdlen = dtod.td.length;
+	DIST_T tdwid = dtod.td.width;
+	// Ties are square to the straight tracks, which run along base x (90 deg)
+	ANGLE_T angle = NormalizeAngle(xx->angle + 90.0);
+	int k;
+
+	for (k = 0; k < cnt; k++) {
+		DIST_T px = xmin + dx * (k + 0.5);
+		DIST_T ys[DTO_DIM];
+		int ny = 0;
+		int i, j;
+
+		// Lateral position of every path present at px, sorted ascending
+		for (i = 0; i < dtod.pathCnt && i < DTO_DIM; i++) {
+			DIST_T y;
+			if (!GetCrossPathY(i, px, &y)) {
+				continue;
+			}
+			for (j = ny; j > 0 && ys[j - 1] > y; j--) {
+				ys[j] = ys[j - 1];
+			}
+			ys[j] = y;
+			ny++;
 		}
 
-		if (px + dx < dto[str2Path].baseLast.x) {
-			q1 = dto[str2Path].pts[q0];
-			q2 = dto[str2Path].ptsLast;
-			angle = FindAngle(q1, q2);
-			a0 = FindAngle(dto[str2Path].base[q0], dto[str2Path].baseLast);
-			DIST_T lenr = (dto[str2Path].baseLast.x - px + dlenx) / cos(D2R(90.0 - a0));
-			Translate(&q1, q2, angle, -lenr);
-			DrawStraightTies(d, dtod.td, q1, q2, color);
+		// One tie per group of paths whose separate ties would overlap
+		int g0 = 0;
+		for (i = 1; i <= ny; i++) {
+			if ((i < ny) && (ys[i] - ys[i - 1] <= tdlen)) {
+				continue;
+			}
+			coOrd base, pos;
+			base.x = px;
+			base.y = (ys[g0] + ys[i - 1]) / 2.0;
+			REORIGIN(pos, base, xx->angle, xx->orig);
+			DrawTie(d, pos, angle, tdlen + (ys[i - 1] - ys[g0]), tdwid, color,
+			        tieDrawMode == TIEDRAWMODE_SOLID);
+			g0 = i;
 		}
-		else {
-			q1 = dto[str2Path].pts[qn - 2];
-			a0 = FindAngle(q1, q2);
-			Translate(&pos, q2, a0, -dx / 2);
-			DrawTie(d, pos, a0, td->length, tdwid, color, tieDrawMode == TIEDRAWMODE_SOLID);
-		}
-		*/
 	}
 }
 

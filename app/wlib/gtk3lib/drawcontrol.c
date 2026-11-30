@@ -54,6 +54,30 @@ CheckGrabFocus(wControl_p control)
 }
 
 /**
+ * Check whether a text field in the canvas' window is being edited.
+ *
+ * Moving the mouse over the canvas must not take the focus from such a
+ * field: its focus-out would commit a half-typed value (SF #578).
+ *
+ * \param control	IN pointer to draw control
+ * \return TRUE if the window's focus widget is editable
+ */
+
+static gboolean
+IsEditableFocused(wControl_p control)
+{
+	GtkWidget *toplevel = gtk_widget_get_toplevel(control->widget);
+	GtkWidget *focus;
+
+	if (!GTK_IS_WINDOW(toplevel)) {
+		return FALSE;
+	}
+	focus = gtk_window_get_focus(GTK_WINDOW(toplevel));
+	return focus != NULL && focus != control->widget &&
+	       GTK_IS_EDITABLE(focus);
+}
+
+/**
  * Clear a cairo surface.
  *
  * \param surface
@@ -412,7 +436,10 @@ draw_motion_event(GtkWidget* widget, GdkEventMotion* event,
 
 	drawAttributes->action(drawControl, drawControl->context, action,
 	                       drawAttributes->lastX, drawAttributes->lastY);
-	CheckGrabFocus(drawControl);
+	// a plain move must not end an edit in progress, a click or drag does
+	if (action != wActionMove || !IsEditableFocused(drawControl)) {
+		CheckGrabFocus(drawControl);
+	}
 	return TRUE;
 }
 
