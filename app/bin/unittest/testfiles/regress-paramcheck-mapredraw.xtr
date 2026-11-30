@@ -1,0 +1,35 @@
+# The map is repainted after commands that change objects (Development
+# Issues #101). DoRedraw() repainted only the main canvas, so a deleted track
+# stayed on the map, and Undo and Redo left it showing the old layout, until
+# the map window was resized.
+VERSION 13 5.4.0
+DEMOINIT
+ROOMSIZE 40.000000 x 20.000000
+SCALE HO
+STRAIGHT 1 0 0 0 0 HO 2 0.000000 0.000000
+	E4 2.000000 2.000000 270.000000 0 0.0 0.0 0.0 0.0 0 0 0 0.000000
+	E4 12.000000 2.000000 90.000000 0 0.0 0.0 0.0 0.0 0 0 0 0.000000
+	END$SEGS
+STRAIGHT 2 0 0 0 0 HO 2 0.000000 0.000000
+	E4 2.000000 6.000000 270.000000 0 0.0 0.0 0.0 0.0 0 0 0 0.000000
+	E4 12.000000 6.000000 90.000000 0 0.0 0.0 0.0 0.0 0 0 0 0.000000
+	END$SEGS
+STRAIGHT 3 0 0 0 0 HO 2 0.000000 0.000000
+	E4 2.000000 10.000000 270.000000 0 0.0 0.0 0.0 0.0 0 0 0 0.000000
+	E4 12.000000 10.000000 90.000000 0 0.0 0.0 0.0 0.0 0 0 0 0.000000
+	END$SEGS
+ORIG 1.000 0.000 0.000
+REDRAW
+MAPCHECK count 3
+UNDORESUME
+# Delete the middle straight
+COMMAND Select
+MOUSE 2 7.000 6.000
+MOUSE 4 7.000 6.000
+PARAMETER misc cmdDelete
+MAPCHECK count 2
+# Undo brings it back on the map, Redo takes it off again
+UNDOSTEP
+MAPCHECK count 3
+REDOSTEP
+MAPCHECK count 2

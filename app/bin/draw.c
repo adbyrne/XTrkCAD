@@ -677,11 +677,20 @@ bool MainProc(wControl_p win, winProcEvent e, void *refresh, void *data)
 	return (FALSE);
 }
 
+/**
+ * Repaint the main canvas and the map, after objects changed. MainRedraw()
+ * repaints only the main canvas, for changes the map doesn't show (selection,
+ * zoom, pan). The map is repainted here, not rescaled: MapChangeScale() was
+ * taken out of this path in r6379 to avoid redundant redraws, and with it
+ * the map's only repaint after Delete, Undo, Redo and the like (Development
+ * Issues #101).
+ */
 EXPORT void DoRedraw(void)
 {
 	LOG(log_size, 2, ("DoRedraw\n"));
 
 	MainRedraw(); /* DoRedraw */
+	MapRefresh();
 }
 
 /*****************************************************************************

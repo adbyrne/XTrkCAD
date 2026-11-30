@@ -33,7 +33,6 @@
 #include "include/stringxtc.h"
 #include "include/toolbar.h"
 #include "layout.h"
-#include "mapwindow.h"
 #include "menu.h"
 #include "paths.h"
 #include "track.h"
@@ -1840,8 +1839,7 @@ static void LayerUpdate(void)
 	MainProc(mainW, wResize_e, NULL, NULL);
 
 	if (layerRedrawMap) {
-		DoRedraw();
-		MapRefresh();
+		DoRedraw(); // repaints the map too
 	} else if (redraw) {
 		RedrawLayer(layerSelected, TRUE);
 	}

@@ -91,6 +91,9 @@ static paramGroup_t mapPG = { "map", PGO_NODEFAULTPROC | PGO_FULLDIALOGFROMBUILD
 EXPORT wControl_p mapW;
 EXPORT BOOL_T mapVisible;
 
+/* Objects drawn by the last full map repaint, -1 before the first one */
+static long mapObjectsDrawn = -1;
+
 void MapDrawBoundingBox(BOOL_T set)
 {
 	CHECK(mainD.d);
@@ -304,6 +307,7 @@ static void MapRedraw( wControl_p bd, void* pContex, wWinPix_t px,
 	TIMER_START(redraw);
 	wDrawClear(mapD.d);
 	DrawTracks(&mapD, mapD.scale, mapD.orig, mapD.size);
+	mapObjectsDrawn = (long)DrawTracksCount();
 	MapDrawBoundingBox(TRUE);
 	TIMER_LOG(redraw, "MapRedraw draw");
 
@@ -354,6 +358,18 @@ void MapRefresh(void)
 	if (mapD.d) {
 		MapRedraw(mapD.d, NULL, 0, 0);
 	}
+}
+
+/**
+ * The number of objects the map's last full repaint drew, for the
+ * MAPCHECK playback check. Objects drawn onto the map one at a time
+ * (new tracks, Move, Rotate) are not counted.
+ *
+ * \return the count, or -1 if the map hasn't been repainted yet
+ */
+long MapObjectsDrawn(void)
+{
+	return mapObjectsDrawn;
 }
 
 wBool_t MapGetVisiblePref(void)
