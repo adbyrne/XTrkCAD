@@ -655,6 +655,12 @@ bug:
   places, the siding's curve and straight being one. Then it deletes track 2 and presses Refresh
   (3 rows, "1 fixed"), undoes the delete (`UNDORESUME`/`UNDOSTEP`) and presses Refresh again
   (4 rows, the restored pair marked "new"), saving the report at each step.
+  `mapredraw` deletes a track, then undoes and redoes the delete, and checks the map after each step
+  (Development Issues #101). `MAPCHECK count <n>` checks that the map's last full repaint
+  (`MapRedraw()`, `mapwindow.c`) drew `<n>` objects; it fails if the map is hidden. A command
+  that changes objects repaints the map through `DoRedraw()`; `MainRedraw()` repaints only the main
+  canvas, for selection and view changes. Objects drawn onto the map one at a time (new tracks,
+  Move, Rotate) aren't counted.
   `switchmotor` moves a turnout without its switch motor: the motor stands for its turnout (Robert
   Heller, dev ML #4675), so its box has to follow, and Undo gives both back.
   `UpdateSwitchMotorBoxes()` works every motor's box out again from its turnout where

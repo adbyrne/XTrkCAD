@@ -312,7 +312,7 @@ EXPORT void DoRefreshCompound(void* unused)
 		DoSelectedTracks(RefreshCompound);
 		RefreshCompound(NULL, FALSE);
 		UndoEnd();
-		MainRedraw(); // DoRefreshCompound
+		DoRedraw(); // DoRefreshCompound
 	} else {
 		ErrorMessage(MSG_NO_SELECTED_TRK);
 	}

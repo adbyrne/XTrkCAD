@@ -448,7 +448,7 @@ static STATUS_T CmdTrimDraw( wAction_t action, coOrd pos )
 		SplitTrack( trk1, pos1, ep0, &trk2, FALSE );
 		if (trk2 ) { DeleteTrack(trk2, FALSE); }
 		UndoEnd();
-		MainRedraw();
+		DoRedraw(); // Trim Draw deleted an object
 		InfoMessage( _("Select another draw object to Trim, or Space to Deselect") );
 		return C_CONTINUE;
 	}

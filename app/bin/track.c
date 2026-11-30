@@ -3330,6 +3330,15 @@ EXPORT void DrawEndPt2(
 
 static unsigned currTracks;
 
+/**
+ * \return the number of objects the last DrawTracks() call drew
+ */
+EXPORT unsigned DrawTracksCount( void )
+{
+	return currTracks;
+}
+
+
 EXPORT void DrawTracks( drawCmd_p d, DIST_T scale, coOrd orig, coOrd size )
 {
 	track_cp trk;

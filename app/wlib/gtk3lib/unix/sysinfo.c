@@ -71,6 +71,8 @@ wGetOSVersion()
 	struct utsname name;
 	gchar *pretty = NULL;
 
+	// cppcheck runs without the GLib headers, so it can't evaluate this
+	// cppcheck-suppress syntaxError
 #if GLIB_CHECK_VERSION(2, 64, 0)
 	pretty = g_get_os_info(G_OS_INFO_KEY_PRETTY_NAME);
 #endif

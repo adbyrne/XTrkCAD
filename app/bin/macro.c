@@ -33,6 +33,7 @@
 #include "include/stringxtc.h"
 #include "include/toolbar.h"
 #include "layout.h"
+#include "mapwindow.h"
 #include "misc.h"
 #include "paths.h"
 #include "track.h"
@@ -3138,6 +3139,44 @@ static void ViewCheckPlayback(char *line)
 	paramCheckErrorCount++;
 }
 
+/*
+ * MAPCHECK count <n>: the map's last full repaint drew <n> objects. A
+ * command that changes objects has to repaint the map, or it keeps showing
+ * the old ones (Development Issues #101). Objects drawn onto the map one at
+ * a time (new tracks, Move, Rotate) aren't counted.
+ */
+static void MapCheckPlayback(char *line)
+{
+	long want;
+	long drawn = MapObjectsDrawn();
+	FILE *f;
+
+	while (*line == ' ') {
+		line++;
+	}
+	if (strncmp(line, "count", 5) != 0 || !GetArgs(line + 5, "l", &want)) {
+		lprintf("  FAIL: MAPCHECK %d: unknown check: %s\n", paramLineNum, line);
+		nRegressionFail++;
+		return;
+	}
+	if (mapVisible && drawn == want) {
+		return;
+	}
+	if (bRunTests) {
+		lprintf("  FAIL: MAPCHECK %d: count exp: %ld, act=%ld%s\n",
+		        paramLineNum, want, drawn, mapVisible ? "" : " (map hidden)");
+		nRegressionFail++;
+		return;
+	}
+	f = FOpenAppendRestricted("error.log");
+	if (f != NULL) {
+		fprintf(f, "CHECK: %s:%d: MAPCHECK count exp: %ld, act=%ld\n",
+		        paramFileName, paramLineNum, want, drawn);
+		fclose(f);
+	}
+	paramCheckErrorCount++;
+}
+
 EXPORT void ParamRestoreAll(void)
 {
 	for (paramGroup_cp *ppg = DialogGroupIter(NULL); ppg;
@@ -3234,6 +3273,7 @@ EXPORT BOOL_T MacroInit(void)
 	AddPlaybackProc("UNDOSTEP", UndoStepPlayback, NULL);
 	AddPlaybackProc("REDOSTEP", RedoStepPlayback, NULL);
 	AddPlaybackProc("VIEWCHECK", ViewCheckPlayback, NULL);
+	AddPlaybackProc("MAPCHECK", MapCheckPlayback, NULL);
 
 	recordMouseMoves = (getenv("XTRKCADNORECORDMOUSEMOVES") == NULL);
 
