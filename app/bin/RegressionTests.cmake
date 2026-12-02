@@ -107,7 +107,7 @@ endforeach()
 # The paramcheck test cases (RegressionParamCheck.<case>, script
 # regress-paramcheck-<case>.xtr). Set once: the home dirs, the tests and the
 # INPUT ERROR pattern below all use it.
-set(_xtrkcad_paramcheck_cases block wrong undo props gapsmax longname longkeep drawlen longsignal manage carnew carfind carsedit carsdelete carscsv carsproto jsonnote todesign layers modify reports movebelow blockends splitops trimmerge blockmove switchmotor easement shorttracks trackclearance gapsturntable mapredraw)
+set(_xtrkcad_paramcheck_cases block wrong undo props gapsmax longname longkeep drawlen longsignal manage carnew carfind carsedit carsdelete carscsv carsproto jsonnote todesign layers modify reports movebelow blockends splitops trimmerge blockmove switchmotor easement shorttracks trackclearance gapsturntable mapredraw custmgm)
 foreach(_xtrkcad_paramcheck_case IN LISTS _xtrkcad_paramcheck_cases)
     list(APPEND _xtrkcad_regression_home_dirs "${XTRKCAD_REGRESSION_HOME_ROOT}/paramcheck-${_xtrkcad_paramcheck_case}")
 endforeach()
@@ -388,6 +388,21 @@ foreach(_xtrkcad_paramcheck_case IN LISTS _xtrkcad_paramcheck_cases)
         RUN_SERIAL TRUE
     )
 endforeach()
+# Custom Management moves its definitions into an existing parameter file
+# (Development Issues #102): a new one asks for a label in a modal dialog,
+# which playback can't answer. The copy has to follow the homes' cleanup.
+set(_xtrkcad_custmgm_work "${XTRKCAD_REGRESSION_HOME_ROOT}/paramcheck-custmgm/.${XTRKCAD_BIN}")
+add_test(NAME RegressionParamCheck.custmgm_seed
+    COMMAND sh -c "mkdir -p '${_xtrkcad_custmgm_work}' && cp '${_xtrkcad_compare_dir}/custmgm-seed.xtp' '${_xtrkcad_custmgm_work}/'"
+)
+set_tests_properties(RegressionParamCheck.custmgm_seed PROPERTIES
+    FIXTURES_REQUIRED regression_clean_homes
+    FIXTURES_SETUP regression_custmgm_seed
+    LABELS "regression;regression-ci"
+)
+set_tests_properties(RegressionParamCheck.custmgm PROPERTIES
+    FIXTURES_REQUIRED "regression_install;regression_clean_homes;regression_custmgm_seed"
+    FAIL_REGULAR_EXPRESSION "NOTICE ID: MSG_PLAYBACK_LISTENTRY")
 # Every report saved to a file, checked against the expected text: the demos
 # only open and cancel them. A row the script selects has to exist.
 set_tests_properties(RegressionParamCheck.reports PROPERTIES
