@@ -2361,6 +2361,19 @@ static void ParamPlayback(char *line)
 					}
 					break;
 				}
+				/* "ALL" selects every row of a multi-select list (BL_MANY),
+				 * as a Shift+click over all the rows does. */
+				if (p->type == PD_LIST && strcmp(line, "ALL") == 0) {
+					if (p->control != NULL) {
+						wListSelectAll((wControl_p)p->control);
+						wFlush();
+					}
+					if (pg->changeProc) {
+						valL = -1;
+						pg->changeProc(pg, inx, &valL);
+					}
+					break;
+				}
 				/* "<index> <text>" picks the row whose text matches;
 				 * "<index>" alone picks the row by index, for lists
 				 * whose rows are long (the car inventory). -1 sets an

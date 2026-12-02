@@ -191,20 +191,32 @@ static void CustomDelete( void * action )
 		return;
 	}
 
+	/*
+	 * Take the rows out of the list before deleting what they show: removing
+	 * a row runs CustomDlgUpdate(), which reads the definition of a row that
+	 * is still selected (Development Issues #102).
+	 */
+	custMgmContext_p * deleted = MyMalloc( selcnt * sizeof *deleted );
+	wIndex_t deletedCnt = 0;
+
 	cnt = wListGetCount(customPLs[I_CUSTOMLIST].control );
-	for ( inx=0; inx<cnt; inx++ ) {
+	for ( inx=0; inx<cnt && deletedCnt<selcnt; inx++ ) {
 		if ( !wListGetItemSelected(customPLs[I_CUSTOMLIST].control, inx ) ) {
 			continue;
 		}
 		context = (custMgmContext_p)wListGetItemContext( customSelL, inx );
-		if ( context == NULL ) {
-			continue;
+		if ( context != NULL ) {
+			deleted[deletedCnt++] = context;
 		}
-		context->proc( CUSTMGM_DO_DELETE, context->data );
-		MyFree( context );
 	}
 
 	wListDeleteSelected(customPLs[I_CUSTOMLIST].control);
+
+	for ( wIndex_t d=0; d<deletedCnt; d++ ) {
+		deleted[d]->proc( CUSTMGM_DO_DELETE, deleted[d]->data );
+		MyFree( deleted[d] );
+	}
+	MyFree( deleted );
 
 	DoChangeNotification( CHANGE_PARAMS );
 }
@@ -291,8 +303,12 @@ static int CustomDoExport(
 	 * Collect the selection before changing the list: removing a selected
 	 * row moves the selection on to the next row, so testing the selection
 	 * while deleting would move every following definition as well.
+	 * Removing a row also runs CustomDlgUpdate(), which reads the definition
+	 * of a row that is still selected, so the definitions are deleted only
+	 * once their rows are gone (Development Issues #102).
 	 */
 	wIndex_t * moved = MyMalloc( selcnt * sizeof *moved );
+	custMgmContext_p * movedContext = MyMalloc( selcnt * sizeof *movedContext );
 	wIndex_t movedCnt = 0;
 	BOOL_T ok = TRUE;
 
@@ -304,6 +320,7 @@ static int CustomDoExport(
 	}
 	for ( wIndex_t m=0; m<movedCnt; m++ ) {
 		context = (custMgmContext_p)wListGetItemContext( customSelL, moved[m] );
+		movedContext[m] = context;
 		if ( context == NULL ) {
 			moved[m] = -1;
 			continue;
@@ -315,8 +332,6 @@ static int CustomDoExport(
 			ok = FALSE;
 			break;
 		}
-		context->proc( CUSTMGM_DO_DELETE, context->data );
-		MyFree( context );
 	}
 	// remove from the bottom up, so the remaining indices stay valid
 	for ( wIndex_t m=movedCnt-1; m>=0; m-- ) {
@@ -324,8 +339,15 @@ static int CustomDoExport(
 			wListDelete( customSelL, moved[m] );
 		}
 	}
-	MyFree( moved );
 	wListSetIndex( customSelL, -1 );
+	for ( wIndex_t m=0; m<movedCnt; m++ ) {
+		if ( movedContext[m] != NULL ) {
+			movedContext[m]->proc( CUSTMGM_DO_DELETE, movedContext[m]->data );
+			MyFree( movedContext[m] );
+		}
+	}
+	MyFree( movedContext );
+	MyFree( moved );
 
 	fclose( customMgmF );
 	SetUserLocale();

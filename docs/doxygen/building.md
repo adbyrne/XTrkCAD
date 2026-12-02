@@ -571,7 +571,8 @@ bug:
   a combo box's entry losing focus, which recording now writes too. For a list,
   `PARAMCHECK <dialog> <list> count <n>` checks the number of rows, and
   `PARAMETER <dialog> <list> <n>` with no text picks row `<n>` (recorded lines name the row by its
-  text, which is long in the car inventory). For a text field, `<value>` is the whole text, with
+  text, which is long in the car inventory). `PARAMETER <dialog> <list> ALL` selects every row of
+  a list that allows several, such as Custom Management's. For a text field, `<value>` is the whole text, with
   `\n` for a line break and `\t` for a tab. For a button, and for `ok` and `cancel`, `<value>` is
   `active` or `inactive`: playback presses a button whether or not it's active, so a script checks
   what the user could press (`wControlIsActive()`). `PARAMCHECK <dialog> window shown|hidden`

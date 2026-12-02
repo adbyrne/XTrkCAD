@@ -1,0 +1,95 @@
+# Custom Management (dcustmgm.c) with several rows selected (Development
+# Issues #102). Delete and Move To freed each selected row's definition and
+# then removed the rows; removing a row runs the selection callback,
+# CustomDlgUpdate(), which read a row that was still selected and already
+# freed, and XTrkCAD crashed. The Turnout Designer makes a left and a right
+# turnout, so moving or deleting a new design selected two rows.
+# Move To goes to custmgm-seed.xtp, which the test copies into the work
+# directory: a new file asks for its Contents label in a modal dialog,
+# which playback can't answer.
+VERSION 13
+DEMOINIT
+ORIG 0.000 0.000 0.000
+ROOMSIZE 40.000 x 20.000
+SCALE HO
+REDRAW
+CTURNOUT DESIGNER SHOW Regular Turnout
+PARAMETER turnout-designer anglemode 1
+PARAMETER turnout-designer td_reg_len1 6.000
+PARAMETER turnout-designer td_reg_len2 6.000
+PARAMETER turnout-designer td_reg_off2 0.500
+PARAMETER turnout-designer td_reg_ang2 10.000
+PARAMETER turnout-designer manuf TestCo
+PARAMETER turnout-designer desc1 Del Left
+PARAMETER turnout-designer partno1 DL1
+PARAMETER turnout-designer desc2 Del Right
+PARAMETER turnout-designer partno2 DR1
+PARAMETER turnout-designer ok
+PARAMCHECK turnout-designer window hidden
+# Delete both: asks first, Yes
+PARAMETER misc cmdCustmgm
+PARAMCHECK custmgm inx count 2
+PARAMETER custmgm inx ALL
+NOTICEANSWER first
+PARAMETER custmgm delete
+PARAMCHECK custmgm inx count 0
+PARAMETER custmgm ok
+CTURNOUT DESIGNER SHOW Regular Turnout
+PARAMETER turnout-designer anglemode 1
+PARAMETER turnout-designer td_reg_len1 6.000
+PARAMETER turnout-designer td_reg_len2 6.000
+PARAMETER turnout-designer td_reg_off2 0.500
+PARAMETER turnout-designer td_reg_ang2 10.000
+PARAMETER turnout-designer manuf TestCo
+PARAMETER turnout-designer desc1 Move Left
+PARAMETER turnout-designer partno1 ML1
+PARAMETER turnout-designer desc2 Move Right
+PARAMETER turnout-designer partno2 MR1
+PARAMETER turnout-designer ok
+PARAMCHECK turnout-designer window hidden
+# Move both to an existing parameter file: both leave the list, and both
+# can still be placed, now from that file
+PARAMETER misc cmdCustmgm
+PARAMCHECK custmgm inx count 2
+PARAMETER custmgm inx ALL
+FILESELECT custmgm-seed.xtp
+PARAMETER custmgm export
+PARAMCHECK custmgm inx count 0
+PARAMETER custmgm ok
+HOTBARSELECT TestCo	Move Left	ML1
+COMMAND TurnoutHotBar
+MOUSE 2 5.000 3.000
+MOUSE 4 5.000 3.000
+MOUSE 8200 5.000 3.000
+HOTBARSELECT TestCo	Move Right	MR1
+COMMAND TurnoutHotBar
+MOUSE 2 5.000 9.000
+MOUSE 4 5.000 9.000
+MOUSE 8200 5.000 9.000
+COMMAND Describe
+REGRESSION START 13 - both moved turnouts placed
+TURNOUT  1 0 0 0 0 HO 2 5.000000 3.000000 0 0.000000 "TestCo	Move Left	ML1"
+	E4 5.000000 3.000000 270.000000 0 0.0 0.0 0.0 0.0 0 0 0 0.000000 
+	E4 11.000000 3.000000 90.000000 0 0.0 0.0 0.0 0.0 0 0 0 0.000000 
+	E4 11.000000 3.500000 80.000000 0 0.0 0.0 0.0 0.0 0 0 0 0.000000 
+	D 0.000000 0.000000
+	P "Normal" 1 2
+	P "Reverse" 1 3 4
+	S 0 0.000000 0.000000 0.000000 0.934574 0.000000
+	S 0 0.000000 0.934574 0.000000 6.000000 0.000000
+	C 0 0.000000 -25.486562 0.934574 25.486562 170.000000 10.000000
+	S 0 0.000000 5.360269 0.387198 6.000000 0.500000
+	END$SEGS
+TURNOUT  2 0 0 0 0 HO 2 5.000000 9.000000 0 0.000000 "TestCo	Move Right	MR1"
+	E4 5.000000 9.000000 270.000000 0 0.0 0.0 0.0 0.0 0 0 0 0.000000 
+	E4 11.000000 9.000000 90.000000 0 0.0 0.0 0.0 0.0 0 0 0 0.000000 
+	E4 11.000000 8.500000 100.000000 0 0.0 0.0 0.0 0.0 0 0 0 0.000000 
+	D 0.000000 0.000000
+	P "Normal" 1 2
+	P "Reverse" 1 3 4
+	S 0 0.000000 0.000000 -0.000000 0.934574 -0.000000
+	S 0 0.000000 0.934574 -0.000000 6.000000 -0.000000
+	C 0 0.000000 25.486562 0.934574 -25.486562 0.000000 10.000000
+	S 0 0.000000 5.360269 -0.387198 6.000000 -0.500000
+	END$SEGS
+REGRESSION END
