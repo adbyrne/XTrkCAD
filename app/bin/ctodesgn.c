@@ -80,6 +80,10 @@ static wControl_p newTurnW;
 #define DESIGNER_CANVAS_W  260
 #define DESIGNER_CANVAS_H  180
 static const double designerScale = 260.0 / 450.0;
+/* The .src drawings and their HOTSPOTs count y downwards, as the 5.3.1
+ * dialog did; the canvas counts it upwards, so y is negated or every
+ * drawing shows upside down (Development Issues #102). */
+static const double designerYScale = -260.0 / 450.0;
 static double designerXOff = 0.0;
 static double designerYOff = 0.0;
 
@@ -3091,7 +3095,7 @@ static void RedrawDesigner(
 		const wLines_t *l = &curDesign->lines[i];
 		if (l->width == 2) { continue; }
 		double lx0 = l->x0 * designerScale, lx1 = l->x1 * designerScale;
-		double ly0 = l->y0 * designerScale, ly1 = l->y1 * designerScale;
+		double ly0 = l->y0 * designerYScale, ly1 = l->y1 * designerYScale;
 		if (lx0 < x_min) { x_min = lx0; } if (lx0 > x_max) { x_max = lx0; }
 		if (lx1 < x_min) { x_min = lx1; } if (lx1 > x_max) { x_max = lx1; }
 		if (ly0 < y_min) { y_min = ly0; } if (ly0 > y_max) { y_max = ly0; }
@@ -3107,9 +3111,9 @@ static void RedrawDesigner(
 		if (l->width == 2) { continue; }
 		wDrawLine(designerD.d,
 		          (wDrawPix_t)(l->x0 * designerScale + designerXOff),
-		          (wDrawPix_t)(l->y0 * designerScale + designerYOff),
+		          (wDrawPix_t)(l->y0 * designerYScale + designerYOff),
 		          (wDrawPix_t)(l->x1 * designerScale + designerXOff),
-		          (wDrawPix_t)(l->y1 * designerScale + designerYOff),
+		          (wDrawPix_t)(l->y1 * designerYScale + designerYOff),
 		          l->width == 3 ? 2 : 1,
 		          wDrawLineSolid, wDrawColorBlack, 0);
 	}
@@ -3118,7 +3122,7 @@ static void RedrawDesigner(
 		const wLines_t *l = &curDesign->lines[i];
 		if (l->width != 2) { continue; }
 		cx = (wDrawPix_t)(l->x0 * designerScale + designerXOff);
-		cy = (wDrawPix_t)(l->y0 * designerScale + designerYOff);
+		cy = (wDrawPix_t)(l->y0 * designerYScale + designerYOff);
 		wDrawFilledCircle(designerD.d, cx, cy, R, wDrawColorBlue, 0);
 		sprintf(buf, "%d", l->x1 + 1);
 		{
@@ -3145,7 +3149,7 @@ static void ClickDesigner(
 		const wLines_t *l = &curDesign->lines[i];
 		if (l->width != 2) { continue; }
 		cx = (wDrawPix_t)(l->x0 * designerScale + designerXOff);
-		cy = (wDrawPix_t)(l->y0 * designerScale + designerYOff);
+		cy = (wDrawPix_t)(l->y0 * designerYScale + designerYOff);
 		dx = px - cx;
 		dy = py - cy;
 		if (dx*dx + dy*dy <= R*R) {
