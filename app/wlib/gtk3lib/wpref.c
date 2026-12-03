@@ -118,26 +118,64 @@ void wPrefSetString(
 	                      sval);
 }
 
+/*
+ * The strings wPrefGetStringBasic() has handed out, by "section/name". No
+ * caller frees them and many keep them, so they are kept for the life of
+ * the program, also across wPrefReset(): a value that hasn't changed comes
+ * back as the same string, and a changed one adds one string.
+ */
+static GHashTable *prefStrings;
+
 /**
  * Get a string from the user preferences.
  *
+ * The string belongs to the preferences: don't free or change it. It stays
+ * valid for the life of the program (Development Issues #107).
+ *
  * \param section IN section in preferences file
  * \param name IN name of parameter
+ * \return the value, or NULL if it isn't set
  */
 
 char * wPrefGetStringBasic(
         const char * section,			/* Section */
         const char * name )			/* Name */
 {
+	gchar *value;
+	gchar *key;
+	GSList *kept;
+	gpointer oldKey, oldKept;
 
 	if (!prefInitted) {
 		readPrefs("", FALSE);
 	}
 
-	return g_key_file_get_string (prefs,
-	                              section,
-	                              name,
-	                              NULL);
+	value = g_key_file_get_string (prefs,
+	                               section,
+	                               name,
+	                               NULL);
+	if (value == NULL) {
+		return NULL;
+	}
+	if (prefStrings == NULL) {
+		prefStrings = g_hash_table_new(g_str_hash, g_str_equal);
+	}
+
+	// Each key keeps every value it has had, the newest first
+	key = g_strdup_printf("%s/%s", section, name);
+	if (g_hash_table_lookup_extended(prefStrings, key, &oldKey, &oldKept)) {
+		g_free(key);
+		key = oldKey;
+		kept = oldKept;
+		if (strcmp(kept->data, value) == 0) {
+			g_free(value);
+			return kept->data;
+		}
+	} else {
+		kept = NULL;
+	}
+	g_hash_table_insert(prefStrings, key, g_slist_prepend(kept, value));
+	return value;
 }
 
 /**

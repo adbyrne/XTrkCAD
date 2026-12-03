@@ -297,7 +297,9 @@ GetParamPrototype(struct appDefault *ptrDefault, const void *additionalData)
 static const char *
 GetParamFullPath(struct appDefault *ptrDefault, const void *additionalData)
 {
-	char *str;
+	// wPrefGetStringExt() saves a copy, so one path at a time is enough
+	static char *str = NULL;
+	free(str);
 	MakeFullpath(&str, libDir, PARAM_SUBDIR, (char*)additionalData, I2VP(0));
 	return str;
 }
@@ -395,7 +397,7 @@ wPrefGetFloatExt(const char *section, const char *name, double *result,
  *
  * \param section IN section in config file
  * \param name IN name in config file
- * \return returncode of wPrefGetStringBasic()
+ * \return the value, owned by the preferences (see wPrefGetStringBasic())
  */
 char *
 wPrefGetStringExt(const char *section, const char *name)
@@ -417,9 +419,11 @@ wPrefGetStringExt(const char *section, const char *name)
 		defaultValue = (thisDefault->defaultValue.stringFunction)(thisDefault,
 		               thisDefault->additionalData);
 	}
-	// Next call will get value from Prefs
+	// Next call will get value from Prefs. Return the preferences' own copy,
+	// as every other call does: callers don't free it, and the default may
+	// be a constant or a string the function reuses
 	wPrefSetString( section, name, defaultValue );
-	return CAST_AWAY_CONST(defaultValue);
+	return wPrefGetStringBasic(section, name);
 }
 
 /**

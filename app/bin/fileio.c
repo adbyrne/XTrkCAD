@@ -339,6 +339,9 @@ static char * checkPtFileNameBackup;
  */
 static void EnsureCheckpointFileNames( void )
 {
+	// MakeFullpath() allocates a new name each time
+	free(checkPtFileName1);
+	free(checkPtFileName2);
 	MakeFullpath(&checkPtFileName1, workingDir, sCheckPointF, NULL);
 	MakeFullpath(&checkPtFileName2, workingDir, sCheckPoint1F, NULL);
 }
@@ -382,6 +385,7 @@ BOOL_T ReadTrackFile(
 
 	ParamSetInReadTracks(TRUE);
 	SetCLocale();
+	free(checkPtFileNameBackup);
 	checkPtFileNameBackup = NULL;
 	paramLineNum = 0;
 	paramFileName = strdup( fileName );
@@ -944,6 +948,7 @@ static int SaveTracks(
 			background = NULL;
 			success = TRUE;
 		}
+		free(DependencyDir);
 
 		if (success) {
 			//The details are stored into the manifest - TODO use arrays for files, locations
@@ -1097,6 +1102,7 @@ static void DoCheckPoint( void )
 
 	if (!checkPtFileNameBackup || (changed <= checkPtInterval+1)) {
 		sprintf(sCheckPointBF,"%s00.bkp",GetLayoutFilename());
+		free(checkPtFileNameBackup);
 		MakeFullpath(&checkPtFileNameBackup, workingDir, sCheckPointBF, NULL);
 	}
 
@@ -1657,7 +1663,8 @@ EXPORT int LayoutRoundTripTest( const char * pathName )
 	lprintf( "%s: current layout \"%s\"\n", source, current ? current : "" );
 	if ( count1 <= 0 ) {
 		lprintf( "  FAIL: %s: %d tracks\n", source, count1 );
-		return 1;
+		nFail = 1;
+		goto done;
 	}
 	lprintf( "%s: %d tracks\n", source, count1 );
 	// The second archive save replaces the first, as saving a layout again does
@@ -1665,7 +1672,8 @@ EXPORT int LayoutRoundTripTest( const char * pathName )
 	     || !SaveTracks( 1, &archive, NULL ) || !SaveTracks( 1, &archive2, NULL )
 	     || !SaveTracks( 1, &archive2, NULL ) ) {
 		lprintf( "  FAIL: can't save\n" );
-		return 1;
+		nFail = 1;
+		goto done;
 	}
 
 	count2 = RoundTripLoad( save1 );
@@ -1691,6 +1699,7 @@ EXPORT int LayoutRoundTripTest( const char * pathName )
 		nFail++;
 	}
 
+done:
 	free( dir );
 	free( archive2 );
 	free( save1 );
