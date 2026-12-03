@@ -1,0 +1,32 @@
+# Loading a text object and clearing it again leaves no memory behind
+# (Development Issues #107). NewText() copied the text for
+# MakeDrawFromSeg1(), which makes the object's own copy, and never freed
+# its own. The Text command makes text the same way.
+# Each block loads two text objects and clears the layout as File > New
+# does. The first two blocks fill the caches.
+VERSION 13 5.4.0
+DEMOINIT
+ROOMSIZE 80.000000 x 60.000000
+SCALE HO
+TEXT 1 0 0 0 0 10.000000 30.000000 0.000000 "Station" 12
+TEXT 2 0 0 0 0 10.000000 40.000000 0.000000 "Freight house" 12
+REDRAW
+NOTICEANSWER third
+PARAMETER misc clear
+TEXT 1 0 0 0 0 10.000000 30.000000 0.000000 "Station" 12
+TEXT 2 0 0 0 0 10.000000 40.000000 0.000000 "Freight house" 12
+REDRAW
+NOTICEANSWER third
+PARAMETER misc clear
+MEMCHECK mark
+TEXT 1 0 0 0 0 10.000000 30.000000 0.000000 "Station" 12
+TEXT 2 0 0 0 0 10.000000 40.000000 0.000000 "Freight house" 12
+REDRAW
+NOTICEANSWER third
+PARAMETER misc clear
+TEXT 1 0 0 0 0 10.000000 30.000000 0.000000 "Station" 12
+TEXT 2 0 0 0 0 10.000000 40.000000 0.000000 "Freight house" 12
+REDRAW
+NOTICEANSWER third
+PARAMETER misc clear
+MEMCHECK same

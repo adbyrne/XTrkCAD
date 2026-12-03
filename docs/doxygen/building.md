@@ -668,6 +668,10 @@ bug:
   Issues #105). `MEMCHECK mark` after the first two (which fill the caches) remembers how many bytes
   `MyMalloc()` has out (`MyMallocLiveBytes()`, `mymalloc.c`); `MEMCHECK same` after the last two
   fails if there are more. It counts only `MyMalloc()` memory, not `malloc()` or GLib.
+  `scaleleak`, `carleak`, `groupleak` and `textleak` check the same way (Development Issues #107):
+  changing the scale (the hot bar is rebuilt each time), loading two cars on the layout and clearing
+  it, grouping two tracks again under the same title (which replaces the custom definition), and
+  loading two text objects and clearing them.
   `paramsearch` searches Parameter Files > Find for "peco", then "atlas", then a word no file has,
   checking the number of files found each time, then clears the filter and closes the dialog. Each
   search frees the previous results (`DestroyCatalog()`, `partcatalog.c`), so in the sanitizer
