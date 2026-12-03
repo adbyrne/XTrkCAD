@@ -120,11 +120,13 @@ SetLayoutFullPath(const char *fileName)
 			if (strcmp(DynStringToCStr(&thisLayout.fullFileName),fileName)==0) {
 				return;
 			}
-			DynStringClear(&thisLayout.fullFileName);
 		}
+		// DynStringMalloc() doesn't free the old name
+		DynStringFree(&thisLayout.fullFileName);
 		DynStringMalloc(&thisLayout.fullFileName, strlen(fileName) + 1);
 		DynStringCatCStr(&thisLayout.fullFileName, fileName);
 	} else {
+		DynStringFree(&thisLayout.fullFileName);
 		DynStringMalloc(&thisLayout.fullFileName, 2);
 		DynStringCatCStr(&thisLayout.fullFileName, "");
 	}
