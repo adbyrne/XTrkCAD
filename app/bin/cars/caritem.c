@@ -250,6 +250,9 @@ EXPORT BOOL_T CarItemRead(
 	                  purchPrice, currPrice, condition, purchDate, serviceDate);
 	if ((options & CAR_ITEM_HASNOTES)) {
 		item->data.notes = sNote;
+	} else {
+		// The note is read whether the car has one or not
+		MyFree(sNote);
 	}
 	MyFree(title);
 	if ((options & CAR_ITEM_ONLAYOUT)) {
