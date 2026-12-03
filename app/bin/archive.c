@@ -210,6 +210,7 @@ BOOL_T AddDirectoryToArchive(
 				return FALSE;
 			}
 			free(arch_path);
+			free(full_path);
 			continue;
 		} else {
 			char *archPathUtf8 = MyStrdup(arch_path);

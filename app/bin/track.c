@@ -1418,6 +1418,7 @@ static int CheckRegressionTracks( long regressVersion,
 		paramVersion = regressVersion;
 		if ( !ReadTrack( paramLine ) ) {
 			if ( paramFile == NULL ) {
+				free( sRegressionFile );
 				return -1;
 			}
 			break;
@@ -1494,6 +1495,7 @@ static int CheckRegressionTracks( long regressVersion,
 		nFail++;
 		lprintf( "  FAIL: Track count: Actual %d, Expected %d\n", nActual, nExpected );
 	}
+	free( sRegressionFile );
 	return nFail;
 }
 
