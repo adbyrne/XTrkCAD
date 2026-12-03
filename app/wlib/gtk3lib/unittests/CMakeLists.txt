@@ -65,11 +65,20 @@ xtrkcad_add_unit_test(entrytest EntryTest
 	INCLUDES ${_xtrkcad_wlib_ut_includes}
 	LIBS PkgConfig::GTK3)
 
+# the text layouts every string is drawn and measured with
+# font.c is included by the test, so xtrkcad-wlib is not linked
+xtrkcad_add_unit_test(fonttest FontTest MATH
+	FOLDER UnitTestsWLib
+	INCLUDES ${_xtrkcad_wlib_ut_includes}
+	LIBS PkgConfig::GTK3)
+
 # These tests create GTK widgets, so they need a display (CI runs them under
 # xvfb-run). Jobs without one, and the ASan/Valgrind jobs, where GTK's own
 # allocations show up as leaks, leave them out with -LE gtk-display. Label any
 # new test here that calls into GTK.
+# FontTest needs no display, but Pango and fontconfig keep caches to the end
+# of the program that the leak check would report, so it has the label too.
 set_tests_properties(PreferenceTest MRUListTest TextPositionTest EntryTest
-	ConvertInputTest
+	ConvertInputTest FontTest
 	PROPERTIES LABELS gtk-display
 )
