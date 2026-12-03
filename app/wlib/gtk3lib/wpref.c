@@ -90,6 +90,7 @@ static void readPrefs( char * name, wBool_t update )
 		if(error->code != G_FILE_ERROR_NOENT) {
 			wNoticeWithIcon( NT_ERROR, error->message, _("Exit"), NULL);
 		}
+		g_error_free(error);
 	}
 	g_free( tmp );
 }
@@ -191,6 +192,7 @@ wBool_t wPrefGetIntegerBasic(
 	                                 &error);
 
 	if(error) {
+		g_error_free(error);
 		*res = def;
 		return FALSE;
 	} else {
@@ -252,6 +254,7 @@ wBool_t wPrefGetFloatBasic(
 	                               &error);
 
 	if(error) {
+		g_error_free(error);
 		*res = def;
 		return FALSE;
 	} else {
@@ -293,6 +296,7 @@ wPrefFlush(	char *name )
 	                        (const char *)tmp,
 	                        &error);
 
+	g_clear_error(&error);
 	g_free(tmp);
 }
 
