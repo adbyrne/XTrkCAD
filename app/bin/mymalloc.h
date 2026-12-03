@@ -11,5 +11,6 @@ extern void* MyRealloc(void*, size_t);
 extern void MyFree(void*);
 extern void* memdup(const void*, size_t);
 extern char* MyStrdup(const char*);
+extern size_t MyMallocLiveBytes(void);
 
 #endif //MYMALLOC_H

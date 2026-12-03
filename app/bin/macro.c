@@ -3190,6 +3190,49 @@ static void MapCheckPlayback(char *line)
 	paramCheckErrorCount++;
 }
 
+/*
+ * MEMCHECK mark | same: "mark" remembers how many bytes MyMalloc() has out;
+ * "same" fails if more are out than at the mark. Loading a layout and
+ * clearing it again should leave nothing behind, so a script loads and
+ * clears once to fill the caches, marks, then loads and clears again
+ * (Development Issues #105).
+ */
+static void MemCheckPlayback(char *line)
+{
+	static size_t mark = 0;
+	size_t live = MyMallocLiveBytes();
+	FILE *f;
+
+	while (*line == ' ') {
+		line++;
+	}
+	if (strncmp(line, "mark", 4) == 0) {
+		mark = live;
+		return;
+	}
+	if (strncmp(line, "same", 4) != 0) {
+		lprintf("  FAIL: MEMCHECK %d: unknown check: %s\n", paramLineNum, line);
+		nRegressionFail++;
+		return;
+	}
+	if (live <= mark) {
+		return;
+	}
+	if (bRunTests) {
+		lprintf("  FAIL: MEMCHECK %d: %zu more bytes allocated than at the mark (%zu)\n",
+		        paramLineNum, live - mark, mark);
+		nRegressionFail++;
+		return;
+	}
+	f = FOpenAppendRestricted("error.log");
+	if (f != NULL) {
+		fprintf(f, "CHECK: %s:%d: MEMCHECK %zu more bytes allocated than at the mark\n",
+		        paramFileName, paramLineNum, live - mark);
+		fclose(f);
+	}
+	paramCheckErrorCount++;
+}
+
 EXPORT void ParamRestoreAll(void)
 {
 	for (paramGroup_cp *ppg = DialogGroupIter(NULL); ppg;
@@ -3287,6 +3330,7 @@ EXPORT BOOL_T MacroInit(void)
 	AddPlaybackProc("REDOSTEP", RedoStepPlayback, NULL);
 	AddPlaybackProc("VIEWCHECK", ViewCheckPlayback, NULL);
 	AddPlaybackProc("MAPCHECK", MapCheckPlayback, NULL);
+	AddPlaybackProc("MEMCHECK", MemCheckPlayback, NULL);
 
 	recordMouseMoves = (getenv("XTRKCADNORECORDMOUSEMOVES") == NULL);
 

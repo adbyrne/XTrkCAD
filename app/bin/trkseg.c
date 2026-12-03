@@ -1460,7 +1460,8 @@ EXPORT BOOL_T ReadSegs( void )
 				rc = FALSE;
 				/*??*/break;
 			}
-			s->u.t.string = MyStrdup(plain_text);
+			// GetArgs() allocated the text
+			s->u.t.string = plain_text;
 			s->color = rgb;
 			s->u.t.filled = FALSE;
 			s->bg_color = wDrawColorWhite;

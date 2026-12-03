@@ -1533,13 +1533,9 @@ static void DrawDraw( track_p t, drawCmd_p d, wDrawColor color )
 
 static void DeleteDraw( track_p t )
 {
-	/* Get rid of points if specified */
+	/* Get rid of the points and text of every segment */
 	struct extraDataDraw_t * xx = GET_EXTRA_DATA(t, T_DRAW, extraDataDraw_t);
-	if (xx->segs[0].type == SEG_POLY ||
-	    xx->segs[0].type == SEG_FILPOLY) {
-		MyFree(xx->segs[0].u.p.pts);
-		xx->segs[0].u.p.pts = NULL;
-	}
+	FreeFilledDraw( xx->segCnt, xx->segs );
 }
 
 
@@ -1577,6 +1573,8 @@ static BOOL_T ReadDraw( char * header )
 	}
 	if (tempSegs_da.cnt == 1) {
 		trk = MakeDrawFromSeg1( index, orig, angle, &tempSegs(0) );
+		// The track has its own copy of the points and text ReadSegs() read
+		FreeFilledDraw( tempSegs_da.cnt, &tempSegs(0) );
 		xx = GET_EXTRA_DATA(trk, T_DRAW, extraDataDraw_t);
 		xx->lineType = lineType;
 		SetTrkLayer( trk, layer );
