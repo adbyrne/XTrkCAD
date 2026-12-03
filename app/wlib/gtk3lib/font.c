@@ -253,11 +253,13 @@ PangoLayout *wlibFontCreatePangoLayout(GtkWidget *widget,
 
 /**
  * Destroy a previously allocated  Pango layout
+ *
+ * A PangoLayout is a plain GObject, not a floating one: it starts with one
+ * reference, which is the caller's, and g_object_ref_sink() would add a second.
  */
 
 void wlibFontDestroyPangoLayout(PangoLayout *layout)
 {
-	g_object_ref_sink(layout);
 	g_object_unref(layout);
 }
 
