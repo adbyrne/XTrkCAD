@@ -291,7 +291,8 @@ Useful CMake options:
 ## Tests
 
 Unit tests use [CMocka](https://cmocka.org/). Test sources: `app/bin/unittest/` and
-`app/dynstring/unittest/`. Hg `default` has 307 tests at the `full` level, 29 of them outside the
+`app/dynstring/unittest/`. How to write one (stubs, test files, a teardown that frees everything
+for the leak check) is in the dev guide's `unit-tests.md`. Hg `default` has 307 tests at the `full` level, 29 of them outside the
 `regression` label and 68 labelled `regression-critical` (#83 Windows UTF-8 test, `ctest -N`, with `poppler-utils`
 installed; the 2 `RegressionExport.*` tests need it).
 Regression tests have levels (`-DXTRKCAD_REGRESSION_LEVEL=critical|ci|full`, `RegressionTests.cmake`):
