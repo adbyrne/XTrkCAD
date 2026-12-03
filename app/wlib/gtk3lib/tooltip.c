@@ -173,7 +173,7 @@ void wlibAddTooltip(
 {
 	const char *tooltipText;
 	const char* searchKey;
-	GString *tooltip = g_string_new(NULL);
+	GString *tooltip;
 
 	if (dialogItem==NULL || *dialogItem==0) {
 		return;
@@ -181,6 +181,7 @@ void wlibAddTooltip(
 	if ( tooltipsTexts == NULL ) {
 		return;
 	}
+	tooltip = g_string_new(NULL);
 
 	if (dialog) {
 		g_string_printf(tooltip, "%s-%s", dialog, dialogItem);
