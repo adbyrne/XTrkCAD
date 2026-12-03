@@ -663,6 +663,11 @@ bug:
   that changes objects repaints the map through `DoRedraw()`; `MainRedraw()` repaints only the main
   canvas, for selection and view changes. Objects drawn onto the map one at a time (new tracks,
   Move, Rotate) aren't counted.
+  `loadleak` loads a polygon draw, a text draw, a draw of three segments, a structure with polygons
+  and text and a turnout, then clears the layout as File > New does, four times over (Development
+  Issues #105). `MEMCHECK mark` after the first two (which fill the caches) remembers how many bytes
+  `MyMalloc()` has out (`MyMallocLiveBytes()`, `mymalloc.c`); `MEMCHECK same` after the last two
+  fails if there are more. It counts only `MyMalloc()` memory, not `malloc()` or GLib.
   `paramsearch` searches Parameter Files > Find for "peco", then "atlas", then a word no file has,
   checking the number of files found each time, then clears the filter and closes the dialog. Each
   search frees the previous results (`DestroyCatalog()`, `partcatalog.c`), so in the sanitizer

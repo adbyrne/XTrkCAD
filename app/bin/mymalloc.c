@@ -249,6 +249,16 @@ EXPORT void MyFree(void* ptr)
 	}
 }
 
+/**
+ * The bytes allocated with MyMalloc() (and MyRealloc(), MyStrdup(), memdup())
+ * that haven't been freed yet. MEMCHECK (macro.c) compares it before and
+ * after loading and clearing a layout.
+ */
+EXPORT size_t MyMallocLiveBytes(void)
+{
+	return totalMalloced - totalFreeed;
+}
+
 EXPORT void* memdup(const void* src, size_t size)
 {
 	void* p;
