@@ -3716,7 +3716,8 @@ EXPORT track_p NewText(
 	tempSeg.u.t.angle = angle;
 	tempSeg.u.t.fontP = NULL;
 	tempSeg.u.t.fontSize = textSize;
-	tempSeg.u.t.string = MyStrdup( text );
+	// MakeDrawFromSeg1() makes the object's own copy
+	tempSeg.u.t.string = CAST_AWAY_CONST text;
 	tempSeg.u.t.boxed = boxed;
 	tempSeg.u.t.filled = filled;
 	trk = MakeDrawFromSeg1( index, pos, 0.0, &tempSeg );
