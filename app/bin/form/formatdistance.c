@@ -260,6 +260,11 @@ FormDecodeDistance(	const char *enteredValue, BOOL_T* validP)
 	char* cp1, * cpN, c1;
 	// CAST_AWAY_CONST: we temporarily replace *cpN with a NULL and later restore
 	cp1 = cpN = CAST_AWAY_CONST enteredValue;
+	if (*cp1 == '\0') {
+		// Nothing entered is 0; the last character is looked at below
+		*validP = TRUE;
+		return 0.0;
+	}
 	cpN += strlen(cpN) - 1;
 
 	while (cpN > cp1 && isspace((unsigned char)*cpN)) {

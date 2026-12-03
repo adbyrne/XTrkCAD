@@ -103,53 +103,84 @@ static void FormatFraction(
 }
 
 
+/**
+ * Round a value the way it will be shown: to 1/2^digits when rational, else
+ * to digits decimals, the way printf() rounds them.
+ *
+ * \param valF		the value, not negative
+ * \param digits	the precision
+ * \param rational	fractions or decimals
+ * \return the rounded value
+ */
+static FLOAT_T RoundAsShown(
+        FLOAT_T valF,
+        int digits,
+        BOOL_T rational)
+{
+	if (rational) {
+		long f2;
+		for (f2 = 1; digits > 0; digits--, f2 *= 2);
+		return floor((valF * (FLOAT_T)f2) + 0.5) / (FLOAT_T)f2;
+	} else {
+		char text[80];
+		snprintf(text, sizeof text, "%0.*f", digits, valF);
+		return strtod(text, NULL);
+	}
+}
+
+
 EXPORT char* FormatDistanceEx(
         FLOAT_T valF,
         long distanceFormat)
 {
 	char* cp;
 	int digits;
-	char* metricInd;
+	BOOL_T rational;
+	BOOL_T neg;
+	char* metricInd = "cm";
+	long format = distanceFormat & DISTFMT_FMT;
 
 	if (++formatStringInx >= N_STRING) {
 		formatStringInx = 0;
 	}
 	cp = formatStrings[formatStringInx];
 	digits = (int)(distanceFormat & DISTFMT_DECS);
+	rational = (distanceFormat & DISTFMT_FRACT) == DISTFMT_FRACT_FRC;
 	valF = PutDim(valF);
-	if (valF < 0) {
-		*cp++ = '-';
-		valF = -valF;
+	if (format != DISTFMT_FMT_NONE && units != UNITS_ENGLISH) {
+		if (format == DISTFMT_FMT_M) {
+			valF = valF / 100.0;
+			metricInd = "m";
+		} else if (format == DISTFMT_FMT_MM) {
+			valF = valF * 10.0;
+			metricInd = "mm";
+		}
 	}
-	if ((distanceFormat & DISTFMT_FMT) == DISTFMT_FMT_NONE) {
-		FormatFraction(&cp, FALSE, digits,
-		               (distanceFormat & DISTFMT_FRACT) == DISTFMT_FRACT_FRC, valF, "");
-		return formatStrings[formatStringInx];
+	/* Round first: a value shown as 0 has no sign, and inches that round
+	 * up to 12 make another foot */
+	neg = valF < 0;
+	valF = RoundAsShown(neg ? -valF : valF, digits, rational);
+	if (neg && valF != 0) {
+		*cp++ = '-';
+	}
+	if (format == DISTFMT_FMT_NONE) {
+		FormatFraction(&cp, FALSE, digits, rational, valF, "");
 	} else if (units == UNITS_ENGLISH) {
 		long feet = (long)(floor)(valF / 12.0);
 		valF -= feet * 12.0;
 		if (feet != 0) {
-			sprintf(cp, "%ld%s", feet,
-			        (distanceFormat & DISTFMT_FMT) == DISTFMT_FMT_SHRT ? "' " : "ft ");
+			sprintf(cp, "%ld%s", feet, format == DISTFMT_FMT_SHRT ? "'" : "ft");
 			cp += strlen(cp);
 		}
 		if (feet == 0 || valF != 0) {
-			FormatFraction(&cp, feet == 0, digits,
-			               (distanceFormat & DISTFMT_FRACT) == DISTFMT_FRACT_FRC, valF,
-			               (distanceFormat & DISTFMT_FMT) == DISTFMT_FMT_SHRT ? "\"" : "in");
+			if (feet != 0) {
+				*cp++ = ' ';
+			}
+			FormatFraction(&cp, feet == 0, digits, rational, valF,
+			               format == DISTFMT_FMT_SHRT ? "\"" : "in");
 		}
 	} else {
-		if ((distanceFormat & DISTFMT_FMT) == DISTFMT_FMT_M) {
-			valF = valF / 100.0;
-			metricInd = "m";
-		} else if ((distanceFormat & DISTFMT_FMT) == DISTFMT_FMT_MM) {
-			valF = valF * 10.0;
-			metricInd = "mm";
-		} else {
-			metricInd = "cm";
-		}
-		FormatFraction(&cp, FALSE, digits,
-		               (distanceFormat & DISTFMT_FRACT) == DISTFMT_FRACT_FRC, valF, metricInd);
+		FormatFraction(&cp, FALSE, digits, rational, valF, metricInd);
 	}
 	return formatStrings[formatStringInx];
 }

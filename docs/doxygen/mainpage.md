@@ -201,6 +201,9 @@ See the \subpage building "Building and Testing" page for local build steps per 
 the CMake presets, CI details, tool-version pins, and advanced checks (sanitizers, valgrind, the regression
 demo-playback suite, debug logging).
 
+See the \subpage unit-tests "Unit Tests" page for how to run and write unit tests: stubs,
+test files, freeing everything for the leak check, and showing that a test can fail.
+
 See the \subpage help-troubleshooting page for what to check when Help doesn't open a
 build's help pages, on any platform, and how the install tests check it.
 

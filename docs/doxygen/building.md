@@ -248,7 +248,8 @@ The build files follow a few rules, so a value is changed in one place:
 - **A unit test is one call:** `xtrkcad_add_unit_test()` (`CMake/XtrkcadUnitTest.cmake`), in
   `app/bin/unittest/`, `app/wlib/gtk3lib/unittests/` or `app/dynstring/unittest/`; `MAIN` names
   the test's source when it isn't `<target>.c`, `FOLDER` its IDE folder (see
-  \ref regression-tests "Regression tests" for the playback tests).
+  \ref unit-tests "Unit Tests" for writing one, and \ref regression-tests "Regression tests" for
+  the playback tests).
 - **Nothing is set for a whole directory:** no `include_directories()` or `add_definitions()`.
   The generated `xtrkcad-config.h` comes with the `xtrkcad-config` interface target, which
   `xtrkcad-lib` and `xtrkcad-wlib` pass on; a target that includes it some other way, through

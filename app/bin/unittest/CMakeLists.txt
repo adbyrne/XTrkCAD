@@ -101,6 +101,12 @@ endforeach()
 target_compile_definitions(catalogtest PRIVATE
     CATALOGTEST_DIR="${_xtrkcad_catalogtest_dir}")
 
+# Distances and numbers in dialogs: reading what the user typed
+# (form/formatdistance.c) and the text shown (form/formatval.c)
+xtrkcad_add_unit_test(formtest FormTest MATH
+    SOURCES ../form/formatdistance.c ../form/formatval.c
+    INCLUDES ${_xtrkcad_ut_includes} ${CMAKE_CURRENT_SOURCE_DIR}/../form)
+
 # path manipulation
 xtrkcad_add_unit_test(pathstest PathsTest
     INCLUDES ${_xtrkcad_ut_includes}
