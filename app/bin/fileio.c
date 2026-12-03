@@ -128,24 +128,48 @@ EXPORT FILE * FOpenAppendRestricted( const char * path )
 #endif
 }
 
+/**
+ * Copy a file byte by byte. If the copy fails, the incomplete destination is
+ * removed.
+ *
+ * \param fn1 IN source file
+ * \param fn2 IN destination file
+ * \return 0 on success or if the source can't be opened, -1 on error with
+ * errno set
+ */
 EXPORT int Copyfile( const char * fn1, const char * fn2 )
 {
 	FILE *f1, *f2;
 	size_t size;
-	f1 = fopen( fn1, "r" );
+	int err = 0;
+
+	f1 = fopen( fn1, "rb" );
 	if ( f1 == NULL ) {
 		return 0;
 	}
-	f2 = fopen( fn2, "w" );
+	f2 = fopen( fn2, "wb" );
 	if ( f2 == NULL ) {
 		fclose( f1 );
 		return -1;
 	}
 	while ( (size=fread( message, 1, sizeof message, f1 )) > 0 ) {
-		fwrite( message, size, 1, f2 );
+		if ( fwrite( message, 1, size, f2 ) != size ) {
+			err = errno ? errno : EIO;
+			break;
+		}
+	}
+	if ( err == 0 && ferror( f1 ) ) {
+		err = errno ? errno : EIO;
 	}
 	fclose( f1 );
-	fclose( f2 );
+	if ( fclose( f2 ) != 0 && err == 0 ) {
+		err = errno ? errno : EIO;
+	}
+	if ( err != 0 ) {
+		remove( fn2 );
+		errno = err;
+		return -1;
+	}
 	return 0;
 }
 

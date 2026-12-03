@@ -454,6 +454,13 @@ FILE * OpenCustom(const char *mode)
 		return NULL;
 	}
 	if (*mode == 'w') {
+#ifdef WINDOWS
+		// rename() doesn't replace an existing file on Windows. Without a
+		// custom file the backup is the only copy, so keep it then.
+		if (access(customPath, F_OK) == 0) {
+			remove(customPathBak);
+		}
+#endif
 		rename(customPath, customPathBak);
 	}
 	if (customPath) {

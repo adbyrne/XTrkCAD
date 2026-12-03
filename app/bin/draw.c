@@ -1146,14 +1146,12 @@ int DoPanKeyAction(wAction_t action)
 	switch ((wAccelKey_e)(action >> 8) & 0xFF) {
 	case wAccelKey_Del:
 		return SelectDelete();
-#ifndef WINDOWS
 	case wAccelKey_Pgdn:
 		DoZoomUp(NULL);
 		break;
 	case wAccelKey_Pgup:
 		DoZoomDown(NULL);
 		break;
-#endif
 	case wAccelKey_Right:
 		panCenter.x = mainD.orig.x + mainD.size.x / 2;
 		panCenter.y = mainD.orig.y + mainD.size.y / 2;
