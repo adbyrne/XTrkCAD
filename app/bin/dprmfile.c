@@ -178,15 +178,15 @@ void ParamFileListLoad(int paramFileCnt,  dynArr_t *paramFiles)
 }
 
 /**
- * \todo remove workaround for initial path. Problem was possibly caused by a bug in the Windows
- * glib implementation. Action: retest with a current (late 2024 version)
- * See https://gitlab.gnome.org/GNOME/glib/-/issues/3279
+ * Select parameter files, starting in the folder last loaded from.
+ *
+ * \param junk IN ignored
  */
 
 static void ParamFileBrowse(void * junk)
 {
 	wMessageSetValue(MESSAGETEXT, "");
-	wFilSelect(paramFile_fs, /*GetParamFileDir()*/ ".");
+	wFilSelect(paramFile_fs, GetParamFileDir());
 	return;
 }
 
@@ -446,7 +446,8 @@ void DoParamFiles(void * junk)
 		                              _("Done"), ParamFileOk,
 		                              NULL, NULL,
 		                              TRUE, F_RESIZE | F_RECALLSIZE, ParamFileDlgUpdate);
-		paramFile_fs = wFilSelCreate(mainW, FS_LOAD, FSO_MULTIPLEFILES,
+		paramFile_fs = wFilSelCreate(mainW, FS_LOAD,
+		                             FSO_MULTIPLEFILES | FSO_SETFOLDERALWAYS,
 		                             _("Load Parameters"), _("Parameter files (*.xtp)|*.xtp"), LoadParamFile, NULL);
 	}
 	FormLoadControls(&paramFilePG);

@@ -175,6 +175,29 @@ static void AddExtensionTest(void **state)
 	assert_string_equal(buf, "layout.xtce");  /* existing ext unchanged */
 }
 
+#define SEP FILE_SEP_CHAR
+#define SYSPARAM(app) SEP "opt" SEP "share" SEP app SEP "params" SEP "a.xtp"
+
+static void FindSystemParamNameTest(void **state)
+{
+	(void)state;
+	assert_string_equal(FindSystemParamName(SYSPARAM("xtrkcad")), "a.xtp");
+	assert_string_equal(FindSystemParamName(SYSPARAM("xtrkcad-5.4.0")), "a.xtp");
+	assert_string_equal(FindSystemParamName(SYSPARAM("xtrkcad5_4_0")), "a.xtp");
+	assert_string_equal(FindSystemParamName(SYSPARAM("xtrkcad-beta")), "a.xtp");
+	assert_string_equal(FindSystemParamName(SYSPARAM("xtrkcad-gtk")), "a.xtp");
+	// a second match further down the path
+	assert_string_equal(FindSystemParamName(SEP "share" SEP "xtrkcad"
+	                                        SYSPARAM("xtrkcad-5.4.0")), "a.xtp");
+	// the user's own directories
+	assert_null(FindSystemParamName(SYSPARAM("xtrkcad-backup")));
+	assert_null(FindSystemParamName(SYSPARAM("xtrkcad-betas")));
+	assert_null(FindSystemParamName(SYSPARAM("trains")));
+	assert_null(FindSystemParamName(SEP "share" SEP "xtrkcad" SEP "a.xtp"));
+	assert_null(FindSystemParamName(SEP "share" SEP "xtrkcad"));
+	assert_null(FindSystemParamName(""));
+}
+
 int main(void)
 {
 	const struct CMUnitTest tests[] = {
@@ -184,6 +207,7 @@ int main(void)
 		cmocka_unit_test(FindFilenameTest),
 		cmocka_unit_test(FindExtensionTest),
 		cmocka_unit_test(AddExtensionTest),
+		cmocka_unit_test(FindSystemParamNameTest),
 	};
 	return cmocka_run_group_tests(tests, NULL, NULL);
 }

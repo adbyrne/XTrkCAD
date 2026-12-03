@@ -25,6 +25,8 @@
 
 void SetCurrentPath( const char * pathType,	const char * fileName );
 char *GetCurrentPath(const char *pathType);
+int HasCurrentPath(const char *pathType);
+const char *FindSystemParamName(const char *path);
 void ConvertPathForward(char *string);
 char *FindFilename(char *path);
 char *FindFileExtension(char *path);

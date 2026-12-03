@@ -239,28 +239,20 @@ void LoadParamFileList(void)
 			NoticeMessage(MSG_PRMFIL_NO_MAP, _("Ok"), NULL, contents);
 			continue;
 		}
-		char * share;
 
-		// Rewire to the latest system level
-#define SHAREPARAMS (PATH_SEPARATOR "share" PATH_SEPARATOR "xtrkcad" PATH_SEPARATOR "params" PATH_SEPARATOR)
-#define SHAREBETAPARAMS (PATH_SEPARATOR "share" PATH_SEPARATOR "xtrkcad-beta" PATH_SEPARATOR "params" PATH_SEPARATOR)
-		share= strstr(fileName,SHAREPARAMS);
-		if (share) {
-			share += strlen(SHAREPARAMS);
-		}
-#ifndef WINDOWS
-#ifndef __APPLE__
-		if ( share == NULL &&
-		     (share= strstr(fileName,SHAREBETAPARAMS))) {
-			share += strlen(SHAREBETAPARAMS);
-		}
-#endif
-#endif
+		// Rewire to the latest system level, if it has the file
+		const char * share = FindSystemParamName(fileName);
 		if ( share ) {
-			MakeFullpath(&fileName, wGetAppLibDir(), "params", share, NULL);
-			LOG1( log_paramupdate, ( "Param LoadParamList: %s -> %s\n", contents,
-			                         fileName ) );
-			wPrefSetString("Parameter File Map", contents, fileName);
+			char * systemName;
+			MakeFullpath(&systemName, wGetAppLibDir(), "params", share, NULL);
+			if ( access(systemName, R_OK) == 0 ) {
+				fileName = systemName;
+				LOG1( log_paramupdate, ( "Param LoadParamList: %s -> %s\n", contents,
+				                         fileName ) );
+				wPrefSetString("Parameter File Map", contents, fileName);
+			} else {
+				free(systemName);
+			}
 		}
 
 		if (ReadParamFile(fileName) >= 0) {
@@ -358,6 +350,29 @@ UpdateParamFileList(void)
 
 
 /**
+ * Check whether a parameter file is one of those installed with XTrackCAD.
+ * The directory of the running program can have any name (XTRKCADLIB), so it
+ * is checked as well.
+ *
+ * \param path IN full path of the parameter file
+ * \return TRUE if it is in a system parameter directory
+ */
+
+static BOOL_T IsSystemParamFile(const char * path)
+{
+	char * systemDir;
+	BOOL_T isSystem;
+
+	if ( FindSystemParamName(path) ) {
+		return TRUE;
+	}
+	MakeFullpath(&systemDir, wGetAppLibDir(), "params" FILE_SEP_CHAR, NULL);
+	isSystem = (strncmp(path, systemDir, strlen(systemDir)) == 0);
+	free(systemDir);
+	return isSystem;
+}
+
+/**
  * Load the selected parameter files. This is a callback executed when the file selection dialog
  * is closed.
  * Steps:
@@ -413,13 +428,7 @@ int LoadParamFile(
 		}
 	}
 	//Only set the ParamFileDir if not the system directory
-	if ( (!strstr(fileName[i-1],SHAREPARAMS))
-#ifndef WINDOWS
-#ifndef __APPLE__
-	     && (!strstr(fileName[i-1],SHAREBETAPARAMS))
-#endif
-#endif
-	   ) {
+	if ( !IsSystemParamFile(fileName[i - 1]) ) {
 		SetParamFileDir(fileName[i - 1]);
 	}
 	curParamFileIndex = PARAM_CUSTOM;
