@@ -1203,6 +1203,11 @@ void DeleteCompound(
 	FreeFilledDraw( xx->segCnt, xx->segs );
 	if (xx->segCnt>0) { MyFree( xx->segs ); }
 	xx->segs = NULL;
+	// Each compound has its own title and paths (NewCompound(), SetPaths())
+	if (xx->title) { MyFree( xx->title ); }
+	xx->title = NULL;
+	if (xx->paths) { MyFree( xx->paths ); }
+	xx->paths = NULL;
 }
 
 
