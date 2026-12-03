@@ -85,6 +85,7 @@ DestroyCatalog(Catalog *catalog)
 		entry->tag = NULL;
 //		old = entry;
 		DL_DELETE(catalog->head,entry);
+		MyFree(entry);
 	}
 
 	catalog->head = NULL;
@@ -158,6 +159,7 @@ CatalogDiscard(Catalog *catalog)
 		element->files = 0;
 //      old = element;
 		DL_DELETE(catalog->head,element);
+		MyFree(element);
 	}
 
 	catalog->head = NULL;
@@ -248,19 +250,13 @@ EXPORT void
 UpdateCatalogEntry(CatalogEntry *entry, const char *path, const char *contents,
                    const char *tag)
 {
-	if (!entry->contents) {
-		MyFree(entry->contents);
-		entry->contents = NULL;
-	}
 	if (contents) {
+		MyFree(entry->contents);
 		entry->contents = MyStrdup(contents);
 	}
 
-	if (!entry->tag) {
-		MyFree(entry->tag);
-		entry->tag = NULL;
-	}
 	if (tag) {
+		MyFree(entry->tag);
 		entry->tag = MyStrdup(tag);
 	}
 
@@ -627,7 +623,9 @@ DiscardCatalog(ParameterLib *library)
 unsigned
 CreateLibraryIndex(ParameterLib *parameterLib)
 {
-	parameterLib->index = NULL;
+	if (parameterLib->index) {
+		DiscardLibraryIndex(parameterLib);
+	}
 
 	parameterLib->wordCount = CreateKeywordIndex(parameterLib);
 
@@ -656,6 +654,7 @@ DiscardLibraryIndex(ParameterLib *trackLib)
 	}
 
 	MyFree(trackLib->words);
+	trackLib->words = NULL;
 	trackLib->index = NULL;
 	trackLib->wordCount = 0;
 }
@@ -711,6 +710,7 @@ DiscardLibrary(ParameterLib* library)
 		MyFree(element);
 	}
 	MyFree(library->words);
+	MyFree(library->catalog);
 	MyFree(library);
 }
 
@@ -958,14 +958,22 @@ SearchDiscardResult(SearchResult *res)
 		CatalogEntry *tmp;
 
 		DL_FOREACH_SAFE(current, element, tmp) {
+			MyFree(element->contents);
+			MyFree(element->tag);
+			for (unsigned int i = 0; i < element->files; i++) {
+				MyFree(element->fullFileName[i]);
+			}
 			DL_DELETE(current, element);
 			MyFree(element);
 		}
+		res->subCatalog.head = NULL;
 
 		for (unsigned int i = 0; i < res->words; i++) {
 			MyFree(res->kw[i].keyWord);
 		}
 		MyFree(res->kw);
+		res->kw = NULL;
+		res->words = 0;
 	}
 }
 

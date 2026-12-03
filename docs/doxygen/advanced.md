@@ -206,7 +206,9 @@ Its pushes use `GITHUB_TOKEN`, which never triggers push-event workflows, so it 
   problem doesn't hold up the Pages deploy; the site then says that report is missing.
 - **`coverage`** — generates an lcov HTML report and uploads it as an artifact. A percentage is
   red below 65%, yellow from 65% and green from 90% (`genhtml_med_limit=65`; lcov's default is
-  75).
+  75). Vendored third-party code is left out of it: `app/cJSON` (upstream cJSON) and
+  `app/wlib/gtk3lib/wrapbox` (EggWrapBox). Most of either is code we never call, and the parts
+  we do call are measured through our own code.
 
 **Crashes in the Linux regression jobs.** `regression-gtk3`, `regression-locale-de` and
 `coverage` run `ctest` through `tools/ctest-with-backtraces.sh`: it turns core dumps on (core
@@ -261,6 +263,7 @@ ctest --test-dir build --output-on-failure   # unit tests + full regression suit
 lcov --capture --directory build --output-file build/coverage.info \
     --ignore-errors mismatch --rc branch_coverage=1
 lcov --remove build/coverage.info '/usr/*' '*/build/*' '*/unittest/*' '*/tools/*' \
+    '*/app/cJSON/*' '*/app/wlib/gtk3lib/wrapbox/*' \
     --output-file build/coverage-filtered.info --ignore-errors unused --rc branch_coverage=1
 genhtml build/coverage-filtered.info --output-directory coverage-html --rc branch_coverage=1 \
     --rc genhtml_med_limit=65

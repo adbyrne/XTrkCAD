@@ -662,6 +662,12 @@ bug:
   that changes objects repaints the map through `DoRedraw()`; `MainRedraw()` repaints only the main
   canvas, for selection and view changes. Objects drawn onto the map one at a time (new tracks,
   Move, Rotate) aren't counted.
+  `paramsearch` searches Parameter Files > Find for "peco", then "atlas", then a word no file has,
+  checking the number of files found each time, then clears the filter and closes the dialog. Each
+  search frees the previous results (`DestroyCatalog()`, `partcatalog.c`), so in the sanitizer
+  build it checks those frees. The counts are the system parameter files that fit HO, so adding or
+  removing such a file changes them. The search and index code itself is unit-tested by
+  `CatalogTest` (`unittest/catalogtest.c`), on three parameter files of its own.
   `switchmotor` moves a turnout without its switch motor: the motor stands for its turnout (Robert
   Heller, dev ML #4675), so its box has to follow, and Undo gives both back.
   `UpdateSwitchMotorBoxes()` works every motor's box out again from its turnout where

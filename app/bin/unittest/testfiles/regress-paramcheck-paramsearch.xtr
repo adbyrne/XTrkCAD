@@ -1,0 +1,25 @@
+# Parameter Files > Find (paramfilesearch_ui.c, partcatalog.c). Each search
+# replaces the previous result list, and a search, Clear Filter and Done free
+# the previous results: under the sanitizer build this checks those frees.
+# A search for a word no file has finds nothing. The counts are the system
+# parameter files that fit HO: adding or removing such a file changes them.
+VERSION 13
+DEMOINIT
+ORIG 0.000 0.000 0.000
+ROOMSIZE 40.000 x 20.000
+SCALE HO
+REDRAW
+PARAMETER misc cmdPrmfile
+PARAMETER prmfile find
+PARAMETER searchgui query peco
+PARAMETER searchgui find
+PARAMCHECK searchgui inx count 8
+PARAMETER searchgui query atlas
+PARAMETER searchgui find
+PARAMCHECK searchgui inx count 9
+PARAMETER searchgui query xyzzyplugh
+PARAMETER searchgui find
+PARAMCHECK searchgui inx count 0
+PARAMETER searchgui clearfilter
+PARAMETER searchgui ok
+PARAMETER prmfile ok

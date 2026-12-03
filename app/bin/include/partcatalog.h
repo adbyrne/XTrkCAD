@@ -23,6 +23,7 @@
 #define HAVE_TRACKCATALOG_H
 
 #include <stdbool.h>
+#include "include/dynarray.h"
 #include "include/utlist.h"
 
 #define MAXFILESPERCONTENT	10					/**< count of files with the same content header */
@@ -98,12 +99,14 @@ ParameterLib *CreateLibrary(char *directory);
 void DestroyLibrary(ParameterLib *tracklib);
 bool CreateCatalogFromDir(ParameterLib *trackLib, char *directory);
 unsigned CreateLibraryIndex(ParameterLib *trackLib);
+void DiscardLibraryIndex(ParameterLib *trackLib);
 unsigned SearchLibrary(ParameterLib *library, char *searchExpression,
                        SearchResult *totalResult);
 char *SearchStatistics(SearchResult *result);
 void SearchDiscardResult(SearchResult *res);
 unsigned CountCatalogEntries(Catalog *catalog);
 void DiscardCatalog(ParameterLib *library);
-EXPORT void CatalogDiscard(Catalog *catalog);
+void DiscardLibrary(ParameterLib *library);
+void CatalogDiscard(Catalog *catalog);
 bool FilterKeyword(const char *word);
 #endif // !HAVE_TRACKCATALOG_H

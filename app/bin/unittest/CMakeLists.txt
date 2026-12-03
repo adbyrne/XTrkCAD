@@ -86,6 +86,21 @@ xtrkcad_add_unit_test(filelinestest FileLinesTest
 add_dependencies(filelinestest msgfiles)
 set_tests_properties(FileLinesTest PROPERTIES TIMEOUT 30)
 
+# parts catalog: index and search a folder of parameter files. The test
+# scans CATALOGTEST_DIR, a folder holding only its three files: two from one
+# manufacturer in two scales (atlas) and one from another (peco).
+xtrkcad_add_unit_test(catalogtest CatalogTest
+    SOURCES ../partcatalog.c ../paths.c ../stringxtc.c ../levenshtein.c
+    INCLUDES ${_xtrkcad_ut_includes} ${CMAKE_SOURCE_DIR}/app/dynstring
+    LIBS dynstring)
+set(_xtrkcad_catalogtest_dir ${CMAKE_CURRENT_BINARY_DIR}/catalogtest-files)
+foreach(_xtrkcad_xtp IN ITEMS atl83ho.xtp atlasn.xtp HO-Peco-Code83.xtp)
+    configure_file(${CMAKE_CURRENT_SOURCE_DIR}/testfiles/${_xtrkcad_xtp}
+        ${_xtrkcad_catalogtest_dir}/${_xtrkcad_xtp} COPYONLY)
+endforeach()
+target_compile_definitions(catalogtest PRIVATE
+    CATALOGTEST_DIR="${_xtrkcad_catalogtest_dir}")
+
 # path manipulation
 xtrkcad_add_unit_test(pathstest PathsTest
     INCLUDES ${_xtrkcad_ut_includes}
