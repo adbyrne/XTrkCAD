@@ -290,6 +290,8 @@ static BOOL_T ReadStructureParam(
 		return FALSE;
 	}
 	to = CreateNewStructure( scale, title, tempSegs_da.cnt, &tempSegs(0), FALSE );
+	// The new object has its own copies of the points and text ReadSegs() read
+	FreeFilledDraw( tempSegs_da.cnt, &tempSegs(0) );
 	if (to == NULL) {
 		return FALSE;
 	}

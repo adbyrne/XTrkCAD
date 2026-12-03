@@ -1577,6 +1577,8 @@ static BOOL_T ReadDraw( char * header )
 	}
 	if (tempSegs_da.cnt == 1) {
 		trk = MakeDrawFromSeg1( index, orig, angle, &tempSegs(0) );
+		// The track has its own copy of the points and text ReadSegs() read
+		FreeFilledDraw( tempSegs_da.cnt, &tempSegs(0) );
 		xx = GET_EXTRA_DATA(trk, T_DRAW, extraDataDraw_t);
 		xx->lineType = lineType;
 		SetTrkLayer( trk, layer );

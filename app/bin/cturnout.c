@@ -424,6 +424,8 @@ static BOOL_T ReadTurnoutParam(
 	CheckPaths( tempSegs_da.cnt, &tempSegs(0), pPaths, title );
 	to = CreateNewTurnout(scale, title, tempSegs_da.cnt, &tempSegs(0),
 	                      pPaths, TempEndPtsCount(), TempEndPt(0), FALSE, options );
+	// The turnout has its own copies of the points and text ReadSegs() read
+	FreeFilledDraw( tempSegs_da.cnt, &tempSegs(0) );
 	MyFree(title);
 	if (to == NULL) {
 		return FALSE;

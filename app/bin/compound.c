@@ -1406,21 +1406,28 @@ BOOL_T ReadCompound(
 	TempEndPtsReset();
 	pathCnt = 0;
 	if ( !ReadSegs() ) {
+		MyFree( title );
 		return FALSE;
 	}
 	if ( trkType == T_TURNOUT ) {
 		if ( TempEndPtsCount() <= 0 ) {
 			InputError( "Turnout defn without EndPoints", TRUE );
+			MyFree( title );
 			return FALSE;
 		}
 		if ( pathCnt <= 1 ) {
 			InputError( "Turnout defn without a Path", TRUE );
+			MyFree( title );
 			return FALSE;
 		}
 	}
 	trk = NewCompound( trkType, index, orig, angle, title, 0, NULL,
 	                   pathCnt > 1 ? pathPtr : NULL,
 	                   tempSegs_da.cnt, &tempSegs(0) );
+	// The new object has its own copies of the title (GetArgs() allocated
+	// it) and of the points and text ReadSegs() read
+	MyFree( title );
+	FreeFilledDraw( tempSegs_da.cnt, &tempSegs(0) );
 	SetEndPts( trk, 0 );
 	if ( paramVersion < 3 ) {
 		SetTrkVisible(trk, visible!=0);
