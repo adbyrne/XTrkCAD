@@ -307,7 +307,7 @@ code — by fixing the underlying defect or narrowing the variable's scope, not 
 tool's complaint. A suppress comment is a last resort for a confirmed non-bug the tool can't be
 taught to recognize (see the `trackGauge`/`infoSubst` entries below), never the default response
 to a large finding count. The bullets right below embody this in practice; this line just says it
-up front. Current status: `shadowVariable` is at zero across all of `app/bin` (SF #764/#765/#766,
+up front. Current status: `shadowVariable` is at zero across all of `app/bin` (\sfbug{764}/#765/#766,
 2026-09-01, closing what had been the last large-volume category); `variableScope` has been
 reduced to a documented minimum (2026-08-31); a for-loop index-variable sweep is the next open
 category, not yet started.
@@ -320,20 +320,20 @@ category, not yet started.
   week; pull the current artifact first.
 - **Sample individual findings before bulk-suppressing a category, even one that looks like pure
   style noise.** A category "looking safe" from its name is not evidence that it is: sampling
-  `knownConditionTrueFalse` turned up a real copy-paste bug in `cbezier.c` (SF #664); sampling
+  `knownConditionTrueFalse` turned up a real copy-paste bug in `cbezier.c` (\sfbug{664}); sampling
   `shadowVariable` — a category already provisionally labeled low-risk — turned up the `cgroup.c`
-  `trackCount` bug below (SF #669).
+  `trackCount` bug below (\sfbug{669}).
 - **Verify a suppress comment against CI's *exact* tool version, not just a local one.** A local
   tool that's newer or older than CI's pinned version can fail to reproduce a finding at all,
-  giving a false "verified" result — SF #667's `ctodesgn.c` `cppcheck-suppress` looked correct
+  giving a false "verified" result — \sfbug{667}'s `ctodesgn.c` `cppcheck-suppress` looked correct
   against a local cppcheck 2.17.1, but CI's pinned 2.13.0 still flagged it. Both
   `// cppcheck-suppress` and `NOLINTNEXTLINE` anchor to the physical line immediately before the
   exact line the diagnostic is attached to — for a multi-line expression that isn't necessarily
   the statement's first line, and any explanatory comment placed between the directive and the
-  code silently breaks it. This recurred independently in both #667 (cppcheck) and #665
+  code silently breaks it. This recurred independently in both \sfbug{667} (cppcheck) and \sfbug{665}
   (clang-tidy).
 - **CodeQL inline suppression comments (`// codeql[query-id]`) turned out not to be durable in
-  practice — prefer fixing the actual taint path instead.** They were tried first for SF #709's
+  practice — prefer fixing the actual taint path instead.** They were tried first for \sfbug{709}'s
   `cpp/path-injection` findings in `genmessages.c`/`genhelp.c` (same placement discipline as
   `cppcheck-suppress`/`NOLINTNEXTLINE` above: the line immediately before the flagged statement),
   verified via `gh api repos/OWNER/REPO/code-scanning/analyses`'s `results_count` for the PR's own
@@ -341,28 +341,28 @@ category, not yet started.
   without one) — that looked like real evidence, but checking GitHub's own Security tab directly
   (`is:open rule:cpp/path-injection`) showed the alerts were still open regardless. Replaced with
   real input validation instead — a `PathHasTraversal()` check rejecting `..` path components
-  before every argv-derived `fopen()`/`FOpenRestricted()` call — which a small, isolated PR (#113)
-  confirmed passes CodeQL cleanly with 0 alerts. **The Security tab, not a `results_count`
+  before every argv-derived `fopen()`/`FOpenRestricted()` call — and a pull request with only
+  that change passed CodeQL with 0 alerts. **The Security tab, not a `results_count`
   number or a PR check, is the trustworthy signal for whether an alert is genuinely gone.** Also
   worth checking every flagged location individually before assuming one fix covers a whole
-  finding class — SF #709 found a second, previously undocumented pair of the identical
+  finding class — \sfbug{709} found a second, previously undocumented pair of the identical
   `cpp/path-injection` pattern in `genhelp.c` this way, sitting right next to the already-known
   `genmessages.c` pair with no suppression or explanation at all.
 - **CodeQL alerts can resurface as "new" on a large-diff PR even when nothing about the flagged
   code actually changed** — its own re-scan fallback for diffs past some size threshold
   re-evaluates more broadly than a normal incremental diff, and pre-existing, already-understood
-  code can get relabeled "new" in the PR check as a result. Confirmed three times now (PR #60,
-  PR #100, PR #109) on this project — PR #109 flagged `genhelp.c:177`/`198` again even though
-  both lines are the exact `fopen()` calls, each already guarded by a `PathHasTraversal()` check
-  5 lines above (confirmed via `git show` on the PR branch, not just eyeballing HEAD). Real input
+  code can get relabeled "new" in the PR check as a result. It happened on three large
+  pull requests in 2026; one flagged the two `fopen()` calls in `genhelp.c` again although each
+  was already guarded by a `PathHasTraversal()` check a few lines above (checked with `git show`
+  on the PR branch, not on HEAD). Real input
   validation is durable against this in the sense that the underlying vulnerability class is
   actually fixed — but the PR check itself will still show a spurious "N new alerts" on a
   large-enough diff regardless, so don't expect a clean check as proof; verify the flagged lines
   directly instead, same as above.
 - **Don't assume every new CodeQL alert on a PR is the known rescan false-positive pattern above
-  — investigate each one on its own merits.** PR #114 (unrelated to genhelp.c/genmessages.c)
-  flagged a genuinely different, real finding: `sprintf(buf, "%0.2f", someDouble)` into a fixed
-  256-byte buffer in `careditdlg.c` (SF #711) — `%f` has no upper bound on output length for an
+  — investigate each one on its own merits.** One pull request, unrelated to
+  genhelp.c/genmessages.c, flagged a genuinely different, real finding: `sprintf(buf, "%0.2f", someDouble)` into a fixed
+  256-byte buffer in `careditdlg.c` (\sfbug{711}) — `%f` has no upper bound on output length for an
   arbitrary `double`, so this was a real (if practically edge-case, given these are car-price
   fields) fixed-buffer overflow, fixed with `snprintf(..., STR_SIZE, ...)`. The two patterns look
   identical from the PR checks list (both show as "CodeQL: fail" with a short duration) — the
@@ -378,7 +378,7 @@ category, not yet started.
   (merged ahead) side by side, often for days at a time. Pulling a fresh CI artifact from the git
   side and then applying its line numbers as edit coordinates on the Hg side (or vice versa) will
   silently drift wherever the two trees' line counts have diverged — even a handful of unrelated
-  `const`-correctness edits or dead-code deletions upstream shifts everything below them. SF #726
+  `const`-correctness edits or dead-code deletions upstream shifts everything below them. \sfbug{726}
   — a 111-finding `shadowVariable`/`shadowFunction` suppress-comment sweep applied git-derived line
   numbers to the Hg tree; ~35% of the inserted comments landed one or more statements away from
   their intended target (confirmed by re-running cppcheck after the edit and finding a third of the
@@ -391,11 +391,11 @@ category, not yet started.
   runtime against a specific input (a struct field one size too small, a sentinel value an
   unrelated caller forgot to check). Building with `-DXTRKCAD_SANITIZE=ON` and actually running
   the app — interactively, or better, the full demo-playback `RegressionSuite` — surfaces a
-  different, complementary set of real bugs. SF #675, #677–#680 were all found exactly this way in
+  different, complementary set of real bugs. \sfbug{675} and \sfbug{677}–\sfbug{680} were all found exactly this way in
   one session: none of them showed up in any of `cppcheck`/`cppcheck-deep`/`clang-tidy`'s existing
   findings for the same files, because none of those tools model "this `void *` gets reinterpreted
   as a different-sized type at runtime based on a tag" or "this loop condition dereferences before
-  its own bounds guard." SF #682 documented a concrete gap this exposed: CI's sanitizer job and its
+  its own bounds guard." \sfbug{682} documented a concrete gap this exposed: CI's sanitizer job and its
   regression-suite job had never actually been run together. `regression-gtk3-sanitizers`
   (`ci-gtk3.yml`) was added for it, but `-DXTRKCAD_SANITIZE=ON` then only instrumented the unit
   tests, so the program it ran wasn't instrumented. Check that a sanitizer job's binary really is
@@ -410,32 +410,32 @@ combination described just above it, and confirmed by reading the code, not infe
 tool's message alone.
 
 - **Variable shadowing hides an intended write to an outer/global variable.** A local variable
-  sharing a global's name silently absorbs writes meant for the global. SF #669 — `cgroup.c`'s
+  sharing a global's name silently absorbs writes meant for the global. \sfbug{669} — `cgroup.c`'s
   `UngroupCompound()` declared a local `trackCount` shadowing the global `wIndex_t trackCount`
   (`track.c`); two `trackCount--` calls meant to mirror `DeleteTrack()`'s bookkeeping decremented
   the dead local instead, so ungrouping certain compounds never decremented the app-wide track
   count.
 - **`sizeof` applied to the wrong thing.** Three separate variants turned up in this codebase:
-  `sizeof` on a decayed pointer instead of the array it used to be (SF #667, `dlayer.c` —
+  `sizeof` on a decayed pointer instead of the array it used to be (\sfbug{667}, `dlayer.c` —
   `sizeof(layers[inx].name-1)` truncated preference-loaded layer names to 8 bytes instead of 79);
-  a missing dereference level, sizing a struct instead of a pointer to one (SF #670, `track.c`);
-  and a variable that looked like an array but was declared as a bare scalar (SF #669,
+  a missing dereference level, sizing a struct instead of a pointer to one (\sfbug{670}, `track.c`);
+  and a variable that looked like an array but was declared as a bare scalar (\sfbug{669},
   `partcatalog.c`'s `stopwords`, likely collapsed to one entry during a merge conflict per
   `git blame`).
 - **Copy-paste debris passing stray arguments to a sibling function's signature.** Adapting a
   nearby call by search-and-replace and forgetting to trim an argument list the new call doesn't
-  need. SF #664 — `cbezier.c`; SF #667 — `cgroup.c`'s
+  need. \sfbug{664} — `cbezier.c`; \sfbug{667} — `cgroup.c`'s
   `ErrorMessage(MSG_GROUP_NO_PATHS, _("Ok"), NULL)` carried 2 unused varargs copy-pasted from a
   sibling `NoticeMessage` call just above it.
-- **Off-by-one bounds checks.** SF #647 — `cturntbl.c`'s `ReadTurntable()` checked
+- **Off-by-one bounds checks.** \sfbug{647} — `cturntbl.c`'s `ReadTurntable()` checked
   `currEp > GetTrkEndPtCnt(trk)` where valid indices only run `0..count-1`; a `currEp` exactly
   equal to the count slipped through unreset and tripped an unrelated assertion much later instead
   of failing where the actual bad value was read.
 - **Unbounded format-string/buffer writes on untrusted file content.** `.xtc`/`.xtp`/`.xtr` files
   are untrusted input, so a fixed-size destination buffer with no read-width limit is a real
-  overflow, not a theoretical one. SF #645 — `GetArgs()`'s string-field format code had zero
+  overflow, not a theoretical one. \sfbug{645} — `GetArgs()`'s string-field format code had zero
   bounds checking across 14 call sites, all writing into small fixed buffers; fixed with a
-  mandatory inline width (e.g. `"s9"`, mirroring `scanf("%9s", ...)`). SF #664 — `scale.c` had the
+  mandatory inline width (e.g. `"s9"`, mirroring `scanf("%9s", ...)`). \sfbug{664} — `scale.c` had the
   same class of bug via an unbounded `sscanf()` on `.xtp` content.
 - **A debug-log category declared and used, but never actually wired up.** A `LOG(log_x, ...)`
   call and its `static int log_x` guard variable both exist and look complete, but nothing ever
@@ -443,10 +443,10 @@ tool's message alone.
   `-d` flag is passed. Found by cross-referencing every `LogFindIndex()` call against every
   `log_*` declaration while completing the \ref log "Log Commands" catalog — `tstraigh.c`'s
   `straight`, `archive.c`'s `zip`, and `undostream.c`'s own separate `undo` registration all had
-  this bug (fixed in SF #671's later commits).
+  this bug (fixed in \sfbug{671}'s later commits).
 - **Code reads/frees a shared record without checking whether it's still valid.** A dynamic array
   slot or list-widget row marked "deleted"/"unloaded" via its own flag, but still iterated or
-  compared by code that doesn't check that flag first. SF #675 — `dprmfile.c`'s
+  compared by code that doesn't check that flag first. \sfbug{675} — `dprmfile.c`'s
   `CompareParameterFiles()` (a `qsort()` comparator) called `strcmp()` on a just-unloaded, freed
   parameter file's `.contents` without checking `.valid`, and `wlibListStoreClear()`
   (`liststore.c`) freed every row's context data *before* calling `gtk_list_store_clear()` — which
@@ -454,13 +454,13 @@ tool's message alone.
   (`wlibTreeSelectionChanged()`) then wrote into the already-freed context of a row GTK hadn't
   actually removed yet. Fixed by making the comparator group invalid entries by validity alone
   (never touching their freed fields), and by deferring the free in `wlibListStoreClear()` until
-  after `gtk_list_store_clear()` fully returns. SF #676 — the same "no validity check" shape,
+  after `gtk_list_store_clear()` fully returns. \sfbug{676} — the same "no validity check" shape,
   independently: `GetParamFileName()`/`GetParamFileContents()` (`paramfile.c`) returned a freed,
   un-nulled pointer unconditionally, and `problemrep.c`'s `ProblemDataCollect()` (Help → Collect
   Problem Info) read it for every parameter file by index with no check.
 - **A short-circuit bounds guard placed after the access it's meant to protect.** `&&` evaluates
   left to right, so `while ( *p && (p >= bufStart) )` dereferences `p` *before* checking whether
-  it's still in bounds — the guard only stops the *next* iteration. SF #679 — `cgroup.c`'s
+  it's still in bounds — the guard only stops the *next* iteration. \sfbug{679} — `cgroup.c`'s
   `GroupOk()`, walking a path buffer backward; the guard's own inline comment
   (`//Add Guard for flip backwards`) shows it was added deliberately, just on the wrong side of
   `&&`. Distinct from the `&&`/`||`-swapped pattern above — the operator was already correct here,
@@ -468,7 +468,7 @@ tool's message alone.
 - **A bounds check covers only the upper limit, so a negative sentinel value slips through.**
   `CHECK( ep < GetTrkEndPtCnt(trk) )` is true for *any* negative `ep`, not just valid indices — and
   this codebase uses `-1` as a real "not found" sentinel elsewhere (e.g.
-  `PickUnconnectedEndPointSilent()`'s own return value). SF #678 — `track.c`'s
+  `PickUnconnectedEndPointSilent()`'s own return value). \sfbug{678} — `track.c`'s
   `ConnectAllEndPts()` passed such a sentinel straight into `GetTrkEndPos()` with no check,
   reading before the endpoint array's allocation; fixed at the caller, and defensively at all 8
   `CHECK( ep < ... )` sites across `track.c`/`trkendpt.c` (now `CHECK( ep >= 0 && ep < ... )`).
@@ -480,12 +480,12 @@ tool's message alone.
   `GAUGEINX_T` (all also `typedef int`) bound this way is a real 4-byte overflow on every
   preferences load on a 64-bit Linux build, not a theoretical one — a pre-64-bit-era assumption
   (`int`/`long` were the same width on 32-bit and still are under Windows' LLP64 model) that only
-  breaks under LP64. SF #677 — 12 separate sites across `misc.c`, `dxfimport.c`, `ctext.c`,
+  breaks under LP64. \sfbug{677} — 12 separate sites across `misc.c`, `dxfimport.c`, `ctext.c`,
   `dpreferences.c`, `cdraw.c`, `dcmpnd.c`, and `scale.c`, one of which (`toolbar.c`'s `iconSize`
   read) had an explicit `(long*)` cast specifically to silence the compiler warning that should
   have caught the mismatch — a cast hiding a real bug rather than the deliberate, visible
   narrowing the \ref casts "Casts" section calls for.
-- **An index derived from `count - 1` where `count` can legitimately be zero.** SF #680 —
+- **An index derived from `count - 1` where `count` can legitimately be zero.** \sfbug{680} —
   `drawgeom.c`'s `DrawGeomMouse()` read `tempSegs(segCnt-1)` when closing a polygon/polyline via
   Tab/Enter/Space, without checking `segCnt > 0` first; pressing the close key before placing any
   point reads one element before the (just-resized-to-empty) array. Fixed by skipping the check
@@ -495,7 +495,7 @@ tool's message alone.
   real cross-platform build hits it.** `CASE_SENSE_NAMES` (unset = Doxygen's own default) is
   case-sensitive on Linux, case-insensitive on Windows/macOS — so an unpinned `Doxyfile` generates
   case-preserved page filenames (`cmdBlock.html`) on Linux but lowercased ones (`cmdblock.html`)
-  on Windows/macOS. SF #729/#730 — `app/doc/Doxyfile.in` (the User Guide config, separate from
+  on Windows/macOS. \sfbug{729}/#730 — `app/doc/Doxyfile.in` (the User Guide config, separate from
   `docs/doxygen/Doxyfile.in` used to build *this* page, which already pinned it correctly) had no
   explicit value; every `ci-gtk3.yml` job that exercises it only runs on Linux, so the divergence
   was invisible until `release.yml`'s Windows/macOS packaging jobs (which only run on push, i.e.
@@ -513,7 +513,7 @@ tool's message alone.
   both by `grep` and by a genuine link error (`undefined reference`) after adding a new function
   there and building with `CCACHE_DISABLE=1` from a truly clean tree — an earlier build had
   silently kept reporting success because a stale ccache-cached object satisfied the link. Found
-  during SF #730; see \ref ci-tooling-overview "CI tooling overview" on the CI and Packaging page for the general ccache
+  during \sfbug{730}; see \ref ci-tooling-overview "CI tooling overview" on the CI and Packaging page for the general ccache
   gotcha. If a change to `paramwrapper.c` ever seems to have no effect, this is why — verify with
   `nm <binary> | grep <symbol>` before assuming the edit landed. (`paramwrapper.c` has since been
   removed, together with `param.h`, whose live definitions moved into `form.h`; the lesson about
@@ -525,7 +525,7 @@ tool's message alone.
   function can never run regardless of what it contains. It's also independently broken by an
   unclosed `/**` comment a few lines above it that swallows the function's entire signature and
   body (through to the next real `*/`, which happens to belong to the *next* function's docblock)
-  — found while tracing SF #730's real Help-button mechanism (`app/bin/form/dialog.c`'s
+  — found while tracing \sfbug{730}'s real Help-button mechanism (`app/bin/form/dialog.c`'s
   `FormCreateDialog()`, which wires the Help button's click handler directly, bypassing the
   response-signal path entirely). Neither the dead code path nor the unclosed comment has been
   fixed — fixing the comment wouldn't make the function reachable, and the function has no
@@ -534,7 +534,7 @@ tool's message alone.
 - **A file-system path helper used to build a path that isn't a file-system path.**
   `MakeFullpath()` (`paths.c`) joins its parts with `FILE_SEP_CHAR`, which is `\` on Windows.
   GResource paths (`g_resources_lookup_data()`, the compiled-in icons and fonts) always use `/`,
-  as do URLs. Development Issues #44 — `dlayer.c`'s `InitializeCustomFont()` built the
+  as do URLs. \devissue{44} — `dlayer.c`'s `InitializeCustomFont()` built the
   layer-button font's resource path with `MakeFullpath()`. On Linux that gives
   `/fonts/xtrackcad-10.bdf`, but on Windows it gives `/\fonts/\xtrackcad-10.bdf`, the lookup
   failed, and `wFTLabelLoadFontFromResource()` aborted every Windows build at startup. Nothing
@@ -551,20 +551,20 @@ from scratch, or worse, "fix" something that isn't broken.
 
 - **`trackGauge` used to be deliberately re-declared as a local in every track-type-specific
   `Draw*Track` function, shadowing the module-global `DIST_T trackGauge` (`track.c`) — no longer
-  true as of the shadowVariable full re-audit (SF #764/#765/#766, 2026-09-01).** The global holds
+  true as of the shadowVariable full re-audit (\sfbug{764}/#765/#766, 2026-09-01).** The global holds
   whatever gauge is "current" for new-track creation; each `Draw*Track` function instead wants the
   *specific track it's drawing*'s own gauge, so it used to shadow the name with
   `DIST_T trackGauge = GetTrkGauge(trk);` (or, in `cmodify.c`'s `CmdModify()`, a `static` version
   persisted across a modify-command's mouse-drag lifecycle, reset to `0.0` on `C_START`) — present
   and correctly assigned-before-use in `cmodify.c`, `tcurve.c`, `track.c`, `tstraigh.c`, and all 3
-  of `turnout.c`'s instances (SF #721), each individually suppressed with a
+  of `turnout.c`'s instances (\sfbug{721}), each individually suppressed with a
   `// cppcheck-suppress shadowVariable` since `cppcheck-deep` had no way to know these were
   different gauges by design. The audit eliminated the shadow entirely instead of continuing to
   suppress it — renamed to `trkGauge` (or `modTrackGauge` in `cmodify.c`'s static case) everywhere
   it recurred. Zero `cppcheck-suppress shadowVariable` comments remain in any of these files now.
   One rename was incomplete on first pass — two sites in `track.c`'s `DrawEndPt()` were missed and
   kept reading the now-unrelated global, a real behavior change once the shadow was gone; fixed
-  separately (SF #767).
+  separately (\sfbug{767}).
 - **A `static` local persisting mouse-command state across calls, sharing a name with something
   else at file or global scope, is this codebase's standard idiom for multi-step command
   dispatch** (`CmdModify`, `CmdDraw`, and similar `C_START`/`C_MOVE`/`C_UP`-style dispatchers). The
@@ -573,7 +573,7 @@ from scratch, or worse, "fix" something that isn't broken.
   own independent `static BOOL_T infoSubst` for this purpose — these are unrelated, fully
   self-contained per-function statics that merely share a generic name, not a cross-function
   interaction. (`cdraw.c`'s `CmdDraw()` renamed its own copy to `drawInfoSubst` during the
-  shadowVariable full re-audit, SF #765 — the file also has a separate, untouched file-scope
+  shadowVariable full re-audit, \sfbug{765} — the file also has a separate, untouched file-scope
   `infoSubst` used elsewhere, so the file still has "an" `infoSubst`, just not the one `CmdDraw()`
   itself uses.)
 - **`UndoStart()` (`cundo.c`) calls `SetFileChanged()` internally** — a caller that opens an undo
@@ -584,11 +584,11 @@ from scratch, or worse, "fix" something that isn't broken.
   `linknoteui.c`, `filenoteui.c`, `dlayer.c`) are redundant-but-harmless, not evidence that it's
   otherwise required. Discovered while verifying `cblock.c`'s `UpdateBlock()` — a dialog handler
   with a local `BOOL_T changed` (renamed `blockChanged` by the shadowVariable full re-audit,
-  SF #765 — it shadowed the global of the same name at the time this was investigated) and *no*
+  \sfbug{765} — it shadowed the global of the same name at the time this was investigated) and *no*
   direct `SetFileChanged()` call anywhere in the file, which looked like a real "renaming a block
   doesn't mark the file dirty" bug until tracing `UndoStart()`'s own body settled it.
 
-- **Who owns a track's arrays under Undo** (Development Issues #110) — `UndoModify()` saves a
+- **Who owns a track's arrays under Undo** (\devissue{110}) — `UndoModify()` saves a
   track's extra data as raw bytes, pointers included, and Undo reads them back over the live extra
   data. A type whose extra data points to arrays can give its snapshots their own copy, with four
   hooks in its `trackCmd_t` (`track.h`): `storeData` writes the copy after the extra data,

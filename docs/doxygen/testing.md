@@ -53,8 +53,8 @@ bug:
   of processes: memory kept once shows up about the same number of times in every process, while
   a real leak's count grows with what the test does. The check that counts is `MEMCHECK mark` and
   `same` (\ref advanced-optional-local-checks "below"), which sees only memory that grows; a fixed
-  leak should get one. Of the leaks found in 2026-12, those not fixed yet are in Development
-  Issues #103 (a Cornu drawn during Join) and #114 (Bezier and Cornu segments); text draws and
+  leak should get one. Of the leaks found in 2026-12, those not fixed yet are in
+  \devissue{103} (a Cornu drawn during Join) and \devissue{114} (Bezier and Cornu segments); text draws and
   notes still hand old strings to `UndoDeferFree()`, which never frees them.
 - **Valgrind** — `ctest -T memcheck --overwrite MemoryCheckCommand=$(which valgrind)`.
   `-LE gtk-display` here too, for the same GTK3-internals reason.
@@ -113,7 +113,7 @@ bug:
   exactly like a hung regression. The wipe must recreate every directory it just removed, not just
   the root: `wGetAppWorkDir()` creates only `$HOME/.<binary-name>` via a non-recursive `g_mkdir()`,
   which fails with `ENOENT` (and pops that same kind of unclickable modal) if `$HOME` itself is
-  missing (see [gtk3issues #24](https://sourceforge.net/p/xtrkcad-fork/gtk3issues/24/)). On a
+  missing (see \devissue{24}). On a
   `REGRESSION FAIL`, each test's `COMMAND` also cats `$HOME/.<binary-name>/xtrkcad.regress` — the
   full actual-vs-expected track dump `CheckRegressionResult()` (`track.c`) writes there — to stdout
   before exiting, so that detail is visible in `ctest --output-on-failure`/`-VV` output instead of
@@ -122,15 +122,15 @@ bug:
   step (`misc.c`'s `init` category: `createMenus`, `paramFileInit`, ... `Initialization complete`):
   a test that crashes during startup shows the last step it reached. On Windows the option
   character is `/`: a `-` option there is taken as the file to open, and getopt stops at it, so
-  the `/T` after it was lost and every test waited in the GUI until its timeout (Development
-  Issues #90).
+  the `/T` after it was lost and every test waited in the GUI until its timeout (
+  \devissue{90}).
 - **`regression-gtk3-standalone` CI job** — runs the per-demo targets individually
   (`ctest --test-dir build -L "^regression$" -LE "regression-ci"`), separately from the
   `regression-gtk3` job's single-process `RegressionSuite` run. The two setups aren't
   interchangeable: some cold-start-only bugs only reproduce standalone (a fresh process, first
   paint) and pass inside the full suite (where the same demo runs warm, after other demos have
   already drained any startup event backlog) — see
-  [gtk3issues #21](https://sourceforge.net/p/xtrkcad-fork/gtk3issues/21/)'s `wDrawStart`
+  \devissue{21}'s `wDrawStart`
   reentrancy and mouse-synthesis bugs, both of which needed this standalone mode to catch.
 - **`dmjnss.xtr` excluded from `RegressionSuite` on arm64** — its "join straights cornu" check
   fails deterministically on arm64 Release builds (~0.1 degree cornu-join angle divergence).
@@ -138,8 +138,8 @@ bug:
   Newton-Raphson solver (forcing `-ffp-contract=off` on the cornu library had zero effect on the
   actual failing job, so something else is going on). `app/bin/RegressionTests.cmake` excludes it
   from `RegressionSuite`'s demo list whenever `CMAKE_SYSTEM_PROCESSOR MATCHES "aarch64|arm64"`
-  (see [gtk3issues #28](https://sourceforge.net/p/xtrkcad-fork/gtk3issues/28/)) so CI can still
-  gate on the rest of the suite on that architecture. Temporary — remove the exclusion once #28
+  (see \devissue{28}) so CI can still
+  gate on the rest of the suite on that architecture. Temporary — remove the exclusion once \devissue{28}
   is actually root-caused and fixed, don't leave it in place indefinitely.
 - **Wayland desktop: regression tests forced to X11** — `xvfb-run` only overrides `DISPLAY`, not
   `WAYLAND_DISPLAY`. On a Wayland session, GTK3's backend auto-detect then prefers the real
@@ -194,8 +194,8 @@ bug:
   compared as the demo check compares them. Drawn objects are compared by position: Properties
   stores a drawn object's rotation in its points, which doesn't move it. Cars aren't compared, as
   only a full save writes them. A Pango "Invalid UTF-8" warning fails the test: every text a
-  dialog shows has to be UTF-8, so an example layout has to be saved as UTF-8 too (Development
-  Issues #83). The five largest layouts take 20 s to 100 s each, so they're only
+  dialog shows has to be UTF-8, so an example layout has to be saved as UTF-8 too (
+  \devissue{83}). The five largest layouts take 20 s to 100 s each, so they're only
   labelled `regression`; the rest are `regression-ci`. `regression-windows` leaves them out: they
   take over ten times as long there, and what they check doesn't depend on the platform.
 - **Dialog values (`RegressionParamCheck.*`)** — a script line `PARAMCHECK <dialog> <field> <value>`
@@ -221,7 +221,7 @@ bug:
   Inventory). `carsedit` edits a car and cancels an edit, `carsproto` adds a car of a new
   prototype, `carsdelete` answers No and then Yes to Delete and imports cars whose indexes are
   taken, and `carscsv` exports, deletes and imports the inventory and checks every field. `carfind`
-  places a car off screen and presses Find (Development Issues #78); `VIEWCHECK <x> <y>` then checks
+  places a car off screen and presses Find (\devissue{78}); `VIEWCHECK <x> <y>` then checks
   the main window is centred on the car, to a twentieth of its size. Shelving a car that is on the
   layout isn't covered. A script line that doesn't parse (`INPUT ERROR`) fails these tests: before,
   the script stopped there and the test still passed. `jsonnote` covers the JSON Note dialog: text that
@@ -267,24 +267,24 @@ bug:
   where the turnout ends and deletes the covered piece, or all of it when the turnout covers it;
   the rest stays connected to the curve. The piece is disconnected before `DeleteTrack()`, which
   otherwise calls `UndoJoint()` on its neighbours and reshapes them as if the easement had never
-  been there (dev ML #4676-#4678). Last, a hand-laid turnout with its points on the easement:
+  been there (\devml{4676}–\devml{4678}). Last, a hand-laid turnout with its points on the easement:
   `RemoveTrack()` trims the easement beyond the points, and `TrimJoint()` keeps that easement as
   the rest, with its end where the trim ends, for the turnout to connect to.
-  `gapsmax` covers the Gaps report's Maximum gap choice (Development Issues #85): two pairs of
+  `gapsmax` covers the Gaps report's Maximum gap choice (\devissue{85}): two pairs of
   facing open ends, 0.2 in and 0.6 in apart, give 0, 1 and 2 near-miss rows at Connection
   distance, 0.25 in and 1.0 in (`PARAMCHECK reportsgaps list count`), and reopening the report
   keeps the choice.
-  `gapsturntable` covers a sectional turntable drawn as a turnout (Development Issues #88): 8
+  `gapsturntable` covers a sectional turntable drawn as a turnout (\devissue{88}): 8
   positions on a circle, 2 with stall tracks; the saved Gaps report (`gapsturntable_check`,
   against `gapsturntable-expected/`) counts its 6 unused positions as turntable stalls, not open
   ends.
-  `shorttracks` covers the Short Tracks report (Development Issues #86): four short straights give
+  `shorttracks` covers the Short Tracks report (\devissue{86}): four short straights give
   1, 2, 3 and 4 rows at a Maximum length of 0.5, 1, 2 and 4 in, reopening the report keeps the
   choice, and the report saved at 1 in, with one track flagged as on neither connected track's
   layer, is compared with `testfiles/shorttracks-expected/` (`RegressionParamCheck.shorttracks_check`,
   the same `tools/check-reports-test.sh` as the reports test). The script needs a `REDRAW` after
   the tracks: it resolves their connections, which the report reads.
-  `trackclearance` covers the Track Clearance report (Development Issues #87): plain straights
+  `trackclearance` covers the Track Clearance report (\devissue{87}): plain straights
   1.4 and 1.5 in apart are listed, while straights 2 in apart, a crossing, two tracks in line, a
   0.8 in overlap and a track 18 in above another are not; of two Peco #6 sidings, the one run out
   to 1.4 in is listed and the one at 2 in isn't, frog included. It checks the count at every
@@ -294,30 +294,30 @@ bug:
   (3 rows, "1 fixed"), undoes the delete (`UNDORESUME`/`UNDOSTEP`) and presses Refresh again
   (4 rows, the restored pair marked "new"), saving the report at each step.
   `mapredraw` deletes a track, then undoes and redoes the delete, and checks the map after each step
-  (Development Issues #101). `MAPCHECK count <n>` checks that the map's last full repaint
+  (\devissue{101}). `MAPCHECK count <n>` checks that the map's last full repaint
   (`MapRedraw()`, `mapwindow.c`) drew `<n>` objects; it fails if the map is hidden. A command
   that changes objects repaints the map through `DoRedraw()`; `MainRedraw()` repaints only the main
   canvas, for selection and view changes. Objects drawn onto the map one at a time (new tracks,
   Move, Rotate) aren't counted.
   `loadleak` loads a polygon draw, a text draw, a draw of three segments, a structure with polygons
   and text, a turnout and a structure with no segments, then clears the layout as File > New does,
-  four times over (Development Issues #105, #113). `MEMCHECK mark` after the first two (which fill
+  four times over (\devissue{105}, \devissue{113}). `MEMCHECK mark` after the first two (which fill
   the caches) remembers how many bytes and how many blocks `MyMalloc()` has out
   (`MyMallocLiveBytes()` and `MyMallocLiveCount()`, `mymalloc.c`); `MEMCHECK same` after the last
   two fails if there are more of either. Blocks are counted because a block of 0 bytes adds no
   bytes: the structure with no segments leaked one that only the count shows. It counts only `MyMalloc()` memory, not `malloc()` or GLib.
-  `scaleleak`, `carleak`, `groupleak` and `textleak` check the same way (Development Issues #107):
+  `scaleleak`, `carleak`, `groupleak` and `textleak` check the same way (\devissue{107}):
   changing the scale (the hot bar is rebuilt each time), loading two cars on the layout and clearing
   it, grouping two tracks again under the same title (which replaces the custom definition), and
   loading two text objects and clearing them.
-  `rescaleleak`, `flipleak`, `splitleak` and `refreshleak` check Undo (Development Issues #110):
+  `rescaleleak`, `flipleak`, `splitleak` and `refreshleak` check Undo (\devissue{110}):
   each Rescales, Flips, Splits (Shift) or Updates (Refresh) a turnout or structure, then Undo,
   Redo and Undo, round after round. An Undo snapshot keeps its own copy of a compound's segments,
-  title and paths, so the command frees the ones it replaces; before #110 they were kept for the
+  title and paths, so the command frees the ones it replaces; before \devissue{110} they were kept for the
   snapshot and never freed. `undoshape` checks the shapes Undo and Redo give back, with a
   `REGRESSION` block after each step: a structure with polygons, text and a Bezier line, and a
   polygon draw, flipped and rescaled.
-  `record` checks that playback reads what recording writes (Development Issues #108): one line of
+  `record` checks that playback reads what recording writes (\devissue{108}): one line of
   each kind of field, in exactly the format Macro > Record writes it (a whole number, a radio
   button, a toggle, a distance, a string, a colour, a combo list and a list, each with its row's
   text), played back into Preferences, Layers and Layer Groups and checked with `PARAMCHECK`. A
@@ -337,10 +337,10 @@ bug:
   removing such a file changes them. Then it searches four more times with Fit Compatible on,
   with `MEMCHECK mark` after the second and `MEMCHECK same` after the fourth: each search used to
   leave its keywords (`SearchLibrary()`) and a copy of the tag of each file that didn't fit
-  (`SearchFileListLoad()`) behind (Development Issues #112). The search and index code itself is
+  (`SearchFileListLoad()`) behind (\devissue{112}). The search and index code itself is
   unit-tested by `CatalogTest` (`unittest/catalogtest.c`), on three parameter files of its own.
   `switchmotor` moves a turnout without its switch motor: the motor stands for its turnout (Robert
-  Heller, dev ML #4675), so its box has to follow, and Undo gives both back.
+  Heller, \devml{4675}), so its box has to follow, and Undo gives both back.
   `UpdateSwitchMotorBoxes()` works every motor's box out again from its turnout where
   `UpdateBlockEnds()` runs, and the compare checks a motor's box against its turnout's
   (`CompareSwitchMotor()`).
@@ -366,7 +366,7 @@ bug:
   Run new tests once that way. Don't match translated text in a new test: match a message ID, a
   list index (`PARAMCHECK <dialog> <list> <n>` with no text checks the selected row), or a number.
   The `regression-locale-de` CI job runs the `regression-ci` tests with that locale, and gates like
-  the other regression jobs (dev ML #4641).
+  the other regression jobs (\devml{4641}).
   The commands also set `NO_AT_BRIDGE=1`: a test run has no session bus, and GTK's accessibility
   bridge would log "AT-SPI: Error retrieving accessibility bus address" every time it starts.
 - **What the user is told when something goes wrong (`RegressionNotice.*`)** — `badline` loads a
@@ -388,7 +388,7 @@ bug:
   just saved, unless the type's snapshot keeps its own copy (turnouts, structures and polygon
   points: see "Who owns a track's arrays under Undo" in \ref architecture). `manage` does the same through Manage > Layout Control Elements, for each element type.
 - **Hover hints (`RegressionHints.main`)** — every menu item and button of the main window, and of
-  Car Inventory, needs a hint in `app/help/tooltiptext.json` (Development Issues #80). With
+  Car Inventory, needs a hint in `app/help/tooltiptext.json` (\devissue{80}). With
   `-d missinghints=1` the program prints `Missing Help String: <name>` for each control created
   without one, `(no name)` and its label for a menu item that has no help name at all; the test
   fails on that line. A new control needs a hint, or this test fails. Not on Windows, where the
@@ -412,7 +412,7 @@ bug:
   PNG, `export-grid.png`, is exported with the snap grid shown (`SetSnapGridForTest()`); the check
   compares it with `export.png` (`tools/png-diff-fraction.py`, standard library only) and fails if
   the grid changes 10% of the pixels or more, as each grid dot used to fill a rectangle to the far
-  side of the bitmap (Development Issues #82).
+  side of the bitmap (\devissue{82}).
 - **Undo and Redo after each demo (`RegressionUndo.*`)** — `-Tundo:<demo>` runs a demo as usual,
   writing the layout to `undo-before-<slot>.expected` each time an Undo step opens
   (`UndoSetStartHook()`). When the demo ends, `UndoCheckRun()` (`macro.c`) undoes every step Undo
@@ -422,7 +422,7 @@ bug:
   (`TrackNumbersCompact()`). Level `full`, except `RegressionUndo.dmtotrim.xtr`, which is also
   `regression-ci` so the sanitizer job runs it: Undo of Split Turnout gave the turnout back paths
   that `SetPaths()` had freed (`compound.c`), and a normal build only failed now and then. Since
-  Development Issues #110 a turnout's or structure's snapshot has its own copy of the paths (see
+  \devissue{110} a turnout's or structure's snapshot has its own copy of the paths (see
   "Who owns a track's arrays under Undo" in \ref architecture); data of other types that an Undo
   step may still restore goes to `UndoDeferFree()`, not `MyFree()`.
 - **Checkpoints (`RegressionCheckpoint.*`)** — `-Tcheckpoint:<layout>` checks the checkpoint, the
@@ -487,7 +487,7 @@ bug:
   The log goes to a file there, so `RegressionCompare.*` only checks the exit code.
 - **Visual pre/post diffing (`-d visualdiff=1`)** — the regression suite's `REGRESSION START`/`END`
   blocks compare track coordinates as text, which can miss a change that's obvious in a picture
-  (SF #667/#26: a fixture regen silently dropped a join's connector tracks, and the numeric diff
+  (\sfbug{667}/#26: a fixture regen silently dropped a join's connector tracks, and the numeric diff
   alone didn't make that visible). `-d visualdiff=1 -T<demo>.xtr` renders a PNG at every
   `REGRESSION` block and once more at end-of-playback (`$HOME/.<binary-name>/visualdiff/`), using
   the layout's own track bounding box rather than the live window's viewport (which isn't reliable
