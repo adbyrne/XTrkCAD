@@ -36,7 +36,11 @@ without one). Under the sanitizers, leave them out with `-LE gtk-display`: see
   the test as `add_test(<test> <target>)`, so ctest looks for the program in that directory.
 - **Windows links stricter.** A test that links part of a big file, such as `misc.c`, needs a
   stub for each new function that file calls, even one the test never reaches: Linux links
-  without it, Windows doesn't.
+  without it, Windows doesn't. Code under `#ifdef UTFCONVERT` (`common.h`, Windows only) calls
+  `Convert2UTF8()` and `ConvertUTF8ToSystem()` (`utf8convert.c`), so a test that links such a
+  file needs no-op stubs for them under the same `#ifdef`, as `getargstest.c` and
+  `manifesttest.c` have. Linux never compiles those calls, so check by building the test with
+  `-DUTFCONVERT` added to its compile flags.
 
 # Free everything {#unit-tests-free}
 
