@@ -3201,8 +3201,10 @@ static void MapCheckPlayback(char *line)
 }
 
 /*
- * MEMCHECK mark | same: "mark" remembers how many bytes MyMalloc() has out;
- * "same" fails if more are out than at the mark. Loading a layout and
+ * MEMCHECK mark | same: "mark" remembers how many bytes and how many blocks
+ * MyMalloc() has out; "same" fails if more of either are out than at the
+ * mark. Blocks are counted too because a block of 0 bytes adds no bytes
+ * (Development Issues #113). Loading a layout and
  * clearing it again should leave nothing behind, so a script loads and
  * clears once to fill the caches, marks, then loads and clears again
  * (Development Issues #105).
@@ -3210,7 +3212,9 @@ static void MapCheckPlayback(char *line)
 static void MemCheckPlayback(char *line)
 {
 	static size_t mark = 0;
+	static size_t markCount = 0;
 	size_t live = MyMallocLiveBytes();
+	size_t liveCount = MyMallocLiveCount();
 	FILE *f;
 
 	while (*line == ' ') {
@@ -3218,6 +3222,7 @@ static void MemCheckPlayback(char *line)
 	}
 	if (strncmp(line, "mark", 4) == 0) {
 		mark = live;
+		markCount = liveCount;
 		return;
 	}
 	if (strncmp(line, "same", 4) != 0) {
@@ -3225,19 +3230,23 @@ static void MemCheckPlayback(char *line)
 		nRegressionFail++;
 		return;
 	}
-	if (live <= mark) {
+	if (live <= mark && liveCount <= markCount) {
 		return;
 	}
+	// Signed: one can grow while the other shrinks
+	long moreBytes = (long)live - (long)mark;
+	long moreBlocks = (long)liveCount - (long)markCount;
 	if (bRunTests) {
-		lprintf("  FAIL: MEMCHECK %d: %zu more bytes allocated than at the mark (%zu)\n",
-		        paramLineNum, live - mark, mark);
+		lprintf("  FAIL: MEMCHECK %d: %ld more bytes and %ld more blocks allocated than at the mark (%zu bytes, %zu blocks)\n",
+		        paramLineNum, moreBytes, moreBlocks, mark, markCount);
 		nRegressionFail++;
 		return;
 	}
 	f = FOpenAppendRestricted("error.log");
 	if (f != NULL) {
-		fprintf(f, "CHECK: %s:%d: MEMCHECK %zu more bytes allocated than at the mark\n",
-		        paramFileName, paramLineNum, live - mark);
+		fprintf(f,
+		        "CHECK: %s:%d: MEMCHECK %ld more bytes and %ld more blocks allocated than at the mark\n",
+		        paramFileName, paramLineNum, moreBytes, moreBlocks);
 		fclose(f);
 	}
 	paramCheckErrorCount++;

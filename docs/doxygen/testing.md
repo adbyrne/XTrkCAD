@@ -299,10 +299,12 @@ bug:
   canvas, for selection and view changes. Objects drawn onto the map one at a time (new tracks,
   Move, Rotate) aren't counted.
   `loadleak` loads a polygon draw, a text draw, a draw of three segments, a structure with polygons
-  and text and a turnout, then clears the layout as File > New does, four times over (Development
-  Issues #105). `MEMCHECK mark` after the first two (which fill the caches) remembers how many bytes
-  `MyMalloc()` has out (`MyMallocLiveBytes()`, `mymalloc.c`); `MEMCHECK same` after the last two
-  fails if there are more. It counts only `MyMalloc()` memory, not `malloc()` or GLib.
+  and text, a turnout and a structure with no segments, then clears the layout as File > New does,
+  four times over (Development Issues #105, #113). `MEMCHECK mark` after the first two (which fill
+  the caches) remembers how many bytes and how many blocks `MyMalloc()` has out
+  (`MyMallocLiveBytes()` and `MyMallocLiveCount()`, `mymalloc.c`); `MEMCHECK same` after the last
+  two fails if there are more of either. Blocks are counted because a block of 0 bytes adds no
+  bytes: the structure with no segments leaked one that only the count shows. It counts only `MyMalloc()` memory, not `malloc()` or GLib.
   `scaleleak`, `carleak`, `groupleak` and `textleak` check the same way (Development Issues #107):
   changing the scale (the hot bar is rebuilt each time), loading two cars on the layout and clearing
   it, grouping two tracks again under the same title (which replaces the custom definition), and
