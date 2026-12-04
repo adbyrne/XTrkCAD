@@ -20,6 +20,19 @@ PARAMCHECK searchgui inx count 9
 PARAMETER searchgui query xyzzyplugh
 PARAMETER searchgui find
 PARAMCHECK searchgui inx count 0
+# Fit Compatible leaves out the files whose scale doesn't fit HO, and
+# leaving one out must free the copy of its tag (Development Issues #112).
+# Two searches fill the caches before the mark.
+PARAMETER searchgui fit 1
+PARAMETER searchgui query peco
+PARAMETER searchgui find
+PARAMCHECK searchgui inx count 8
+PARAMETER searchgui find
+MEMCHECK mark
+PARAMETER searchgui find
+PARAMETER searchgui find
+MEMCHECK same
+PARAMETER searchgui fit 0
 PARAMETER searchgui clearfilter
 PARAMETER searchgui ok
 PARAMETER prmfile ok
