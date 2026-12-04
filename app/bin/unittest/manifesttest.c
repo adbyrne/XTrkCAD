@@ -96,6 +96,21 @@ void SetUserLocale(void) { }
 char *MyStrdup(const char *s) { return strdup(s); }
 void MyFree(void *p) { free(p); }
 
+#ifdef UTFCONVERT
+/* Windows only (common.h): the real ones (utf8convert.c) go through wlib's
+ * code page functions. The names here are plain ASCII, so there is nothing
+ * to convert. */
+char *Convert2UTF8(char *string)
+{
+	return string;
+}
+
+void ConvertUTF8ToSystem(char *in)
+{
+	(void)in;
+}
+#endif
+
 char *FindFilename(char *path)
 {
 	char *cp = strrchr(path, '/');
