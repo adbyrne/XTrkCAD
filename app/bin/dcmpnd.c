@@ -130,11 +130,13 @@ static BOOL_T RefreshCompound1(
 	xx->pathOverRide = to->pathOverRide;
 	xx->pathNoCombine = to->pathNoCombine;
 	SetPaths( trk, GetParamPaths(to) );
+	// The copy shares the definition's points and text until it's cloned,
+	// and FlipSegs() flips in place (Development Issues #110)
+	CloneFilledDraw( xx->segCnt, xx->segs, FALSE );
 	if ( flip ) {
 		FlipSegs( xx->segCnt, xx->segs, zero, 90.0 );
 	}
 	ClrTrkBits( trk, TB_SELECTED );
-	CloneFilledDraw( xx->segCnt, xx->segs, FALSE );
 	return TRUE;
 }
 

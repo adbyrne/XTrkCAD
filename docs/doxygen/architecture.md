@@ -584,6 +584,21 @@ from scratch, or worse, "fix" something that isn't broken.
   direct `SetFileChanged()` call anywhere in the file, which looked like a real "renaming a block
   doesn't mark the file dirty" bug until tracing `UndoStart()`'s own body settled it.
 
+- **Who owns a track's arrays under Undo** (Development Issues #110) — `UndoModify()` saves a
+  track's extra data as raw bytes, pointers included, and Undo reads them back over the live extra
+  data. A type whose extra data points to arrays can give its snapshots their own copy, with four
+  hooks in its `trackCmd_t` (`track.h`): `storeData` writes the copy after the extra data,
+  `replayData` rebuilds the arrays from it on Undo and Redo, `releaseData` frees the arrays the
+  object had (`ReadObject()`, `cundo.c`, calls it only after `replayData` succeeds) and `keepData`
+  puts them back when the snapshot has no copy (a deleted object's). Turnouts and structures
+  (`StoreCompound()` and the rest in `compound.c`: segments with their points and text, the title
+  and the paths) and polygon draws (`cdraw.c`: the points) do this. So the object always owns its
+  arrays: code that replaces one frees the old one at once (Rescale, Flip, Split Turnout, Refresh,
+  `SetPaths()`), and `FlipSegs()` flips points in place. A segment array copied from a parameter
+  definition shares the definition's points and text until `CloneFilledDraw()` copies them. Other
+  types (text draws, notes) still share their strings with the snapshot and hand old ones to
+  `UndoDeferFree()`, which never frees them.
+
 # Topic pages {#architecture-topics}
 
 \subpage dialogs-and-layout-loading "Dialogs and Layout Loading": what happens to open dialogs

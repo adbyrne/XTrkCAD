@@ -2109,6 +2109,40 @@ static BOOL_T ReplayDraw(
 	return FALSE;
 }
 
+/**
+ * Free the points a polygon's extra data owns, before Undo gives it the
+ * snapshot's copy (ReplayDraw(); Development Issues #110).
+ *
+ * \param extra IN a copy of the draw's extra data
+ */
+static void ReleaseDraw( void * extra )
+{
+	struct extraDataDraw_t * xx = extra;
+	if ( xx->segs[0].type == SEG_POLY ||
+	     xx->segs[0].type == SEG_FILPOLY ) {
+		MyFree( xx->segs[0].u.p.pts );
+	}
+}
+
+/**
+ * Give a polygon back its points after Undo read a snapshot without a copy
+ * (a deleted object's) over its extra data.
+ *
+ * \param extra IN OUT the extra data read from the snapshot
+ * \param live IN a copy of the extra data the draw had before
+ */
+static void KeepDraw( void * extra, const void * live )
+{
+	struct extraDataDraw_t * xx = extra;
+	const struct extraDataDraw_t * lx = live;
+	if ( ( xx->segs[0].type == SEG_POLY ||
+	       xx->segs[0].type == SEG_FILPOLY ) &&
+	     xx->segs[0].type == lx->segs[0].type ) {
+		xx->segs[0].u.p.pts = lx->segs[0].u.p.pts;
+		xx->segs[0].u.p.cnt = lx->segs[0].u.p.cnt;
+	}
+}
+
 static BOOL_T QueryDraw( track_p trk, int query )
 {
 	const struct extraDataDraw_t * xx = GET_EXTRA_DATA(trk, T_DRAW,
@@ -2859,7 +2893,9 @@ static trackCmd_t drawCmds = {
 	ReplayDraw,
 	StoreDraw,
 	NULL,
-	CompareDraw
+	CompareDraw,
+	ReleaseDraw,
+	KeepDraw
 };
 
 EXPORT BOOL_T OnTableEdgeEndPt( track_p trk, coOrd * pos )

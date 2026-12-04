@@ -373,6 +373,15 @@ static BOOL_T ReadObject( stream_p stream, BOOL_T needRedo )
 	if (!ReadStream( stream, tempTrk.endPt, EndPtSize(tempTrk.endCnt) )) {
 		return FALSE;
 	}
+	// Reading the snapshot overwrites the extra data, and with it the
+	// pointers to the arrays the object owns. A type that owns arrays keeps
+	// a copy of each in its snapshots (StoreTrackData()), so keep the live
+	// pointers here: they're freed below if the snapshot brings copies, or
+	// put back if it doesn't (Development Issues #110).
+	void * live = NULL;
+	if ( OwnsTrackData( trk->type ) && trk->extraData && trk->extraSize > 0 ) {
+		live = memdup( trk->extraData, trk->extraSize );
+	}
 	if (tempTrk.extraSize != trk->extraSize) {
 		tempTrk.extraData = (extraDataBase_t*)MyRealloc( trk->extraData,
 		                    tempTrk.extraSize );
@@ -380,23 +389,39 @@ static BOOL_T ReadObject( stream_p stream, BOOL_T needRedo )
 		tempTrk.extraData = trk->extraData;
 	}
 	if (!ReadStream( stream, tempTrk.extraData, tempTrk.extraSize )) {
+		MyFree( live );
 		return FALSE;
 	}
 	long Addsize;
 	/* Fix up pts to be as big as it was before -> because it may have changed since */
 	if (!ReadStream (stream, &Addsize, sizeof Addsize)) {
+		MyFree( live );
 		return FALSE;
 	}
+	BOOL_T replayed = FALSE;
 	if (Addsize) {
 		void * tempBuff = MyMalloc(Addsize);
 		if (!ReadStream( stream, tempBuff, Addsize )) {
+			MyFree( tempBuff );
+			MyFree( live );
 			return FALSE;
 		}
-		if ( ! IsTrackDeleted(&tempTrk) ) {
-			ReplayTrackData(&tempTrk, tempBuff, Addsize);
+		if ( ! IsTrackDeleted(&tempTrk) &&
+		     ReplayTrackData(&tempTrk, tempBuff, Addsize) ) {
+			// The copies replace the arrays the object had
+			if ( live ) {
+				ReleaseTrackData( trk->type, live );
+			}
+			replayed = TRUE;
 		}
 		MyFree(tempBuff);
 	}
+	if ( live && !replayed ) {
+		// A deleted object's snapshot has no copies, and its pointers may be
+		// to arrays freed since: the object keeps the ones it has
+		KeepTrackData( trk->type, tempTrk.extraData, live );
+	}
+	MyFree( live );
 	if ( ! IsTrackDeleted(&tempTrk) ) {
 		RebuildTrackSegs(&tempTrk);        //If we had an array of Segs - recreate it
 	}

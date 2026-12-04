@@ -189,6 +189,12 @@ typedef struct {
 	BOOL_T (*storeData)(track_p, void **,long *);
 	void  (*activate)(track_p);
 	wBool_t (*compare)( track_cp, track_cp );
+	/* Undo, for a type whose storeData/replayData copy arrays its extra data
+	 * points to (Development Issues #110): releaseData frees the arrays the
+	 * given extra data owns; keepData puts the arrays of 'live' into 'extra',
+	 * whose pointers came from a snapshot that has no copy of them. */
+	void (*releaseData)( void * extra );
+	void (*keepData)( void * extra, const void * live );
 } trackCmd_t;
 
 
@@ -460,6 +466,9 @@ char * GetTrkTypeName( track_p );
 BOOL_T RebuildTrackSegs(track_p);
 BOOL_T StoreTrackData(track_p, void **, long *);
 BOOL_T ReplayTrackData(track_p, void *, long);
+BOOL_T OwnsTrackData( TRKTYP_T );
+void ReleaseTrackData( TRKTYP_T, void * );
+void KeepTrackData( TRKTYP_T, void *, const void * );
 
 DIST_T GetFlexLength( track_p, EPINX_T, coOrd * );
 void LabelLengths( drawCmd_p, track_p, wDrawColor );
