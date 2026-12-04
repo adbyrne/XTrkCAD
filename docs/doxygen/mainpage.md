@@ -80,6 +80,11 @@ To write one:
 
 1. Read the code it describes, and check each statement against the current source rather than
    memory. Name functions and files, not line numbers, which change.
+   Cite a ticket or a list message with `\devissue{N}` (Development Issues), `\sfbug{N}` (Bugs),
+   `\sffeature{N}` (Feature Requests) or `\devml{N}` (the developer mailing list), never a bare
+   `#N`: each prints its tracker and links to it (the addresses are set once, in `Doxyfile.in`).
+   State the fact itself too, so the text still holds if the link goes. Give a count or a time
+   with the date it was measured, or say how to get the current one.
 2. Replace its entry in the list above with a section in the page it belongs to, usually
    \ref architecture "Architecture and Conventions", with an anchor
    (`# Undo processing {#undo-processing}`). A long topic can be its own page in `docs/doxygen/`,

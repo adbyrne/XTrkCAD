@@ -185,8 +185,8 @@ Its pushes use `GITHUB_TOKEN`, which never triggers push-event workflows, so it 
   one process via the `RegressionSuite` `ctest` target (see
   \ref advanced-optional-local-checks "Regression tests and other local checks" on the
   \ref testing "Testing" page for the full `XTRKCAD_REGRESSION_TESTING` writeup).
-  Kept out of `c-tests-linux` rather than folded in, since its ~9-minute single-process playback
-  baseline would slow down that job's fast unit-test feedback loop.
+  Kept out of `c-tests-linux` rather than folded in, since its single-process playback takes
+  minutes and would slow down that job's fast unit-test feedback loop.
 - **`regression-gtk3-sanitizers`** — the same `regression-ci` tests as `regression-gtk3`, with the
   program built with ASan/UBSan (`-DXTRKCAD_SANITIZE=ON`, as in `c-tests-sanitizers`). Leak
   detection is off (`detect_leaks=0`), since GTK and GLib keep allocations to the end of the
@@ -347,7 +347,7 @@ targets such as wrapbox turn the same list back into warnings with
 `sign-compare`, `type-limits`, `absolute-value`, `unused-but-set-parameter`, and
 `implicit-fallthrough` are gated on both GCC and Clang; `cast-function-type` stays GCC-only.
 That last exception is deliberate, not an oversight: Clang's equivalent
-`-Wcast-function-type-strict` sub-check additionally flags ~106 instances of GLib/GTK's own
+`-Wcast-function-type-strict` sub-check additionally flags about a hundred instances (counted in 2026) of GLib/GTK's own
 mandated generic-callback-cast idiom (`GCallback`, `GCompareFunc`, `G_DEFINE_TYPE`-generated code)
 that aren't realistically fixable without abandoning GTK's own type-safety pattern — documented as
 permanently-accepted non-ratchetable noise (\sfbug{662}) rather than ratcheted like the rest.

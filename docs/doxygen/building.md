@@ -257,13 +257,13 @@ different formatting output for identical input (\sfbug{638}) — if you're chas
 doc-generation mismatch against CI, matching these two matters more than matching anything else
 in this table.
 
-| Tool | Pin status | Currently tested (as of 2026-10-18 — unpinned rows drift as packages update) |
+| Tool | Pin status | Currently tested (checked against the workflows 2026-12-04 — unpinned rows drift as packages update) |
 |------|-----------|------------------------------------------|
 | Doxygen | pinned | 1.15.0 (upstream Linux binary, `.github/actions/setup-doxygen`) for the dev-guide jobs (`ci-gtk3.yml`'s `doxygen` and `help-links-check`, `release.yml`'s `package-docs`). The packaging jobs build the User Guide with the OS package instead: apt/Homebrew (unpinned) on Linux/macOS; MSYS2 doxygen (unpinned) in `package-windows`. A pinned MSYS2 doxygen links that day's `libLLVM-<N>.dll` and stops starting at the next LLVM bump: the 1.16.1-4 pin (added because 1.18.0-3 aborted on the User Guide build, 2026-10-05) failed this way on 2026-11-22 |
 | ntldd | pinned | `ntldd-r19.7fb9365-4` (MINGW64 and UCRT64 packages), installed with `pacman -U` from its URL in `package-windows` (it collects the DLLs for the ZIP and installer). On 2026-10-25 MSYS2 changed that package's database entry without a version bump, and installing it through `setup-msys2` failed the signature check against the runner image's older database |
 | cJSON | bundled | 1.7.19, the copy in `app/cJSON`, built with the program on every platform (\devissue{109}); a system cJSON is never used |
 | AStyle | pinned | 3.6.13, all platforms (built from source, not the OS package; version set in `tools/astyle-check.sh`) |
-| CMake | floor/ceiling only (`3.20`–`4.0`) | 3.28.3 (Linux), 4.4.x (Windows/MSYS2), Homebrew current (macOS) |
+| CMake | floor/ceiling (`3.20`–`4.0`); pinned for `cmake-presets` | 4.0.7 in the `cmake-presets` job (Kitware binary, `.github/actions/setup-cmake`); otherwise 3.28.3 (Linux), 4.4.x (Windows/MSYS2), Homebrew current (macOS) |
 | cppcheck | pinned (runner) | 2.13.0 (Ubuntu 24.04) |
 | clang-tidy | pinned (runner) | 18.0 (Ubuntu 24.04) |
 | GCC (Linux) | pinned (runner) | 13.3.0 (Ubuntu 24.04.4 LTS) |

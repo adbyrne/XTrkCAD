@@ -14,7 +14,7 @@ In this document **$SRCDIR** is the root of your source tree, and **$BINDIR** th
 
 XTrkCAD is a C application built from several libraries that link into one executable:
 
-- **`app/bin/`** — the core application (~105K lines of C). Nearly all application logic lives
+- **`app/bin/`** — the core application (over 100,000 lines of C). Nearly all application logic lives
   here: track objects (`track.c`/`track.h`), drawing and geometry (`draw.c`, `drawgeom.c`),
   commands (the `c*.c` files — `ccurve.c`, `cturnout.c`, `cselect.c`, `cgroup.c`, and others),
   file I/O (`fileio.c`, `paramfile.c` — the native `.xtc`/`.xtce` format), DXF import/export,
@@ -307,7 +307,7 @@ code — by fixing the underlying defect or narrowing the variable's scope, not 
 tool's complaint. A suppress comment is a last resort for a confirmed non-bug the tool can't be
 taught to recognize (see the `trackGauge`/`infoSubst` entries below), never the default response
 to a large finding count. The bullets right below embody this in practice; this line just says it
-up front. Current status: `shadowVariable` is at zero across all of `app/bin` (\sfbug{764}/#765/#766,
+up front. Status as of 2026-09-01: `shadowVariable` is at zero across all of `app/bin` (\sfbug{764}–\sfbug{766},
 2026-09-01, closing what had been the last large-volume category); `variableScope` has been
 reduced to a documented minimum (2026-08-31); a for-loop index-variable sweep is the next open
 category, not yet started.
@@ -495,7 +495,7 @@ tool's message alone.
   real cross-platform build hits it.** `CASE_SENSE_NAMES` (unset = Doxygen's own default) is
   case-sensitive on Linux, case-insensitive on Windows/macOS — so an unpinned `Doxyfile` generates
   case-preserved page filenames (`cmdBlock.html`) on Linux but lowercased ones (`cmdblock.html`)
-  on Windows/macOS. \sfbug{729}/#730 — `app/doc/Doxyfile.in` (the User Guide config, separate from
+  on Windows/macOS. \sfbug{729} and \sfbug{730} — `app/doc/Doxyfile.in` (the User Guide config, separate from
   `docs/doxygen/Doxyfile.in` used to build *this* page, which already pinned it correctly) had no
   explicit value; every `ci-gtk3.yml` job that exercises it only runs on Linux, so the divergence
   was invisible until `release.yml`'s Windows/macOS packaging jobs (which only run on push, i.e.
@@ -551,7 +551,7 @@ from scratch, or worse, "fix" something that isn't broken.
 
 - **`trackGauge` used to be deliberately re-declared as a local in every track-type-specific
   `Draw*Track` function, shadowing the module-global `DIST_T trackGauge` (`track.c`) — no longer
-  true as of the shadowVariable full re-audit (\sfbug{764}/#765/#766, 2026-09-01).** The global holds
+  true as of the shadowVariable full re-audit (\sfbug{764}–\sfbug{766}, 2026-09-01).** The global holds
   whatever gauge is "current" for new-track creation; each `Draw*Track` function instead wants the
   *specific track it's drawing*'s own gauge, so it used to shadow the name with
   `DIST_T trackGauge = GetTrkGauge(trk);` (or, in `cmodify.c`'s `CmdModify()`, a `static` version

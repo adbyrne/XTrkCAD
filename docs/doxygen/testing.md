@@ -86,7 +86,7 @@ bug:
   The list of critical tests is at the end of `app/bin/RegressionTests.cmake`. A new test belongs
   there when it checks data-changing code and takes seconds.
 - **Regression demo-playback suite** — `-DXTRKCAD_REGRESSION_TESTING=ON` (auto-enabled on Linux
-  when `xvfb-run` or an existing `DISPLAY` is found) adds ~47 per-demo `ctest` targets, one per
+  when `xvfb-run` or an existing `DISPLAY` is found) adds a `ctest` target for each
   entry in `app/lib/xtrkcad.xtq`'s `DEMO` list, for targeting a single demo during local
   debugging (`ctest -R Regression.dmease.xtr`), plus a `RegressionSuite` test (label
   `regression-ci`) that replays every demo in one process — what CI actually gates on, via its
@@ -487,7 +487,7 @@ bug:
   The log goes to a file there, so `RegressionCompare.*` only checks the exit code.
 - **Visual pre/post diffing (`-d visualdiff=1`)** — the regression suite's `REGRESSION START`/`END`
   blocks compare track coordinates as text, which can miss a change that's obvious in a picture
-  (\sfbug{667}/#26: a fixture regen silently dropped a join's connector tracks, and the numeric diff
+  (\sfbug{667}, \devissue{26}: a fixture regen silently dropped a join's connector tracks, and the numeric diff
   alone didn't make that visible). `-d visualdiff=1 -T<demo>.xtr` renders a PNG at every
   `REGRESSION` block and once more at end-of-playback (`$HOME/.<binary-name>/visualdiff/`), using
   the layout's own track bounding box rather than the live window's viewport (which isn't reliable
