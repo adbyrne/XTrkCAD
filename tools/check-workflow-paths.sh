@@ -6,6 +6,11 @@
 # (release.yml: push only). The lists are kept by hand, so this fails when
 # any of them differs from ci-gtk3.yml's push list, or a workflow has none.
 #
+# release.yml's list is the same without the guide exclusions below: the
+# others leave the developer guide and the Markdown files to docs.yml, but
+# release.yml redeploys the guide to GitHub Pages, so a guide-only push to
+# main still runs it (Development Issues #115).
+#
 # usage: tools/check-workflow-paths.sh   (from the repository root)
 
 dir=.github/workflows
@@ -28,9 +33,22 @@ if [ -z "$expected" ]; then
 	echo "FAIL: $dir/ci-gtk3.yml has no paths: list under on:"
 	exit 1
 fi
+# The guide exclusions, last in ci-gtk3.yml's list
+guide=" '!docs/doxygen/**' '!docs/*.md' '!docs/*.docx' '!*.md'"
+case "$expected" in
+*"$guide") ;;
+*)
+	echo "FAIL: $dir/ci-gtk3.yml's paths: don't end with the guide exclusions:$guide"
+	exit 1
+	;;
+esac
+expected_release=${expected%"$guide"}
+
 status=0
 for f in $files; do
 	path="$dir/$f.yml"
+	want=$expected
+	[ "$f" = release ] && want=$expected_release
 	found=$(blocks "$path")
 	if [ -z "$found" ]; then
 		echo "FAIL: $path has no paths: list under on:"
@@ -38,12 +56,12 @@ for f in $files; do
 		continue
 	fi
 	echo "$found" | while IFS= read -r block; do
-		if [ "$block" != "$expected" ]; then
+		if [ "$block" != "$want" ]; then
 			echo "FAIL: $path lists paths:$block"
-			echo "      ci-gtk3.yml lists:$expected"
+			echo "      expected:$want"
 			exit 1
 		fi
 	done || status=1
 done
-[ $status -eq 0 ] && echo "OK: the app workflows list the same paths:$expected"
+[ $status -eq 0 ] && echo "OK: the app workflows list the same paths:$expected (release.yml: without the guide exclusions)"
 exit $status
