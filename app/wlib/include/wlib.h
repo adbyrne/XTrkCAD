@@ -1000,6 +1000,7 @@ void wMenuListAdd(wControl_p ml, int index, const char *labelStr,
 
 void wMenuListClear(wControl_p ml);
 void wMenuListDelete(wControl_p ml, const char *labelStr);
+void wMenuListSetFreeProc(wControl_p ml, void (*freeProc)(void *));
 const char *wMenuListGet(wControl_p ml, int index, void **attributes);
 int wMenuListGetCount(wControl_p ml);
 

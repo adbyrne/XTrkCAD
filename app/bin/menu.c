@@ -1366,6 +1366,9 @@ EXPORT void CreateMenus(void)
 	fileList_ml = wMenuListCreate(recentFilesM, "fileListMenu", NEWEST_TOP,
 	                              NUM_FILELIST,
 	                              ChkFileList);
+	// Each entry's context is a MyStrdup() copy of its path, freed when the
+	// entry leaves the list (Development Issues #112)
+	wMenuListSetFreeProc(fileList_ml, MyFree);
 	RecentFilesMenuUpdate();
 
 	wMenuSeparatorCreate(fileM);

@@ -255,6 +255,7 @@ struct recentuse {
 	wControl_p parentMenu;
 	GtkWidget *emptyList;
 	SORTORDER sortorder;
+	void (*freeProc)(void *);	/**< frees an entry's context, or NULL */
 };
 
 struct scale {
