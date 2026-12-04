@@ -1201,7 +1201,9 @@ void DeleteCompound(
 	struct extraDataCompound_t *xx = GET_EXTRA_DATA(t, T_NOTRACK,
 	                                 extraDataCompound_t);
 	FreeFilledDraw( xx->segCnt, xx->segs );
-	if (xx->segCnt>0) { MyFree( xx->segs ); }
+	// Even with no segments: NewCompound()'s memdup() of 0 bytes is still a
+	// block (Development Issues #113)
+	MyFree( xx->segs );
 	xx->segs = NULL;
 	// Each compound has its own title and paths (NewCompound(), SetPaths())
 	if (xx->title) { MyFree( xx->title ); }
