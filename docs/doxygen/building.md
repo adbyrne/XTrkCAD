@@ -90,7 +90,9 @@ MINGW64 stays the standard package until after 5.4.0 (\ref windows-package). Nei
 on Windows before 10: librsvg, which draws the SVG icons, needs Windows 10 in both.
 
 Each shell sets `MINGW_PACKAGE_PREFIX` (`mingw-w64-ucrt-x86_64` in UCRT64,
-`mingw-w64-x86_64` in MINGW64), so one command installs the right packages in either:
+`mingw-w64-x86_64` in MINGW64), so one command installs the right packages in either. CI runs
+this `pacman` line as it is written here, so keep it on one line and starting the same way: see
+\ref ci-doc-inputs "Doc files that CI reads".
 
 ```sh
 pacman -S --needed $MINGW_PACKAGE_PREFIX-{gcc,cmake,ninja,pkgconf,gtk3,zlib,libzip,mxml,librsvg,gettext-tools,cmocka,doxygen}

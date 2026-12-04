@@ -372,6 +372,9 @@ workflows leave the guide, except `building.md`, and the Markdown files out of t
 Development Issues #115), and
 called from `ci-gtk3.yml` for every other change. `release.yml` keeps the guide in its paths, so a
 guide-only merge to `main` still redeploys Pages; `tools/check-workflow-paths.sh` allows for that.
+`building.md` is a test input: `regression-windows` runs its MSYS2 `pacman` line as written, so it
+stays in the app workflows' paths. A new check that reads a doc file must put that file back in all
+five path lists too; see "Doc files that CI reads" (`ci-doc-inputs`) in `advanced.md`.
 
 ## Code Formatting
 
