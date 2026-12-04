@@ -35,23 +35,26 @@ bug:
   (`app/wlib/gtk3lib/unittests/CMakeLists.txt`).
 - \anchor lsan-expected **Leak reports that are expected** — to look for leaks in the program itself,
   run a sanitizer build's regression tests with leak detection on, e.g.
-  `ASAN_OPTIONS=detect_leaks=1:log_path=<dir>/asan` (one report per test process; a `full` run
-  writes more than a gigabyte of them, so make room first). Most of what LSan reports there is
+  `ASAN_OPTIONS=detect_leaks=1:log_path=<dir>/asan` (one report per test process). It is slow
+  and large: at level `full` it takes about 1.7 times as long as a plain `full` run (see
+  "Regression test levels" below for how to judge that on your machine) and writes about 1.6 GB
+  of reports on the reference machine, so make room first. Most of what LSan reports there is
   memory that is allocated once and kept until the program exits. It doesn't grow while the
   program runs, so it isn't a leak worth fixing. Expect these, in nearly every process:
   - the main window and its widgets (`wWinMainCreate()`), the icons
     (`wIconCreatePixBufFromResource()`), the fonts and Pango's font cache (`font.c`), rendered
     labels (`RenderToPixbuf()`, `freetypelabel.c`) and the toolbar's wrap box (`eggwrapbox.c`);
-  - the recently used lists (`MRUAppendEntry()`, `mrulist.c`);
   - the parameter files read at startup (`ReadParamFile()` and `ReadParams()`, `paramfile.c`);
   - the demo list (`ReadDemo()` in `macro.c`, with its `MakeFullpath()` paths).
 
-  To tell these from a real leak, compare an entry's count with the number of processes that
-  report it: memory kept once shows up about the same number of times in every process, while a
-  real leak's count grows with what the test does. The check that counts is `MEMCHECK mark` and
+  `tools/lsan-summary.py <dir>` sums the reports up: one line for each place in XTrkCAD's source
+  where leaked memory was allocated, the largest first, with its bytes, its leaks and how many
+  processes reported it. To tell these from a real leak, compare a place's leaks with the number
+  of processes: memory kept once shows up about the same number of times in every process, while
+  a real leak's count grows with what the test does. The check that counts is `MEMCHECK mark` and
   `same` (\ref advanced-optional-local-checks "below"), which sees only memory that grows; a fixed
   leak should get one. The leaks found in 2026-12 that are not fixed yet are Development Issues
-  #110 (Undo), #112, #113 (compound copies) and #114 (Bezier and Cornu segments).
+  #110 (Undo), #113 (compound copies) and #114 (Bezier and Cornu segments).
 - **Valgrind** — `ctest -T memcheck --overwrite MemoryCheckCommand=$(which valgrind)`.
   `-LE gtk-display` here too, for the same GTK3-internals reason.
 - **Regression test levels** — `-DXTRKCAD_REGRESSION_LEVEL=critical|ci|full` picks which
@@ -59,13 +62,25 @@ bug:
   - `critical` (label `regression-critical`): the checks of code that changes data and of bugs
     already fixed, each a few seconds: `RegressionParamCheck.*`, `RegressionNotice.*`,
     `RegressionCompare.*`, `RegressionParams.*`, `RegressionHints.*`, the round-trip fixtures, and round trip and
-    Properties on a few small examples. About 4 minutes with the unit tests. The default for a local
+    Properties on a few small examples. The default for a local
     build, and what `regression-windows` and `regression-macos` run on a pull request.
   - `ci` (label `regression-ci`): critical plus every example layout and the demos
     (`RegressionSuite`, or the per-demo tests on Windows). The Linux PR jobs run it, and Windows and
     macOS on `main`.
   - `full` (label `regression`): everything, with the per-demo cold starts, the largest layouts and
     export. The default when `CI` is set; run it before pushing a change to shared code.
+
+  How long a level takes depends on the machine, so time `critical` on yours first and scale from
+  it: `ci` takes about 2.3 times as long and `full` about 4.5 times, and a `full` leak run (above)
+  about 7.6 times. For reference only, these are the times measured on one machine (i7-13700F,
+  24 threads, 31 GB, Fedora 45, 2026-12), Debug build, `ctest` with no `-j`, unit tests included:
+
+  | Run | Tests | Time | Times `critical` |
+  |---|---|---|---|
+  | `critical` | 125 | 7.5 min | 1 |
+  | `ci` | 215 | 17.5 min | 2.3 |
+  | `full` | 337 | 34 min | 4.5 |
+  | `full`, sanitizer build with leak detection | 337 | 58 min | 7.6 |
 
   The list of critical tests is at the end of `app/bin/RegressionTests.cmake`. A new test belongs
   there when it checks data-changing code and takes seconds.
@@ -309,8 +324,11 @@ bug:
   checking the number of files found each time, then clears the filter and closes the dialog. Each
   search frees the previous results (`DestroyCatalog()`, `partcatalog.c`), so in the sanitizer
   build it checks those frees. The counts are the system parameter files that fit HO, so adding or
-  removing such a file changes them. The search and index code itself is unit-tested by
-  `CatalogTest` (`unittest/catalogtest.c`), on three parameter files of its own.
+  removing such a file changes them. Then it searches four more times with Fit Compatible on,
+  with `MEMCHECK mark` after the second and `MEMCHECK same` after the fourth: each search used to
+  leave its keywords (`SearchLibrary()`) and a copy of the tag of each file that didn't fit
+  (`SearchFileListLoad()`) behind (Development Issues #112). The search and index code itself is
+  unit-tested by `CatalogTest` (`unittest/catalogtest.c`), on three parameter files of its own.
   `switchmotor` moves a turnout without its switch motor: the motor stands for its turnout (Robert
   Heller, dev ML #4675), so its box has to follow, and Undo gives both back.
   `UpdateSwitchMotorBoxes()` works every motor's box out again from its turnout where

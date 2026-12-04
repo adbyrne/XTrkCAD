@@ -849,12 +849,13 @@ SearchLibrary(ParameterLib *library, char *searchExpression,
 //  unsigned entryCount = 0;
 	char *searchWord;
 	unsigned words = countWords(searchExpression);
-	char *searchExp = MyStrdup(searchExpression);
+	char *searchExp;
 	unsigned i = 0;
 
 	if (library->index == NULL || library->wordCount == 0) {
 		return (0);
 	}
+	searchExp = MyStrdup(searchExpression);
 
 	results->kw = MyMalloc(words * sizeof(struct sSingleResult));
 	results->subCatalog.head = NULL;

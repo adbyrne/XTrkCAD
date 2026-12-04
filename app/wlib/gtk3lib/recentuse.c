@@ -39,6 +39,23 @@ struct listentry {					/**< context of items in recently used list */
 };
 
 /**
+ * Drop an entry that is no longer in the list: its menu item, and its context
+ * if the list was given a function to free it.
+ *
+ * \param ru IN the list
+ * \param entry IN the entry
+ */
+static void
+FreeListEntry(struct recentuse *ru, struct listentry *entry)
+{
+	gtk_widget_destroy(entry->menuentry);
+	if (ru->freeProc && entry->context) {
+		ru->freeProc((void *)entry->context);	// CAST_AWAY_CONST
+	}
+	g_free(entry);
+}
+
+/**
  * Update the MRU list.
  *
  * \param ru	IN the list
@@ -179,9 +196,8 @@ PushListEntry(wControl_p list, const char* label, const char* context)
 		// no longer tracked -- either this label was already present (its
 		// entry got replaced by newEntry above) or capacity was reached
 		// and it was evicted; either way, drop its widget instead of
-		// leaking an orphan menu item
-		gtk_widget_destroy(displaced->menuentry);
-		g_free(displaced);
+		// leaking an orphan menu item, or its context
+		FreeListEntry(ru, displaced);
 	}
 
 	return(MRUGetCount(ru->mrulist));
@@ -222,8 +238,7 @@ void wMenuListDelete(
 	entry = MRURemoveEntry(elements, labelStr);
 
 	if (entry) {
-		gtk_widget_destroy(entry->menuentry);
-		g_free(entry);
+		FreeListEntry(ru, entry);
 	}
 
 	UpdateMenuList(ru);
@@ -274,12 +289,27 @@ void wMenuListClear(
 		struct listentry * nextEntry = (struct listentry *)user_data;
 
 		if (nextEntry) {
-			gtk_widget_destroy(nextEntry->menuentry);
-			g_free(nextEntry);
+			FreeListEntry(ru, nextEntry);
 		}
 	}
 
 	MRUClear(ru->mrulist);
+}
+
+/**
+ * Set the function that frees an entry's context when the entry leaves the
+ * list: replaced by an entry with the same label, pushed out when the list is
+ * full, deleted or cleared. Without one the caller keeps the contexts, as for
+ * lists whose contexts aren't allocated (Development Issues #112). Each entry
+ * then needs a context of its own.
+ *
+ * \param ml IN the list
+ * \param freeProc IN the function, or NULL
+ */
+void wMenuListSetFreeProc(wControl_p ml, void (*freeProc)(void *))
+{
+	struct recentuse* ru = CONTROL_GET_ATTRIBUTES_PTR(ml, recentuse);
+	ru->freeProc = freeProc;
 }
 
 int

@@ -160,6 +160,9 @@ CompareListData(GtkTreeModel *model, GtkTreePath *path, GtkTreeIter *iter,
 			DynStringCatCStr( &strKey, "\t" );
 		}
 		DynStringCatCStr( &strKey, strP );
+		// gtk_tree_model_get() returns a copy of a string column
+		// (Development Issues #112)
+		g_free( strP );
 	}
 	if ( iDebugList >= 4 ) {
 		printf( "  CompareListData %s <> %s\n", DynStringToCStr(&strKey),
@@ -449,7 +452,8 @@ remove_row(GtkTreeRowReference* ref, GtkTreeModel* model)
 	gtk_tree_model_get_iter(model, &iter, path);
 
 	gtk_list_store_remove(GTK_LIST_STORE(model), &iter);
-
+	// The path is a copy (Development Issues #112)
+	gtk_tree_path_free(path);
 }
 
 static void

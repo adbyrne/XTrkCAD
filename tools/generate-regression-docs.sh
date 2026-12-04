@@ -17,8 +17,8 @@
 #
 # Usage: tools/generate-regression-docs.sh [--jobs N] [--keep-scratch]
 #
-# See docs/doxygen/building.md's "Advanced/optional local checks" section for
-# background on -d visualdiff=1.
+# See docs/doxygen/testing.md's "Regression tests and other local checks"
+# section for background on -d visualdiff=1.
 
 set -uo pipefail
 
@@ -102,8 +102,8 @@ cat > "$PAGE_PATH" <<'HEADER'
 \page regression-tests Regression Test Demos
 
 One entry per demo-playback regression test (`RegressionTestAll()`, the `-T`
-flag -- see \ref advanced-optional-local-checks "Advanced/optional local
-checks"). The description is the demo's own introductory `MESSAGE` text; the
+flag -- see \ref advanced-optional-local-checks "Regression tests and other
+local checks"). The description is the demo's own introductory `MESSAGE` text; the
 screenshot is the layout's final state after the whole script runs. Regenerate
 both via `tools/generate-regression-docs.sh`. Some demos may warrant additional
 mid-script screenshots later -- `-d visualdiff=1` already captures one per

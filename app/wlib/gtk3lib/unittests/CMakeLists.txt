@@ -13,8 +13,17 @@ xtrkcad_add_unit_test(preftest PreferenceTest
 	INCLUDES ${_xtrkcad_wlib_ut_includes}
 	LIBS xtrkcad-wlib PkgConfig::GTK3)
 
-# the MRU list
+# the MRU list: mrulist.c alone, so it runs without a display and the
+# sanitizer job checks it for leaks (Development Issues #112)
 xtrkcad_add_unit_test(mrulisttest MRUListTest
+	FOLDER UnitTestsWLib
+	SOURCES ../mrulist.c
+	INCLUDES ${_xtrkcad_wlib_ut_includes}
+	LIBS PkgConfig::GTK3)
+
+# the menu lists (Recent files): contexts are freed when an entry leaves the
+# list (Development Issues #112)
+xtrkcad_add_unit_test(recentusetest RecentUseTest
 	FOLDER UnitTestsWLib
 	INCLUDES ${_xtrkcad_wlib_ut_includes}
 	LIBS xtrkcad-wlib PkgConfig::GTK3)
@@ -86,7 +95,7 @@ xtrkcad_add_unit_test(prefstringtest PrefStringTest
 # new test here that calls into GTK.
 # FontTest needs no display, but Pango and fontconfig keep caches to the end
 # of the program that the leak check would report, so it has the label too.
-set_tests_properties(PreferenceTest MRUListTest TextPositionTest EntryTest
+set_tests_properties(PreferenceTest RecentUseTest TextPositionTest EntryTest
 	ConvertInputTest FontTest
 	PROPERTIES LABELS gtk-display
 )

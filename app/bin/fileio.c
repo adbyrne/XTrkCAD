@@ -637,6 +637,8 @@ int LoadTracks(
 			} else {
 				MakeFullpath(&full_path, zip_input, nameOfFile, NULL);
 			}
+			// ParseManifest() returns a copy (Development Issues #112)
+			free(arch_file);
 
 			nameOfFile = FindFilename(full_path);
 			extOfFile = FindFileExtension(full_path);
@@ -719,8 +721,9 @@ int LoadTracks(
 void AddToRecentFiles(const char* displayFileName, const char* fullFileName)
 {
 	if (!bExample && (displayFileName != NULL)) {
-		const char* copyFile = MyStrdup(fullFileName);
-		const char* listName = FindFilename(strdup(fullFileName));
+		// The list frees copyFile; the label is copied into the menu
+		char* copyFile = MyStrdup(fullFileName);
+		const char* listName = FindFilename(copyFile);
 		wMenuListAdd(fileList_ml, 0, listName, copyFile);
 		RecentFilesMenuUpdate();
 

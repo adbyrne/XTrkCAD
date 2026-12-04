@@ -49,6 +49,14 @@ MRUList* MRUCreate(int max_capacity)
 }
 
 
+/* Free an entry and its label. The userdata belongs to the caller. */
+static void
+FreeEntry(MRUEntry *entry)
+{
+	g_free(entry->label);
+	g_free(entry);
+}
+
 static gint
 labelcmp(gconstpointer ptr1, gconstpointer label)
 {
@@ -100,7 +108,7 @@ void *MRUTouchEntry(MRUList* list, const char* label, void *entry)
 		if (IS_LIST_FULL(list)) {
 			MRUEntry *oldest = (MRUEntry *)g_queue_pop_tail(list->elements);
 			void* userdata = oldest->userdata;
-			g_free(oldest);
+			FreeEntry(oldest);
 			return(userdata);
 		}
 	}
@@ -135,7 +143,7 @@ void* MRUAppendEntry(MRUList* list, const char* label, void* entry)
 		if (IS_LIST_FULL(list)) {
 			MRUEntry* oldest = (MRUEntry*)g_queue_pop_head(list->elements);
 			void* userdata = oldest->userdata;
-			g_free(oldest);
+			FreeEntry(oldest);
 			return(userdata);
 		}
 	}
@@ -207,7 +215,7 @@ void * MRURemoveEntry(MRUList* list, const char* label)
 		MRUEntry* listelement = (MRUEntry*)link->data;
 		void* elementdata = listelement->userdata;
 
-		g_free(listelement->label);
+		FreeEntry(listelement);
 		g_queue_delete_link(list->elements, link);
 
 		return elementdata;
@@ -221,8 +229,7 @@ free_element(gpointer data, gpointer user_data)
 	MRUEntry* queueelement = (MRUEntry*)data;
 
 	if (data) {
-		// printf("label: %s\n", queueelement->label);
-		g_free(queueelement->label);
+		FreeEntry(queueelement);
 	}
 }
 

@@ -1,5 +1,9 @@
 /** \file mrulisttest.c
 * Unit tests for the MRU (most-recently-used) list, mrulist.c
+*
+* mrulist.c uses only GLib, so the test links it alone, with a main() of its
+* own: no GTK application and no display. That lets the sanitizer job check it
+* for leaks (Development Issues #112).
 */
 
 #include <stdarg.h>
@@ -16,8 +20,6 @@
 
 #include "wlib.h"
 #include "../gtkint.h"
-
-long dontHideCursor;
 
 static int a = 1, b = 2, c = 3, d = 4;
 
@@ -161,12 +163,7 @@ static void RemoveEntryByLabel(void **state)
 	MRUDestroy(list);
 }
 
-/* wlib's main() calls this for the version option */
-void wPrintVersion(void)
-{
-}
-
-wControl_p wMain(int argc, char **argv)
+int main(void)
 {
 	const struct CMUnitTest tests[] = {
 		cmocka_unit_test(NewEntriesGoToHead),
@@ -178,12 +175,5 @@ wControl_p wMain(int argc, char **argv)
 		cmocka_unit_test(RemoveEntryByLabel),
 	};
 
-	wInitAppName("mrulisttest");
-
-	// wMain()'s return value feeds GTK window management, not the process
-	// exit code (app/wlib/gtk3lib/main.c's startup() discards it and the
-	// real exit status comes from g_application_run(), unrelated to
-	// cmocka's result) -- so a failed assertion here would otherwise never
-	// make ctest see a non-zero exit code. Exit directly instead.
-	exit(cmocka_run_group_tests(tests, NULL, NULL));
+	return cmocka_run_group_tests(tests, NULL, NULL);
 }

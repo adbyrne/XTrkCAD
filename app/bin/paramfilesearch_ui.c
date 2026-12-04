@@ -145,17 +145,19 @@ int SearchFileListLoad(Catalog *catalog)
 					fit_type = FIT_CAR;
 				}
 				const char * scale = strtok(NULL, " \t\n");
+				BOOL_T fits = TRUE;
 				if (scale) {
 					SCALEINX_T scale1 = LookupScale(scale);
 					SCALEINX_T scale2 = GetLayoutCurScale();
-					if (searchFitMode == FIT_COMPATIBLE) {
-						if (CompatibleScale(fit_type,scale1,scale2)<FIT_COMPATIBLE) { continue; }
-					} else {
-						if (CompatibleScale(fit_type,scale1,scale2)<FIT_EXACT) { continue; }
-					}
-
+					fits = CompatibleScale(fit_type, scale1, scale2) >=
+					       (searchFitMode == FIT_COMPATIBLE ? FIT_COMPATIBLE : FIT_EXACT);
 				}
+				// Freed before a file that doesn't fit is left out too: it
+				// wasn't (Development Issues #112)
 				MyFree(type_copy);
+				if (!fits) {
+					continue;
+				}
 			}
 			DynStringClear(&description);
 			// searchUiMode is a never-wired-up display-mode toggle (always 0);
@@ -319,6 +321,9 @@ static void SearchUiDoSearch(void * ptr)
 			DynStringFree(&hitsMessage);
 
 			currentCat = currentResults->subCatalog;
+			// The list shows currentCat now: SearchDiscardResult() below
+			// frees only the keywords
+			currentResults->subCatalog.head = NULL;
 			wControlActive((wControl_p)CLEARBUTTON, TRUE);
 		} else {
 			wListClear(RESULTLIST);
@@ -328,7 +333,9 @@ static void SearchUiDoSearch(void * ptr)
 	} else {
 		SearchUiDefault();
 	}
-	MyFree(currentResults);  //Because SearchFileList also caches the currentResults->subCatalog address as currentCatalog for reuse.
+	// The keywords were never freed (Development Issues #112)
+	SearchDiscardResult(currentResults);
+	MyFree(currentResults);
 }
 
 /**

@@ -17,8 +17,8 @@
 #
 # Requires: cmake, ninja, xvfb-run, ImageMagick (compare/convert or magick),
 # and this branch's normal build deps (see tools/check-build-deps.sh). See
-# docs/doxygen/building.md's "Advanced/optional local checks" section for
-# background on -d visualdiff=1.
+# docs/doxygen/testing.md's "Regression tests and other local checks" section
+# for background on -d visualdiff=1.
 
 set -uo pipefail
 

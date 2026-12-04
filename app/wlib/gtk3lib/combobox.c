@@ -64,10 +64,12 @@ wlibComboBoxAddColumns(GtkWidget *comboBox, int columns)
 		start = 1;
 	}
 
-	/* Create cell renderer. */
-	cell = gtk_cell_renderer_text_new();
-
 	for (i = start; i < columns; i++) {
+		/* A renderer for each column. One made before the loop was never
+		 * packed, and never freed, when there was no column to add
+		 * (Development Issues #112). */
+		cell = gtk_cell_renderer_text_new();
+
 		/* Pack it into the droplist */
 		gtk_cell_layout_pack_start(GTK_CELL_LAYOUT(comboBox), cell, TRUE);
 

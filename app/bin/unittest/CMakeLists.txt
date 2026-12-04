@@ -112,6 +112,13 @@ xtrkcad_add_unit_test(formrecordtest FormRecordTest MATH
     SOURCES ../form/macro.c
     INCLUDES ${_xtrkcad_ut_includes} ${CMAKE_CURRENT_SOURCE_DIR}/../form)
 
+# an archive's manifest, and that its JSON objects are freed (Development
+# Issues #112)
+xtrkcad_add_unit_test(manifesttest ManifestTest
+    SOURCES ../manifest.c
+    INCLUDES ${_xtrkcad_ut_includes} ${CMAKE_SOURCE_DIR}/app/cJSON
+    LIBS cJSON)
+
 # path manipulation
 xtrkcad_add_unit_test(pathstest PathsTest
     INCLUDES ${_xtrkcad_ut_includes}

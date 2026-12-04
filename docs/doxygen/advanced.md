@@ -88,6 +88,21 @@ in all five files, so a new top-level directory goes into each; `ci-gtk3.yml`'s
 `workflow-paths-check` job runs `tools/check-workflow-paths.sh`, which fails when the lists
 differ. Tags, dispatches and CodeQL's weekly run don't look at paths.
 
+### Doc files that CI reads {#ci-doc-inputs}
+
+Some of the guide is a test input, not only text. `regression-windows` (`ci-gtk3.yml`) takes the
+first line starting `pacman -S --needed $MINGW_PACKAGE_PREFIX` from `building.md`'s Windows
+section and runs it as written. The packages it names are already installed by then, so it only
+checks that the guide's command still works: a package that MSYS2 renames or drops fails CI
+instead of leaving the guide wrong. That is why `building.md` stays in the app paths of all five
+workflows, put back after `'!docs/doxygen/**'` with `'docs/doxygen/building.md'`, while the rest
+of the guide is left out.
+
+It is the only doc file a workflow reads today. A new check that reads one has to put that file
+back in all five path lists the same way, or a change to it alone won't run the check.
+`tools/check-workflow-paths.sh` keeps the five lists the same, but it can't tell that a
+workflow reads a doc file, so say so here as well (Development Issues #112).
+
 A push to any other branch runs nothing, and neither does a PR into a branch other than `%main`,
 e.g. a feature branch's PR into another feature branch. Run CI on such a branch by hand:
 `gh workflow run ci-gtk3.yml --ref <branch>`. A `test/**` branch gets the full PR set without a

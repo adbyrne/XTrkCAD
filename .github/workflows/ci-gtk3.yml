@@ -516,9 +516,10 @@ jobs:
               echo "$CI_CMAKE_CHANGED"
               echo '```'
               echo
-              echo "If this change affects behavior the devguide describes (build/test steps,"
-              echo "CI gates, CMake options), please update \`docs/doxygen/mainpage.md\`/"
-              echo "\`advanced.md\` too. If not, this is just a heuristic nudge -- ignore it."
+              echo "If this change affects behavior the devguide describes, please update it"
+              echo "too: \`building.md\` (build steps, CMake options), \`testing.md\` (tests),"
+              echo "\`advanced.md\` (CI gates, packaging). If not, this is just a heuristic"
+              echo "nudge -- ignore it."
             } >> "$GITHUB_STEP_SUMMARY"
           fi
 
