@@ -131,7 +131,7 @@ learned from a real bug rather than anticipated up front:
 
 # See also
 
-\ref building "Building and Testing" covers the CMake/ninja mechanics referenced above in more
+\ref building "Building" and \ref testing "Testing" cover the CMake/ninja mechanics referenced above in more
 detail (rebuilding after a `.ui`/gresource change, running `ctest` by name). SF #217 on the
 project's SourceForge tracker has the original feature request and the running history of every
 phase if you need more background than this page and the source comments provide.

@@ -2,7 +2,7 @@
 
 How the XTrkCAD Flatpak is built, locally and on Flathub, and how a release gets there. Read it
 if you build, test or release the Flatpak. The other platforms are on the
-\ref building "Building and Testing" page.
+\ref building "Building" page.
 
 \tableofcontents
 

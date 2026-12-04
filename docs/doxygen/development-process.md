@@ -5,7 +5,7 @@
 How the [Mercurial repository](https://sourceforge.net/p/xtrkcad-fork/xtrkcad/) and the
 SourceForge trackers are used during development: which branch a change belongs on, and where
 bugs and feature requests are filed. See the \ref index "Developer Documentation" page for
-everything else, and \ref building "Building and Testing" for building and testing a change.
+everything else, and \ref building "Building" and \ref testing "Testing" for building and testing a change.
 
 \tableofcontents
 

@@ -3,8 +3,8 @@
 Every command a playback script can use: the demos in `app/lib/demos/`, the recordings that
 Macro > Record makes, and the regression scripts in `app/bin/unittest/testfiles/`. Read it when
 you write or fix a regression script. What each regression test covers is in
-\ref advanced-optional-local-checks "Advanced/optional local checks" on the
-\ref building "Building and Testing" page, and the demos are on
+\ref advanced-optional-local-checks "Regression tests and other local checks" on the
+\ref testing "Testing" page, and the demos are on
 \ref regression-tests "Regression Test Demos".
 
 \tableofcontents
@@ -69,7 +69,7 @@ Built into `Playback()` (`macro.c`).
 # Dialogs {#playback-dialogs}
 
 The details, with the special values for lists, text fields and buttons, are under "Dialog values
-(`RegressionParamCheck.*`)" in \ref advanced-optional-local-checks "Advanced/optional local checks".
+(`RegressionParamCheck.*`)" in \ref advanced-optional-local-checks "Regression tests and other local checks".
 
 | Command | What it does |
 |:---|:---|
@@ -115,7 +115,7 @@ as `undo` and `jsonnote` do.
 
 | Command | What it checks |
 |:---|:---|
-| `REGRESSION START` ... `REGRESSION END` | The tracks between them, written as in a layout file, against the layout at that point: each track is looked up by index and compared. See "What a `REGRESSION` block checks" in \ref advanced-optional-local-checks "Advanced/optional local checks". |
+| `REGRESSION START` ... `REGRESSION END` | The tracks between them, written as in a layout file, against the layout at that point: each track is looked up by index and compared. See "What a `REGRESSION` block checks" in \ref advanced-optional-local-checks "Regression tests and other local checks". |
 | `PARAMCHECK ...` | A dialog's value: see \ref playback-dialogs "Dialogs". |
 | `VIEWCHECK <x> <y>` | The main window is centred on (x, y), to a twentieth of its size. For buttons that show something on the layout, such as Find. |
 | `MAPCHECK count <n>` | The map's last full repaint drew `<n>` objects. A command that changes objects has to repaint the map. Objects drawn onto the map one at a time (new tracks, Move, Rotate) aren't counted. Fails if the map is hidden. |

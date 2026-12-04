@@ -8,7 +8,7 @@ and Intel (x86_64). The released package is a Homebrew-dependent archive, not a 
 app bundle. This page covers how that package works, where the program keeps its files on macOS,
 and what to know when testing or debugging there.
 
-For the build itself, see the \ref building "Building and Testing" page's macOS section. For the
+For the build itself, see the \ref building "Building" page's macOS section. For the
 CI install test, see the \ref package-install-test-macos "macOS install test" section of the
 \ref advanced page.
 

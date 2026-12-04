@@ -87,7 +87,7 @@ sudo apt-get install libgtk-3-dev libcmocka-dev zlib1g-dev libzip-dev \
 ```
 
 macOS (Homebrew) and Windows (MSYS2, or the experimental MSVC build) are covered in the
-developer guide's Building and Testing page (`docs/doxygen/building.md`).
+developer guide's Building page (`docs/doxygen/building.md`).
 
 Out-of-source build (mandatory):
 

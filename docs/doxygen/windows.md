@@ -9,7 +9,7 @@ differ on Windows at run time, and several bugs found in 2026-10 came from code 
 Linux behavior. This page collects those differences, describes how the Windows package is put
 together, and lists the pitfalls to watch for.
 
-For the build itself, see the \ref building "Building and Testing" page's Windows section. For
+For the build itself, see the \ref building "Building" page's Windows section. For
 the CI install test, see the \ref package-install-test-windows "Windows install test" section of
 the \ref advanced page.
 
