@@ -82,7 +82,7 @@ with `gh workflow run hg-sync-default.yml`; for testing, the inputs are `dry_run
 
 The usual cause is an upstream change colliding with a git-only file or hunk (astyle fixes, held
 features). Check first that the difference really is git-only and not a change that never reached
-Hg. The dev guide's CI pages (`advanced.md`, `building.md`) are not git-only: they describe the
+Hg. The dev guide's CI pages (`advanced.md`, `building.md`, `testing.md`) are not git-only: they describe the
 workflows, which are in Hg too, so their changes go to Hg like any other. Listing them as git-only
 in the sync exceptions hid a gap and caused the 2026-10-22 sync failure (#251, fixed in r7780).
 Handle it by hand:
@@ -161,7 +161,8 @@ authors, not just presence of a diff) rather than assuming every FAIL entry need
   trial tag (`v5.4.0-testN`, delete the draft and tag after) if it touches the tag-only jobs. A
   change to a `tools/package-install-test*` script is tested on the PR by
   `install-tests-only.yml`, against the newest `main` packages. Any workflow change also
-  needs a matching dev-guide update (`docs/doxygen/building.md`, `advanced.md`).
+  needs a matching dev-guide update (`docs/doxygen/advanced.md`, or `building.md`, `testing.md`,
+  `process.md` for what they cover).
 
 ---
 
@@ -271,7 +272,7 @@ time (the `cmake -B` line) so the version hash is current.
 
 Changing the CMake files: set each value once, platform differences in a target as generator
 expressions (`XTRKCAD_IF_WINDOWS`/`_UNIX`/`_MACOS`/`_MSVC` from `PlatformSettings.cmake`), and
-compare `ninja -t commands` before and after (dev guide `building.md`, "Changing the CMake files").
+compare `ninja -t commands` before and after (dev guide `architecture.md`, "Changing the CMake files").
 
 Useful CMake options:
 - `-DXTRKCAD_TESTING=ON` — build unit tests (auto-enabled when CMocka is found)
@@ -304,7 +305,7 @@ Run new load, save or parse code under ASan too (`-DXTRKCAD_SANITIZE=ON`, clang;
 too, so run regression tests with `ASAN_OPTIONS=detect_leaks=0`, GTK's allocations count as leaks). Its fill pattern
 exposes uninitialised values that a normal build sees as 0: that's how the `ReadJoint()` bug showed
 up (Development Issues #67). For a leak sweep with `detect_leaks=1`, the dev guide's "Leak reports
-that are expected" (`building.md`) lists the memory kept until exit that LSan reports in every
+that are expected" (`testing.md`) lists the memory kept until exit that LSan reports in every
 process. Regression tests besides the demos:
 - `RegressionCompare.*`: the demo check itself has to detect a wrong segment and an extra track.
 - `RegressionRoundTrip.*`: `-T<layout>.xtc` loads, saves, reloads and saves each example, `.xtc` and
@@ -330,7 +331,7 @@ process. Regression tests besides the demos:
   `UNDOSTEP`, `REDOSTEP` test Undo, which playback otherwise suspends. `FILESELECT <file>` answers
   the next file dialog; `PARAMCHECK <dlg> <list> count <n>` and `PARAMETER <dlg> <list> <n>`
   count and pick list rows; `PARAMCHECK <dlg> ok active|inactive` checks a button (dev guide
-  `building.md` has the rest). `cars*` cover the car dialog (`carfind` checks Find with `VIEWCHECK <x> <y>`, the main window's centre), `jsonnote` the JSON Note dialog, `todesign` the Turnout Designer, `layers` the Layers dialog, `modify` Modify on Cornu and Bezier, `movebelow` Move Objects Below and Above with Undo and Redo, `blockends` a loaded block's ends, `splitops` Split and Parallel on Bezier, Cornu, easement, `trimmerge` Merge by Join and Trim under a turnout, `easement` a turnout placed on an easement, `blockmove` a block's ends following its tracks, `switchmotor` a switch motor following its turnout, `mapredraw` the map repainted after Delete, Undo, Redo (`MAPCHECK count <n>`), `paramsearch` Parameter Files > Find (its frees, under the sanitizer build), `loadleak` loading and clearing a layout leaves no `MyMalloc()` memory behind (`MEMCHECK mark`/`same`), `scaleleak`/`carleak`/`groupleak`/`textleak` the same for scale changes, cars, grouping again under one title and text objects, `gapsmax` the Gaps report's Maximum gap choice, `gapsturntable` a sectional turntable drawn as a turnout (its unused positions are stalls, not gaps), `shorttracks` the Short Tracks report (its saved output against `shorttracks-expected/`), `trackclearance` the Track Clearance report (against `trackclearance-expected/`), `reports` every report saved and compared with
+  `testing.md` has the rest, and `playback.md` lists every playback command). `cars*` cover the car dialog (`carfind` checks Find with `VIEWCHECK <x> <y>`, the main window's centre), `jsonnote` the JSON Note dialog, `todesign` the Turnout Designer, `layers` the Layers dialog, `modify` Modify on Cornu and Bezier, `movebelow` Move Objects Below and Above with Undo and Redo, `blockends` a loaded block's ends, `splitops` Split and Parallel on Bezier, Cornu, easement, `trimmerge` Merge by Join and Trim under a turnout, `easement` a turnout placed on an easement, `blockmove` a block's ends following its tracks, `switchmotor` a switch motor following its turnout, `mapredraw` the map repainted after Delete, Undo, Redo (`MAPCHECK count <n>`), `paramsearch` Parameter Files > Find (its frees, under the sanitizer build), `loadleak` loading and clearing a layout leaves no `MyMalloc()` memory behind (`MEMCHECK mark`/`same`), `scaleleak`/`carleak`/`groupleak`/`textleak` the same for scale changes, cars, grouping again under one title and text objects, `gapsmax` the Gaps report's Maximum gap choice, `gapsturntable` a sectional turntable drawn as a turnout (its unused positions are stalls, not gaps), `shorttracks` the Short Tracks report (its saved output against `shorttracks-expected/`), `trackclearance` the Track Clearance report (against `trackclearance-expected/`), `reports` every report saved and compared with
   `testfiles/reports-expected/`.
 - Under `-T`, notices and status-bar errors go to the log (`NOTICE:`, `NOTICE ANSWER:`, `ERROR:`)
   instead of opening; `NOTICEANSWER first|second|third` picks the button. A message with an ID logs

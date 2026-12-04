@@ -17,7 +17,7 @@ ctest --test-dir build -R FormTest --output-on-failure # one of them
 
 Tests labelled `gtk-display` create GTK widgets and need a display (`xvfb-run` on a machine
 without one). Under the sanitizers, leave them out with `-LE gtk-display`: see
-\ref advanced-optional-local-checks "Advanced/optional local checks".
+\ref advanced-optional-local-checks "Regression tests and other local checks".
 
 # Writing one {#unit-tests-writing}
 
