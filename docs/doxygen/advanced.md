@@ -77,7 +77,8 @@ packages to a temporary prerelease named after the branch for someone to review;
 "App paths": the pushes and PRs of these five workflows only count when they change the app,
 meaning a top-level file or something under `app/`, `CMake/`, `distribution/`, `docs/`,
 `tools/` or `.github/`, but not the developer guide (`docs/doxygen/`), `docs/`'s Markdown and
-Word files or a top-level Markdown file such as `CLAUDE.md`. A change only outside those runs
+Word files or a top-level Markdown file such as `CLAUDE.md`. The guide's `building.md` still counts:
+`regression-windows` runs the MSYS2 `pacman` line in its Windows section. A change only outside those runs
 none of them. A change to the guide alone runs only `docs.yml`, which builds the guide in a
 couple of minutes; `ci-gtk3.yml` calls `docs.yml` too, so a code change still builds the guide,
 which also documents the source comments (Development Issues #115). `release.yml` keeps the guide in its list,

@@ -367,7 +367,8 @@ cmake --build build --target docs-doxygen   # note: NOT --target doc
 ```
 
 In CI, `docs.yml` builds the guide: on its own when only `docs/doxygen/` changes (the app
-workflows leave the guide and the Markdown files out of their paths, Development Issues #115), and
+workflows leave the guide, except `building.md`, and the Markdown files out of their paths,
+Development Issues #115), and
 called from `ci-gtk3.yml` for every other change. `release.yml` keeps the guide in its paths, so a
 guide-only merge to `main` still redeploys Pages; `tools/check-workflow-paths.sh` allows for that.
 
