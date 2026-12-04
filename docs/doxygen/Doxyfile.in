@@ -858,6 +858,7 @@ INPUT                  = "@XTrkCAD_SOURCE_DIR@/app/bin" \
                          "@XTrkCAD_SOURCE_DIR@/docs/doxygen/help.md" \
                          "@XTrkCAD_SOURCE_DIR@/docs/doxygen/logcommands.md" \
                          "@XTrkCAD_SOURCE_DIR@/docs/doxygen/regression-tests.md" \
+                         "@XTrkCAD_SOURCE_DIR@/docs/doxygen/playback.md" \
                          "@XTrkCAD_SOURCE_DIR@/docs/doxygen/unit-tests.md" \
                          "@XTrkCAD_SOURCE_DIR@/docs/doxygen/understanding-layer-groups.md" \
                          "@XTrkCAD_SOURCE_DIR@/docs/doxygen/development-process.md"

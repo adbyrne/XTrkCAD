@@ -29,7 +29,7 @@ Find the task, then read the pages and sections it points to.
 | Add a report | \ref creating-a-report "Creating a New Report" |
 | Change what a layout file holds | \ref getargs-extensibility "GetArgs() extensibility" and \ref text-files "Text files", below |
 | Add or rename a parameter file | \ref parameter-file-maintenance "Parameter file maintenance", below |
-| Write a test | \ref unit-tests "Unit Tests"; the regression cases in \ref advanced-optional-local-checks "Advanced/optional local checks"; the demos on \ref regression-tests "Regression Test Demos" |
+| Write a test | \ref unit-tests "Unit Tests"; the regression cases in \ref advanced-optional-local-checks "Advanced/optional local checks"; the script commands on \ref playback-commands "Playback Command Reference"; the demos on \ref regression-tests "Regression Test Demos" |
 | Look for a memory leak | Sanitizers, Valgrind and `MEMCHECK` in \ref advanced-optional-local-checks "Advanced/optional local checks"; \ref lsan-expected "Leak reports that are expected"; \ref unit-tests-free "Free everything" |
 | Debug the running program | \ref running-with-debug-logging "Running with debug logging" and \ref log "Log Commands"; \ref help-troubleshooting "When Help Doesn't Work" |
 | Change the CMake files | \ref cmake-conventions "Changing the CMake files" and \ref cmake-presets "CMake presets" |
@@ -48,6 +48,10 @@ again before writing a regression test. The \ref windows "Windows", \ref macos "
 
 \subpage unit-tests "Unit Tests": how to run and write unit tests, stub the rest of the program,
 free everything for the leak check, and show that a test can fail.
+
+\subpage playback-commands "Playback Command Reference": every command a playback script can
+use, from the demos' `MESSAGE` and `STEP` to the regression checks (`PARAMCHECK`, `VIEWCHECK`,
+`MAPCHECK`, `MEMCHECK`, `REGRESSION START`).
 
 \subpage regression-tests "Regression Test Demos": each demo the regression suite plays back,
 with its description and the layout it ends with.
