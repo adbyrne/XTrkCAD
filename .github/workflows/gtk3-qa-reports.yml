@@ -374,7 +374,11 @@ jobs:
 
   codespell:
     # Scans comments/strings/identifiers in app/bin, app/wlib, app/help and
-    # app/tools for common misspellings. 134 findings on the real
+    # app/tools for common misspellings, and the text users and developers read:
+    # the User Guide (app/doc), the developer guide (docs/doxygen) and the demo
+    # text (app/lib/demos, app/lib/xtrkcad.xtq), all fixed in Development Issues
+    # #118. A demo's MESSAGE text is translated: fixing a word there means changing
+    # the same msgid in each app/i18n/*.po, so the translations still match. 134 findings on the real
     # (post-cleanup) baseline, 2026-07-20 -- see .claude/codespell-triage-plan.md
     # for the working backlog. Not yet a quality gate.
     #
@@ -386,7 +390,9 @@ jobs:
     # .github/codespell-ignore.txt holds confirmed false positives: short C-style
     # identifier/abbreviation names that only coincidentally fuzzy-match a real word
     # once codespell tokenizes on camelCase boundaries (easeR, parm/parms, protoL,
-    # drawM, groupD, sCond, RMOVE, siz) plus one valid British spelling (co-ordinate).
+    # drawM, groupD, sCond, RMOVE, siz), valid British or hyphenated spellings
+    # (co-ordinate(s), pre-select(ed), re-declared), a C term (statics) and
+    # requestor.
     # Genuine misspellings embedded IN identifier names themselves (modifyable,
     # editted, childs) are deliberately left un-ignored and tracked in the triage plan
     # instead -- fixing those means renaming the identifier everywhere it's used, not
@@ -416,7 +422,8 @@ jobs:
       - name: Run codespell (non-fatal)
         run: |
           codespell app/bin app/wlib app/help app/tools \
-            --skip='*/wrapbox/*,*/halibut/*,*.ai,*/dirent.c,*/dirent.h' \
+            app/doc docs/doxygen app/lib/demos app/lib/xtrkcad.xtq \
+            --skip='*/wrapbox/*,*/halibut/*,*.ai,*/dirent.c,*/dirent.h,*.png,*.svg,*.gif,*.jpg,*.css,*.js' \
             --ignore-words=.github/codespell-ignore.txt \
             -q 3 > codespell.txt 2>&1 || true
       - name: Summarise findings
