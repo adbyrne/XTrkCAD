@@ -1311,9 +1311,12 @@ BOOL_T ReplayCompound( track_p trk, void * data, long len )
 	char * check = cp + segCnt * sizeof *xx->segs;
 	for ( int inx = 0; inx < segCnt; inx++ ) {
 		long size;
-		const trkSeg_t * sp = (const trkSeg_t *)cp + inx;
-		if ( sp->type != SEG_POLY && sp->type != SEG_FILPOLY &&
-		     sp->type != SEG_TEXT ) {
+		// The copy follows a wIndex_t, so it may not be aligned for a
+		// trkSeg_t: copy the type out rather than read it in place
+		char type;
+		memcpy( &type, cp + inx * sizeof *xx->segs + offsetof( trkSeg_t, type ),
+		        sizeof type );
+		if ( type != SEG_POLY && type != SEG_FILPOLY && type != SEG_TEXT ) {
 			continue;
 		}
 		if ( end - check < (long)sizeof size ) {
