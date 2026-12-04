@@ -29,6 +29,14 @@ PARAMCHECK pref showflextrack 1
 # A distance: "%f" in inches, here 9 mm
 PARAMETER pref connectdistance 0.354331
 PARAMCHECK pref connectdistance 0.354331
+# A combo list: the row's index and its text, "%d %s". Length Format goes by
+# the index (PDO_LISTINDEX), so the text is left as it is. A row's text that
+# has a number in it is written in the user's locale (the scale list's
+# "HO (1/87.1)" is "HO (1/87,1)" in German), so it is played back by its
+# text only in a locale with the same decimal separator: the list below has
+# a name with no number in it.
+PARAMETER pref dstfmt 1 0.000
+PARAMCHECK pref dstfmt 1
 PARAMETER GROUP pref
 PARAMETER pref cancel
 # Layers
@@ -46,13 +54,9 @@ PARAMCHECK layer layercolor 1
 # A distance: 400 mm
 PARAMETER layer mintrackradius 15.748031
 PARAMCHECK layer mintrackradius 15.748031
-# A combo list: the row's index and its text, "%d %s". Playback finds the
-# row by its text.
-PARAMETER layer scale 0 N (1/160.0)
-PARAMCHECK layer scale 0 N (1/160.0)
 PARAMETER GROUP layer
 PARAMETER layer ok
-# A list: the row's index and its text
+# A list: the row's index and its text, found by its text
 PARAMETER misc cmdLayerGroups
 PARAMETER layergroup groups 0 Scenic
 PARAMCHECK layergroup groups 0 Scenic
