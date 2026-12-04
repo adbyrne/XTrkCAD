@@ -36,6 +36,7 @@ Find the task, then read the pages and sections it points to.
 | Understand a CI failure | \ref ci-tooling-overview "CI tooling overview" (which jobs gate and which only report) and \ref running-ci-on-your-own-github-fork "Running CI on your own GitHub fork" |
 | Cut a release | \ref releases "Releases" and \ref changelog "CHANGELOG.md", below; \ref release-defaults "Defaults for Release" and \ref cutting-a-release "Cutting a release"; \ref release-workflow "release.yml"; \ref packaging-and-versioning "Packaging and versioning" |
 | Work on one platform | \ref windows "Windows for Devs", \ref macos "macOS for Devs", \ref flatpak "Flatpak for Devs" |
+| Help write this guide | \ref topics-to-write "Topics still to write", at the end of this page |
 
 # The pages {#guide-pages}
 
@@ -74,7 +75,7 @@ the two ways code uses them (selection and filter).
 platform, what to check when it doesn't, and how the install tests check it.
 
 The rest of this page covers the source layout and the conventions the code follows, then
-branches, releases and parameter files.
+branches, releases and parameter files, and ends with the topics still to write.
 
 # Source layout {#source-layout}
 
@@ -451,3 +452,32 @@ if (strcmp(DynStringToCStr(&thisLayout.backgroundFileName),fileName) == 0) {
 }
 
 ```
+
+# Topics still to write {#topics-to-write}
+
+These parts of the program have no section yet. If you know one of them, or work it out while
+fixing something, please write it up.
+
+- **Undo processing**: how a command records its changes (`UndoStart()`, then `UndoModify()`,
+  `UndoNew()` or `UndoDelete()` for each track before it is changed, then `UndoEnd()`, in
+  `cundo.c`), what Undo and Redo then restore, and what a new command or track type has to do
+  so that they work.
+- **Draw model**: the drawing surfaces (`mainD`, `mapD` and `tempD`, declared in `draw.h`), how
+  a track draws itself, and when the layout is redrawn.
+- **Headers**: which header declares what (for example `track.h` and `trackx.h`, `common.h`,
+  `app/bin/include/`), and which one a new file should include.
+- **`#ifdef WINDOWS`**: the build defines `WINDOWS` on Windows (`PlatformSettings.cmake`); what
+  the code under it, in about 30 places, still does differently. The \ref windows "Windows for Devs"
+  page covers the differences a user sees.
+
+To write one:
+
+1. Read the code it describes, and check each statement against the current source rather than
+   memory. Name functions and files, not line numbers, which change.
+2. Replace its entry in the list above with a section on this page, with an anchor
+   (`# Undo processing {#undo-processing}`). A long topic can be its own page in `docs/doxygen/`,
+   listed under \ref guide-pages "The pages" with `\subpage`.
+3. Build the guide with `-DXTRKCAD_USE_DOXYGEN=ON` and `cmake --build build --target docs-doxygen`.
+   Doxygen fails on a broken `\ref`, so a clean build means the links work.
+4. Send the change as for any other (see \ref development-process "Development Process
+   Specification"), or ask on the developer mailing list first if you're not sure where it goes.
