@@ -637,6 +637,8 @@ int LoadTracks(
 			} else {
 				MakeFullpath(&full_path, zip_input, nameOfFile, NULL);
 			}
+			// ParseManifest() returns a copy (Development Issues #112)
+			free(arch_file);
 
 			nameOfFile = FindFilename(full_path);
 			extOfFile = FindFileExtension(full_path);

@@ -61,8 +61,10 @@ char* CreateManifest(const char* nameOfLayout, char* background,
 		MyFree(copyOfFileName);
 
 		cJSON* dependencies = cJSON_AddArrayToObject(manifest, "dependencies");
-		cJSON* b_object = cJSON_CreateObject();
 		if (background && background[0]) {
+			// Made only when it goes into the array, which frees it with the
+			// manifest (Development Issues #112)
+			cJSON* b_object = cJSON_CreateObject();
 			char *backg;
 			cJSON_AddStringToObject(b_object, "name", "background");
 
