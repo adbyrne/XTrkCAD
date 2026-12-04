@@ -105,6 +105,8 @@ long wRadioGetValue(
 		}
 		inx++;
 	}
+	// The list is ours to free, the buttons aren't (Development Issues #112)
+	g_list_free(children);
 	return inx;
 }
 
