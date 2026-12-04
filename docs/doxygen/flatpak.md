@@ -1,4 +1,9 @@
 \page flatpak Flatpak for Devs
+
+How the XTrkCAD Flatpak is built, locally and on Flathub, and how a release gets there. Read it
+if you build, test or release the Flatpak. The other platforms are on the
+\ref building "Building and Testing" page.
+
 \tableofcontents
 
 # Overview {#flatpak-for-devs}
@@ -7,7 +12,7 @@ This is a page to document changes and build requirements to generate a flatpak 
 
 For the curious, a flatpak is a way that an app built on linux can basically run on any version of linux that can run a flatpak. They are self-contained, for the most part, meaning no additional packages need to be updated on the system but for the flatpak package. They run in a sandbox, meaning they don't have full access to everything on your host computer (XTrackCAD has full access to the home directory for updating track plans). Binaries are either built statically with libraries needed or the libraries are available in the runtime chosen. Yes, this means flatpak's are larger, however they are broken up similar to docker where only the changed parts are required to be downloaded on updates.
 
-[XTrackCAD](https://flathub.org/en/apps/io.sourceforge.xtrkcad_fork.xtrkcad) is an offical app on [flathub](https://flathub.org/), _the repository of flatpak apps_, and so there is both an `x86_64` and `aarch64` (arm) version. Once a release is provided on sourceforge, the flathub repo will need updating of its manifest to generate a new version available for download. More on that later.
+[XTrackCAD](https://flathub.org/en/apps/io.sourceforge.xtrkcad_fork.xtrkcad) is an official app on [flathub](https://flathub.org/), _the repository of flatpak apps_, and so there is both an `x86_64` and `aarch64` (arm) version. Once a release is provided on sourceforge, the flathub repo will need updating of its manifest to generate a new version available for download. More on that later.
 
 Time to get into the weeds, but if having second thoughts, head back to the \ref index "Developer Documentation".
 
@@ -54,7 +59,7 @@ For verification purposes, a token was provided and file created in the xtrkcad_
 
 # Build XTrackCAD Flatpak Locally {#flatpak-build}
 
-Some leniency in local builds allows the app id to change and include the version so that different builds of a flatpak can be run side-by-side for comparison if desired. This won't be allowed in offical flatpak releases on flathub; the app id stays the same, and only the metainfo changes per version.
+Some leniency in local builds allows the app id to change and include the version so that different builds of a flatpak can be run side-by-side for comparison if desired. This won't be allowed in official flatpak releases on flathub; the app id stays the same, and only the metainfo changes per version.
 
 When run for the first time, `~/.xtrkcadVersion_hash-fp` directories are created to contain the initialization file and options chosen. It will also contain the files created for regression tests if run. The _Version_ portion uses underscores instead of periods.
 

@@ -303,7 +303,9 @@ run `critical` on PRs and `ci` on `main`; `regression-windows` runs in both MSYS
 Run new load, save or parse code under ASan too (`-DXTRKCAD_SANITIZE=ON`, clang; it builds the program
 too, so run regression tests with `ASAN_OPTIONS=detect_leaks=0`, GTK's allocations count as leaks). Its fill pattern
 exposes uninitialised values that a normal build sees as 0: that's how the `ReadJoint()` bug showed
-up (Development Issues #67). Regression tests besides the demos:
+up (Development Issues #67). For a leak sweep with `detect_leaks=1`, the dev guide's "Leak reports
+that are expected" (`building.md`) lists the memory kept until exit that LSan reports in every
+process. Regression tests besides the demos:
 - `RegressionCompare.*`: the demo check itself has to detect a wrong segment and an extra track.
 - `RegressionRoundTrip.*`: `-T<layout>.xtc` loads, saves, reloads and saves each example, `.xtc` and
   `.xtce`.

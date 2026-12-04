@@ -767,7 +767,7 @@ category, not yet started.
   (`nm <binary> | grep __asan_report`) rather than trusting the option's name. Since 2026-11 the
   option covers the whole build, and the job runs the `regression-ci` tests on every PR.
 
-## Bug patterns found in this codebase
+## Bug patterns found in this codebase {#code-quality-bug-patterns}
 
 Real defect classes this project's history has actually hit, not a hypothetical checklist — each
 one below was found by the static-analysis process above, or by the live-sanitizer/regression
@@ -907,7 +907,7 @@ tool's message alone.
   (`install-test-windows` in `install-tests.yml`) found it. Build resource paths with `/` explicitly
   (`DynStringPrintf(&path, "%sfonts/%s", XTRKCAD_SYMBOLS_PATH, name)`).
 
-## Confirmed-safe codebase conventions (not bugs, but non-obvious enough to document)
+## Confirmed-safe codebase conventions (not bugs, but non-obvious enough to document) {#code-quality-safe-conventions}
 
 Unlike the section above, these are cases where deep verification confirmed the code is doing
 exactly what it should — captured because the shape looks suspicious enough on first read (or on
