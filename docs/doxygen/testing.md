@@ -53,8 +53,9 @@ bug:
   of processes: memory kept once shows up about the same number of times in every process, while
   a real leak's count grows with what the test does. The check that counts is `MEMCHECK mark` and
   `same` (\ref advanced-optional-local-checks "below"), which sees only memory that grows; a fixed
-  leak should get one. The leaks found in 2026-12 that are not fixed yet are Development Issues
-  #110 (Undo), #113 (compound copies) and #114 (Bezier and Cornu segments).
+  leak should get one. Of the leaks found in 2026-12, those not fixed yet are in Development
+  Issues #103 (a Cornu drawn during Join) and #114 (Bezier and Cornu segments); text draws and
+  notes still hand old strings to `UndoDeferFree()`, which never frees them.
 - **Valgrind** — `ctest -T memcheck --overwrite MemoryCheckCommand=$(which valgrind)`.
   `-LE gtk-display` here too, for the same GTK3-internals reason.
 - **Regression test levels** — `-DXTRKCAD_REGRESSION_LEVEL=critical|ci|full` picks which
