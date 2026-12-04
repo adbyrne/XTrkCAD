@@ -92,7 +92,9 @@ void FormGroupRecord(
 			             pg->nameStr, p->nameStr, rgb);
 			break;
 		case PD_FLOAT:
-			RecordPrintf("PARAMETER %s %s %0.3f\n", pg->nameStr, p->nameStr,
+			/* Distances are held in inches: to 0.001 inch, 9 mm played back
+			 * as 8.99 mm (Development Issues #108) */
+			RecordPrintf("PARAMETER %s %s %0.6f\n", pg->nameStr, p->nameStr,
 			             *(FLOAT_T*)p->valueP);
 			break;
 		case PD_STRING:

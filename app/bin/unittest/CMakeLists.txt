@@ -107,6 +107,11 @@ xtrkcad_add_unit_test(formtest FormTest MATH
     SOURCES ../form/formatdistance.c ../form/formatval.c
     INCLUDES ${_xtrkcad_ut_includes} ${CMAKE_CURRENT_SOURCE_DIR}/../form)
 
+# recording dialogs: form/macro.c's FormGroupRecord() (Development Issues #108)
+xtrkcad_add_unit_test(formrecordtest FormRecordTest MATH
+    SOURCES ../form/macro.c
+    INCLUDES ${_xtrkcad_ut_includes} ${CMAKE_CURRENT_SOURCE_DIR}/../form)
+
 # path manipulation
 xtrkcad_add_unit_test(pathstest PathsTest
     INCLUDES ${_xtrkcad_ut_includes}
