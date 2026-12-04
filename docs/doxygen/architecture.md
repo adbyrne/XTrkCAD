@@ -23,7 +23,11 @@ XTrkCAD is a C application built from several libraries that link into one execu
   API and never the underlying toolkit directly. The backend is `gtk3lib/` (GTK+ 3).
 - **`app/cornu/`** — Spiro/Cornu easement-curve calculations.
 - **`app/dynstring/`** — a safe, growable C string type used throughout the codebase.
-- **`app/cJSON/`** — an embedded JSON library, used for structured data such as car definitions.
+- **`app/cJSON/`** — the JSON library: upstream [cJSON](https://github.com/DaveGamble/cJSON)
+  1.7.19, reformatted with `app/lib/astylerc` and otherwise unchanged. It reads and writes JSON
+  Notes, the reports and the archive manifest (`manifest.json`), and the help build (`genhelp`)
+  uses it. To upgrade it, copy the new `cJSON.c` and `cJSON.h` over these,
+  run astyle on them, check `LICENSE`, and run `CJSONTest` and the JSON Note and report tests.
 - **`app/lib/`** — runtime resources: parameter files, example layouts, demo scripts.
 
 # Where to start reading {#where-to-start-reading}
