@@ -2781,6 +2781,16 @@ static void ParamCheck(char *line)
 			}
 			break;
 		case PD_COLORLIST:
+			/* The RGB value, as it is recorded (Development Issues #108) */
+			valL = atol(line + len);
+			if (*(wDrawColor *)p->valueP != (wDrawColor)valL) {
+				snprintf(expNum, sizeof expNum, "%ld", valL);
+				snprintf(actNum, sizeof actNum, "%ld",
+				         (long)*(wDrawColor *)p->valueP);
+				expVal = expNum;
+				actVal = actNum;
+				hasError = TRUE;
+			}
 			break;
 		case PD_FLOAT:
 			valF = atof(line + len);

@@ -192,7 +192,8 @@ bug:
   `PARAMCHECK <dialog> <list> count <n>` checks the number of rows, and
   `PARAMETER <dialog> <list> <n>` with no text picks row `<n>` (recorded lines name the row by its
   text, which is long in the car inventory). `PARAMETER <dialog> <list> ALL` selects every row of
-  a list that allows several, such as Custom Management's. For a text field, `<value>` is the whole text, with
+  a list that allows several, such as Custom Management's. For a colour, `<value>` is the RGB
+  value, as recording writes it. For a text field, `<value>` is the whole text, with
   `\n` for a line break and `\t` for a tab. For a button, and for `ok` and `cancel`, `<value>` is
   `active` or `inactive`: playback presses a button whether or not it's active, so a script checks
   what the user could press (`wControlIsActive()`). `PARAMCHECK <dialog> window shown|hidden`
@@ -291,6 +292,15 @@ bug:
   changing the scale (the hot bar is rebuilt each time), loading two cars on the layout and clearing
   it, grouping two tracks again under the same title (which replaces the custom definition), and
   loading two text objects and clearing them.
+  `record` checks that playback reads what recording writes (Development Issues #108): one line of
+  each kind of field, in exactly the format Macro > Record writes it (a whole number, a radio
+  button, a toggle, a distance, a string, a colour, a combo list and a list, each with its row's
+  text), played back into Preferences, Layers and Layer Groups and checked with `PARAMCHECK`. The
+  recording side is unit-tested by `FormRecordTest` (`unittest/formrecordtest.c`), which checks the
+  lines `FormGroupRecord()` writes. A recording made during playback can't test this end to end:
+  the controls write their lines from their own callbacks, when the user clicks or types
+  (`form/createcontrols.c`), and playback sets the values without them. If either format changes,
+  change the other and this script with it.
   `paramsearch` searches Parameter Files > Find for "peco", then "atlas", then a word no file has,
   checking the number of files found each time, then clears the filter and closes the dialog. Each
   search frees the previous results (`DestroyCatalog()`, `partcatalog.c`), so in the sanitizer
