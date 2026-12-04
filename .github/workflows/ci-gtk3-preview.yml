@@ -7,7 +7,9 @@ on:
     # The app's paths: the same list in ci-gtk3, ci-gtk3-preview,
     # ci-windows-msvc, codeql and release (tools/check-workflow-paths.sh checks
     # they match). A change only outside them runs none of these workflows; a
-    # new top-level directory goes into all five.
+    # new top-level directory goes into all five. The developer guide and the
+    # Markdown files are left out: docs.yml builds the guide (#115). building.md
+    # comes back in: regression-windows runs its MSYS2 pacman line.
     paths:
       - '*'
       - 'app/**'
@@ -16,13 +18,20 @@ on:
       - 'docs/**'
       - 'tools/**'
       - '.github/**'
+      - '!docs/doxygen/**'
+      - '!docs/*.md'
+      - '!docs/*.docx'
+      - '!*.md'
+      - 'docs/doxygen/building.md'
   pull_request:
     branches:
       - main
     # The app's paths: the same list in ci-gtk3, ci-gtk3-preview,
     # ci-windows-msvc, codeql and release (tools/check-workflow-paths.sh checks
     # they match). A change only outside them runs none of these workflows; a
-    # new top-level directory goes into all five.
+    # new top-level directory goes into all five. The developer guide and the
+    # Markdown files are left out: docs.yml builds the guide (#115). building.md
+    # comes back in: regression-windows runs its MSYS2 pacman line.
     paths:
       - '*'
       - 'app/**'
@@ -31,6 +40,11 @@ on:
       - 'docs/**'
       - 'tools/**'
       - '.github/**'
+      - '!docs/doxygen/**'
+      - '!docs/*.md'
+      - '!docs/*.docx'
+      - '!*.md'
+      - 'docs/doxygen/building.md'
 
 # ci-gtk3.yml is the gate, with every runner and compiler pinned. This
 # workflow runs the same shared jobs on the next images so breakage shows up

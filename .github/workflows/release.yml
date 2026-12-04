@@ -20,7 +20,9 @@ on:
     # The app's paths: the same list in ci-gtk3, ci-gtk3-preview,
     # ci-windows-msvc, codeql and release (tools/check-workflow-paths.sh checks
     # they match). A change only outside them runs none of these workflows; a
-    # new top-level directory goes into all five.
+    # new top-level directory goes into all five. Unlike the other four, this
+    # one keeps the developer guide and the Markdown files: a push to main that
+    # changes only the guide still redeploys it to GitHub Pages (#115).
     paths:
       - '*'
       - 'app/**'

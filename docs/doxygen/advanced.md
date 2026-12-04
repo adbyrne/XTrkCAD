@@ -69,13 +69,20 @@ packages to a temporary prerelease named after the branch for someone to review;
 | `ci-windows-msvc.yml` | push to `%main` or `test/**`, PR into `%main` (app paths), dispatch | no, advisory while MSVC is experimental |
 | `codeql.yml` | push to `%main`, PR into `%main` (app paths), weekly (Monday) | yes |
 | `release.yml` | push to `%main` (app paths), `v*.*.*` tag, dispatch | see \ref release-workflow "release.yml" |
+| `docs.yml` | push to `%main` or `test/**`, PR into `%main`, when the developer guide changes; also called by `ci-gtk3.yml` | yes |
 | `install-tests-only.yml` | an install-test script changes (PR into `%main`, `test/**`), dispatch | yes |
 | `hg-sync-default.yml` | daily 10:23 UTC, dispatch | opens an issue instead |
 | `gtk3-toolchain.yml`, `gtk3-qa-reports.yml`, `packages-linux.yml`, `packages-macos.yml`, `packages-windows.yml`, `install-tests.yml` | only when another workflow calls them | as the caller's jobs |
 
 "App paths": the pushes and PRs of these five workflows only count when they change the app,
 meaning a top-level file or something under `app/`, `CMake/`, `distribution/`, `docs/`,
-`tools/` or `.github/`. A change only outside those runs none of them. The list is kept by hand
+`tools/` or `.github/`, but not the developer guide (`docs/doxygen/`), `docs/`'s Markdown and
+Word files or a top-level Markdown file such as `CLAUDE.md`. The guide's `building.md` still counts:
+`regression-windows` runs the MSYS2 `pacman` line in its Windows section. A change only outside those runs
+none of them. A change to the guide alone runs only `docs.yml`, which builds the guide in a
+couple of minutes; `ci-gtk3.yml` calls `docs.yml` too, so a code change still builds the guide,
+which also documents the source comments (Development Issues #115). `release.yml` keeps the guide in its list,
+because it redeploys the guide to GitHub Pages: a guide-only merge to `%main` still runs it. The list is kept by hand
 in all five files, so a new top-level directory goes into each; `ci-gtk3.yml`'s
 `workflow-paths-check` job runs `tools/check-workflow-paths.sh`, which fails when the lists
 differ. Tags, dispatches and CodeQL's weekly run don't look at paths.
@@ -137,7 +144,7 @@ Its pushes use `GITHUB_TOKEN`, which never triggers push-event workflows, so it 
 
 ## Gating jobs (a failure here fails the run)
 
-- **`doxygen`** — builds this documentation with the pinned Doxygen 1.15.0 and `WARN_AS_ERROR`;
+- **`doxygen`** (`docs.yml`) — builds this documentation with the pinned Doxygen 1.15.0 and `WARN_AS_ERROR`;
   any warning (a broken `\ref`, a stale `@param`, an unresolved anchor) fails the job.
 - **`c-tests-linux`, `c-tests-arm64`, `c-tests-debian`, `c-tests-linux-clang`,
   `c-tests-macos`, `c-tests-windows`, `c-tests-sanitizers`, `c-tests-valgrind`** — build

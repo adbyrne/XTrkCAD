@@ -1,0 +1,62 @@
+name: Docs
+# Builds the developer guide (docs/doxygen, the docs-doxygen target).
+#
+# Two ways in (Development Issues #115):
+#   - on its own, when a push or PR changes only the guide. The app
+#     workflows (ci-gtk3, ci-gtk3-preview, ci-windows-msvc, codeql, release)
+#     leave docs/doxygen and the Markdown files out of their paths, so a
+#     guide-only change runs this workflow and nothing else. building.md is
+#     the exception: regression-windows runs its MSYS2 pacman line, so the
+#     app workflows still run when it changes.
+#   - called from ci-gtk3.yml, so every code change builds the guide too:
+#     it also documents the source comments.
+# A change to both builds the guide twice, which costs a couple of minutes.
+on:
+  push:
+    branches:
+      - main
+      - test/**
+    paths:
+      - 'docs/doxygen/**'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'docs/doxygen/**'
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  doxygen:
+    # Doxygen is pinned (.github/actions/setup-doxygen; official prebuilt Linux binary,
+    # not the apt package) rather than left to whatever Ubuntu's repo
+    # resolves to -- avoids the kind of silent tool drift astyle hit in SF
+    # #638. Bumped 2026-07-17 from 1.9.8 to 1.15.0 (matches what Ubuntu
+    # 26.04 ships) after confirming identical warning output on the current
+    # tree between both versions.
+    #
+    # docs/doxygen/Doxyfile.in was ported from Hg on 2026-07-16 to close a
+    # git/Hg divergence (git's copy predated an upstream 2026-05-07 tightening
+    # -- SF rev 6446/6432 -- and had separately drifted onto a different
+    # Doxygen-version template). WARN_AS_ERROR is deliberately kept at NO
+    # here even though Hg now sets FAIL_ON_WARNINGS: flipping it needs the
+    # remaining pre-existing @param/return-type doc gaps triaged or
+    # suppressed first (see .claude/doxygen-triage-plan.md; down to 402 as
+    # of 2026-07-17, from an original 930).
+    runs-on: ubuntu-24.04
+    # 30 minutes leaves room for a slow apt mirror; see compiler-warnings in gtk3-qa-reports.yml.
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/apt-deps
+        with:
+          extra: graphviz
+      - uses: ./.github/actions/setup-doxygen
+      - name: Configure
+        run: |
+          doxygen --version
+          cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DXTRKCAD_USE_DOXYGEN=ON -DXTRKCAD_TESTING=OFF
+      - name: Build docs
+        run: cmake --build build --target docs-doxygen
