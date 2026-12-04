@@ -366,7 +366,9 @@ bug:
   Run new tests once that way. Don't match translated text in a new test: match a message ID, a
   list index (`PARAMCHECK <dialog> <list> <n>` with no text checks the selected row), or a number.
   The `regression-locale-de` CI job runs the `regression-ci` tests with that locale, and gates like
-  the other regression jobs (\devml{4641}).
+  the other regression jobs (\devml{4641}). Before them it builds the `messages` target, the `.pot`
+  of every translatable string that a translator merges a `.po` file against, and merges German
+  against it, so a change that breaks extracting the strings fails CI (\devissue{119}).
   The commands also set `NO_AT_BRIDGE=1`: a test run has no session bus, and GTK's accessibility
   bridge would log "AT-SPI: Error retrieving accessibility bus address" every time it starts.
 - **What the user is told when something goes wrong (`RegressionNotice.*`)** — `badline` loads a
