@@ -224,10 +224,11 @@ EXPORT void* MyRealloc(void* old, size_t size)
 EXPORT void MyFree(void* ptr)
 {
 	size_t oldSize;
-	totalFrees++;
 	if (ptr == NULL) {
 		return;
 	}
+	// Only what is freed counts, for MyMallocLiveCount()
+	totalFrees++;
 	CHECKMSG((*(unsigned long*)((char*)ptr - sizeof(unsigned long)) == guard0),
 	         ("Guard0 is hosed"));
 	oldSize = *(size_t*)((char*)ptr - sizeof(unsigned long)
@@ -257,6 +258,17 @@ EXPORT void MyFree(void* ptr)
 EXPORT size_t MyMallocLiveBytes(void)
 {
 	return totalMalloced - totalFreeed;
+}
+
+/**
+ * The number of blocks allocated with MyMalloc() (and MyRealloc(),
+ * MyStrdup(), memdup()) that haven't been freed yet. MEMCHECK compares it as
+ * well as MyMallocLiveBytes(): a block of 0 bytes adds no bytes, but it is
+ * still allocated (Development Issues #113).
+ */
+EXPORT size_t MyMallocLiveCount(void)
+{
+	return totalMallocs - totalFrees;
 }
 
 EXPORT void* memdup(const void* src, size_t size)

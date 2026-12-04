@@ -121,5 +121,5 @@ as `undo` and `jsonnote` do.
 | `PARAMCHECK ...` | A dialog's value: see \ref playback-dialogs "Dialogs". |
 | `VIEWCHECK <x> <y>` | The main window is centred on (x, y), to a twentieth of its size. For buttons that show something on the layout, such as Find. |
 | `MAPCHECK count <n>` | The map's last full repaint drew `<n>` objects. A command that changes objects has to repaint the map. Objects drawn onto the map one at a time (new tracks, Move, Rotate) aren't counted. Fails if the map is hidden. |
-| `MEMCHECK mark`, `MEMCHECK same` | `mark` remembers how many bytes `MyMalloc()` has out; `same` fails if more are out than at the mark. Do the steps twice before the mark, to fill the caches, then twice more before `same`. It counts only `MyMalloc()` memory. |
+| `MEMCHECK mark`, `MEMCHECK same` | `mark` remembers how many bytes and how many blocks `MyMalloc()` has out; `same` fails if more of either are out than at the mark (blocks, because a block of 0 bytes adds no bytes). Do the steps twice before the mark, to fill the caches, then twice more before `same`. It counts only `MyMalloc()` memory. |
 | `HELP <topic>` | Opens a help topic, as the Help menu does. A topic that isn't in the built User Guide fails the test, and isn't opened. |
