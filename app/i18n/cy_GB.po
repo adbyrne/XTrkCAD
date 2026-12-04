@@ -10913,7 +10913,7 @@ msgstr ""
 
 #. i18n: /home/martin/xtrackcad/src/gtk3/app/lib/demos/dmextend.xtr:26
 #: ../../build/app/i18n/custmsg.h:501
-msgid "Select the endoint and Right-Drag.\n"
+msgid "Select the endpoint and Right-Drag.\n"
 msgstr "Dewiswch y diweddbwynt a'r Lusgo-Dde.\n"
 
 #. i18n: /home/martin/xtrackcad/src/gtk3/app/lib/demos/dmextend.xtr:34
@@ -11074,7 +11074,7 @@ msgstr ""
 
 #: ../../build/app/i18n/custmsg.h:545
 msgid ""
-"Structures and non-track segements of turnouts are composed of Lines, "
+"Structures and non-track segments of turnouts are composed of Lines, "
 "Circles and other shapes.  In this turnout these are the two lines and the "
 "two squares.\n"
 msgstr ""
@@ -11139,7 +11139,7 @@ msgstr ""
 #: ../../build/app/i18n/custmsg.h:561
 msgid ""
 "The a turnout is made of a number of individual straight and curved track "
-"segements.  This turnout had four segments:\n"
+"segments.  This turnout had four segments:\n"
 msgstr ""
 "Gwneir y pwynt o nifer o segmentau trac syth a chrom. Roedd pedair segment "
 "i'r pwynt hwn:\n"
@@ -11368,7 +11368,7 @@ msgstr "Nawr Grwpiwch y pwynt.\n"
 
 #. i18n: /home/martin/xtrackcad/src/gtk3/app/lib/demos/dmgroup.xtr:547
 #: ../../build/app/i18n/custmsg.h:623
-msgid "We'll change the Title and Part No for the new defintion.\n"
+msgid "We'll change the Title and Part No for the new definition.\n"
 msgstr "Byddwn yn newid y Teitl a Rhan Rhif ar gyfer y diffiniad newydd.\n"
 
 #. i18n: /home/martin/xtrackcad/src/gtk3/app/lib/demos/dmgroup.xtr:560
@@ -11439,7 +11439,7 @@ msgstr ""
 #. i18n: /home/martin/xtrackcad/src/gtk3/app/lib/demos/dmhelix.xtr:66
 #: ../../build/app/i18n/custmsg.h:644
 msgid ""
-"Now we specify the Angular Separation between the enterance and exit to the "
+"Now we specify the Angular Separation between the entrance and exit to the "
 "helix.\n"
 msgstr ""
 "Nawr rydym yn nodi'r Gwahaniad Ongl rhwng y fynedfa a'r allanfa i'r helics.\n"
@@ -11665,7 +11665,7 @@ msgstr ""
 #. i18n: /home/martin/xtrackcad/src/gtk3/app/lib/demos/dmintro.xtr:31
 #: ../../build/app/i18n/custmsg.h:701
 msgid ""
-"The various controls are disabled when it would be inappropiate to click on "
+"The various controls are disabled when it would be inappropriate to click on "
 "them.  When the demo is running the Step button is disabled.  When the demo "
 "is paused the Step button is enabled and you can click it when you are ready "
 "to view the next part of the demo.\n"
@@ -11851,7 +11851,7 @@ msgstr "Mae'r traciau a ddewiswyd yn cael eu symud i'w safle.\n"
 #. i18n: /home/martin/xtrackcad/src/gtk3/app/lib/demos/dmjnss.xtr:14
 #: ../../build/app/i18n/custmsg.h:751
 msgid ""
-"Two straight tracks can be joined by selecting the two endoints.  The "
+"Two straight tracks can be joined by selecting the two endpoints.  The "
 "selected endpoints will be those closest to the cursor when the track is "
 "selected.\n"
 msgstr ""
@@ -11984,7 +11984,7 @@ msgstr "Gallwch lusgo'r pwynt cysylltu o amgylch y trofwrdd.\n"
 #: ../../build/app/i18n/custmsg.h:789
 msgid ""
 "As you drag away from the turntable a straight track will be drawn to the "
-"cursor postion and a curve will be drawn from the cursor to the connecting "
+"cursor position and a curve will be drawn from the cursor to the connecting "
 "track.\n"
 msgstr ""
 "Wrth i chi lusgo i ffwrdd o'r trofwrdd tynnir trac syth at ystum y cyrchwr a "
@@ -12015,7 +12015,7 @@ msgstr ""
 #. i18n: /home/martin/xtrackcad/src/gtk3/app/lib/demos/dmlines.xtr:46
 #: ../../build/app/i18n/custmsg.h:798
 msgid ""
-"Lines are drawn by clicking at the starting postion and dragging to the "
+"Lines are drawn by clicking at the starting position and dragging to the "
 "final position.\n"
 msgstr ""
 "Tynnir llinellau trwy glicio ar y sefyllfa gychwyn a llusgo i'r safle "
@@ -12287,7 +12287,7 @@ msgstr ""
 #: ../../build/app/i18n/custmsg.h:865
 msgid ""
 "You can change what portion of the layout is shown by using the 'Map' window "
-"which shows a compressed version of the entire layout.  A hilighted area of "
+"which shows a compressed version of the entire layout.  A highlighted area of "
 "the 'Map' (in blue highlight) shows what portion of the layout is displayed "
 "in the main drawing area.\n"
 msgstr ""
@@ -12298,7 +12298,7 @@ msgstr ""
 
 #: ../../build/app/i18n/custmsg.h:866
 msgid ""
-"You can Left-Drag the hilighted area in the Map window to change the "
+"You can Left-Drag the highlighted area in the Map window to change the "
 "displayed portion of the layout.\n"
 msgstr ""
 "Gallwch Chwith-Llusgwch yr ardal hilighted yn ffenestr y Map i newid y rhan "
@@ -12353,7 +12353,7 @@ msgstr "Gallwch hefyd eu tynnu mewn gwahanol gyfeiriadau.\n"
 #: ../../build/app/i18n/custmsg.h:878
 msgid ""
 "Choose the type of link by clicking on the down arrow beside the Note "
-"commmand.\n"
+"command.\n"
 msgstr ""
 
 #. i18n: /home/martin/xtrackcad/src/gtk3/app/lib/demos/dmnotes.xtr:50
@@ -12572,7 +12572,7 @@ msgstr "Sylwch fod y Radd wedi newid ar y Proffil.\n"
 #: ../../build/app/i18n/custmsg.h:938
 msgid ""
 "You can Ignore End-Points on the Path by using Shift-Right-Click to display "
-"the Profile Options popup menu and chosing Ignore.\n"
+"the Profile Options popup menu and choosing Ignore.\n"
 msgstr ""
 "Gallwch Anwybyddu Pwyntiau Terfynol ar y Llwybr trwy ddefnyddio Shift-Right-"
 "Click i arddangos y ddewislen naidlen Opsiynau Proffil a dewis Anwybyddu.\n"
@@ -12876,7 +12876,7 @@ msgstr ""
 #. i18n: /home/martin/xtrackcad/src/gtk3/app/lib/demos/dmselect.xtr:184
 #: ../../build/app/i18n/custmsg.h:1010
 msgid ""
-"The Select operates in two modes which are controled by the Options|Command "
+"The Select operates in two modes which are controlled by the Options|Command "
 "menu.\n"
 msgstr ""
 
@@ -13109,12 +13109,12 @@ msgstr ""
 
 #. i18n: /home/martin/xtrackcad/src/gtk3/app/lib/demos/dmstrtrk.xtr:12
 #: ../../build/app/i18n/custmsg.h:1074
-msgid "Then the other End-Point is dragged to its final postion.\n"
+msgid "Then the other End-Point is dragged to its final position.\n"
 msgstr "Yna mae'r End-Point arall yn cael ei lusgo i'w safle olaf.\n"
 
 #. i18n: /home/martin/xtrackcad/src/gtk3/app/lib/demos/dmstrtrk.xtr:20
 #: ../../build/app/i18n/custmsg.h:1076
-msgid "The left mouse button is released at the final end postion.\n"
+msgid "The left mouse button is released at the final end position.\n"
 msgstr "Mae botwm chwith y llygoden yn cael ei ryddhau yn y sefyllfa olaf.\n"
 
 #. i18n: /home/martin/xtrackcad/src/gtk3/app/lib/demos/dmstrtrk.xtr:27
@@ -13320,7 +13320,7 @@ msgstr ""
 #. i18n: /home/martin/xtrackcad/src/gtk3/app/lib/demos/dmtosel.xtr:408
 #. i18n: /home/martin/xtrackcad/src/gtk3/app/lib/demos/dmtotrim.xtr:21
 #: ../../build/app/i18n/custmsg.h:1129
-msgid "Sometimes it's useful to modify turnouts triming one of the ends.\n"
+msgid "Sometimes it's useful to modify turnouts trimming one of the ends.\n"
 msgstr "Weithiau mae'n ddefnyddiol addasu pwyntiau gan docio un o'r pennau.\n"
 
 #: ../../build/app/i18n/custmsg.h:1130
@@ -13638,7 +13638,7 @@ msgstr "Grŵp ac Ungroup"
 
 #. i18n: /home/martin/xtrackcad/src/gtk3/app/lib/xtrkcad.xtq:462
 #: ../../build/app/i18n/custmsg.h:1242
-msgid "Triming Turnout Ends"
+msgid "Trimming Turnout Ends"
 msgstr "Diwedd Pwynt Trimio"
 
 #. i18n: /home/martin/xtrackcad/src/gtk3/app/lib/xtrkcad.xtq:463

@@ -103,7 +103,7 @@ MOUSE 3 36.000 9.500
 MESSAGE
 _________________________________________
 
-As you drag away from the turntable a straight track will be drawn to the cursor postion and a curve will be drawn from the cursor to the connecting track.
+As you drag away from the turntable a straight track will be drawn to the cursor position and a curve will be drawn from the cursor to the connecting track.
 END
 STEP
 MOUSE 3 36.000 9.583

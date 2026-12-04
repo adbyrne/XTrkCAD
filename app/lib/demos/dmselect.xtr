@@ -183,7 +183,7 @@ STEP
 COMMAND Select
 MESSAGE
 _________________________________________
-The Select operates in two modes which are controled by the Options|Command menu.
+The Select operates in two modes which are controlled by the Options|Command menu.
 END
 PARAMETER misc cmdCmdopt
 BIGPAUSE

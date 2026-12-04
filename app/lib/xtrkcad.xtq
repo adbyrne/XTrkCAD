@@ -459,7 +459,7 @@ DEMO "Select and Placement" dmtosel.xtr
 DEMO "Building a yard throat." dmtoyard.xtr
 DEMO "Designing turnouts" dmtodes.xtr
 DEMO "Group and Ungroup" dmgroup.xtr
-DEMO "Triming Turnout Ends" dmtotrim.xtr
+DEMO "Trimming Turnout Ends" dmtotrim.xtr
 DEMO "Handlaid Turnouts" dmhndld.xtr
 DEMOGROUP Elevations and Profile
 DEMO "Elevations" dmelev.xtr

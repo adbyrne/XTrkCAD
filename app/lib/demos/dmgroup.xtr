@@ -113,7 +113,7 @@ CLEAR
 MESSAGE
 The <Ungroup> command replaces any Selected turnouts or structures with their parts.
 
-Structures and non-track segements of turnouts are composed of Lines, Circles and other shapes.  In this turnout these are the two lines and the two squares.
+Structures and non-track segments of turnouts are composed of Lines, Circles and other shapes.  In this turnout these are the two lines and the two squares.
 
 We will Ungroup this turnout and see how the individual parts can be changed.
 
@@ -205,7 +205,7 @@ _________________________________________
 
 Two ends of the turnout, from the frog to the end of the diverging leg and from the points to the left, are now straight track sections.
 
-The a turnout is made of a number of individual straight and curved track segements.  This turnout had four segments:
+The a turnout is made of a number of individual straight and curved track segments.  This turnout had four segments:
    1 a short straight segment to the left of the points
    2 a long straight segment to the right of the points
    3 a curved segment from the points to the frog
@@ -547,7 +547,7 @@ PARAMETER misc cmdGroup
 MESSAGE
 _________________________________________
 
-We'll change the Title and Part No for the new defintion.
+We'll change the Title and Part No for the new definition.
 END
 STEP
 PARAMETER group desc Right

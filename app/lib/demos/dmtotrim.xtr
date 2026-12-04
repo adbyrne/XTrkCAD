@@ -19,7 +19,7 @@ TURNOUT  2 0 0 0 0 DEMO 2 0.218750 1.390625 0 0.000000 "Peco-55	Medium Left	SL-E
 REDRAW
 RESET
 MESSAGE
-Sometimes it's useful to modify turnouts triming one of the ends.
+Sometimes it's useful to modify turnouts trimming one of the ends.
 
 We use the <Split> command for this.
 END

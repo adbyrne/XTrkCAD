@@ -52,9 +52,9 @@ END
 STEP
 CLEAR
 MESSAGE
-You can change what portion of the layout is shown by using the 'Map' window which shows a compressed version of the entire layout.  A hilighted area of the 'Map' (in blue highlight) shows what portion of the layout is displayed in the main drawing area.
+You can change what portion of the layout is shown by using the 'Map' window which shows a compressed version of the entire layout.  A highlighted area of the 'Map' (in blue highlight) shows what portion of the layout is displayed in the main drawing area.
 
-You can Left-Drag the hilighted area in the Map window to change the displayed portion of the layout.
+You can Left-Drag the highlighted area in the Map window to change the displayed portion of the layout.
 END
 STEP
 BIGPAUSE
