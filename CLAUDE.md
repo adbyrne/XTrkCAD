@@ -422,7 +422,9 @@ Safe, growable C strings used throughout the application.
 
 ### `app/cJSON/` — Embedded JSON library
 
-Used for serializing structured data (e.g., car definitions).
+Upstream cJSON 1.7.19, astyled and otherwise unchanged (keep it that way: no local edits). Used by
+JSON Notes, reports, the archive manifest and `genhelp`. Tests: `CJSONTest`
+(`app/bin/unittest/cjsontest.c`) plus the JSON Note and report tests.
 
 ### `app/lib/` — Runtime resources
 

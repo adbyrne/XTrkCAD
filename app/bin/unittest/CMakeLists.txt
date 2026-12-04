@@ -238,6 +238,12 @@ xtrkcad_add_unit_test(jsonnoteerrortest JsonNoteErrorTest
              ${CMAKE_SOURCE_DIR}/app/cJSON
     LIBS cJSON)
 
+# the bundled cJSON itself: fixes since upstream 1.7.15 that JSON Notes and
+# the other cJSON users can reach (Development Issues #109)
+xtrkcad_add_unit_test(cjsontest CJSONTest MATH
+    INCLUDES ${CMAKE_SOURCE_DIR}/app/cJSON
+    LIBS cJSON)
+
 if(WIN32 AND CMOCKA_DLL)
 	add_custom_command(
 		TARGET dxfformattest POST_BUILD

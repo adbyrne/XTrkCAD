@@ -85,7 +85,7 @@ jobs:
                --output-file build/coverage.info \
                --ignore-errors mismatch --rc branch_coverage=1
           # Vendored third-party code is left out of the total: app/cJSON is
-          # upstream cJSON 1.7.15 (only reformatted), wrapbox is Openismus's
+          # upstream cJSON 1.7.19 (only reformatted), wrapbox is Openismus's
           # EggWrapBox. Only the parts of them we call are of interest, and
           # those show up through our own code's coverage.
           lcov --remove build/coverage.info \
