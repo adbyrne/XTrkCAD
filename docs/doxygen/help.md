@@ -1,4 +1,9 @@
 \page help-troubleshooting When Help Doesn't Work
+
+How the Help menu, F1 and the dialogs' Help buttons find the User Guide on each platform, what to
+check, in order, when a build's Help doesn't open, and how the install tests check it. The User
+Guide itself is a separate Doxygen project (see the \ref index "Developer Documentation" page).
+
 \tableofcontents
 
 # How Help is opened {#help-how}

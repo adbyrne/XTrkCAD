@@ -17,7 +17,7 @@
 #
 # Usage: tools/generate-regression-docs.sh [--jobs N] [--keep-scratch]
 #
-# See docs/doxygen/mainpage.md's "Advanced/optional local checks" section for
+# See docs/doxygen/building.md's "Advanced/optional local checks" section for
 # background on -d visualdiff=1.
 
 set -uo pipefail

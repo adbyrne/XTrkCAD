@@ -1,5 +1,11 @@
 \page building Building and Testing
 
+How to build XTrkCAD and run its tests on Linux, macOS and Windows: the CMake presets and
+conventions, the release settings, the optional local checks (sanitizers, Valgrind and every kind
+of regression test), debug logging and the tool versions CI uses. Read it before your first build,
+and again before writing a regression test. Writing unit tests is on the \ref unit-tests "Unit Tests"
+page, and CI and packaging are on the \ref advanced "Advanced Topics" page.
+
 Not sure what's already installed? Run `tools/check-build-deps.sh` first (Linux, macOS, and
 Windows via an MSYS2 UCRT64 or MINGW64 shell all work — it detects which platform it's on). It's read-only
 — it reports what's missing and the exact command to install it, without installing or changing
@@ -433,6 +439,25 @@ bug:
   same reason. They still run elsewhere, e.g. under `c-tests-linux`'s `xvfb-run`. Tests labelled `gtk-display` create GTK widgets and
   need a display; give any new test that calls into GTK the same label
   (`app/wlib/gtk3lib/unittests/CMakeLists.txt`).
+- \anchor lsan-expected **Leak reports that are expected** — to look for leaks in the program itself,
+  run a sanitizer build's regression tests with leak detection on, e.g.
+  `ASAN_OPTIONS=detect_leaks=1:log_path=<dir>/asan` (one report per test process; a `full` run
+  writes more than a gigabyte of them, so make room first). Most of what LSan reports there is
+  memory that is allocated once and kept until the program exits. It doesn't grow while the
+  program runs, so it isn't a leak worth fixing. Expect these, in nearly every process:
+  - the main window and its widgets (`wWinMainCreate()`), the icons
+    (`wIconCreatePixBufFromResource()`), the fonts and Pango's font cache (`font.c`), rendered
+    labels (`RenderToPixbuf()`, `freetypelabel.c`) and the toolbar's wrap box (`eggwrapbox.c`);
+  - the recently used lists (`MRUAppendEntry()`, `mrulist.c`);
+  - the parameter files read at startup (`ReadParamFile()` and `ReadParams()`, `paramfile.c`);
+  - the demo list (`ReadDemo()` in `macro.c`, with its `MakeFullpath()` paths).
+
+  To tell these from a real leak, compare an entry's count with the number of processes that
+  report it: memory kept once shows up about the same number of times in every process, while a
+  real leak's count grows with what the test does. The check that counts is `MEMCHECK mark` and
+  `same` (\ref advanced-optional-local-checks "below"), which sees only memory that grows; a fixed
+  leak should get one. The leaks found in 2026-12 that are not fixed yet are Development Issues
+  #110 (Undo), #112, #113 (compound copies) and #114 (Bezier and Cornu segments).
 - **Valgrind** — `ctest -T memcheck --overwrite MemoryCheckCommand=$(which valgrind)`.
   `-LE gtk-display` here too, for the same GTK3-internals reason.
 - **Regression test levels** — `-DXTRKCAD_REGRESSION_LEVEL=critical|ci|full` picks which
