@@ -1,0 +1,63 @@
+# Recording and playback agree (Development Issues #108). Each PARAMETER line
+# is written as Macro > Record writes it for that kind of field: while the user
+# works (form/createcontrols.c) or for the whole dialog (FormGroupRecord(),
+# form/macro.c, whose lines the unit test FormRecordTest checks). PARAMCHECK
+# then checks that playback put the value into the dialog. A change to the
+# format on either side has to keep these lines working.
+VERSION 13
+DEMOINIT
+ORIG 0.000 0.000 0.000
+ROOMSIZE 40.000 x 20.000
+SCALE HO
+LAYERS 0 1 0 1 255 0 0 0 0 "Base"
+LAYERS 1 1 0 1 255 0 0 0 0 "Yard"
+LAYERS CURRENT 0
+LAYERGROUP DEFINE 0 "Scenic"
+LAYERGROUP MEMBERS 0 "1"
+REDRAW
+# Preferences
+PARAMETER misc cmdPref
+# A whole number: "%ld"
+PARAMETER pref dragpixels 25
+PARAMCHECK pref dragpixels 25
+# A radio button: "%ld"
+PARAMETER pref anglesystem 1
+PARAMCHECK pref anglesystem 1
+# A toggle: "%ld"
+PARAMETER pref showflextrack 1
+PARAMCHECK pref showflextrack 1
+# A distance: "%f" in inches, here 9 mm
+PARAMETER pref connectdistance 0.354331
+PARAMCHECK pref connectdistance 0.354331
+# A combo list: the row's index and its text, "%d %s". Length Format goes by
+# the index (PDO_LISTINDEX), so the text is left as it is. A row's text that
+# has a number in it is written in the user's locale (the scale list's
+# "HO (1/87.1)" is "HO (1/87,1)" in German), so it is played back by its
+# text only in a locale with the same decimal separator: the list below has
+# a name with no number in it.
+PARAMETER pref dstfmt 1 0.000
+PARAMCHECK pref dstfmt 1
+PARAMETER GROUP pref
+PARAMETER pref cancel
+# Layers
+PARAMETER misc cmdLayer
+PARAMETER layer layerlist 1
+PARAMCHECK layer name Yard
+# A string: "%s", to the end of the line
+PARAMETER layer name Main yard
+PARAMCHECK layer name Main yard
+# A colour: the RGB value, "%ld"
+PARAMETER layer color 16744448
+PARAMCHECK layer color 16744448
+PARAMETER layer layercolor 1
+PARAMCHECK layer layercolor 1
+# A distance: 400 mm
+PARAMETER layer mintrackradius 15.748031
+PARAMCHECK layer mintrackradius 15.748031
+PARAMETER GROUP layer
+PARAMETER layer ok
+# A list: the row's index and its text, found by its text
+PARAMETER misc cmdLayerGroups
+PARAMETER layergroup groups 0 Scenic
+PARAMCHECK layergroup groups 0 Scenic
+PARAMETER layergroup ok

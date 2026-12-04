@@ -25,8 +25,10 @@ A new command is added with `AddPlaybackProc("NAME", proc, NULL)`, usually in th
 of the file that implements it. The label is compared with the start of the line, so `proc` gets
 the rest of the line with the leading spaces removed. Add it to this page too.
 
-Most commands are written by Macro > Record and replayed as they are. The checks
-(`PARAMCHECK`, `VIEWCHECK`, `MAPCHECK`, `MEMCHECK`, `REGRESSION START`) are written by hand.
+Most commands are written by Macro > Record and replayed as they are; the regression test
+`RegressionParamCheck.record` checks that playback reads each kind of dialog field as recording
+writes it. The checks (`PARAMCHECK`, `VIEWCHECK`, `MAPCHECK`, `MEMCHECK`, `REGRESSION START`) are
+written by hand.
 Under `-T` (the regression tests), a failed check logs `FAIL` and counts as a regression failure;
 in an interactive playback it goes to `error.log` in the work directory.
 
@@ -74,7 +76,7 @@ The details, with the special values for lists, text fields and buttons, are und
 | Command | What it does |
 |:---|:---|
 | `PARAMETER <dialog> <field> <value>` | Sets a field of an open dialog, as the user would. `PARAMETER <dialog> <list> <n>` picks row `<n>` of a list, `... ALL` selects every row, `... FOCUSOUT` plays back a combo box's entry losing focus. |
-| `PARAMCHECK <dialog> <field> <value>` | Checks a field's value. For a message field `<value>` is `shown` or `hidden`; for a button, `ok` or `cancel`, `active` or `inactive`; for a list, `count <n>` checks the rows. `PARAMCHECK <dialog> window shown` (or `hidden`) checks whether the dialog is open. For a Properties dialog, `<dialog>` is `Describe <type>` and `<field>` the field's position, from 1. |
+| `PARAMCHECK <dialog> <field> <value>` | Checks a field's value. For a message field `<value>` is `shown` or `hidden`; for a button, `ok` or `cancel`, `active` or `inactive`; for a colour, the RGB value; for a list, `count <n>` checks the rows. `PARAMCHECK <dialog> window shown` (or `hidden`) checks whether the dialog is open. For a Properties dialog, `<dialog>` is `Describe <type>` and `<field>` the field's position, from 1. |
 | `NOTICEANSWER <button>` | Which button answers the notices that follow, under `-T`: `first`, `second` or `third`. The default is `first`. |
 | `FILESELECT <file>` | The next file dialog selects `<file>` without opening. A relative name is in the work directory, which each regression test has to itself. |
 
