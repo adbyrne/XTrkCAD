@@ -1,6 +1,6 @@
 \page creating-a-report Creating a New Report
 
-How to add a new entry to the `Reports` menu (SF #217) -- unconnected endpoints, track lengths,
+How to add a new entry to the `Reports` menu (\sffeature{217}) -- unconnected endpoints, track lengths,
 curve stats, turnout density, equipment suitability, gaps, kinked joints, short tracks and track
 clearance are all
 built on the same shared viewer, declared in `app/bin/include/reports.h` and implemented in
@@ -56,7 +56,7 @@ Using a new report-only report as the running example (substitute the interactiv
 2. **Write the compute pass** in `reports.c`: walk `TRK_ITERATE`, build a `dynArr_t` of rows into
    a report-specific struct (see e.g. `reportsTurnoutList_da`). Guard against degenerate objects
    before calling per-object accessors -- `GetTrkEndPtCnt(trk) >= 2` before `GetTrkLength()` is
-   the standing pattern (SF #776 fixed a crash on 0/1-endpoint objects such as benchwork and
+   the standing pattern (\sfbug{776} fixed a crash on 0/1-endpoint objects such as benchwork and
    notes; every report added since then follows this guard). Free the previous run's array before
    replacing it.
 3. **Add a pure-text formatting function** to `reportsformat.c`, not `reports.c` -- these have no
@@ -132,6 +132,6 @@ learned from a real bug rather than anticipated up front:
 # See also
 
 \ref building "Building" and \ref testing "Testing" cover the CMake/ninja mechanics referenced above in more
-detail (rebuilding after a `.ui`/gresource change, running `ctest` by name). SF #217 on the
+detail (rebuilding after a `.ui`/gresource change, running `ctest` by name). \sffeature{217} on the
 project's SourceForge tracker has the original feature request and the running history of every
 phase if you need more background than this page and the source comments provide.

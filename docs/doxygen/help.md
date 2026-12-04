@@ -16,7 +16,7 @@ The help pages are the User Guide, HTML that Doxygen builds from `app/doc` (targ
 
 and hands it to the default browser (`wOpenFileExternal()` in `opendocument.c`):
 `ShellExecute()` on Windows, `open(1)` on macOS and `gtk_show_uri_on_window()` on Linux. macOS
-used `gtk_show_uri_on_window()` too until Development Issues #58: GLib's macOS launcher opened
+used `gtk_show_uri_on_window()` too until \devissue{58}: GLib's macOS launcher opened
 nothing, an empty Finder window or a *"(null)" does not have permission* dialog on GitHub's
 macOS runners, while `open` with the same URL worked every time. The data directory is the folder the parameter files
 come from (`wGetAppLibDir()`). If the hand-over fails, XTrackCAD shows *"Help Error - help
@@ -95,7 +95,7 @@ all), and whether step 4 opens the page by hand.
 # Testing it {#help-testing}
 
 The package install tests open Help on every Linux package, the Windows ZIP and installer, and
-the macOS archives (Development Issues #58). A fake browser that writes down what it's given is registered as the
+the macOS archives (\devissue{58}). A fake browser that writes down what it's given is registered as the
 handler for the help pages: on Linux for `text/html` and `application/xhtml+xml`
 (`tools/package-install-test.sh`), on Windows for `.html`
 (`tools/package-install-test-windows.ps1`, see \ref package-install-test-windows). The test

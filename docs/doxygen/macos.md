@@ -29,7 +29,7 @@ tar -xzf xtrkcad-<version>-macos-arm64.tar.gz -C ~/Applications/XTrkCAD
 The library paths are Homebrew's default prefix for the architecture the archive was built on:
 `/opt/homebrew` on Apple Silicon, `/usr/local` on Intel. `otool -L bin/xtrkcad-<version>` lists
 them. An archive works only with Homebrew in that default place. The binary name carries the
-version (`XTRKCAD_BIN`, since #52), and the README's commands are generated from it.
+version (`XTRKCAD_BIN`), and the README's commands are generated from it.
 
 The archive isn't signed or notarized. `README-INSTALL.txt` explains how to get past the
 Gatekeeper warning on first start.
@@ -52,7 +52,7 @@ macOS uses the Unix path code, `app/wlib/gtk3lib/unix/ixpaths.c`:
 Options start with `-`, as on Linux.
 
 `GetProgramDir()` gets the executable's path from `_NSGetExecutablePath()` and resolves symbolic
-links with `realpath()`, as `/proc/self/exe` does on Linux. Before Development Issues #43 it
+links with `realpath()`, as `/proc/self/exe` does on Linux. Before \devissue{43} it
 read only `/proc/self/exe`, which macOS doesn't have, so the data directory was looked up
 relative to the *current directory*. The archive then worked only when started from its own
 `bin/` or when unpacked into `/usr/local`.
@@ -62,7 +62,7 @@ default browser (`opendocument.c`). That is the default (`XTRKCAD_USE_APPLEHELP`
 `XTRKCAD_USE_BROWSER` ON); the package workflows also pass both explicitly. `osxhelp.c` and
 `helphelper` are the older Apple Help Viewer path, built only with `-DXTRKCAD_USE_APPLEHELP=ON`.
 It needs an installed `.app` bundle with a registered Help Book, so a plain build had no working
-Help while it was the default (Development Issues #64). If Help doesn't open, see
+Help while it was the default (\devissue{64}). If Help doesn't open, see
 \ref help-troubleshooting.
 
 # Testing and debugging on macOS {#macos-testing}
@@ -95,7 +95,7 @@ Some things are different from Linux:
 
 ## Example: the Intel-only crash {#macos-intel-crash}
 
-Development Issues #46 shows how far a bug can hide. The x86_64 archive crashed on every demo
+\devissue{46} shows how far a bug can hide. The x86_64 archive crashed on every demo
 run, in `MoveCursor()`, right after `TempRedraw()` returned with a corrupted callee-saved
 register. It didn't crash on arm64, Linux or Windows, at `-O1`/`-O2`, in a Debug + ASan build,
 with `-fstack-protector-all`, or under lldb. An `-O3` UBSan build (`-fsanitize=undefined

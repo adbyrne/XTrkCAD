@@ -43,7 +43,7 @@ header-only `utlist.h`.
 
 Doxygen builds the User Guide, the help the program opens. Without it the program still builds
 and its tests run, but configure warns, and `cmake --install` (and so CPack) stops before it copies
-anything, as an installed program without help is incomplete (Development Issues #98). To install
+anything, as an installed program without help is incomplete (\devissue{98}). To install
 without help anyway, set `XTRKCAD_INSTALL_WITHOUT_HELP` in the environment; the regression tests'
 own scratch install (`RegressionInstall`) and the experimental MSVC CI job do. The same goes for
 macOS and Windows below.
@@ -57,7 +57,7 @@ auto-enables on Linux whenever `DISPLAY` is set (any normal desktop session) or 
 found, with no extra flag needed. See the
 "Regression demo-playback suite" note in
 \ref advanced-optional-local-checks "Regression tests and other local checks" for a known
-false-failure case (gtk3issues #21) this can surface.
+false-failure case (\devissue{21}) this can surface.
 
 For flatpak information, see \subpage flatpak.
 
@@ -78,7 +78,7 @@ ctest --test-dir build --output-on-failure
 
 Help opens in the default browser (`XTRKCAD_USE_BROWSER`, ON). The older Apple Help Viewer path
 is `-DXTRKCAD_USE_APPLEHELP=ON`; it only works in an installed `.app` bundle with a registered
-Help Book, so it is OFF by default (Development Issues #64).
+Help Book, so it is OFF by default (\devissue{64}).
 
 # Windows (MSYS2)
 
@@ -111,7 +111,7 @@ cmake --install build --prefix /c/xtrkcad-dev
 
 Run the installed program, not the one in `build`: it finds its icons, parameter files and help
 in `share\<app name>` next to its `bin` folder, which only the install creates. Started from
-`build`, it says the configuration files could not be located and exits (Development Issues #95).
+`build`, it says the configuration files could not be located and exits (\devissue{95}).
 Start it from the MSYS2 shell, so the GTK DLLs are found on the `PATH`, and run the install line
 again after each build.
 
@@ -121,17 +121,17 @@ don't mix with the other's. Make a new build directory when you change shells.
 SVG export needs MiniXML (`mxml` in the `pacman` line, `libmxml.a` in the MSYS2 prefix). Configure
 says whether it found it: "MiniXML found: SVG export is enabled". Without it the program builds
 with no SVG export. The CI and package jobs pass `-DXTRKCAD_REQUIRE_SVG=ON`, which makes a missing
-MiniXML fail configure instead: before Development Issues #96, `FindMiniXML.cmake` only looked for
+MiniXML fail configure instead: before \devissue{96}, `FindMiniXML.cmake` only looked for
 MSVC's `mxmlstat.lib` on Windows, and the Windows builds had no SVG export without anyone noticing.
 
-Both Mini-XML 3 and 4 work (Development Issues #99). Mini-XML 4 changed how a document is saved,
+Both Mini-XML 3 and 4 work (\devissue{99}). Mini-XML 4 changed how a document is saved,
 so `svgformat.c` picks the API with `MXML_MAJOR_VERSION` from `mxml.h`; only `SvgSaveFile()` and
 its whitespace callback differ. Mini-XML 4 installs beside 3, as `include/libmxml4/mxml.h` and
 `libmxml4`: `FindMiniXML.cmake` finds the header first, mxml 3's where both are installed, and
 takes the library names from its version. Today Homebrew and Debian testing have mxml 4, the
 other platforms 3; CI builds mxml 4 in the `c-tests-debian (forky)` job.
 
-On macOS, `libmxml` in the `brew` line gives SVG export (Development Issues #97). The static
+On macOS, `libmxml` in the `brew` line gives SVG export (\devissue{97}). The static
 `libmxml4.a` is linked, so the program needs no Mini-XML at run time and the archive's users don't
 install it; `packages-macos.yml` checks that with `otool -L`. The macOS CI and package jobs
 configure with `XTRKCAD_REQUIRE_SVG=ON`, as the Windows ones do.
@@ -187,7 +187,7 @@ Things to check in the installed tree, where failures usually show up:
   `share\glib-2.0\schemas\gschemas.compiled`, create it with its `glib-compile-schemas` and
   install again.
 
-CI builds this way in `ci-windows-msvc.yml` (advisory for now, Development Issues #60). Instead
+CI builds this way in `ci-windows-msvc.yml` (advisory for now, \devissue{60}). Instead
 of running gvsbuild it unpacks gvsbuild's prebuilt GTK3 bundle (`GTK3_Gvsbuild_<version>_x64.zip`
 from its GitHub releases), which has everything above except libzip; the job builds libzip
 against the bundle's zlib into the same tree and caches both. It then packs the installed tree
@@ -243,7 +243,7 @@ CI pins its runner images and the compilers that gate a build. Every Linux job i
 rather than `ubuntu-latest`, which GitHub moved to Ubuntu 26.04 on 2026-10-19. The one exception
 is `packages-linux.yml`'s `package-linux-ubuntu`, which also builds the Ubuntu 26.04 `.deb` on
 `ubuntu-26.04` (and `ubuntu-26.04-arm`), because a `.deb` built on 24.04 doesn't install on 26.04
-(Development Issues #37). The Ubuntu image
+(\devissue{37}). The Ubuntu image
 fixes cppcheck, clang-tidy, GCC and Clang, so they only change when we move the runners on
 purpose. macOS jobs run on `macos-26` (Apple Silicon), plus `macos-26-intel` for the Intel
 package in `packages-macos.yml`, with Xcode selected through `DEVELOPER_DIR` (which fixes AppleClang), and Windows jobs run on `windows-2025` with MinGW GCC installed at an exact MSYS2
@@ -253,17 +253,17 @@ on the next images ahead of a move (see \ref ci-tooling-overview "CI tooling ove
 `c-tests-debian` jobs and `packages-linux.yml`'s `package-linux-debian` jobs build inside
 `debian:bookworm` and `debian:trixie` containers, so they get those releases' own GCC 12/14,
 CMake and GTK; `package-linux-fedora` does the same in `fedora:44` and `fedora:45` containers. The AStyle pin exists specifically because an unpinned version once produced
-different formatting output for identical input (SF #638) — if you're chasing a formatting or
+different formatting output for identical input (\sfbug{638}) — if you're chasing a formatting or
 doc-generation mismatch against CI, matching these two matters more than matching anything else
 in this table.
 
-| Tool | Pin status | Currently tested (as of 2026-10-18 — unpinned rows drift as packages update) |
+| Tool | Pin status | Currently tested (checked against the workflows 2026-12-04 — unpinned rows drift as packages update) |
 |------|-----------|------------------------------------------|
 | Doxygen | pinned | 1.15.0 (upstream Linux binary, `.github/actions/setup-doxygen`) for the dev-guide jobs (`ci-gtk3.yml`'s `doxygen` and `help-links-check`, `release.yml`'s `package-docs`). The packaging jobs build the User Guide with the OS package instead: apt/Homebrew (unpinned) on Linux/macOS; MSYS2 doxygen (unpinned) in `package-windows`. A pinned MSYS2 doxygen links that day's `libLLVM-<N>.dll` and stops starting at the next LLVM bump: the 1.16.1-4 pin (added because 1.18.0-3 aborted on the User Guide build, 2026-10-05) failed this way on 2026-11-22 |
 | ntldd | pinned | `ntldd-r19.7fb9365-4` (MINGW64 and UCRT64 packages), installed with `pacman -U` from its URL in `package-windows` (it collects the DLLs for the ZIP and installer). On 2026-10-25 MSYS2 changed that package's database entry without a version bump, and installing it through `setup-msys2` failed the signature check against the runner image's older database |
-| cJSON | bundled | 1.7.19, the copy in `app/cJSON`, built with the program on every platform (Development Issues #109); a system cJSON is never used |
+| cJSON | bundled | 1.7.19, the copy in `app/cJSON`, built with the program on every platform (\devissue{109}); a system cJSON is never used |
 | AStyle | pinned | 3.6.13, all platforms (built from source, not the OS package; version set in `tools/astyle-check.sh`) |
-| CMake | floor/ceiling only (`3.20`–`4.0`) | 3.28.3 (Linux), 4.4.x (Windows/MSYS2), Homebrew current (macOS) |
+| CMake | floor/ceiling (`3.20`–`4.0`); pinned for `cmake-presets` | 4.0.7 in the `cmake-presets` job (Kitware binary, `.github/actions/setup-cmake`); otherwise 3.28.3 (Linux), 4.4.x (Windows/MSYS2), Homebrew current (macOS) |
 | cppcheck | pinned (runner) | 2.13.0 (Ubuntu 24.04) |
 | clang-tidy | pinned (runner) | 18.0 (Ubuntu 24.04) |
 | GCC (Linux) | pinned (runner) | 13.3.0 (Ubuntu 24.04.4 LTS) |

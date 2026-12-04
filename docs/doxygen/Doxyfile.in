@@ -255,8 +255,21 @@ TAB_SIZE               = 4
 # commands \{ and \} for these it is advised to use the version @{ and @} or use
 # a double escape (\\{ and \\})
 
+# References to tickets and mailing-list messages (Development Issues #117).
+# Write \devissue{N}, \sfbug{N}, \sffeature{N} or \devml{N}, never a bare "#N": each prints
+# its tracker and number as a link. If the project moves a tracker or the
+# list, change its address here, once.
+#   \devissue: Development Issues, the developers' tracker (SourceForge gtk3issues)
+#   \sfbug:    Bugs, the users' tracker (SourceForge bugs), cited as "SF #N" before
+#   \sffeature: Feature Requests (SourceForge feature-requests)
+#   \devml:    the developers' mailing list (groups.io), by message number
+
 ALIASES                = "logcmd=\xrefitem log \"Log\" \"Log Commands\"" \
-                         "prefs=\xrefitem pref \"Pref\" \"Preferences\""
+                         "prefs=\xrefitem pref \"Pref\" \"Preferences\"" \
+                         "devissue{1}=<a href=\"https://sourceforge.net/p/xtrkcad-fork/gtk3issues/\1/\">Development Issues \#\1</a>" \
+                         "sfbug{1}=<a href=\"https://sourceforge.net/p/xtrkcad-fork/bugs/\1/\">Bug \#\1</a>" \
+                         "sffeature{1}=<a href=\"https://sourceforge.net/p/xtrkcad-fork/feature-requests/\1/\">Feature request \#\1</a>" \
+                         "devml{1}=<a href=\"https://xtrackcad.groups.io/g/development/message/\1\">dev ML \#\1</a>"
 
 # This tag can be used to specify a number of word-keyword mappings (TCL only).
 # A mapping has the form "name=value". For example adding "class=itcl::class"

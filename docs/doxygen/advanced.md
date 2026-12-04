@@ -82,7 +82,7 @@ Word files or a top-level Markdown file such as `CLAUDE.md`. The guide's `buildi
 `regression-windows` runs the MSYS2 `pacman` line in its Windows section. A change only outside those runs
 none of them. A change to the guide alone runs only `docs.yml`, which builds the guide in a
 couple of minutes; `ci-gtk3.yml` calls `docs.yml` too, so a code change still builds the guide,
-which also documents the source comments (Development Issues #115). `release.yml` keeps the guide in its list,
+which also documents the source comments (\devissue{115}). `release.yml` keeps the guide in its list,
 because it redeploys the guide to GitHub Pages: a guide-only merge to `%main` still runs it. The list is kept by hand
 in all five files, so a new top-level directory goes into each; `ci-gtk3.yml`'s
 `workflow-paths-check` job runs `tools/check-workflow-paths.sh`, which fails when the lists
@@ -101,7 +101,7 @@ of the guide is left out.
 It is the only doc file a workflow reads today. A new check that reads one has to put that file
 back in all five path lists the same way, or a change to it alone won't run the check.
 `tools/check-workflow-paths.sh` keeps the five lists the same, but it can't tell that a
-workflow reads a doc file, so say so here as well (Development Issues #112).
+workflow reads a doc file, so say so here as well (\devissue{112}).
 
 A push to any other branch runs nothing, and neither does a PR into a branch other than `%main`,
 e.g. a feature branch's PR into another feature branch. Run CI on such a branch by hand:
@@ -173,7 +173,7 @@ Its pushes use `GITHUB_TOKEN`, which never triggers push-event workflows, so it 
   in for Raspberry Pi OS on a Pi 3/4/5, and Bookworm's older GCC 12, CMake 3.25 and GTK 3.24.38
   catch code that only builds on newer toolchains. A third, report-only entry (`continue-on-error`)
   runs Debian testing, `debian:forky`, on amd64: it has the libraries the next Debian and Ubuntu
-  releases will, such as Mini-XML 4 (Development Issues #99), so a coming change shows before it
+  releases will, such as Mini-XML 4 (\devissue{99}), so a coming change shows before it
   reaches a runner we depend on. Its failures don't fail the run; look at them all the same.
 - **`cmake-presets`, `cmake-presets-macos`, `cmake-presets-windows`** — run each platform's
   workflow preset from `CMakePresets.json` (configure, build, unit tests): `linux-debug`,
@@ -185,30 +185,30 @@ Its pushes use `GITHUB_TOKEN`, which never triggers push-event workflows, so it 
   one process via the `RegressionSuite` `ctest` target (see
   \ref advanced-optional-local-checks "Regression tests and other local checks" on the
   \ref testing "Testing" page for the full `XTRKCAD_REGRESSION_TESTING` writeup).
-  Kept out of `c-tests-linux` rather than folded in, since its ~9-minute single-process playback
-  baseline would slow down that job's fast unit-test feedback loop.
+  Kept out of `c-tests-linux` rather than folded in, since its single-process playback takes
+  minutes and would slow down that job's fast unit-test feedback loop.
 - **`regression-gtk3-sanitizers`** — the same `regression-ci` tests as `regression-gtk3`, with the
   program built with ASan/UBSan (`-DXTRKCAD_SANITIZE=ON`, as in `c-tests-sanitizers`). Leak
   detection is off (`detect_leaks=0`), since GTK and GLib keep allocations to the end of the
   program. A UBSan error fails the test: `UBSAN_OPTIONS` sets `halt_on_error=1`, here and in
   `c-tests-sanitizers`. Without it UBSan only reports and carries on, and until 2026-11 its errors
-  (32 at 10 places) passed CI. Closes the SF #682 gap: `c-tests-sanitizers` leaves out the regression tests
+  (32 at 10 places) passed CI. Closes the \sfbug{682} gap: `c-tests-sanitizers` leaves out the regression tests
   (`-LE regression`) and `regression-gtk3` isn't instrumented, so the combination that found
-  SF #675/#677–#680 had only happened when someone ran it locally — see the "Static tools and a
+  \sfbug{675} and \sfbug{677}–\sfbug{680} had only happened when someone ran it locally — see the "Static tools and a
   live sanitizer run" bullet below. Until 2026-11 `XTRKCAD_SANITIZE` only instrumented the unit
   tests, so this job ran an uninstrumented program; once it covered the whole build, it found a
   stack overrun in `ReadText()` on every old-format `TEXT` line.
 - **`cppcheck`** — cppcheck's default check set only, `--error-exitcode=1`
   (`tools/cppcheck-gate.sh`).
 - **`astyle-check`** — AStyle 3.6.13 (built from source, pinned — an unpinned version once
-  produced different formatting for identical input, SF #638) dry-run conformance to
+  produced different formatting for identical input, \sfbug{638}) dry-run conformance to
   `app/lib/astylerc`, scoped to `app/bin`, `app/wlib`, `app/help`, and `app/tools`. Vendored code
   (`app/wlib/gtk3lib/wrapbox/` and the `app/tools/dirent.c`/`dirent.h` Win32 shim) and
   `unittest/` directories are
   excluded by design. The command, version and exclude list live in `tools/astyle-check.sh`;
   run it locally before pushing.
 - **`fuzz-getargs`** — a bounded-time libFuzzer regression run of the `fuzz_getargs` harness (not
-  continuous fuzzing; catches regressions in previously-fixed `GetArgs()` bugs like SF #645).
+  continuous fuzzing; catches regressions in previously-fixed `GetArgs()` bugs like \sfbug{645}).
 
 ## Report-only jobs (upload an artifact, never fail the run)
 
@@ -296,7 +296,7 @@ genhtml build/coverage-filtered.info --output-directory coverage-html --rc branc
 their job definition in `gtk3-qa-reports.yml` — copy the `run:` step verbatim,
 it needs no CI-specific setup. `compiler-warnings` is just `cmake --build` with
 `-DCMAKE_C_FLAGS="-Wall -Wextra -Wno-unused-parameter"` piped through `tee`. `clang-tidy`'s own
-configure step passes `-DCMAKE_C_COMPILER=clang` (SF #693) — reproducing it locally needs `clang`
+configure step passes `-DCMAKE_C_COMPILER=clang` (\sfbug{693}) — reproducing it locally needs `clang`
 itself installed, not just the `clang-tidy` binary, or `CMAKE_C_COMPILER_ID` resolves to the
 system default compiler and two of `PlatformSettings.cmake`'s Clang-conditional exemptions
 silently stop applying.
@@ -347,16 +347,16 @@ targets such as wrapbox turn the same list back into warnings with
 `sign-compare`, `type-limits`, `absolute-value`, `unused-but-set-parameter`, and
 `implicit-fallthrough` are gated on both GCC and Clang; `cast-function-type` stays GCC-only.
 That last exception is deliberate, not an oversight: Clang's equivalent
-`-Wcast-function-type-strict` sub-check additionally flags ~106 instances of GLib/GTK's own
+`-Wcast-function-type-strict` sub-check additionally flags about a hundred instances (counted in 2026) of GLib/GTK's own
 mandated generic-callback-cast idiom (`GCallback`, `GCompareFunc`, `G_DEFINE_TYPE`-generated code)
 that aren't realistically fixable without abandoning GTK's own type-safety pattern — documented as
-permanently-accepted non-ratchetable noise (SF #662) rather than ratcheted like the rest.
+permanently-accepted non-ratchetable noise (\sfbug{662}) rather than ratcheted like the rest.
 `implicit-fallthrough` reached universal (GCC+Clang) status the same way: 73 genuine sites were
 standardized on `__attribute__((fallthrough))`, recognized identically by both compilers, before
-the Clang-only guard was dropped (SF #663).
+the Clang-only guard was dropped (\sfbug{663}).
 
-`incompatible-pointer-types` is an error on GCC and Clang, on every platform. Until Development
-Issues #52-#54 it was suppressed, and fixing the sites turned up real bugs (a layer's frozen flag
+`incompatible-pointer-types` is an error on GCC and Clang, on every platform. Until
+\devissue{52}–\devissue{54} it was suppressed, and fixing the sites turned up real bugs (a layer's frozen flag
 written through the wrong type, an uninitialized result for an empty list, an icon from the
 wrong set). To keep new code clean:
 
@@ -388,7 +388,7 @@ and Conventions page for why.
 more layers so that different builds of the `default` branch can coexist on one machine instead of silently
 overwriting each other.
 
-## Per-version identity (SF #673)
+## Per-version identity
 
 `XTRKCAD_BIN` (`CMakeLists.txt`), set to `xtrkcad-${XTRKCAD_FILE_VERSION}`, is the single source of
 truth for a build's on-disk identity: the installed binary name, the `.deb`/`.rpm`/NSIS package
@@ -397,10 +397,10 @@ name, the `.desktop` filename, the share/gettext-domain directory name, and (via
 this, all of those were the fixed literal `xtrkcad`/`xtrkcad-beta` on every branch, so installing
 a GTK3 5.4.0 build over an existing GTK2 5.3.x install looked like an in-place upgrade to
 the package manager and silently clobbered it. Embedding the version means two different point
-releases now install and run side by side.
+releases now install and run side by side (\sfbug{673}).
 
 That is what development builds want, but not releases: a new release should replace the
-previous one. `XTRKCAD_VERSIONED_INSTALL` (Development Issues #48) drops the version from
+previous one. `XTRKCAD_VERSIONED_INSTALL` (\devissue{48}) drops the version from
 `XTRKCAD_BIN` and the Windows install folder and registry key, giving plain `xtrkcad`. Its
 default does that on tagged release builds only; see
 \ref release-defaults "Defaults for Release" on the Process and Releases page.
@@ -433,7 +433,7 @@ three-part version, so a new dev build just overwrites the previous one in place
 a developer coming from the historic three-part version expects. Add
 `-DXTRKCAD_APPEND_SRC_HASH=ON` to also give the filename/install path its own hash, so successive
 dev builds of the same nominal version can install side by side instead of colliding — this is
-what CI does automatically (SF #712; see `ProgramVersion.cmake` for the full
+what CI does automatically (\sfbug{712}; see `ProgramVersion.cmake` for the full
 `XTRKCAD_VERSION`/`XTRKCAD_FILE_VERSION` split). A tagged release build is unaffected either
 way — both variables drop the hash and stay the plain three-part version. Whether the version
 is part of the install name at all is a separate switch; see
@@ -469,8 +469,8 @@ The file name ends in the release (`-ubuntu2404.deb`, `-ubuntu2604.deb`, `-debia
 `-debian13.deb`, `-fedora44.rpm`, `-fedora45.rpm`), because a package built on one release
 declares that release's library package names or sonames and usually won't install on another.
 A 24.04 `.deb` doesn't install on 26.04, for example: it depends on `libzip4t64` and 26.04 only
-has `libzip5` (Development Issues #37). The RPM used to be built on Ubuntu and required
-`libzip.so.4`, which no Fedora release has (#38). The Ubuntu 24.04 amd64 job also builds the
+has `libzip5` (\devissue{37}). The RPM used to be built on Ubuntu and required
+`libzip.so.4`, which no Fedora release has (\devissue{38}). The Ubuntu 24.04 amd64 job also builds the
 STGZ installer and the source archives.
 
 The Fedora containers run with `--privileged`. Fedora's gdk-pixbuf loads images through
@@ -491,7 +491,7 @@ The script checks that:
   Xvfb, with an empty `HOME`;
 - Help opens the installed help pages: a fake browser registered in that `HOME` records what
   `tools/package-install-test-help.xtr` opens with the `HELP` playback command, and each topic
-  must arrive as `<data directory>/html/<topic>.html` (Development Issues #58, see
+  must arrive as `<data directory>/html/<topic>.html` (\devissue{58}, see
   \ref help-testing);
 - the menu entry (`share/applications/<binary name>.desktop`, which must pass
   `desktop-file-validate`), the icons (`share/icons/hicolor`) and the MIME type
@@ -508,7 +508,7 @@ upgrades the previous one.
 
 The install tests don't hold back `latest-main`: a failure shows on the run, and the packages
 are published anyway. A release is different: `github-release` needs every install test, so no
-release is drafted from a package that failed one (Development Issues #48). To run the same
+release is drafted from a package that failed one (\devissue{48}). To run the same
 test locally, mount the
 package and the script into a container of the target release (add `--privileged` for Fedora,
 and for Ubuntu 26.04 under rootless podman, whose gdk-pixbuf also uses glycin):
@@ -524,7 +524,7 @@ Background on Windows' run-time differences and the ZIP's layout: \ref windows.
 
 The Windows packages are the ZIPs from `package-windows`, one per MSYS2 environment (MINGW64
 and UCRT64, \ref windows-package). MSYS2 deprecates MINGW64, but it stays the standard
-package until after 5.4.0 (Development Issues #34), so every `setup-msys2` step that can run it
+package until after 5.4.0 (\devissue{34}), so every `setup-msys2` step that can run it
 passes `suppress-deprecation-warnings: msystem-mingw64` to keep that warning out of the run
 annotations. Drop the input together with MINGW64. Users install one by unpacking it anywhere. The
 `install-test-windows` job runs once per variant: `tools/package-install-test-windows.ps1` on a
@@ -541,7 +541,7 @@ that:
 - the program plays the `dmintro` and `dmstrtrk` demos from the unpacked data. On Windows the
   log goes to a file rather than stdout (`lprintf.c`), so the script passes `/l` and reads
   `Regression Tests Pass` from it;
-- Help opens the installed help pages (Development Issues #58, see \ref help-testing). A fake
+- Help opens the installed help pages (\devissue{58}, see \ref help-testing). A fake
   `.html` handler, a `.cmd` file registered under `HKCU\Software\Classes`, records what
   `ShellExecute()` gives it. The runner has a `UserChoice` default for `.html` (Edge's
   `MSEdgeHTM`), which wins over that registration and which Windows won't let a script remove,
@@ -614,7 +614,7 @@ checks that:
   \ref help-testing).
 
 Starting from `$HOME` matters: the program has to find its data from its own location. Before
-Development Issues #43, macOS looked for it relative to the current directory. macOS has no
+\devissue{43}, macOS looked for it relative to the current directory. macOS has no
 `timeout(1)`, so the script bounds each run with a `perl` alarm. Like the Linux tests, the
 jobs gate a release but not `latest-main`. To run it on a Mac:
 

@@ -377,6 +377,13 @@ guide-only merge to `main` still redeploys Pages; `tools/check-workflow-paths.sh
 stays in the app workflows' paths. A new check that reads a doc file must put that file back in all
 five path lists too; see "Doc files that CI reads" (`ci-doc-inputs`) in `advanced.md`.
 
+In the guide, cite tickets and list messages only through the aliases in `docs/doxygen/Doxyfile.in`
+(Development Issues #117): `\devissue{N}` (Development Issues, SourceForge `gtk3issues`),
+`\sfbug{N}` (Bugs, the users' tracker, formerly written "SF #N"), `\sffeature{N}` (Feature
+Requests) and `\devml{N}` (groups.io message). Never a bare `#N`, a fork pull request number or a
+source line number; check the number against its tracker before citing it. Not in a heading (the
+contents list would nest a link in a link).
+
 ## Code Formatting
 
 AStyle enforces style. Config: `app/lib/astylerc` (1TBS, tab=8, max 80 cols, C mode). In git,

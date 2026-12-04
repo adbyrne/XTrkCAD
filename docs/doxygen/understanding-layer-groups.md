@@ -1,6 +1,6 @@
 \page understanding-layer-groups Understanding Layer Groups
 
-How Layer Groups (SF #222) is put together -- a named, flat, user-managed collection of `Layer`
+How Layer Groups (\sfbug{222}) is put together -- a named, flat, user-managed collection of `Layer`
 memberships, and the small set of primitives every consumer of it (Select Layers/Groups, the
 Reports filter, the Print/Export filter, and any future site) is built from. Read
 `app/bin/include/dlayergroup.h` alongside this page -- it's the authoritative reference; this page
@@ -10,12 +10,12 @@ is the map.
 
 # Shipped in three phases
 
-- **Phase 0** (SF #782): the data model itself, the Manage Layer Groups dialog
+- **Phase 0** (\sfbug{782}): the data model itself, the Manage Layer Groups dialog
   (`dlayergroupui.c`), Linked-Layers migration, and the "Show Only" visibility action.
-- **Phase 1** (SF #787): two scope sites -- Select Layers/Groups (`dselectlayers.c`, acts on
+- **Phase 1** (\sfbug{787}): two scope sites -- Select Layers/Groups (`dselectlayers.c`, acts on
   canvas selection) and a shared Filter Layers/Groups dialog reused by all seven Reports menu
   dialogs (`dreportsfilter.c`, acts as a report's row-inclusion scope).
-- **Phase 2** (SF #789): Print/Export filter (`dprintexportfilter.c`) -- a single filter shared
+- **Phase 2** (\sfbug{789}): Print/Export filter (`dprintexportfilter.c`) -- a single filter shared
   across Print, DXF export, and SVG export, reusing phase 1's Filter dialog directly rather than
   building a fourth copy.
 
@@ -25,7 +25,7 @@ is the map.
 `common.h`/`dynarray.h`/`wlib` -- so it links and CMocka-tests the same lightweight way as
 `reportsformat.c`. A group is just a name (`LAYERGROUP_NAME_SIZE`, 32 chars) plus an
 insertion-ordered array of 1-based layer indices. `LayerGroupCreate()`/`LayerGroupRename()` both
-reject an empty name or one that collides with another existing group (`NameCollides()`, SF #789
+reject an empty name or one that collides with another existing group (`NameCollides()`, \sfbug{789}
 gap-review fix) -- every Groups list in the UI identifies a group by its displayed name, so two
 same-named groups would be indistinguishable there even though the data model itself doesn't
 require uniqueness.
@@ -56,7 +56,7 @@ instead of inventing a third:
 - **Filter scope** -- `dreportsfilter.c`'s `reportsFilter_t` type (an `included[NUM_LAYERS]`
   bool array + a cached count) plus `ShowReportsFilterDialog()`. Use this when the site needs a
   *persistent, named* scope that isn't the canvas selection -- a report's row-inclusion filter,
-  or (SF #789) Print/Export's draw-time filter. `dprintexportfilter.c` is the pattern to copy for
+  or (\sfbug{789}) Print/Export's draw-time filter. `dprintexportfilter.c` is the pattern to copy for
   a new filter-scope site: one static `reportsFilter_t` instance, one `PD_BUTTON` callback that
   calls `ShowReportsFilterDialog(&yourInstance)`, done -- no new dialog, no new `.ui` file.
 
@@ -75,7 +75,7 @@ keep tracking that group afterward, and each row stays independently movable.
   `dreportsfilter.c`/`dselectlayers.c` both register a `CHANGE_LAYER` notification callback
   (`RegisterChangeNotification()`, same pattern as `dlayer.c`'s own `LayerChange()`) that
   refreshes their Groups list live while visible -- copy this for any new filter/select site,
-  don't assume "populated once when shown" is good enough. Before this fix (SF #789 gap review),
+  don't assume "populated once when shown" is good enough. Before this fix (\sfbug{789} gap review),
   a stale cached Groups-list row could point at a *different* group than the one displayed after
   a group elsewhere was deleted (`LayerGroupDelete()` shifts every later index down by one) --
   silently wrong data applied, not a crash, which is what made it easy to miss.
@@ -87,8 +87,8 @@ keep tracking that group afterward, and each row stays independently movable.
   group index across any user-visible gap where Manage Layer Groups could plausibly run
   concurrently (i.e. basically any modeless dialog) -- re-resolve by name, or refresh the whole
   list, instead.
-- **The buttons were renamed after review; the code kept the old names.** Martin's #4404 review
-  asked for Show All / Show Only / Show Not. Ken's testing (dev-ML #4490) showed that "Show All"
+- **The buttons were renamed after review; the code kept the old names.** Martin's review (\devml{4404})
+  asked for Show All / Show Only / Show Not. Ken's testing (\devml{4490}) showed that "Show All"
   read as "make every layer visible", so he never found the view restore he was asking for. The
   labels became **Show Only / Hide Only / Restore View**, positive actions throughout. The
   functions (`LayerGroupShowOnly()`, `LayerGroupShowNot()`, `LayerGroupShowAll()`) and the `.ui`
@@ -98,7 +98,7 @@ keep tracking that group afterward, and each row stays independently movable.
   `LayerGroupApplyFilter()`), and the per-layer rule lives in the unit-tested
   `LayerGroupFilterShows()` (`dlayergroup.c`): it always keeps `curLayer` visible, matching the
   existing rule that the current layer can't be hidden. A new group-driven visibility action
-  should reuse that rule rather than apply group membership literally. Hide Only (dev-ML #4404,
+  should reuse that rule rather than apply group membership literally. Hide Only (\devml{4404},
   added after phase 2) is the mirror of Show Only: it hides the group and shows everything else.
 - **The filter is a snapshot, not a stack.** The first Show Only or Hide Only copies every
   layer's real visibility into `layerVisibleSnapshot[]` and sets
@@ -107,7 +107,7 @@ keep tracking that group afterward, and each row stays independently movable.
   returns to the view from before the *first* filter, never to the previous step. Hide Only is
   the mirror of the group, not an undo of Show Only: Show Only G1 then Hide Only G1 shows the
   complement of G1, not the starting view. A "Current View" preset group is therefore not
-  needed (it was suggested in #4490); the snapshot already is one. With no filter active there's
+  needed (it was suggested in \devml{4490}); the snapshot already is one. With no filter active there's
   nothing to restore, so `LayerGroupShowAll()` makes every layer visible and returns `TRUE`, and
   only then does the dialog mark the file changed.
 - **What stays real while a filter is active.** `layers[].visible` is the one value that drawing
@@ -125,11 +125,11 @@ keep tracking that group afterward, and each row stays independently movable.
   `LayerGroupShowAll()` do. Otherwise the button shows the opposite of the layer, and every later
   click does the opposite of what the user sees. `SetCurrLayer()` missed this when it unhid a
   hidden layer picked as the current layer, an old bug in plain layers that predates Layer Groups
-  (found through #4490).
+  (found through \devml{4490}).
 
 # See also
 
-SF #222 (feature-requests tracker) is the original umbrella request; #782/#787/#789 (bugs
-tracker) are the three implementation phases above, each with its own build/verification history.
+\sffeature{222} is the original umbrella request; \sfbug{782}, \sfbug{787} and \sfbug{789}
+are the three implementation phases above, each with its own build/verification history.
 \ref creating-a-report "Creating a New Report" is the closest sibling page in shape (a shared
 mechanism with several call sites) if you want a second example of this page's own structure.

@@ -102,7 +102,7 @@ From then on the release branch v5.3.1 should only receive bugfixes for the rele
 A release has to replace the previous install when a user installs it, the way XTrackCAD
 releases always did. Development builds do the opposite: each one carries its version in its
 install name so that several can be installed side by side. `XTRKCAD_VERSIONED_INSTALL`
-(`ProgramVersion.cmake`, Development Issues #48) chooses between the two. It covers the
+(`ProgramVersion.cmake`, \devissue{48}) chooses between the two. It covers the
 binary, the `.deb`/`.rpm` package name, the share directory, the desktop and MIME files, the
 work/preferences directory, and on Windows the install folder, Start menu folder and registry
 key.
@@ -144,7 +144,7 @@ by hand gives the same result. On a tag, `release.yml` also:
 ## Pre-releases {#pre-releases}
 
 A version with a modifier (`XTRKCAD_VERSION_MODIFIER` in `ProgramVersion.cmake`: `Beta1`, `RC1`,
-...) is a pre-release (Development Issues #94). `ProgramVersion.cmake` sets `XTRKCAD_PRERELEASE`
+...) is a pre-release (\devissue{94}). `ProgramVersion.cmake` sets `XTRKCAD_PRERELEASE`
 from it, and `xtrkcad-config.h` passes it on; nothing in the code looks for the word "Beta". A
 pre-release:
 
@@ -160,7 +160,7 @@ pre-release:
 **Settings keep their meaning.** Builds that share a work directory read each other's
 settings: every pre-release, every development build of one version (`~/.xtrkcad-5.4.0`), and
 each release reading the one before it. So never change what an existing setting means; give a
-changed setting a new name and leave the old one alone (Martin, dev ML #4735).
+changed setting a new name and leave the old one alone (Martin, \devml{4735}).
 
 ## Cutting a release {#cutting-a-release}
 
@@ -200,7 +200,7 @@ the current release: add `-DXTRKCAD_VERSIONED_INSTALL=ON`.
 What an unversioned install does on each platform:
 
 - **Linux:** the `.deb`/`.rpm` package is named `xtrkcad`, so the package manager upgrades the
-  installed `xtrkcad` package. The Debian version carries the epoch `1:` (SF #149), so a
+  installed `xtrkcad` package. The Debian version carries the epoch `1:`, so a
   distribution's own `xtrkcad` package doesn't replace it on the next system update.
 - **Windows:** the NSIS installer uses the `Program Files\XTrkCAD` folder and the `XTrkCAD`
   registry key, and offers to uninstall the previous release first

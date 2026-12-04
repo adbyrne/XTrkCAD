@@ -28,7 +28,7 @@ xtrkcad-5.4.0.exe /l C:\temp\xtclog.txt /Tdmintro,dmstrtrk
 A `-V` is not an option on Windows: the program takes it as the name of a layout file to open,
 and shows "Cannot open Track file". The options are the same as elsewhere (`/v`, `/l file`,
 `/d group=level`, `/c name`, `/m`, `/V`, `/T[demo,...]`). An option's argument can be attached
-(`/Tdmintro`, `/dlog=3`) or follow as the next word (`/l file`). Before Development Issues #45,
+(`/Tdmintro`, `/dlog=3`) or follow as the next word (`/l file`). Before \devissue{45},
 an attached argument hung the program at startup; `getopttest` covers both forms.
 
 ## Files and directories {#windows-files}
@@ -41,7 +41,7 @@ an attached argument hung the program at startup; `getopttest` covers both forms
 | Log | `<work directory>\xtclog.txt`, or the file given with `/l` | `lprintf.c` |
 
 `<install root>` is the directory above `bin\`. `g_win32_get_package_installation_directory_of_module()`
-already drops a trailing `bin`, so don't append `..` to it (Development Issues #41).
+already drops a trailing `bin`, so don't append `..` to it (\devissue{41}).
 `<app name>` is the binary name without `.exe` (`XTRKCAD_BIN`), so several versioned builds can
 be installed side by side without sharing data or preferences. A release build's `<app name>` is
 plain `xtrkcad` (\ref release-defaults "Defaults for Release").
@@ -82,7 +82,7 @@ session D-Bus at startup, there is none on Windows, and nothing in XTrackCAD nee
 # The Windows package {#windows-package}
 
 `packages-windows.yml`'s `package-windows` job (called by `release.yml`) builds on `windows-2025`
-in two MSYS2 environments and publishes a package from each (Development Issues #34):
+in two MSYS2 environments and publishes a package from each (\devissue{34}):
 
 | Variant | File names | C runtime |
 |---------|------------|-----------|
@@ -97,7 +97,7 @@ standard package until after 5.4.0, because many users run older Windows version
 Users unpack the ZIP anywhere and run `bin\xtrkcad-<version>.exe`,
 or `bin\xtrkcad.exe` in a release (\ref release-defaults "Defaults for Release"). The job installs
 MSYS2's own `git` so that `ProgramVersion.cmake` sees the commit hash and the release tag; on a
-tag it fails unless configure reports the unversioned install name. Before Development Issues #48
+tag it fails unless configure reports the unversioned install name. Before \devissue{48}
 MSYS2 had no git, so Windows builds had no hash and couldn't recognise a release tag.
 The ZIP must be complete on its own, because users don't have MSYS2:
 
@@ -109,7 +109,7 @@ The ZIP must be complete on its own, because users don't have MSYS2:
 | `share\icons\hicolor\` | GTK's fallback icon theme | copied from `/mingw64` or `/ucrt64` |
 | `share\<app name>\` | params, demos, examples, help | `cmake --install` |
 
-Until Development Issues #42 the DLL copy ran through `xargs`, which dropped the backslashes in
+Until \devissue{42} the DLL copy ran through `xargs`, which dropped the backslashes in
 `ntldd`'s Windows paths. Every copy failed, `|| true` hid it, and no ZIP ever shipped a DLL.
 The ZIP only worked on machines that had MSYS2 on `PATH`. The step now runs with
 `set -eo pipefail` and fails if `ntldd` finds nothing.
@@ -122,13 +122,13 @@ for all users under `Program Files` (`CPACK_NSIS_INSTALL_ROOT` is `$PROGRAMFILES
 Start menu folder and associates `.xtc`/`.xtce` with the program. A release installs into
 `Program Files\XTrkCAD` under the uninstall key `XTrkCAD`, so installing the next release offers
 to uninstall the previous one first and then replaces it (\ref release-defaults "Defaults for Release").
-Before Development Issues #49 the installer had no DLLs, wasn't built on tags, and its Start
+Before \devissue{49} the installer had no DLLs, wasn't built on tags, and its Start
 menu shortcut pointed at `bin\xtrkcad.exe` even when the binary was versioned.
 
 **Toolchain:** CI builds with MSYS2 MINGW64 and pins MinGW GCC (`.github/actions/msys2-pin-gcc`,
 which works in either environment). The packages are built in MINGW64 and UCRT64 (see above), and
-`regression-windows` builds and tests in both; dropping MINGW64 is for after 5.4.0 (Development
-Issues #34).
+`regression-windows` builds and tests in both; dropping MINGW64 is for after 5.4.0 (
+\devissue{34}).
 
 # Testing on Windows {#windows-testing}
 
@@ -155,9 +155,9 @@ These all caused real Windows-only failures:
 - **Paths that aren't file system paths.** `MakeFullpath()` (`paths.c`) joins with `FILE_SEP_CHAR`,
   which is `\` on Windows. GResource paths (compiled-in icons and fonts) and URLs always use `/`.
   Building the layer-button font's resource path with `MakeFullpath()` aborted every Windows
-  build at startup (Development Issues #44). See the bug patterns list on the \ref advanced page.
+  build at startup (\devissue{44}). See the bug patterns list on the \ref advanced page.
 - **Assuming the Linux install layout.** Data, work and log locations come from
-  `win32/w32paths.c` and `lprintf.c`, not `unix/ixpaths.c` (Development Issues #41).
+  `win32/w32paths.c` and `lprintf.c`, not `unix/ixpaths.c` (\devissue{41}).
 - **Assuming `-` options.** Scripts and documentation that start XTrackCAD on Windows must use `/`.
 - **`int` vs `long`.** Windows is LLP64: `long` is 32 bits, the same as `int`, while Linux and
   macOS are LP64 with a 64-bit `long`. A `long *` / `int *` mix-up that is harmless on Windows
