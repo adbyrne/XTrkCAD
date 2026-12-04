@@ -519,10 +519,12 @@ static trackCmd_t structureCmds = {
 	NULL,
 	NULL,
 	NULL,
+	ReplayCompound,
+	StoreCompound,
 	NULL,
-	NULL,
-	NULL,
-	CompareStruct
+	CompareStruct,
+	ReleaseCompound,
+	KeepCompound
 };
 
 static paramData_t pierPLs[] = {

@@ -53,8 +53,9 @@ bug:
   of processes: memory kept once shows up about the same number of times in every process, while
   a real leak's count grows with what the test does. The check that counts is `MEMCHECK mark` and
   `same` (\ref advanced-optional-local-checks "below"), which sees only memory that grows; a fixed
-  leak should get one. The leaks found in 2026-12 that are not fixed yet are Development Issues
-  #110 (Undo), #113 (compound copies) and #114 (Bezier and Cornu segments).
+  leak should get one. Of the leaks found in 2026-12, those not fixed yet are in Development
+  Issues #103 (a Cornu drawn during Join) and #114 (Bezier and Cornu segments); text draws and
+  notes still hand old strings to `UndoDeferFree()`, which never frees them.
 - **Valgrind** — `ctest -T memcheck --overwrite MemoryCheckCommand=$(which valgrind)`.
   `-LE gtk-display` here too, for the same GTK3-internals reason.
 - **Regression test levels** — `-DXTRKCAD_REGRESSION_LEVEL=critical|ci|full` picks which
@@ -309,6 +310,13 @@ bug:
   changing the scale (the hot bar is rebuilt each time), loading two cars on the layout and clearing
   it, grouping two tracks again under the same title (which replaces the custom definition), and
   loading two text objects and clearing them.
+  `rescaleleak`, `flipleak`, `splitleak` and `refreshleak` check Undo (Development Issues #110):
+  each Rescales, Flips, Splits (Shift) or Updates (Refresh) a turnout or structure, then Undo,
+  Redo and Undo, round after round. An Undo snapshot keeps its own copy of a compound's segments,
+  title and paths, so the command frees the ones it replaces; before #110 they were kept for the
+  snapshot and never freed. `undoshape` checks the shapes Undo and Redo give back, with a
+  `REGRESSION` block after each step: a structure with polygons, text and a Bezier line, and a
+  polygon draw, flipped and rescaled.
   `record` checks that playback reads what recording writes (Development Issues #108): one line of
   each kind of field, in exactly the format Macro > Record writes it (a whole number, a radio
   button, a toggle, a distance, a string, a colour, a combo list and a list, each with its row's
@@ -377,7 +385,8 @@ bug:
 - **Undo (`RegressionParamCheck.undo`)** — playback suspends undo, so no demo tests it. A script turns
   it on with `UNDORESUME`, then steps with `UNDOSTEP` and `REDOSTEP`. Undo saves an object's data as
   raw bytes, pointers included, so an Update function must not free a string that `UndoModify()` has
-  just saved. `manage` does the same through Manage > Layout Control Elements, for each element type.
+  just saved, unless the type's snapshot keeps its own copy (turnouts, structures and polygon
+  points: see "Who owns a track's arrays under Undo" in \ref architecture). `manage` does the same through Manage > Layout Control Elements, for each element type.
 - **Hover hints (`RegressionHints.main`)** — every menu item and button of the main window, and of
   Car Inventory, needs a hint in `app/help/tooltiptext.json` (Development Issues #80). With
   `-d missinghints=1` the program prints `Missing Help String: <name>` for each control created
@@ -412,8 +421,10 @@ bug:
   so layouts are written and compared with the live tracks numbered 1, 2, 3… in list order
   (`TrackNumbersCompact()`). Level `full`, except `RegressionUndo.dmtotrim.xtr`, which is also
   `regression-ci` so the sanitizer job runs it: Undo of Split Turnout gave the turnout back paths
-  that `SetPaths()` had freed (`compound.c`), and a normal build only failed now and then. Data an
-  Undo step may still restore goes to `UndoDeferFree()`, not `MyFree()`.
+  that `SetPaths()` had freed (`compound.c`), and a normal build only failed now and then. Since
+  Development Issues #110 a turnout's or structure's snapshot has its own copy of the paths (see
+  "Who owns a track's arrays under Undo" in \ref architecture); data of other types that an Undo
+  step may still restore goes to `UndoDeferFree()`, not `MyFree()`.
 - **Checkpoints (`RegressionCheckpoint.*`)** — `-Tcheckpoint:<layout>` checks the checkpoint, the
   only copy of unsaved work after a crash (`LayoutCheckpointTest()`, `fileio.c`). It's written once
   the Preferences' checkpoint interval of changes has been made and not before, matches the layout,

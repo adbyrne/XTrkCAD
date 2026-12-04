@@ -103,16 +103,9 @@ EXPORT void SetPaths( track_p trk, PATHPTR_T paths )
 
 	struct extraDataCompound_t * xx = GET_EXTRA_DATA( trk, T_NOTRACK,
 	                                  extraDataCompound_t );
-	if ( xx->paths ) {
-		// Undo keeps a copy of the extra data, paths pointer and all
-		// (UndoModify()): Undo of a Split Turnout gives the turnout back its
-		// old paths, so they can't be freed while a step may still be undone
-		if ( UndoIsActive() ) {
-			UndoDeferFree( xx->paths );
-		} else {
-			MyFree( xx->paths );
-		}
-	}
+	// An Undo snapshot has its own copy of the paths (StoreCompound();
+	// Development Issues #110)
+	MyFree( xx->paths );
 	if ( paths == NULL ) {
 		xx->paths = NULL;
 	} else {
@@ -875,7 +868,9 @@ static void UpdateCompound( track_p trk, int inx, descData_p descUpd,
 			DrawCompoundDescription( trk, &mainD, wDrawColorWhite );
 		}
 		/*sprintf( message, "%s\t%s\t%s", manufS, nameS, partnoS );*/
-		if (xx->title) { UndoDeferFree(xx->title); }
+		// An Undo snapshot has its own copy (StoreCompound(); Development
+		// Issues #110)
+		MyFree( xx->title );
 		xx->title = newTitle;
 		xx->flipped = flipped;
 		xx->ungrouped = ungrouped;
@@ -1213,6 +1208,215 @@ void DeleteCompound(
 }
 
 
+/*****************************************************************************
+ *
+ * UNDO (Development Issues #110)
+ *
+ * A compound owns its segment array and what the segments point to (polygon
+ * points, text), its title and its paths. An Undo snapshot copies the extra
+ * data byte for byte, so it would share them: an old array couldn't be freed
+ * after Rescale, Flip, Split or Refresh, and Undo would read an old pointer
+ * over the live one. So a snapshot also keeps its own copy of all of them
+ * (StoreCompound()), Undo rebuilds the object's from it (ReplayCompound()),
+ * and the object always owns its arrays, which can then be freed as soon as
+ * they're replaced.
+ */
+
+static dynArr_t compoundUndo_da;
+
+static void UndoAppend( const void * data, size_t size )
+{
+	int off = compoundUndo_da.cnt;
+	DYNARR_SET( char, compoundUndo_da, off + (int)size );
+	if ( size > 0 ) {
+		memcpy( &DYNARR_N( char, compoundUndo_da, off ), data, size );
+	}
+}
+
+/**
+ * Copy a compound's segments, with their points and text, its title and its
+ * paths, for an Undo snapshot. Layout: the count, the segments as they are,
+ * then for each polygon its points and for each text its string, then the
+ * title, then the paths, each after its size.
+ *
+ * \param trk IN the compound
+ * \param data OUT the copy, valid until the next call
+ * \param len OUT its size
+ * \return TRUE
+ */
+BOOL_T StoreCompound( track_p trk, void ** data, long * len )
+{
+	struct extraDataCompound_t *xx = GET_EXTRA_DATA(trk, T_NOTRACK,
+	                                 extraDataCompound_t);
+	wIndex_t segCnt = xx->segCnt;
+	DYNARR_RESET( char, compoundUndo_da );
+	UndoAppend( &segCnt, sizeof segCnt );
+	UndoAppend( xx->segs, segCnt * sizeof *xx->segs );
+	for ( trkSeg_p sp = xx->segs; sp < xx->segs + segCnt; sp++ ) {
+		long size = 0;
+		switch ( sp->type ) {
+		case SEG_POLY:
+		case SEG_FILPOLY:
+			size = sp->u.p.pts ? sp->u.p.cnt * (long)sizeof *sp->u.p.pts : 0;
+			UndoAppend( &size, sizeof size );
+			UndoAppend( sp->u.p.pts, size );
+			break;
+		case SEG_TEXT:
+			size = sp->u.t.string ? (long)strlen( sp->u.t.string ) + 1 : 0;
+			UndoAppend( &size, sizeof size );
+			UndoAppend( sp->u.t.string, size );
+			break;
+		default:
+			break;
+		}
+	}
+	long size = xx->title ? (long)strlen( xx->title ) + 1 : 0;
+	UndoAppend( &size, sizeof size );
+	UndoAppend( xx->title, size );
+	size = xx->paths ? GetPathsLength( xx->paths ) * (long)sizeof *xx->paths : 0;
+	UndoAppend( &size, sizeof size );
+	UndoAppend( xx->paths, size );
+	*data = &DYNARR_N( char, compoundUndo_da, 0 );
+	*len = compoundUndo_da.cnt;
+	return TRUE;
+}
+
+/**
+ * Give a compound new segments, title and paths from an Undo snapshot's
+ * copy (StoreCompound()). The snapshot is read again on every Undo or Redo,
+ * so the object gets copies; the pointers in its extra data, read from the
+ * snapshot, are out of date and aren't used.
+ *
+ * \param trk IN the compound, with the snapshot's extra data
+ * \param data IN the copy
+ * \param len IN its size
+ * \return TRUE if the copy was read
+ */
+BOOL_T ReplayCompound( track_p trk, void * data, long len )
+{
+	struct extraDataCompound_t *xx = GET_EXTRA_DATA(trk, T_NOTRACK,
+	                                 extraDataCompound_t);
+	char * cp = data;
+	char * end = cp + len;
+	wIndex_t segCnt;
+	if ( len < (long)sizeof segCnt ) {
+		return FALSE;
+	}
+	memcpy( &segCnt, cp, sizeof segCnt );
+	cp += sizeof segCnt;
+	if ( segCnt < 0 || end - cp < (long)(segCnt * sizeof *xx->segs) ) {
+		return FALSE;
+	}
+	// Check the sizes before allocating anything
+	char * check = cp + segCnt * sizeof *xx->segs;
+	for ( int inx = 0; inx < segCnt; inx++ ) {
+		long size;
+		// The copy follows a wIndex_t, so it may not be aligned for a
+		// trkSeg_t: copy the type out rather than read it in place
+		char type;
+		memcpy( &type, cp + inx * sizeof *xx->segs + offsetof( trkSeg_t, type ),
+		        sizeof type );
+		if ( type != SEG_POLY && type != SEG_FILPOLY && type != SEG_TEXT ) {
+			continue;
+		}
+		if ( end - check < (long)sizeof size ) {
+			return FALSE;
+		}
+		memcpy( &size, check, sizeof size );
+		check += sizeof size;
+		if ( size < 0 || end - check < size ) {
+			return FALSE;
+		}
+		check += size;
+	}
+	for ( int inx = 0; inx < 2; inx++ ) {
+		long size;
+		if ( end - check < (long)sizeof size ) {
+			return FALSE;
+		}
+		memcpy( &size, check, sizeof size );
+		check += sizeof size;
+		if ( size < 0 || end - check < size ) {
+			return FALSE;
+		}
+		check += size;
+	}
+	trkSeg_p segs = memdup( cp, segCnt * sizeof *segs );
+	cp += segCnt * sizeof *segs;
+	for ( trkSeg_p sp = segs; sp < segs + segCnt; sp++ ) {
+		long size;
+		switch ( sp->type ) {
+		case SEG_POLY:
+		case SEG_FILPOLY:
+		case SEG_TEXT:
+			memcpy( &size, cp, sizeof size );
+			cp += sizeof size;
+			if ( sp->type == SEG_TEXT ) {
+				sp->u.t.string = size > 0 ? memdup( cp, size ) : NULL;
+			} else {
+				sp->u.p.pts = size > 0 ? memdup( cp, size ) : NULL;
+			}
+			cp += size;
+			break;
+		case SEG_BEZTRK:
+		case SEG_BEZLIN:
+			// The sub-segments are worked out again, as CloneFilledDraw() does
+			DYNARR_INIT( trkSeg_t, sp->bezSegs );
+			FixUpBezierSeg( sp->u.b.pos, sp, sp->type == SEG_BEZTRK );
+			break;
+		default:
+			break;
+		}
+	}
+	xx->segCnt = segCnt;
+	xx->segs = segs;
+	long size;
+	memcpy( &size, cp, sizeof size );
+	cp += sizeof size;
+	xx->title = size > 0 ? memdup( cp, size ) : NULL;
+	cp += size;
+	memcpy( &size, cp, sizeof size );
+	cp += sizeof size;
+	xx->paths = size > 0 ? memdup( cp, size ) : NULL;
+	// A pointer into the paths, worked out again from currPathIndex
+	xx->currPath = NULL;
+	return TRUE;
+}
+
+/**
+ * Free the segments, title and paths a compound's extra data owns, before
+ * Undo gives it the snapshot's copies (ReadObject(), cundo.c).
+ *
+ * \param extra IN a copy of the compound's extra data
+ */
+void ReleaseCompound( void * extra )
+{
+	struct extraDataCompound_t *xx = extra;
+	FreeFilledDraw( xx->segCnt, xx->segs );
+	MyFree( xx->segs );
+	MyFree( xx->title );
+	MyFree( xx->paths );
+}
+
+/**
+ * Give a compound back its segments, title and paths after Undo read a
+ * snapshot without a copy (a deleted object's) over its extra data.
+ *
+ * \param extra IN OUT the extra data read from the snapshot
+ * \param live IN a copy of the extra data the compound had before
+ */
+void KeepCompound( void * extra, const void * live )
+{
+	struct extraDataCompound_t *xx = extra;
+	const struct extraDataCompound_t *lx = live;
+	xx->segCnt = lx->segCnt;
+	xx->segs = lx->segs;
+	xx->title = lx->title;
+	xx->paths = lx->paths;
+	xx->currPath = lx->currPath;
+}
+
+
 BOOL_T WriteCompound(
         track_p t,
         FILE * f )
@@ -1523,9 +1727,15 @@ void RescaleCompound(
 	xx->orig.y *= ratio;
 	xx->descriptionOff.x *= ratio;
 	xx->descriptionOff.y *= ratio;
+	// The copy gets its own points and text (CloneFilledDraw()), so the old
+	// array keeps its own; an Undo snapshot has its own copy of both
+	// (StoreCompound()), so the old one can go (Development Issues #110)
+	trkSeg_p oldSegs = xx->segs;
 	xx->segs = (trkSeg_p)memdup( xx->segs, xx->segCnt * sizeof xx->segs[0] );
 	CloneFilledDraw( xx->segCnt, xx->segs, TRUE );
 	RescaleSegs( xx->segCnt, xx->segs, ratio, ratio, ratio );
+	FreeFilledDraw( xx->segCnt, oldSegs );
+	MyFree( oldSegs );
 }
 
 
@@ -1547,7 +1757,8 @@ void FlipCompound(
 
 	FlipPoint( &xx->orig, orig, angle );
 	xx->angle = NormalizeAngle( 2*angle - xx->angle + 180.0 );
-	xx->segs = memdup( xx->segs, xx->segCnt * sizeof xx->segs[0] );
+	// In place: an Undo snapshot has its own copy of the segments
+	// (StoreCompound(); Development Issues #110)
 	FlipSegs( xx->segCnt, xx->segs, zero, angle );
 	xx->descriptionOrig.y = - xx->descriptionOrig.y;
 	ComputeCompoundBoundingBox( trk );
@@ -1566,11 +1777,13 @@ void FlipCompound(
 				     mP && strcmp( mP, mfg ) == 0 && nP && pP ) {
 					if ( strcmp( nP, descL ) == 0 && strcmp( pP, partL ) == 0 ) {
 						sprintf( message, "%s\t%s\t%s", mfg, descR, partR );
+						MyFree( xx->title );
 						xx->title = MyStrdup( message );
 						return;
 					}
 					if ( strcmp( nP, descR ) == 0 && strcmp( pP, partR ) == 0 ) {
 						sprintf( message, "%s\t%s\t%s", mfg, descL, partL );
+						MyFree( xx->title );
 						xx->title = MyStrdup( message );
 						return;
 					}
@@ -1648,6 +1861,7 @@ void FlipCompound(
 		}
 		if ( toBest ) {
 			if ( strcmp( xx->title, toBest->title ) != 0 ) {
+				MyFree( xx->title );
 				xx->title = MyStrdup( toBest->title );
 			}
 			return;

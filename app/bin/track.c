@@ -1005,6 +1005,49 @@ EXPORT BOOL_T StoreTrackData(
 	return FALSE;
 }
 
+/**
+ * Whether an object of this type owns arrays that its Undo snapshots copy
+ * (StoreTrackData()), so Undo has to free or keep them when it restores the
+ * object (ReadObject(), cundo.c; Development Issues #110).
+ *
+ * \param type IN the object's type
+ * \return TRUE if the type has releaseData and keepData
+ */
+EXPORT BOOL_T OwnsTrackData( TRKTYP_T type )
+{
+	return trackCmds(type)->releaseData != NULL &&
+	       trackCmds(type)->keepData != NULL;
+}
+
+/**
+ * Free the arrays an object's extra data owns, before Undo replaces them
+ * with copies from a snapshot.
+ *
+ * \param type IN the object's type
+ * \param extra IN a copy of the object's extra data
+ */
+EXPORT void ReleaseTrackData( TRKTYP_T type, void * extra )
+{
+	if (trackCmds(type)->releaseData) {
+		trackCmds(type)->releaseData( extra );
+	}
+}
+
+/**
+ * Give an object back the arrays it owns, after Undo read a snapshot that
+ * has no copy of them (a deleted object's) over its extra data.
+ *
+ * \param type IN the object's type
+ * \param extra IN OUT the object's extra data, as read from the snapshot
+ * \param live IN a copy of the extra data the object had before
+ */
+EXPORT void KeepTrackData( TRKTYP_T type, void * extra, const void * live )
+{
+	if (trackCmds(type)->keepData) {
+		trackCmds(type)->keepData( extra, live );
+	}
+}
+
 
 
 /*****************************************************************************

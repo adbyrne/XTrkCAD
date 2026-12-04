@@ -1269,9 +1269,16 @@ foundSeg:
 	Rotate(&orig, zero, xx->angle);
 	xx->orig.x -= orig.x;
 	xx->orig.y -= orig.y;
+	// The new array gets its own points and text (CloneFilledDraw()), and an
+	// Undo snapshot has its own copy of the old one (StoreCompound()), so
+	// the old one can go (Development Issues #110)
+	wIndex_t oldSegCnt = xx->segCnt;
+	trkSeg_p oldSegs = xx->segs;
 	xx->segCnt = tempSegs_da.cnt;
 	xx->segs = (trkSeg_p)memdup(&tempSegs(0), tempSegs_da.cnt * sizeof tempSegs(0));
 	CloneFilledDraw(xx->segCnt, xx->segs, TRUE);
+	FreeFilledDraw(oldSegCnt, oldSegs);
+	MyFree(oldSegs);
 	SetPaths(trk, (PATHPTR_T)&newPath(0));
 	epAngle = NormalizeAngle(xx->angle + epAngle);
 	epPos.x += xx->orig.x;
@@ -2061,10 +2068,12 @@ static trackCmd_t turnoutCmds = {
 	MakeParallelTurnout,
 	NULL,
 	NULL,
+	ReplayCompound,
+	StoreCompound,
 	NULL,
-	NULL,
-	NULL,
-	CompareTurnout
+	CompareTurnout,
+	ReleaseCompound,
+	KeepCompound
 };
 
 

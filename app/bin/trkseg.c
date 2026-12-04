@@ -560,7 +560,6 @@ EXPORT void FlipSegs(
 {
 	trkSeg_p s;
 	int inx;
-	pts_t * pts;
 
 	for (s=segs; s<&segs[segCnt]; s++) {
 		switch (s->type) {
@@ -588,14 +587,12 @@ EXPORT void FlipSegs(
 			break;
 		case SEG_POLY:
 		case SEG_FILPOLY:
-			pts = (pts_t*)MyMalloc( s->u.p.cnt * sizeof (pts_t) );
-			memcpy( pts, s->u.p.pts, s->u.p.cnt * sizeof (pts_t) );
-			s->u.p.pts = pts;
+			// In place: the caller owns the points. An Undo snapshot has
+			// its own copy (StoreCompound(), StoreDraw()), and Refresh
+			// clones a definition's points first (Development Issues #110)
 			for (inx=0; inx<s->u.p.cnt; inx++) {
 				s->u.p.pts[inx].pt.y = -s->u.p.pts[inx].pt.y;
 			}
-			/* Don't Free - we only just got! ALso can't free other copy as that may be a template */
-			//MyFree(pts);
 			break;
 		case SEG_JNTTRK:
 			s->u.j.pos.y = - s->u.j.pos.y;
