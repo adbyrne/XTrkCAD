@@ -814,6 +814,9 @@ EXPORT void SetEndPts( track_p trk, EPINX_T cnt )
 		return;
 	}
 	trk->endCnt = TempEndPtsCount();
+	// A car comes with its ends from NewCar() (NewTrack()); the other
+	// objects read from a file have none yet
+	MyFree( trk->endPt );
 	if ( trk->endCnt <= 0 ) {
 		trk->endPt = NULL;
 	} else {

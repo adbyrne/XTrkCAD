@@ -122,6 +122,11 @@ EXPORT turnoutInfo_t* CreateNewTurnout(
 {
 	turnoutInfo_t* to;
 	long changes = 0;
+	trkSeg_p oldSegs = NULL;
+	wIndex_t oldSegCnt = 0;
+	trkEndPt_p oldEndPt = NULL;
+	PATHPTR_T oldPaths = NULL;
+	char* oldLabel = NULL;
 
 	to = FindCompound(FIND_TURNOUT, scale, title);
 	if (to == NULL) {
@@ -131,6 +136,17 @@ EXPORT turnoutInfo_t* CreateNewTurnout(
 		to->title = MyStrdup(title);
 		to->scaleInx = LookupScale(scale);
 		changes = CHANGE_PARAMS;
+	} else {
+		// This replaces a definition of the same title. Its contents are
+		// freed once the new ones are copied, as they may come from it
+		// (CopyNonTracks() in the turnout designer)
+		oldSegCnt = to->segCnt;
+		oldSegs = to->segs;
+		oldEndPt = to->endPt;
+		oldPaths = to->paths;
+		if (to->paramFileIndex == PARAM_CUSTOM) {
+			oldLabel = to->contentsLabel;
+		}
 	}
 	to->segCnt = segCnt;
 	trkSeg_p seg_p;
@@ -158,6 +174,11 @@ EXPORT turnoutInfo_t* CreateNewTurnout(
 	} else {
 		to->contentsLabel = curSubContents;
 	}
+	FreeFilledDraw(oldSegCnt, oldSegs);
+	MyFree(oldSegs);
+	MyFree(oldEndPt);
+	MyFree(oldPaths);
+	MyFree(oldLabel);
 #ifdef TURNOUTCMD
 	if (updateList && turnoutListL != NULL) {
 		FormatCompoundTitle(LABEL_TABBED | LABEL_MANUF | LABEL_PARTNO | LABEL_DESCR,
@@ -189,6 +210,7 @@ DeleteTurnout(void* toInfo)
 {
 	turnoutInfo_t* to = (turnoutInfo_t*)toInfo;
 	MyFree(to->title);
+	FreeFilledDraw(to->segCnt, to->segs);
 	MyFree(to->segs);
 	MyFree(to->endPt);
 	MyFree(to->paths);

@@ -1,0 +1,50 @@
+# Grouping again under the same title leaves no memory behind (Development
+# Issues #107). The group replaces the custom turnout definition of that
+# title, and CreateNewTurnout() overwrote its segments, end points and paths
+# without freeing them.
+# The objects aren't replaced, so each block groups the same two tracks. The
+# first two blocks fill the caches.
+VERSION 13 5.4.0
+DEMOINIT
+ROOMSIZE 80.000000 x 60.000000
+SCALE HO
+STRAIGHT 1 0 0 0 0 HO 2 0.000000 0.000000
+	E4 2.000000 2.000000 270.000000 0 0.0 0.0 0.0 0.0 0 0 0 0.000000
+	E4 12.000000 2.000000 90.000000 0 0.0 0.0 0.0 0.0 0 0 0 0.000000
+	END$SEGS
+STRAIGHT 2 0 0 0 0 HO 2 0.000000 0.000000
+	E4 2.000000 6.000000 270.000000 0 0.0 0.0 0.0 0.0 0 0 0 0.000000
+	E4 12.000000 6.000000 90.000000 0 0.0 0.0 0.0 0.0 0 0 0 0.000000
+	END$SEGS
+REDRAW
+NOTICEANSWER first
+PARAMETER misc cmdSelectAll
+PARAMETER misc cmdGroup
+PARAMETER group manuf Test
+PARAMETER group desc Leak
+PARAMETER group partno 1
+PARAMETER group replace 0
+PARAMETER group ok
+PARAMETER misc cmdSelectAll
+PARAMETER misc cmdGroup
+PARAMETER group manuf Test
+PARAMETER group desc Leak
+PARAMETER group partno 1
+PARAMETER group replace 0
+PARAMETER group ok
+MEMCHECK mark
+PARAMETER misc cmdSelectAll
+PARAMETER misc cmdGroup
+PARAMETER group manuf Test
+PARAMETER group desc Leak
+PARAMETER group partno 1
+PARAMETER group replace 0
+PARAMETER group ok
+PARAMETER misc cmdSelectAll
+PARAMETER misc cmdGroup
+PARAMETER group manuf Test
+PARAMETER group desc Leak
+PARAMETER group partno 1
+PARAMETER group replace 0
+PARAMETER group ok
+MEMCHECK same

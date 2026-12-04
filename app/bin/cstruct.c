@@ -108,6 +108,11 @@ EXPORT turnoutInfo_t * CreateNewStructure(
 	if (segCnt == 0) {
 		return NULL;
 	}
+	trkSeg_p oldSegs = NULL;
+	wIndex_t oldSegCnt = 0;
+	PATHPTR_T oldPaths = NULL;
+	char * oldLabel = NULL;
+
 	to = FindCompound( FIND_STRUCT, scale, title );
 	if (to == NULL) {
 		DYNARR_APPEND( turnoutInfo_t *, structureInfo_da, 10 );
@@ -115,6 +120,15 @@ EXPORT turnoutInfo_t * CreateNewStructure(
 		structureInfo(structureInfo_da.cnt-1) = to;
 		to->title = MyStrdup( title );
 		to->scaleInx = LookupScale( scale );
+	} else {
+		// This replaces a definition of the same title: its contents are
+		// freed once the new ones are copied
+		oldSegCnt = to->segCnt;
+		oldSegs = to->segs;
+		oldPaths = to->paths;
+		if (to->paramFileIndex == PARAM_CUSTOM) {
+			oldLabel = to->contentsLabel;
+		}
 	}
 	to->segCnt = segCnt;
 	to->segs = (trkSeg_p)memdup( segData, (sizeof *segData) * segCnt );
@@ -136,6 +150,10 @@ EXPORT turnoutInfo_t * CreateNewStructure(
 	}
 	to->endCnt = 0;
 	SetParamPaths( to, NULL );
+	FreeFilledDraw( oldSegCnt, oldSegs );
+	MyFree( oldSegs );
+	MyFree( oldPaths );
+	MyFree( oldLabel );
 	if (updateList && structureListL != NULL) {
 		FormatCompoundTitle( LABEL_TABBED|LABEL_MANUF|LABEL_PARTNO|LABEL_DESCR,
 		                     to->title );
@@ -160,6 +178,7 @@ StructureDelete(void *structure)
 {
 	turnoutInfo_t * to = (turnoutInfo_t *)structure;
 	MyFree(to->title);
+	FreeFilledDraw(to->segCnt, to->segs);
 	MyFree(to->segs);
 
 	if (to->special) {

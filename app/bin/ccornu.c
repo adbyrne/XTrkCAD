@@ -239,6 +239,8 @@ EXPORT void AddHotBarCornu( void )
 	hotB.txt.u.t.pos.x = 1.0*ratio;
 	hotB.txt.u.t.pos.y = 5.0*ratio;
 	hotB.txt.u.t.boxed = TRUE;
+	// The hot bar is rebuilt on every scale change and load
+	MyFree(hotB.txt.u.t.string);
 	hotB.txt.u.t.string = MyStrdup(_(" FLEX "));
 	hotB.txt.u.t.fontP = NULL;
 	hotB.txt.u.t.fontSize = 160*mainD.dpi/72.0*ratio;
@@ -254,6 +256,9 @@ EXPORT void AddHotBarCornu( void )
 	//hotB.st.u.l.pos[1] = end;
 	AddHotBarElement( label, end, zero, TRUE, TRUE, curBarScale>0?curBarScale:-1,
 	                  &hotB, CmdCornuHotBarProc );
+	// The context menu has its own copy; the bar's title comes from
+	// CmdCornuHotBarProc()
+	MyFree(label);
 }
 
 int createMidPoint(dynArr_t * ap,
