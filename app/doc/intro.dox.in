@@ -63,7 +63,7 @@ As you zoom in, the two rails are drawn and then ties are added.
 
 <b>Free</b>
 
-Thanks to the generosity of Dave Bullis, who wrote the progam, and the active help of open-source volunteers, XTrackCAD is free to own and use. You can even take up the cudgels and help!
+Thanks to the generosity of Dave Bullis, who wrote the program, and the active help of open-source volunteers, XTrackCAD is free to own and use. You can even take up the cudgels and help!
 
 <b>Available Help</b>
 
@@ -114,7 +114,7 @@ Just adjust the Turnout's position to minimize the offset to ensure the best fit
 
   - <i>XTrackCAD</i> allows up to 99 layers layers can have their own button to control visibility. Each layer can have a name which is displayed as the balloon help for the layer button.
 
-  - Modular Layout assembly is supported with Modular Layers which ensure thier contents are moved as a set.
+  - Modular Layout assembly is supported with Modular Layers which ensure their contents are moved as a set.
 
   - Tracks and other objects can be colored according to which layer they are in. Also, each layer can be frozen to prevent accidental changes to parts of the layout that are finalized.
 
@@ -148,7 +148,7 @@ Just adjust the Turnout's position to minimize the offset to ensure the best fit
 
   - The Print command lets you scale the printout from a one page overall view (with the handy Snap-Shot button) right up to full size 1:1.
 
-  - Multiple page printouts are easy to do. A gird representing each page is drawn over the layout and you can click on the pages you want to print. The gird can be moved and rotated to any position so the orientation of the printout matches your layout. Pages can be printed in Portrait or Landscape format.
+  - Multiple page printouts are easy to do. A grid representing each page is drawn over the layout and you can click on the pages you want to print. The grid can be moved and rotated to any position so the orientation of the printout matches your layout. Pages can be printed in Portrait or Landscape format.
 
   - At 1:1, registration marks can be printed every 3" (or 10cm) to help align different sets of printouts. Also, the roadbed outline can be drawn at a user-specified width to assist cutting the roadbed from sheet material.
 
@@ -322,7 +322,7 @@ Throughout this manual the following typographic conventions are used to make fi
 
 <i>XTrackCAD</i> is designed to operate under Linux, Apple MacOS or Microsoft Windows. Information within this section of the manual pertains to installation of the application in any of these environments.
 
-Please see [https://sourceforge.net/p/xtrkcad-fork/wiki/DownloadInstall/](https://sourceforge.net/p/xtrkcad-fork/wiki/DownloadInstall/) for more detals.
+Please see [https://sourceforge.net/p/xtrkcad-fork/wiki/DownloadInstall/](https://sourceforge.net/p/xtrkcad-fork/wiki/DownloadInstall/) for more details.
 
 - \subpage MSWinInstall
 - \subpage OSXInstall

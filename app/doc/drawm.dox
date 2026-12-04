@@ -149,7 +149,7 @@ To adjust the curve with the mouse, <i>Left-Click</i> and <i>Left-Drag</i> an en
 Then `left-drag` to form the curve.
 
 If the cursor is over a Draw object and <b>MagneticSnap</b> (\ref cmdMagneticSnap) is on, the first position will snap to the nearest part of that object. If <i>Alt</i> is held the snap will be suppressed.
-If <b>MagneticSnap</b> is disabled, the snap will happen if <i>Alt</i> is held. If <b>GridSnap</b> is enabled and MagneticSnap does not find a postion, the first position will snap to the Grid. This is 
+If <b>MagneticSnap</b> is disabled, the snap will happen if <i>Alt</i> is held. If <b>GridSnap</b> is enabled and MagneticSnap does not find a position, the first position will snap to the Grid. This is 
 suppressed if <b>Alt</b> is held. The second end will act similarly.
 
 */
@@ -165,7 +165,7 @@ Select one end of the curve and `left-drag` to the center.
 Then `left-drag` the curve around the center.
 
 The first and second ends will act like \ref cmdDrawCurveEndPt with <b>MagneticSnap</b> (\ref cmdMagneticSnap) unless <i>Alt</i> is held.
-If <b>GridSnap</b> is enabled and MagneticSnap does not find a postion, the first position will snap to the Grid. This is 
+If <b>GridSnap</b> is enabled and MagneticSnap does not find a position, the first position will snap to the Grid. This is 
 suppressed if <b>Alt</b> is held.
 
 To complete the command, drag on the red arrows to adjust the curve from the initial end.
@@ -581,7 +581,7 @@ When using `left-drag`, the node will be positioned when you release the button.
 - If it is disabled, the snap will only occur if <i>Alt</i> is held.
 
 - If `Ctrl` is held down when a new point is placed, it will snap the relative angle of the new side to a multiple of 90 degrees from the previous side.
-On the first polyline segemnt this will be at a multiple of 90 degrees to the axes. The line from the previous point will be highlighted in Blue.
+On the first polyline segment this will be at a multiple of 90 degrees to the axes. The line from the previous point will be highlighted in Blue.
 
 - A special blue square anchor will show when the cursor is in a position such that it is 90 degrees away from both the last point and the first point of the Polyline.
 
@@ -635,7 +635,7 @@ The <b>Straight Line Width</b> field is a scaled dimension in 75ths of an inch i
 If `Ctrl` is held down during `Left+Drag` the line will snap the angle of the new side to a multiple of 90 degrees.
 
 With <b>MagneticSnap</b> (\ref cmdMagneticSnap) enabled, the new line start position will snap to the nearest draw object, as shown by the anchor. If `Alt` is held down, the magnetic Snap is reversed. 
-If <b>GridSnap</b> is enabled and MagneticSnap does not find a postion, the first position will snap to the Grid. This is suppressed if <b>Alt</b> is held.
+If <b>GridSnap</b> is enabled and MagneticSnap does not find a position, the first position will snap to the Grid. This is suppressed if <b>Alt</b> is held.
 
 The <b>Width</b> field is a scaled dimension in inches if &gt;0. If 0 it is a 1 pixel wide line at all zooms. If the value is negative, it is a scale-independent number of pixels wide.
 
@@ -656,7 +656,7 @@ Even if `Esc` is pressed, the line will already exist, it can be removed with <b
 Creates a <b>Dimension Line</b> of various sizes.
 
 With <b>MagneticSnap</b> (\ref cmdMagneticSnap) enabled, the new line start position will snap to the nearest draw object, as shown by the anchor unless `Alt` is held down.
-If it is disabled, it will only snap if <i>Alt</i> is held.  If <b>GridSnap</b> is enabled and MagneticSnap does not find a postion, the first position will snap to the Grid. This is 
+If it is disabled, it will only snap if <i>Alt</i> is held.  If <b>GridSnap</b> is enabled and MagneticSnap does not find a position, the first position will snap to the Grid. This is 
 suppressed if <b>Alt</b> is held.
 
 If `Ctrl` is held down during `Left+Drag` the line will snap the angle of the new side to a multiple of 90 degrees.
@@ -681,7 +681,7 @@ Creates <i>Bench-work</i> \anchor idx_Bench_work_140  using different types and 
 - When using metric units (\ref cmdPref), a 1" x 2" is labeled 50mm x 25mm
 
 With <b>MagneticSnap</b> (\ref cmdMagneticSnap) enabled, the new line start position will snap to the nearest draw object, as shown by the anchor unless `Alt` is held down.
-If it is disabled, it will only snap if <i>Alt</i> is held. If <b>GridSnap</b> is enabled and MagneticSnap does not find a postion, the first position will snap to the Grid. This is 
+If it is disabled, it will only snap if <i>Alt</i> is held. If <b>GridSnap</b> is enabled and MagneticSnap does not find a position, the first position will snap to the Grid. This is 
 suppressed if <b>Alt</b> is held.
 
 If `Ctrl` is held down during `Left+Drag` the line will snap the angle of the new side to a multiple of 90 degrees.
@@ -703,7 +703,7 @@ Even if `Esc` is pressed, the benchwork will already exist, it can be removed wi
 Creates a <b>Table Edge</b>
 
 With <b>MagneticSnap</b> (\ref cmdMagneticSnap) enabled, the new line start position will snap to the nearest draw object, as shown by the anchor unless `Alt` is held down.
-If it is disabled, it will only snap if <i>Alt</i> is held. If <b>GridSnap</b> is enabled and MagneticSnap does not find a postion, the first position will snap to the Grid. This is 
+If it is disabled, it will only snap if <i>Alt</i> is held. If <b>GridSnap</b> is enabled and MagneticSnap does not find a position, the first position will snap to the Grid. This is 
 suppressed if <b>Alt</b> is held.
 
 If `Ctrl` is held down during `Left+Drag` the edge will to a end point of another table edge or to a multiple of 90 degrees if that isn't available.
@@ -723,7 +723,7 @@ Even if `Esc` is pressed, the edge will already exist, it can be removed with <b
 Some objects will a natural rotation point within them. By setting the object origin to this point, subsequent rotation will be about that point and not the layout origin. 
 This is referred to as a <i>Relative</i> origin and will be present if the origin is non-zero.
 When an object with a Relative is moved or rotated, the origin and angle are adjusted but the relative draw point values remain the same.
-If an object has a zero origin, it is called Absolute. If it is moved or rotated, the origin and angle remain zero, but all the obect point(s) are adjusted.  
+If an object has a zero origin, it is called Absolute. If it is moved or rotated, the origin and angle remain zero, but all the object point(s) are adjusted.  
 
 You can choose to set the origin to make it Relative or put it back to Absolute (origin zero) during \ref cmdDrawShapes or \ref cmdModify or by using the \ref cmdDescribe settings.  
 
@@ -760,7 +760,7 @@ The color used can be selected by the Color icon on the <b>Status-bar</b> (\ref 
 
 The new text object can be "boxed" by having a line drawn around it using the Boxed tick-mark  on the <b>Status-bar</b> (\ref mainW).
 
-The position where text is to be placed on the layout is selected prior to text entry by `Left-Click`ing on the layout at the point where the text is to appear. Desired text is input after the position is selected. If necessary, the location can be changed once text entry begins by `Left-Click+Drag`ing the text to any desired postion on the layout.
+The position where text is to be placed on the layout is selected prior to text entry by `Left-Click`ing on the layout at the point where the text is to appear. Desired text is input after the position is selected. If necessary, the location can be changed once text entry begins by `Left-Click+Drag`ing the text to any desired position on the layout.
 
 The <b>Properties</b> (\ref cmdDescribe) command can be used to modify the contents, color and fontsize of existing <b>Text</b> objects and to set the boxes property.
 

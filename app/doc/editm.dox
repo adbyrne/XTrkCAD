@@ -72,7 +72,7 @@ For more information on working with selected objects, see the Select (\ref cmdS
 
 \anchor idx_Select_By_Index_178
 
-An input window allows one or more index numbers to be entered. Multiple indexes are seperated by commas.
+An input window allows one or more index numbers to be entered. Multiple indexes are separated by commas.
 
 The object can not be selected if its Layer is frozen.
 
