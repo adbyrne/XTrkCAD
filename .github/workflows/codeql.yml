@@ -8,8 +8,8 @@ on:
     # ci-windows-msvc, codeql and release (tools/check-workflow-paths.sh checks
     # they match). A change only outside them runs none of these workflows; a
     # new top-level directory goes into all five. The developer guide and the
-    # Markdown files are left out: docs.yml builds the guide (#115). building.md
-    # comes back in: regression-windows runs its MSYS2 pacman line.
+    # Markdown files are left out: docs.yml builds the guide (#115), and
+    # building-md.yml runs building.md's MSYS2 pacman line when it changes (#120).
     paths:
       - '*'
       - 'app/**'
@@ -22,7 +22,6 @@ on:
       - '!docs/*.md'
       - '!docs/*.docx'
       - '!*.md'
-      - 'docs/doxygen/building.md'
   pull_request:
     branches:
       - main
@@ -30,8 +29,8 @@ on:
     # ci-windows-msvc, codeql and release (tools/check-workflow-paths.sh checks
     # they match). A change only outside them runs none of these workflows; a
     # new top-level directory goes into all five. The developer guide and the
-    # Markdown files are left out: docs.yml builds the guide (#115). building.md
-    # comes back in: regression-windows runs its MSYS2 pacman line.
+    # Markdown files are left out: docs.yml builds the guide (#115), and
+    # building-md.yml runs building.md's MSYS2 pacman line when it changes (#120).
     paths:
       - '*'
       - 'app/**'
@@ -44,7 +43,6 @@ on:
       - '!docs/*.md'
       - '!docs/*.docx'
       - '!*.md'
-      - 'docs/doxygen/building.md'
   schedule:
     # Weekly, in addition to push/PR triggers -- catches issues from query-pack
     # updates even when the branch itself is quiet.

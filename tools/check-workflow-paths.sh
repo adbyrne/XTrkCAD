@@ -33,9 +33,9 @@ if [ -z "$expected" ]; then
 	echo "FAIL: $dir/ci-gtk3.yml has no paths: list under on:"
 	exit 1
 fi
-# The guide exclusions, last in ci-gtk3.yml's list. building.md comes back in:
-# regression-windows runs the MSYS2 pacman line in its Windows section.
-guide=" '!docs/doxygen/**' '!docs/*.md' '!docs/*.docx' '!*.md' 'docs/doxygen/building.md'"
+# The guide exclusions, last in ci-gtk3.yml's list. building.md stays out too:
+# building-md.yml runs its MSYS2 pacman line when it changes (#120).
+guide=" '!docs/doxygen/**' '!docs/*.md' '!docs/*.docx' '!*.md'"
 case "$expected" in
 *"$guide") ;;
 *)

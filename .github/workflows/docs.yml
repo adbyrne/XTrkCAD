@@ -5,9 +5,9 @@ name: Docs
 #   - on its own, when a push or PR changes only the guide. The app
 #     workflows (ci-gtk3, ci-gtk3-preview, ci-windows-msvc, codeql, release)
 #     leave docs/doxygen and the Markdown files out of their paths, so a
-#     guide-only change runs this workflow and nothing else. building.md is
-#     the exception: regression-windows runs its MSYS2 pacman line, so the
-#     app workflows still run when it changes.
+#     guide-only change runs this workflow and nothing else, plus
+#     building-md.yml when building.md changes: it runs that page's MSYS2
+#     pacman line (Development Issues #120).
 #   - called from ci-gtk3.yml, so every code change builds the guide too:
 #     it also documents the source comments.
 # A change to both builds the guide twice, which costs a couple of minutes.
