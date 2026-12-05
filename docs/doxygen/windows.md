@@ -84,15 +84,18 @@ session D-Bus at startup, there is none on Windows, and nothing in XTrackCAD nee
 `packages-windows.yml`'s `package-windows` job (called by `release.yml`) builds on `windows-2025`
 in two MSYS2 environments and publishes a package from each (\devissue{34}):
 
-| Variant | File names | C runtime |
-|---------|------------|-----------|
-| MINGW64, the standard package | `xtrkcad-<version>-windows-x64.zip`, `xtrkcad-setup-<version>-x64.exe` | `msvcrt.dll` |
-| UCRT64 | `xtrkcad-<version>-windows-x64-ucrt.zip`, `xtrkcad-setup-<version>-x64-ucrt.exe` | the Universal C Runtime |
+| Variant | File names | C runtime | SVG export |
+|---------|------------|-----------|------------|
+| UCRT64, the standard package | `xtrkcad-<version>-windows-x64.zip`, `xtrkcad-setup-<version>-x64.exe` | the Universal C Runtime | yes |
+| MINGW64 | `xtrkcad-<version>-windows-x64-mingw64.zip`, `xtrkcad-setup-<version>-x64-mingw64.exe` | `msvcrt.dll` | no |
 
 Both come from the same source and the same steps; only the environment differs (pacboy's `:p`
-package prefix, `$MSYSTEM_PREFIX`). The installers use the same `XTrkCAD` folder and uninstall
-entry, so installing one replaces the other. MSYS2 has deprecated MINGW64, but it stays the
-standard package until after 5.4.0, because many users run older Windows versions.
+package prefix, `$MSYSTEM_PREFIX`), and MINGW64 is built without `mxml`, which MSYS2 no longer
+builds for it, so it has no SVG export (\devissue{121}; the Export menu then has no SVG item).
+The installers use the same `XTrkCAD` folder and uninstall entry, so installing one replaces the
+other. MSYS2 has deprecated MINGW64, but it is still built until after 5.4.0, because many users
+run older Windows versions. Until \devissue{121} (2026-12) MINGW64 was the standard package and
+the UCRT64 files ended in `-ucrt`.
 
 Users unpack the ZIP anywhere and run `bin\xtrkcad-<version>.exe`,
 or `bin\xtrkcad.exe` in a release (\ref release-defaults "Defaults for Release"). The job installs
@@ -125,10 +128,10 @@ to uninstall the previous one first and then replaces it (\ref release-defaults 
 Before \devissue{49} the installer had no DLLs, wasn't built on tags, and its Start
 menu shortcut pointed at `bin\xtrkcad.exe` even when the binary was versioned.
 
-**Toolchain:** CI builds with MSYS2 MINGW64 and pins MinGW GCC (`.github/actions/msys2-pin-gcc`,
-which works in either environment). The packages are built in MINGW64 and UCRT64 (see above), and
-`regression-windows` builds and tests in both; dropping MINGW64 is for after 5.4.0 (
-\devissue{34}).
+**Toolchain:** CI builds with MSYS2 GCC and pins it (`.github/actions/msys2-pin-gcc`, which works
+in either environment). The packages are built in UCRT64 and MINGW64 (see above), and
+`regression-windows` builds and tests in both, MINGW64 without SVG export; dropping MINGW64 is for
+after 5.4.0 (\devissue{34}, \devissue{121}).
 
 # Testing on Windows {#windows-testing}
 

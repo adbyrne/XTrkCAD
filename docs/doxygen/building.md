@@ -91,16 +91,15 @@ An experimental MSVC build on the GTK3 backend is described further down.
 
 Both environments build XTrkCAD with the same GCC. They differ in the C runtime the program
 links against: UCRT64 uses Windows 10's Universal C Runtime, MINGW64 the older `msvcrt.dll`.
-MSYS2 has deprecated MINGW64, so for a new setup use UCRT64. The packages are built in both, and
-MINGW64 stays the standard package until after 5.4.0 (\ref windows-package). Neither runs
+MSYS2 has deprecated MINGW64, so for a new setup use UCRT64. The packages are built in both;
+UCRT64 is the standard one, and MINGW64 is built without SVG export (\ref windows-package). Neither runs
 on Windows before 10: librsvg, which draws the SVG icons, needs Windows 10 in both.
 
 Each shell sets `MINGW_PACKAGE_PREFIX` (`mingw-w64-ucrt-x86_64` in UCRT64,
 `mingw-w64-x86_64` in MINGW64), so one command installs the right packages in either, with one
 exception: MSYS2 no longer builds `mxml` for MINGW64, so there the line stops with "target not
 found: mingw-w64-x86_64-mxml". In MINGW64, leave `mxml` out: the program then builds without SVG
-export (see below). Use UCRT64 to get it. What the MINGW64 package does about it is still open
-(\devissue{121}). CI runs this `pacman` line as it is written here, in UCRT64, so keep it on one
+export (see below), as the MINGW64 package does (\devissue{121}). Use UCRT64 to get it. CI runs this `pacman` line as it is written here, in UCRT64, so keep it on one
 line and starting the same way: see \ref ci-doc-inputs "Doc files that CI reads".
 
 ```sh
