@@ -236,7 +236,7 @@ so each can be read on its own:
 |---|---|---|
 | `packages-linux.yml` | `package-linux-ubuntu`, `package-linux-debian`, `package-linux-fedora` | `release.yml` (`packages-linux`) |
 | `packages-macos.yml` | `package-macos` (arm64, x86_64), DMG with `include_dmg` | `release.yml` (`packages-macos`) |
-| `packages-windows.yml` | `package-windows` (MINGW64, UCRT64: ZIP, NSIS with `include_nsis`) | `release.yml` (`packages-windows`) |
+| `packages-windows.yml` | `package-windows` (UCRT64, MINGW64: ZIP, NSIS with `include_nsis`) | `release.yml` (`packages-windows`) |
 | `install-tests.yml` | `install-test-linux`, `install-test-windows`, `install-test-windows-nsis`, `install-test-macos` | `release.yml` once per platform (`install-tests-linux`, `-windows`, `-macos`); `install-tests-only.yml` |
 | `gtk3-qa-reports.yml` | the analysis reports | `release.yml` (`qa-reports`), `ci-gtk3.yml` |
 
@@ -272,9 +272,9 @@ branch and commit.
 
 **Changed an install-test script** (`tools/package-install-test*`): nothing to do.
 `install-tests-only.yml` runs on the pull request (and on `test/**` pushes) and tests the newest
-successful `%main` packages with your scripts, in minutes and without building anything. The
-UCRT64 Windows packages are tested only when that run has them (`install-tests.yml`'s
-`windows_ucrt` input). To pick the packages, or to include the NSIS installer from a run that
+successful `%main` packages with your scripts, in minutes and without building anything. It
+tests the Windows packages that run has, by the names they had then (`install-tests.yml`'s
+`windows_variants` input: `-mingw64` since \devissue{121}, `-ucrt` before). To pick the packages, or to include the NSIS installer from a run that
 built it:
 
 ```sh

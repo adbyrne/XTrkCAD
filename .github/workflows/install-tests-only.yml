@@ -44,7 +44,7 @@ jobs:
       actions: read
     outputs:
       run_id: ${{ steps.find.outputs.run_id }}
-      windows_ucrt: ${{ steps.find.outputs.windows_ucrt }}
+      windows_variants: ${{ steps.find.outputs.windows_variants }}
     steps:
       - name: Find the packages to test
         id: find
@@ -68,11 +68,23 @@ jobs:
             --json workflowName,headBranch,headSha,createdAt \
             --jq '"testing packages from run '"$RUN"': \(.workflowName), \(.headBranch) \(.headSha[0:8]), \(.createdAt)"'
           echo "run_id=$RUN" >> "$GITHUB_OUTPUT"
-          # Runs from before Development Issues #34 have no UCRT64 packages.
-          UCRT=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/artifacts?name=packages-windows-x64-ucrt-zip" \
-            --jq '.total_count > 0')
-          echo "UCRT64 Windows packages in that run: $UCRT"
-          echo "windows_ucrt=$UCRT" >> "$GITHUB_OUTPUT"
+          # The Windows packages' names depend on the run's age: since
+          # Development Issues #121 UCRT64 has no suffix and MINGW64 ends in
+          # -mingw64; before, MINGW64 had none and UCRT64 ended in -ucrt;
+          # before #34 there was only MINGW64.
+          has() {
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/artifacts?name=packages-windows-x64$1-zip" \
+              --jq '.total_count > 0'
+          }
+          if [ "$(has -mingw64)" = true ]; then
+            VARIANTS='[{"variant":"UCRT64","suffix":""},{"variant":"MINGW64","suffix":"-mingw64"}]'
+          elif [ "$(has -ucrt)" = true ]; then
+            VARIANTS='[{"variant":"MINGW64","suffix":""},{"variant":"UCRT64","suffix":"-ucrt"}]'
+          else
+            VARIANTS='[{"variant":"MINGW64","suffix":""}]'
+          fi
+          echo "Windows packages in that run: $VARIANTS"
+          echo "windows_variants=$VARIANTS" >> "$GITHUB_OUTPUT"
 
   install-tests:
     needs: [find-packages]
@@ -85,5 +97,5 @@ jobs:
       windows: true
       macos: true
       include_nsis: ${{ inputs.include_nsis == true }}
-      windows_ucrt: ${{ needs.find-packages.outputs.windows_ucrt == 'true' }}
+      windows_variants: ${{ needs.find-packages.outputs.windows_variants }}
       packages_from_run: ${{ needs.find-packages.outputs.run_id }}

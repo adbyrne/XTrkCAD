@@ -214,6 +214,8 @@ jobs:
     # directly using the official GTK Windows runtime (MSYS2). pacboy's ":p"
     # suffix expands each package to the selected environment's prefix
     # (mingw-w64-x86_64-*, mingw-w64-clang-aarch64-*).
+    # MSYS2 no longer builds mxml for MINGW64 (Development Issues #121): there
+    # it builds without SVG export, as the MINGW64 package does.
     # Debug and Release: a Release-only failure would otherwise first show up in
     # release.yml's packaging jobs, after the merge (Development Issues #65, #70).
     name: c-tests-windows (${{ inputs.windows-runner }}, ${{ inputs.msystem }}, ${{ matrix.build-type }})
@@ -241,7 +243,7 @@ jobs:
             gtk3:p
             zlib:p
             libzip:p
-            mxml:p
+            ${{ inputs.msystem != 'MINGW64' && 'mxml:p' || '' }}
             librsvg:p
             gettext-tools:p
             cmocka:p
@@ -254,7 +256,7 @@ jobs:
           cmake -B build -G Ninja \
             -DCMAKE_BUILD_TYPE=${{ matrix.build-type }} \
             -DXTRKCAD_TESTING=ON \
-            -DXTRKCAD_REQUIRE_SVG=ON \
+            -DXTRKCAD_REQUIRE_SVG=${{ inputs.msystem == 'MINGW64' && 'OFF' || 'ON' }} \
             -DXTRKCAD_USE_GETTEXT=OFF
       - name: Build
         run: cmake --build build --parallel

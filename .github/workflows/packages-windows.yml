@@ -6,11 +6,15 @@ name: Packages (Windows)
 # release.yml asks for the installer on version tags and on request.
 #
 # Two variants (Development Issues #34), built from the same source:
-#   MINGW64  the standard package, file names without a suffix
-#   UCRT64   the same program linked against Microsoft's Universal C
-#            Runtime, file names ending in -ucrt
+#   UCRT64   the standard package, linked against Microsoft's Universal C
+#            Runtime, file names without a suffix
+#   MINGW64  the same program linked against the older msvcrt.dll, for
+#            Windows versions without the Universal C Runtime; file names
+#            ending in -mingw64. No SVG export: MSYS2 no longer builds mxml
+#            for MINGW64 (Development Issues #121), so it is left out.
 # MSYS2 deprecates MINGW64, but the Windows developers want to keep it until
-# after the 5.4.0 release; many users run older Windows versions.
+# after the 5.4.0 release; many users run older Windows versions. Until #121
+# (2026-12) MINGW64 was the standard package and UCRT64 ended in -ucrt.
 #
 # Runners and compilers are pinned as in ci-gtk3.yml (see its header):
 # ubuntu-24.04(-arm), ubuntu-26.04(-arm) for the Ubuntu 26.04 DEB, macos-26
@@ -33,10 +37,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - msystem: MINGW64
-            suffix: ''
           - msystem: UCRT64
-            suffix: -ucrt
+            suffix: ''
+            mxml: 'mxml:p'
+            require_svg: 'ON'
+          - msystem: MINGW64
+            suffix: -mingw64
+            mxml: ''
+            require_svg: 'OFF'
     runs-on: windows-2025
     env:
       PKG_SUFFIX: ${{ matrix.suffix }}
@@ -52,7 +60,8 @@ jobs:
           suppress-deprecation-warnings: msystem-mingw64
           update: false
           # pacboy's ":p" adds the environment's package prefix
-          # (mingw-w64-x86_64-*, mingw-w64-ucrt-x86_64-*).
+          # (mingw-w64-x86_64-*, mingw-w64-ucrt-x86_64-*). mxml only where
+          # MSYS2 builds it (UCRT64; Development Issues #121).
           pacboy: >-
             gcc:p
             cmake:p
@@ -61,7 +70,7 @@ jobs:
             gtk3:p
             zlib:p
             libzip:p
-            mxml:p
+            ${{ matrix.mxml }}
             librsvg:p
             gettext:p
             cmocka:p
@@ -118,7 +127,7 @@ jobs:
           cmake -B build -G Ninja \
             -DCMAKE_BUILD_TYPE=Release \
             -DXTRKCAD_TESTING=ON \
-            -DXTRKCAD_REQUIRE_SVG=ON \
+            -DXTRKCAD_REQUIRE_SVG=${{ matrix.require_svg }} \
             -DXTRKCAD_USE_GETTEXT=OFF | tee configure.log
           # A release tag must give the unversioned install name, and a
           # pre-release tag (a version modifier, v5.4.0Beta1) the versioned
@@ -219,8 +228,8 @@ jobs:
           STAGING=$(cygpath -m "$(pwd)/staging")
           cd build
           cpack -G NSIS -D "CPACK_INSTALLED_DIRECTORIES=$STAGING;."
-          # CPack names it xtrkcad-setup-<version>-x64.exe; the UCRT64
-          # installer gets the -ucrt suffix like its ZIP. Both install into
+          # CPack names it xtrkcad-setup-<version>-x64.exe; the MINGW64
+          # installer gets the -mingw64 suffix like its ZIP. Both install into
           # the same XTrkCAD folder, so installing one replaces the other.
           set -- xtrkcad-setup-*.exe
           [ $# -eq 1 ] || { echo "::error::expected one installer, found: $*"; exit 1; }
