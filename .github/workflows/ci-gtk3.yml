@@ -191,6 +191,17 @@ jobs:
         run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DXTRKCAD_TESTING=ON -DXTRKCAD_REGRESSION_TESTING=ON
       - name: Build
         run: cmake --build build
+      - name: Extract the translatable strings (messages target)
+        # What a translator runs before updating a .po file: build the .pot
+        # and merge one language against it, into a scratch file so the
+        # repository's .po files are untouched. It failed unnoticed from
+        # 2026-11-14 until Development Issues #119, because no job built it.
+        run: |
+          cmake --build build --target messages
+          pot=$(ls build/app/i18n/*.pot)
+          test "$(grep -c '^msgid' "$pot")" -gt 1000
+          msgmerge -q app/i18n/de_DE.po "$pot" -o "$RUNNER_TEMP/de_DE.po"
+          msgfmt -c --statistics -o /dev/null "$RUNNER_TEMP/de_DE.po"
       - name: Regression tests, German locale
         env:
           LANG: de_DE.UTF-8

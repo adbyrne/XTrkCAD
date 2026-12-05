@@ -69,8 +69,12 @@ set_target_properties(
 get_target_property(sourcefiles xtrkcad-lib SOURCES)
 foreach( file ${sourcefiles})
 	#
-	# do not scan dependent objects / libraries for translatable strings
-	string(FIND "${file}" "TARGET_OBJECTS:" result)
+	# do not scan dependent objects / libraries for translatable strings,
+	# nor platform-only sources given as generator expressions
+	# ("$<${XTRKCAD_IF_WINDOWS}:...>", app/bin/CMakeLists.txt): made relative,
+	# one becomes "../bin/" off that platform and xgettext stops on it
+	# (Development Issues #119). Those files hold no translatable strings.
+	string(FIND "${file}" "$<" result)
 	if(result EQUAL -1)
 	#
 	# bllnhlp is generated in the build directory and has to be special cased
@@ -137,7 +141,7 @@ add_custom_command(
 	COMMAND ${xtc_xgettext}
 			${xgtkeywords}
 			--add-comments=i18n
-			-d ${GETTEXT_PACKAGE}
+			-d ${XTRKCAD_PACKAGE}
 			-F
 			-o ${potfile}
 			--from-code=UTF-8 ${xgt_source_files}
