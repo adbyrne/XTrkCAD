@@ -40,8 +40,6 @@ static void PriceListSave(void);
 
 static wControl_p priceListW;
 static DataStore* liststore;
-static unsigned partListRows;
-static unsigned errorRows;
 
 static double priceListFlexLengthV;
 static double priceListFlexCostV;
@@ -73,71 +71,44 @@ static char* FormatPrice(DynString *out, double price)
 }
 
 /**
- * Convert string to double with error checking.
+ * Done is active if no price and neither flex track field is invalid.
  *
- * \param input		input string
- * \param output	converted double or 0.0 on error
- * \return			true on success
+ * \return true if the dialog's values can be saved
  */
-
-static bool ConvertToDouble(const char* input, double* output)
+static bool
+PriceListIsValid(void)
 {
-	char* end;
-	double result = 0.0;
-	errno = 0;
-
-	result = strtod(input, &end);
-
-	if ((result == 0.0 && (errno != 0 || end == input)) ||
-	    *end != '\0') {
-		return false;
-	} else {
-		*output = result;
-		return(true);
-	}
+	return(liststore != NULL &&
+	       PartListStoreCountInvalid(liststore) == 0 &&
+	       !priceListPLs[I_PRICELSFLEXLEN].bInvalid &&
+	       !priceListPLs[I_PRICELSFLEXCOST].bInvalid);
 }
 
 /**
- * Handler for edited price.
+ * Handler for an edited price: mark the row invalid if the price isn't
+ * valid, and enable Done only if no row or field is invalid.
  *
- * \param row
- * \param newvalue
+ * \param row IN zero based row number
+ * \param newvalue IN the text entered
  */
-
 static void
 PriceEdited(int row, char* newvalue)
 {
-	double price = 0.0;
-	bool check;
+	double price;
 
-	check = ConvertToDouble(newvalue, &price);
-	if (check) {
-		if (price < priceListCostData.low || price >priceListCostData.high) {
-			check = false;
-		}
-	}
-
-	if (check) {
+	if (PartPriceParse(newvalue, priceListCostData.low,
+	                   priceListCostData.high, &price)) {
 		DynString format;
 
 		DynStringMalloc(&format, 16);
-		bool oldInvalid;
-
-		char* formattedPrice = FormatPrice(&format, price);
-
-		oldInvalid = PartListUpdatePrice(liststore, row, formattedPrice, false);
-
-		if (oldInvalid) {
-			errorRows--;
-			FormDialogOkActive(&priceListPG, errorRows == 0);
-		}
-
+		PartListUpdatePrice(liststore, row, FormatPrice(&format, price),
+		                    false);
 		DynStringFree(&format);
 	} else {
 		PartListUpdatePrice(liststore, row, newvalue, true);
-		errorRows++;
-		FormDialogOkActive(&priceListPG, false);
 	}
+
+	FormDialogOkActive(&priceListPG, PriceListIsValid());
 }
 
 /**
@@ -167,20 +138,27 @@ static void
 SavePrice(Part* this)
 {
 	double price;
+	double saved;
+	bool hasSaved;
+	DynString key;
 
-	ConvertToDouble(this->price, &price);
-	if (price != 0.0) {
-		DynString key;
-		DynStringMalloc(&key, 80);
+	if (!PartPriceParse(this->price, priceListCostData.low,
+	                    priceListCostData.high, &price)) {
+		return;
+	}
 
-		FormatKey(&key, this);
+	DynStringMalloc(&key, 80);
+	FormatKey(&key, this);
 
+	hasSaved = wPrefGetFloat(PRICELIST_SECTION, DynStringToCStr(&key),
+	                         &saved, 0.0);
+	if (PartPriceNeedsSave(price, hasSaved)) {
 		wPrefSetFloat(PRICELIST_SECTION,
 		              DynStringToCStr(&key),
 		              price);
-
-		DynStringFree(&key);
 	}
+
+	DynStringFree(&key);
 }
 
 /**
@@ -190,11 +168,15 @@ SavePrice(Part* this)
 
 static void PriceListSave(void)
 {
-	for (unsigned int i = 0; i < partListRows; i++) {
+	unsigned rows = PartListStoreCount(liststore);
+
+	for (unsigned int i = 0; i < rows; i++) {
 		Part thisPart;
 
-		PartListStoreGetPart(liststore, i, &thisPart);
-		SavePrice(&thisPart);
+		if (PartListStoreGetPart(liststore, i, &thisPart)) {
+			SavePrice(&thisPart);
+		}
+		PartListStoreFreePart(&thisPart);
 	}
 }
 
@@ -221,6 +203,13 @@ static void PriceListOk( const void * action )
 	 * being edited: move focus first so that edit is committed (see
 	 * wlibTreeViewEditingCanceled), then fetch the flex fields. */
 	wControlSetFocus( (wControl_p)priceListPG.okB );
+
+	/* that edit may have been invalid: then keep the dialog open, Done is
+	 * disabled now */
+	if (!PriceListIsValid()) {
+		FormDialogOkActive(&priceListPG, false);
+		return;
+	}
 	FormFetchData( &priceListPG );
 
 	PriceListSave();
@@ -280,7 +269,7 @@ AddPartToList(char *title)
 
 	thisPart->price = DynStringToCStr(&formattedPrice);
 
-	partListRows = PartListStoreAddPart(liststore, thisPart);
+	PartListStoreAddPart(liststore, thisPart);
 
 	DynStringFree(&formattedPrice);
 	MyFree(copyOfTitle);
@@ -337,6 +326,30 @@ FlexGetCost(const char* scale)
 	DynStringFree(&section);
 }
 
+/**
+ * Fill the list with the parts of the current scale. On a scale change, also
+ * read that scale's flex track values.
+ *
+ * \param changes IN CHANGE_SCALE and/or CHANGE_PARAMS
+ */
+static void
+PriceListFill( long changes )
+{
+	PartListStoreClear(liststore);
+
+	TurnoutList(GetLayoutCurScale());
+	StructureList(GetLayoutCurScale());
+
+	if (changes & CHANGE_SCALE) {
+		FlexGetCost(curScaleName);
+	}
+
+	FormDialogOkActive(&priceListPG, PriceListIsValid());
+}
+
+/**
+ * Change notification: refill the list while the dialog is open.
+ */
 static void
 PriceListChange( long changes )
 {
@@ -345,17 +358,7 @@ PriceListChange( long changes )
 		return;
 	}
 
-	PartListStoreClear(liststore);
-
-	TurnoutList(GetLayoutCurScale());
-	StructureList(GetLayoutCurScale());
-
-	if ((changes & CHANGE_SCALE) == 0) {
-		return;
-	}
-
-	FlexGetCost(curScaleName);
-
+	PriceListFill( changes );
 }
 
 
@@ -379,7 +382,7 @@ PriceListDlgUpdate(
 		break;
 	}
 
-	FormDialogOkActive(pg, valid);
+	FormDialogOkActive(pg, valid && PriceListIsValid());
 
 	return(valid);
 }
@@ -399,7 +402,7 @@ DoPriceList( void * junk )
 		PartListAddToListbox(priceListPLs[I_PRICELSLIST].control, liststore);
 	}
 
-	PriceListChange( CHANGE_SCALE|CHANGE_PARAMS );
+	PriceListFill( CHANGE_SCALE|CHANGE_PARAMS );
 
 	wShow(priceListW);
 }
@@ -408,5 +411,6 @@ DoPriceList( void * junk )
 EXPORT addButtonCallBack_t PriceListInit( void )
 {
 	FormRegister( &priceListPG );
+	RegisterChangeNotification( PriceListChange );
 	return &DoPriceList;
 }

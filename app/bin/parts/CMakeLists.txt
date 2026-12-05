@@ -21,6 +21,7 @@ target_sources(parts
 	PRIVATE 
     partstore.c
 	dpricels.c
+	partprice.c
 )
 
 
