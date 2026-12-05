@@ -68,8 +68,18 @@ wBool_t IsParamValid(
 	}
 }
 
+/**
+ * Get the folder parameter files were last loaded from. Until there is one,
+ * it is the layout folder.
+ *
+ * \return the folder
+ */
+
 char *GetParamFileDir(void)
 {
+	if (!HasCurrentPath(PARAMETERPATHKEY)) {
+		return (GetCurrentPath(LAYOUTPATHKEY));
+	}
 	return (GetCurrentPath(PARAMETERPATHKEY));
 }
 

@@ -20,6 +20,7 @@
  *  Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
  */
 
+#include <ctype.h>
 #include <string.h>
 #include <dynstring.h>
 #include "misc.h"
@@ -155,6 +156,59 @@ char *GetCurrentPath(
 
 	AddPathToList(pathType, (char *)path);
 	return ((char *)path);
+}
+
+/**
+ * Check whether a path was ever set for a given file type.
+ *
+ * \param pathType IN the type
+ * \return TRUE if there is a path of its own, FALSE if GetCurrentPath() would
+ * return a default
+ */
+
+int HasCurrentPath(const char *pathType)
+{
+	CHECK(pathType != NULL);
+	return FindPathInList(pathType) != NULL
+	       || wPrefGetString(PATHS_SECTION, pathType) != NULL;
+}
+
+/**
+ * Find the name of a parameter file inside the parameter directory of an
+ * installed XTrackCAD, of this or another version:
+ * .../share/\<app name\>/params/\<name\>. \<app name\> is xtrkcad, optionally
+ * followed by a version (xtrkcad-5.4.0, flatpak: xtrkcad5_4_0), -beta or -gtk.
+ * Other directories, such as a user's xtrkcad-backup, don't match.
+ *
+ * \param path IN full path of the parameter file
+ * \return the part of path after params/, NULL if not in such a directory
+ */
+
+const char *FindSystemParamName(const char *path)
+{
+	static const char prefix[] = FILE_SEP_CHAR "share" FILE_SEP_CHAR "xtrkcad";
+	static const char params[] = FILE_SEP_CHAR "params" FILE_SEP_CHAR;
+	const char *found = path;
+
+	while ((found = strstr(found, prefix)) != NULL) {
+		const char *suffix = found + strlen(prefix);
+		const char *end = strchr(suffix, FILE_SEP_CHAR[0]);
+		size_t len;
+
+		found = suffix;
+		if (end == NULL || strncmp(end, params, strlen(params)) != 0) {
+			continue;
+		}
+		len = end - suffix;
+		if (len == 0
+		    || isdigit((unsigned char)suffix[0])
+		    || (suffix[0] == '-' && isdigit((unsigned char)suffix[1]))
+		    || (len == 5 && strncmp(suffix, "-beta", len) == 0)
+		    || (len == 4 && strncmp(suffix, "-gtk", len) == 0)) {
+			return end + strlen(params);
+		}
+	}
+	return NULL;
 }
 
 /**
