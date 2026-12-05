@@ -369,13 +369,14 @@ cmake --build build --target docs-doxygen   # note: NOT --target doc
 ```
 
 In CI, `docs.yml` builds the guide: on its own when only `docs/doxygen/` changes (the app
-workflows leave the guide, except `building.md`, and the Markdown files out of their paths,
-Development Issues #115), and
+workflows leave the guide and the Markdown files out of their paths, Development Issues #115), and
 called from `ci-gtk3.yml` for every other change. `release.yml` keeps the guide in its paths, so a
 guide-only merge to `main` still redeploys Pages; `tools/check-workflow-paths.sh` allows for that.
-`building.md` is a test input: `regression-windows` runs its MSYS2 `pacman` line as written, so it
-stays in the app workflows' paths. A new check that reads a doc file must put that file back in all
-five path lists too; see "Doc files that CI reads" (`ci-doc-inputs`) in `advanced.md`.
+`building.md` is a test input: its MSYS2 `pacman` line is run as written by `building-md.yml`
+(only when `building.md` changes, installing from nothing) and by `regression-windows` (every app
+change). It is out of the app paths (Development Issues #120), so a guide-only PR runs only
+`docs.yml` (+ `building-md.yml`). A new check that reads a doc file gets its own path-triggered
+workflow the same way; see "Doc files that CI reads" (`ci-doc-inputs`) in `advanced.md`.
 
 In the guide, cite tickets and list messages only through the aliases in `docs/doxygen/Doxyfile.in`
 (Development Issues #117): `\devissue{N}` (Development Issues, SourceForge `gtk3issues`),

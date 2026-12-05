@@ -71,6 +71,7 @@ packages to a temporary prerelease named after the branch for someone to review;
 | `codeql.yml` | push to `%main`, PR into `%main` (app paths), weekly (Monday) | yes |
 | `release.yml` | push to `%main` (app paths), `v*.*.*` tag, dispatch | see \ref release-workflow "release.yml" |
 | `docs.yml` | push to `%main` or `test/**`, PR into `%main`, when the developer guide changes; also called by `ci-gtk3.yml` | yes |
+| `building-md.yml` | push to `%main` or `test/**`, PR into `%main`, when `building.md` (or the workflow) changes; dispatch | yes |
 | `install-tests-only.yml` | an install-test script changes (PR into `%main`, `test/**`), dispatch | yes |
 | `hg-sync-default.yml` | daily 10:23 UTC, dispatch | opens an issue instead |
 | `gtk3-toolchain.yml`, `gtk3-qa-reports.yml`, `packages-linux.yml`, `packages-macos.yml`, `packages-windows.yml`, `install-tests.yml` | only when another workflow calls them | as the caller's jobs |
@@ -78,10 +79,9 @@ packages to a temporary prerelease named after the branch for someone to review;
 "App paths": the pushes and PRs of these five workflows only count when they change the app,
 meaning a top-level file or something under `app/`, `CMake/`, `distribution/`, `docs/`,
 `tools/` or `.github/`, but not the developer guide (`docs/doxygen/`), `docs/`'s Markdown and
-Word files or a top-level Markdown file such as `CLAUDE.md`. The guide's `building.md` still counts:
-`regression-windows` runs the MSYS2 `pacman` line in its Windows section. A change only outside those runs
+Word files or a top-level Markdown file such as `CLAUDE.md`. A change only outside those runs
 none of them. A change to the guide alone runs only `docs.yml`, which builds the guide in a
-couple of minutes; `ci-gtk3.yml` calls `docs.yml` too, so a code change still builds the guide,
+couple of minutes, and `building-md.yml` if it touches `building.md` (see below); `ci-gtk3.yml` calls `docs.yml` too, so a code change still builds the guide,
 which also documents the source comments (\devissue{115}). `release.yml` keeps the guide in its list,
 because it redeploys the guide to GitHub Pages: a guide-only merge to `%main` still runs it. The list is kept by hand
 in all five files, so a new top-level directory goes into each; `ci-gtk3.yml`'s
@@ -90,18 +90,25 @@ differ. Tags, dispatches and CodeQL's weekly run don't look at paths.
 
 ### Doc files that CI reads {#ci-doc-inputs}
 
-Some of the guide is a test input, not only text. `regression-windows` (`ci-gtk3.yml`) takes the
-first line starting `pacman -S --needed $MINGW_PACKAGE_PREFIX` from `building.md`'s Windows
-section and runs it as written. The packages it names are already installed by then, so it only
-checks that the guide's command still works: a package that MSYS2 renames or drops fails CI
-instead of leaving the guide wrong. That is why `building.md` stays in the app paths of all five
-workflows, put back after `'!docs/doxygen/**'` with `'docs/doxygen/building.md'`, while the rest
-of the guide is left out.
+Some of the guide is a test input, not only text. `building.md`'s Windows section has one line
+starting `pacman -S --needed $MINGW_PACKAGE_PREFIX`, and CI runs it as written, so a package that
+MSYS2 renames or drops fails CI instead of leaving the guide wrong:
 
-It is the only doc file a workflow reads today. A new check that reads one has to put that file
-back in all five path lists the same way, or a change to it alone won't run the check.
-`tools/check-workflow-paths.sh` keeps the five lists the same, but it can't tell that a
-workflow reads a doc file, so say so here as well (\devissue{112}).
+- `building-md.yml` runs it whenever `building.md` changes, in UCRT64 (the environment the
+  guide recommends), on an updated MSYS2 with nothing installed beforehand, so the line itself
+  installs every package. This is the check for an edit to the page, and it takes a few minutes.
+- `regression-windows` (`ci-gtk3.yml`) runs it too, on every app change. Its packages are
+  installed by then, so it only checks that the names still exist: this catches a rename in
+  MSYS2 when nobody has touched the page.
+
+`building.md` is left out of the app paths like the rest of the guide, so an edit to it runs
+`docs.yml` and `building-md.yml`, not the whole CI (\devissue{120}; until then it stayed in the
+app paths and every edit ran everything, \devissue{112}).
+
+It is the only doc file a workflow reads today. A new check that reads one gets its own small
+workflow with that file in its `paths:`, the way `building-md.yml` does, rather than putting the
+file back into the app workflows' lists. `tools/check-workflow-paths.sh` keeps the five app lists
+the same, but it can't tell that a workflow reads a doc file, so say so here as well.
 
 A push to any other branch runs nothing, and neither does a PR into a branch other than `%main`,
 e.g. a feature branch's PR into another feature branch. Run CI on such a branch by hand:

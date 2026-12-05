@@ -1,0 +1,65 @@
+name: building.md pacman line
+# Runs the developer guide's MSYS2 pacman line (docs/doxygen/building.md,
+# Windows section) as it is written, on an up-to-date MSYS2, in UCRT64. A
+# package that MSYS2 renames or drops then fails here instead of leaving the
+# guide wrong.
+#
+# UCRT64 only: it is the environment the guide recommends for a new setup,
+# and MSYS2 has deprecated MINGW64, which no longer has mxml (SVG export),
+# so the line can't install there. MINGW64 builds are a separate question.
+#
+# It runs only when building.md (or this file) changes. The app workflows
+# leave the whole guide to docs.yml, building.md included, so a guide-only
+# change runs docs.yml and, if it touches building.md, this, not the whole CI
+# (Development Issues #120). regression-windows still runs the same line on
+# every app change, so a rename in MSYS2 also shows up there.
+on:
+  push:
+    branches:
+      - main
+      - test/**
+    paths:
+      - 'docs/doxygen/building.md'
+      - '.github/workflows/building-md.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'docs/doxygen/building.md'
+      - '.github/workflows/building-md.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pacman-line:
+    name: building.md pacman line (UCRT64)
+    runs-on: windows-2025
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          # A new MSYS2 is updated (pacman -Syu) before anything is
+          # installed; an old package database can name files the mirrors
+          # no longer have.
+          update: true
+      - name: The guide's pacman line installs
+        # Nothing is installed beforehand, so this installs every package the
+        # guide names (regression-windows preinstalls them, and --needed skips).
+        run: |
+          line=$(grep -m1 '^pacman -S --needed \$MINGW_PACKAGE_PREFIX' docs/doxygen/building.md)
+          test -n "$line"
+          echo "$line"
+          eval "${line/pacman -S/pacman -S --noconfirm}"
+      - name: Each package the line names is installed
+        run: |
+          line=$(grep -m1 '^pacman -S --needed \$MINGW_PACKAGE_PREFIX' docs/doxygen/building.md)
+          pkgs=$(eval "echo ${line#pacman -S --needed }")
+          echo "$pkgs"
+          pacman -Q $pkgs
