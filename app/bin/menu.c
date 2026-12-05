@@ -1185,6 +1185,10 @@ static void MiscMenuItemCreate(wMenu_p m1, wMenu_p m2, const char * name,
 	menuPLs[menuPG.paramCnt].nameStr = CAST_AWAY_CONST name;
 	menuPLs[menuPG.paramCnt].option = option;
 	menuPLs[menuPG.paramCnt].context = context;
+	/* FormRegister() sets the group only of the items made before it is
+	 * called; without one, an item is recorded as "menu", which playback
+	 * doesn't know */
+	menuPLs[menuPG.paramCnt].group = &menuPG;
 
 	menuPG.paramCnt++;
 	CHECK( menuPG.paramCnt < COUNT(menuPLs) );
