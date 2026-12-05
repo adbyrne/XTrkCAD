@@ -950,7 +950,6 @@ typedef enum {
 	wModKey_Ctrl
 } wModKey_e;
 
-void wDoAccelHelp(wAccelKey_e key, void *);
 
 /* - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Menu creation
@@ -962,7 +961,6 @@ typedef void (*wMenuCallBack_p)(void *);
 typedef void (*wMenuListCallBack_p)(int index, const char *label,
                                     void *attributes);
 typedef void (*wMenuCallBack_p)(void *);
-typedef void (*wAccelKeyCallBack_p)(wAccelKey_e, void *);
 typedef void (*wMenuTraceCallBack_p)(wMenu_p, const char *, void *);
 
 /* Creation Options */
@@ -1028,7 +1026,6 @@ void wMenuSetTraceCallBack(wControl_p m, wMenuTraceCallBack_p func,
 
 wBool_t wMenuAction(wControl_p control, const char *label);
 
-void wAttachAccelKey(wAccelKey_e, int, wAccelKeyCallBack_p, void *);
 
 /*------------------------------------------------------------------------------
  *

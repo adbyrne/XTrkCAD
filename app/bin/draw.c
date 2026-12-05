@@ -1141,11 +1141,46 @@ EXPORT void PanHere(void *mode)
 	MainLayout(bLiveMap, bNoBorder); /* PanHere */
 }
 
+/**
+ * Keys on the canvas that aren't a menu shortcut: Del deletes the
+ * selection; Shift+Del, Ctrl+Ins and Shift+Ins cut, copy and paste, as usual
+ * on Windows; F5 redraws; F1 shows the help for the current command,
+ * Shift+F1 the contents; Page Up/Down zoom; the arrow keys pan.
+ *
+ * \param action IN wActionExtKey with the key in bits 8-15
+ * \return 1 if the key goes on to the current command, else 0
+ */
 int DoPanKeyAction(wAction_t action)
 {
+	int modifiers = MyGetKeyState() & (WKEY_SHIFT | WKEY_CTRL | WKEY_ALT);
+
 	switch ((wAccelKey_e)(action >> 8) & 0xFF) {
 	case wAccelKey_Del:
+		if (modifiers == WKEY_SHIFT) {
+			EditCut(NULL);
+			return 0;
+		}
 		return SelectDelete();
+	case wAccelKey_Ins:
+		if (modifiers == WKEY_CTRL) {
+			EditCopy(NULL);
+		} else if (modifiers == WKEY_SHIFT) {
+			EditPaste(NULL);
+		}
+		break;
+	case wAccelKey_F5:
+		MainRedraw();
+		break;
+	case wAccelKey_F1:
+		if (modifiers == WKEY_SHIFT) {
+			wHelp("index");
+		} else if (modifiers == 0) {
+			const char *topic = GetCurCommandName();
+			if (topic && topic[0]) {
+				wHelp(topic);
+			}
+		}
+		break;
 	case wAccelKey_Pgdn:
 		DoZoomUp(NULL);
 		break;

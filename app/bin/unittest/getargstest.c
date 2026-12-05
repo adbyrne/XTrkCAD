@@ -101,8 +101,8 @@ void ConvertUTF8ToSystem(char *in)
  * ConvertToEscapedText()/ConvertFromEscapedText(), the only two functions
  * this test actually needs from misc.c. That alone isn't sufficient on
  * Windows/MSYS2, though: several *other* exported misc.c functions
- * (SetAccelKeys/OfferCheckpoint/InitAudio/wShow/wHide/DoShowWindow/
- * DefaultProc/AccelKeyDispatch/DoClearAfter, all normally only reachable
+ * (OfferCheckpoint/InitAudio/wShow/wHide/DoShowWindow/
+ * DefaultProc/DoClearAfter, all normally only reachable
  * from wMain(), plus their own transitive callees) still linked in and
  * pulled their real dependencies along -- confirmed via the actual MSYS2
  * CI job log that --gc-sections does not reliably discard globally-linked
@@ -152,12 +152,7 @@ void SetMessage(char *infotext) { (void)infotext; }
 void SetWindowTitle(void) { }
 void TrySelectDelete(void) { }
 void UndoUndo(void *unused) { (void)unused; }
-void wAttachAccelKey(wAccelKey_e k, int i, wAccelKeyCallBack_p cb, void *d)
-{
-	(void)k; (void)i; (void)cb; (void)d;
-}
 void wBeep(void) { }
-void wDoAccelHelp(wAccelKey_e key, void *d) { (void)key; (void)d; }
 void wExit(int code) { (void)code; }
 const char *wGetAppLibDir(void) { return NULL; }
 void wMenuListAdd(wControl_p ml, int index, const char *labelStr,
