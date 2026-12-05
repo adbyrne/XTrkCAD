@@ -423,7 +423,7 @@ jobs:
         run: |
           codespell app/bin app/wlib app/help app/tools \
             app/doc docs/doxygen app/lib/demos app/lib/xtrkcad.xtq \
-            --skip='*/wrapbox/*,*/halibut/*,*.ai,*/dirent.c,*/dirent.h,*.png,*.svg,*.gif,*.jpg,*.css,*.js' \
+            --skip='*/wrapbox/*,*/halibut/*,*.ai,*/dirent.c,*/dirent.h' \
             --ignore-words=.github/codespell-ignore.txt \
             -q 3 > codespell.txt 2>&1 || true
       - name: Summarise findings
