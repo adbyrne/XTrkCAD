@@ -29,10 +29,10 @@ on:
         description: Also test the NSIS installer (with windows).
         type: boolean
         default: false
-      windows_ucrt:
-        description: Also test the UCRT64 Windows packages (with windows); off when packages_from_run has none.
-        type: boolean
-        default: true
+      windows_variants:
+        description: The Windows package variants to test (with windows), as JSON; install-tests-only.yml sets it for a packages_from_run with the older names.
+        type: string
+        default: '[{"variant":"UCRT64","suffix":""},{"variant":"MINGW64","suffix":"-mingw64"}]'
       packages_from_run:
         description: Run ID of a release.yml run whose packages to test; empty for the calling run's.
         type: string
@@ -112,9 +112,10 @@ jobs:
       fail-fast: false
       matrix:
         # one per package variant of packages-windows.yml (Development
-        # Issues #34): MINGW64 has no suffix, UCRT64 ends in -ucrt.
-        # windows_ucrt drops UCRT64 for a packages_from_run without it.
-        include: ${{ fromJSON(inputs.windows_ucrt && '[{"variant":"MINGW64","suffix":""},{"variant":"UCRT64","suffix":"-ucrt"}]' || '[{"variant":"MINGW64","suffix":""}]') }}
+        # Issues #34, #121): UCRT64 has no suffix, MINGW64 ends in -mingw64.
+        # Runs from before #121 had MINGW64 without a suffix and UCRT64 with
+        # -ucrt (and before #34 only MINGW64): windows_variants says which.
+        include: ${{ fromJSON(inputs.windows_variants) }}
     permissions:
       actions: read
       contents: read
@@ -162,7 +163,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON(inputs.windows_ucrt && '[{"variant":"MINGW64","suffix":""},{"variant":"UCRT64","suffix":"-ucrt"}]' || '[{"variant":"MINGW64","suffix":""}]') }}
+        include: ${{ fromJSON(inputs.windows_variants) }}
     permissions:
       actions: read
       contents: read

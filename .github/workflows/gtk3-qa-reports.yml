@@ -572,9 +572,10 @@ jobs:
           retention-days: 14
 
   compiler-warnings-windows:
-    # As compiler-warnings, on Windows with MSYS2 MINGW64 GCC (the standard
-    # package's environment). Moved here from ci-gtk3.yml; continue-on-error
-    # as for compiler-warnings-macos.
+    # As compiler-warnings, on Windows with MSYS2 UCRT64 GCC (the standard
+    # package's environment since Development Issues #121; it has mxml, so the
+    # SVG export code is compiled too). Moved here from ci-gtk3.yml;
+    # continue-on-error as for compiler-warnings-macos.
     if: inputs.other-platforms
     runs-on: windows-2025
     timeout-minutes: 30
@@ -586,20 +587,19 @@ jobs:
       - uses: actions/checkout@v7
       - uses: msys2/setup-msys2@v2
         with:
-          msystem: MINGW64
-          suppress-deprecation-warnings: msystem-mingw64
+          msystem: UCRT64
           update: false
           install: >-
-            mingw-w64-x86_64-gcc
-            mingw-w64-x86_64-cmake
-            mingw-w64-x86_64-ninja
-            mingw-w64-x86_64-pkg-config
-            mingw-w64-x86_64-gtk3
-            mingw-w64-x86_64-zlib
-            mingw-w64-x86_64-libzip
-            mingw-w64-x86_64-mxml
-            mingw-w64-x86_64-librsvg
-            mingw-w64-x86_64-cmocka
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-pkg-config
+            mingw-w64-ucrt-x86_64-gtk3
+            mingw-w64-ucrt-x86_64-zlib
+            mingw-w64-ucrt-x86_64-libzip
+            mingw-w64-ucrt-x86_64-mxml
+            mingw-w64-ucrt-x86_64-librsvg
+            mingw-w64-ucrt-x86_64-cmocka
       - uses: ./.github/actions/msys2-pin-gcc
       - name: Configure with -Wall -Wextra
         run: |
