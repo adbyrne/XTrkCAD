@@ -811,7 +811,9 @@ JsonEditOK(const void *junk)
 	SetTrkLayer( trk, jsonNoteData.layer );
 
 	int len = wTextGetSize(jsonTextEntry);
-	UndoDeferFree( xx->noteData.text );
+	// The Undo snapshot has its own copy (StoreNote(); Development Issues
+	// #122)
+	MyFree( xx->noteData.text );
 	xx->noteData.text = (char*)MyMalloc(len + 2);
 	wTextGetText(jsonTextEntry, xx->noteData.text, len);
 

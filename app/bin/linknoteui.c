@@ -145,8 +145,10 @@ LinkEditOK(const void *junk)
 	struct extraDataNote_t * xx = GET_EXTRA_DATA( trk, T_NOTE, extraDataNote_t );
 	xx->pos = linkNoteData.pos;
 	SetTrkLayer( trk, linkNoteData.layer );
-	UndoDeferFree( xx->noteData.linkData.title );
-	UndoDeferFree( xx->noteData.linkData.url );
+	// The Undo snapshot has its own copy (StoreNote(); Development Issues
+	// #122)
+	MyFree( xx->noteData.linkData.title );
+	MyFree( xx->noteData.linkData.url );
 	xx->noteData.linkData.title = MyStrdup( linkNoteData.title );
 	xx->noteData.linkData.url = MyStrdup( linkNoteData.url );
 	SetBoundingBox( trk, xx->pos, xx->pos );

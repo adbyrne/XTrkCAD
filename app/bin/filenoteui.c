@@ -225,8 +225,10 @@ FileEditOK(const void *junk)
 	struct extraDataNote_t * xx = GET_EXTRA_DATA( trk, T_NOTE, extraDataNote_t );
 	xx->pos = fileNoteData.pos;
 	SetTrkLayer( trk, fileNoteData.layer );
-	UndoDeferFree( xx->noteData.fileData.title );
-	UndoDeferFree( xx->noteData.fileData.path );
+	// The Undo snapshot has its own copy (StoreNote(); Development Issues
+	// #122)
+	MyFree( xx->noteData.fileData.title );
+	MyFree( xx->noteData.fileData.path );
 	xx->noteData.fileData.title = MyStrdup( fileNoteData.title );
 	xx->noteData.fileData.path = MyStrdup( fileNoteData.path );
 	SetBoundingBox( trk, xx->pos, xx->pos );

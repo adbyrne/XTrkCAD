@@ -1132,12 +1132,14 @@ static void UpdateDraw( track_p trk, int drawDescInx, descData_p descUpd,
 	case TX:
 		if ( wTextGetModified(DrawDescGetControl(TX) ) ||   inPlayback ) {
 			int len = wTextGetSize(DrawDescGetControl(TX));
-			UndoDeferFree( segPtr->u.t.string );
 			if ( !descUndoStarted ) {
 				UndoStart( _("Change Track"), "Change Text");
 				descUndoStarted = TRUE;
 			}
 			UndoModify( trk );
+			// The Undo snapshot has its own copy (StoreDraw(); Development
+			// Issues #122)
+			MyFree( segPtr->u.t.string );
 			if (len>STR_HUGE_SIZE-8) {                   //Truncate string to max
 				len = STR_HUGE_SIZE-8;
 				ErrorMessage( MSG_TEXT_TOO_LONG );
@@ -2079,6 +2081,16 @@ static void FlipDraw(
 	ComputeDrawBoundingBox( trk );
 }
 
+/**
+ * Copy what a draw's extra data points to for an Undo snapshot: a polygon's
+ * points or a text's string (Development Issues #110, #122). The snapshot
+ * stream copies the bytes at once.
+ *
+ * \param trk IN the draw
+ * \param data OUT the points or the string
+ * \param len OUT their size
+ * \return TRUE if there is something to copy
+ */
 static BOOL_T StoreDraw(
         track_p trk,
         void **data,
@@ -2089,6 +2101,11 @@ static BOOL_T StoreDraw(
 	    xx->segs[0].type == SEG_FILPOLY) {
 		*data = xx->segs[0].u.p.pts;
 		*len = xx->segs[0].u.p.cnt* sizeof (pts_t);
+		return TRUE;
+	}
+	if ( xx->segs[0].type == SEG_TEXT && xx->segs[0].u.t.string ) {
+		*data = xx->segs[0].u.t.string;
+		*len = (long)strlen( xx->segs[0].u.t.string ) + 1;
 		return TRUE;
 	}
 	return FALSE;
@@ -2106,12 +2123,18 @@ static BOOL_T ReplayDraw(
 		memcpy(xx->segs[0].u.p.pts,data,len);
 		return TRUE;
 	}
+	if ( xx->segs[0].type == SEG_TEXT && len > 0 &&
+	     ((char *)data)[len-1] == '\0' ) {
+		xx->segs[0].u.t.string = memdup( data, len );
+		return TRUE;
+	}
 	return FALSE;
 }
 
 /**
- * Free the points a polygon's extra data owns, before Undo gives it the
- * snapshot's copy (ReplayDraw(); Development Issues #110).
+ * Free the points a polygon's extra data owns, or a text's string, before
+ * Undo gives it the snapshot's copy (ReplayDraw(); Development Issues #110,
+ * #122).
  *
  * \param extra IN a copy of the draw's extra data
  */
@@ -2121,12 +2144,14 @@ static void ReleaseDraw( void * extra )
 	if ( xx->segs[0].type == SEG_POLY ||
 	     xx->segs[0].type == SEG_FILPOLY ) {
 		MyFree( xx->segs[0].u.p.pts );
+	} else if ( xx->segs[0].type == SEG_TEXT ) {
+		MyFree( xx->segs[0].u.t.string );
 	}
 }
 
 /**
- * Give a polygon back its points after Undo read a snapshot without a copy
- * (a deleted object's) over its extra data.
+ * Give a polygon back its points, or a text its string, after Undo read a
+ * snapshot without a copy (a deleted object's) over its extra data.
  *
  * \param extra IN OUT the extra data read from the snapshot
  * \param live IN a copy of the extra data the draw had before
@@ -2140,6 +2165,9 @@ static void KeepDraw( void * extra, const void * live )
 	     xx->segs[0].type == lx->segs[0].type ) {
 		xx->segs[0].u.p.pts = lx->segs[0].u.p.pts;
 		xx->segs[0].u.p.cnt = lx->segs[0].u.p.cnt;
+	} else if ( xx->segs[0].type == SEG_TEXT &&
+	            lx->segs[0].type == SEG_TEXT ) {
+		xx->segs[0].u.t.string = lx->segs[0].u.t.string;
 	}
 }
 
