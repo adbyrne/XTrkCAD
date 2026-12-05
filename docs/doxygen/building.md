@@ -96,9 +96,12 @@ MINGW64 stays the standard package until after 5.4.0 (\ref windows-package). Nei
 on Windows before 10: librsvg, which draws the SVG icons, needs Windows 10 in both.
 
 Each shell sets `MINGW_PACKAGE_PREFIX` (`mingw-w64-ucrt-x86_64` in UCRT64,
-`mingw-w64-x86_64` in MINGW64), so one command installs the right packages in either. CI runs
-this `pacman` line as it is written here, so keep it on one line and starting the same way: see
-\ref ci-doc-inputs "Doc files that CI reads".
+`mingw-w64-x86_64` in MINGW64), so one command installs the right packages in either, with one
+exception: MSYS2 no longer builds `mxml` for MINGW64, so there the line stops with "target not
+found: mingw-w64-x86_64-mxml". In MINGW64, leave `mxml` out: the program then builds without SVG
+export (see below). Use UCRT64 to get it. What the MINGW64 package does about it is still open
+(\devissue{121}). CI runs this `pacman` line as it is written here, in UCRT64, so keep it on one
+line and starting the same way: see \ref ci-doc-inputs "Doc files that CI reads".
 
 ```sh
 pacman -S --needed $MINGW_PACKAGE_PREFIX-{gcc,cmake,ninja,pkgconf,gtk3,zlib,libzip,mxml,librsvg,gettext-tools,cmocka,doxygen}
