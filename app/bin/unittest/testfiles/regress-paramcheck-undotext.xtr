@@ -1,0 +1,247 @@
+# Undo and Redo of a text change give back the right text, for a text object
+# and each kind of note (Development Issues #122). Since #122 an Undo snapshot
+# keeps its own copy of the strings, and the edit frees the old ones; a
+# mistake there shows here as the wrong text after Undo or Redo, or as a
+# crash under the sanitizers. Each object is changed, undone, redone and
+# undone again, so the layout is back to the first text before the next.
+VERSION 13 5.4.0
+DEMOINIT
+ROOMSIZE 80.000000 x 60.000000
+SCALE HO
+ORIG 0.000 0.000 0.000
+DRAW 1 0 0 0 0 0.000000 0.000000 0 0.000000
+	Z 0 2.000000 30.000000 0.000000 0 40.000000 "first text of the object" 0 0
+	END$SEGS
+NOTE 2 0 0 0 5.000000 7.000000 0 0 "first text of the note"
+NOTE 3 0 0 0 15.000000 7.000000 0 1 "https://example.com/first" "First link"
+NOTE 4 0 0 0 25.000000 7.000000 0 2 "/tmp/first-file.txt" "First file"
+NOTE 5 0 0 0 35.000000 7.000000 0 3 "{""kind"": ""station""}"
+REDRAW
+UNDORESUME
+# The text object.
+COMMAND Describe
+MOUSE 2 2.500 30.200
+MOUSE 4 2.500 30.200
+PARAMETER Describe Text 4 the changed text
+PARAMETER Describe Text cancel
+REGRESSION START 13 - text object changed
+DRAW 1 0 0 0 0 0.000000 0.000000 0 0.000000
+	Z 0 2.000000 30.000000 0.000000 0 40.000000 "the changed text" 0 0
+	END$SEGS
+NOTE 2 0 0 0 5.000000 7.000000 0 0 "first text of the note"
+NOTE 3 0 0 0 15.000000 7.000000 0 1 "https://example.com/first" "First link"
+NOTE 4 0 0 0 25.000000 7.000000 0 2 "/tmp/first-file.txt" "First file"
+NOTE 5 0 0 0 35.000000 7.000000 0 3 "{""kind"": ""station""}"
+REGRESSION END
+UNDOSTEP
+REGRESSION START 13 - text object back after Undo
+DRAW 1 0 0 0 0 0.000000 0.000000 0 0.000000
+	Z 0 2.000000 30.000000 0.000000 0 40.000000 "first text of the object" 0 0
+	END$SEGS
+NOTE 2 0 0 0 5.000000 7.000000 0 0 "first text of the note"
+NOTE 3 0 0 0 15.000000 7.000000 0 1 "https://example.com/first" "First link"
+NOTE 4 0 0 0 25.000000 7.000000 0 2 "/tmp/first-file.txt" "First file"
+NOTE 5 0 0 0 35.000000 7.000000 0 3 "{""kind"": ""station""}"
+REGRESSION END
+REDOSTEP
+REGRESSION START 13 - text object changed again after Redo
+DRAW 1 0 0 0 0 0.000000 0.000000 0 0.000000
+	Z 0 2.000000 30.000000 0.000000 0 40.000000 "the changed text" 0 0
+	END$SEGS
+NOTE 2 0 0 0 5.000000 7.000000 0 0 "first text of the note"
+NOTE 3 0 0 0 15.000000 7.000000 0 1 "https://example.com/first" "First link"
+NOTE 4 0 0 0 25.000000 7.000000 0 2 "/tmp/first-file.txt" "First file"
+NOTE 5 0 0 0 35.000000 7.000000 0 3 "{""kind"": ""station""}"
+REGRESSION END
+UNDOSTEP
+REGRESSION START 13 - text object back after the second Undo
+DRAW 1 0 0 0 0 0.000000 0.000000 0 0.000000
+	Z 0 2.000000 30.000000 0.000000 0 40.000000 "first text of the object" 0 0
+	END$SEGS
+NOTE 2 0 0 0 5.000000 7.000000 0 0 "first text of the note"
+NOTE 3 0 0 0 15.000000 7.000000 0 1 "https://example.com/first" "First link"
+NOTE 4 0 0 0 25.000000 7.000000 0 2 "/tmp/first-file.txt" "First file"
+NOTE 5 0 0 0 35.000000 7.000000 0 3 "{""kind"": ""station""}"
+REGRESSION END
+# The text note.
+COMMAND Describe
+MOUSE 2 5.000 7.000
+MOUSE 4 5.000 7.000
+PARAMETER textNote text the changed note
+PARAMETER textNote ok
+REGRESSION START 13 - text note changed
+DRAW 1 0 0 0 0 0.000000 0.000000 0 0.000000
+	Z 0 2.000000 30.000000 0.000000 0 40.000000 "first text of the object" 0 0
+	END$SEGS
+NOTE 2 0 0 0 5.000000 7.000000 0 0 "the changed note"
+NOTE 3 0 0 0 15.000000 7.000000 0 1 "https://example.com/first" "First link"
+NOTE 4 0 0 0 25.000000 7.000000 0 2 "/tmp/first-file.txt" "First file"
+NOTE 5 0 0 0 35.000000 7.000000 0 3 "{""kind"": ""station""}"
+REGRESSION END
+UNDOSTEP
+REGRESSION START 13 - text note back after Undo
+DRAW 1 0 0 0 0 0.000000 0.000000 0 0.000000
+	Z 0 2.000000 30.000000 0.000000 0 40.000000 "first text of the object" 0 0
+	END$SEGS
+NOTE 2 0 0 0 5.000000 7.000000 0 0 "first text of the note"
+NOTE 3 0 0 0 15.000000 7.000000 0 1 "https://example.com/first" "First link"
+NOTE 4 0 0 0 25.000000 7.000000 0 2 "/tmp/first-file.txt" "First file"
+NOTE 5 0 0 0 35.000000 7.000000 0 3 "{""kind"": ""station""}"
+REGRESSION END
+REDOSTEP
+REGRESSION START 13 - text note changed again after Redo
+DRAW 1 0 0 0 0 0.000000 0.000000 0 0.000000
+	Z 0 2.000000 30.000000 0.000000 0 40.000000 "first text of the object" 0 0
+	END$SEGS
+NOTE 2 0 0 0 5.000000 7.000000 0 0 "the changed note"
+NOTE 3 0 0 0 15.000000 7.000000 0 1 "https://example.com/first" "First link"
+NOTE 4 0 0 0 25.000000 7.000000 0 2 "/tmp/first-file.txt" "First file"
+NOTE 5 0 0 0 35.000000 7.000000 0 3 "{""kind"": ""station""}"
+REGRESSION END
+UNDOSTEP
+REGRESSION START 13 - text note back after the second Undo
+DRAW 1 0 0 0 0 0.000000 0.000000 0 0.000000
+	Z 0 2.000000 30.000000 0.000000 0 40.000000 "first text of the object" 0 0
+	END$SEGS
+NOTE 2 0 0 0 5.000000 7.000000 0 0 "first text of the note"
+NOTE 3 0 0 0 15.000000 7.000000 0 1 "https://example.com/first" "First link"
+NOTE 4 0 0 0 25.000000 7.000000 0 2 "/tmp/first-file.txt" "First file"
+NOTE 5 0 0 0 35.000000 7.000000 0 3 "{""kind"": ""station""}"
+REGRESSION END
+# The link note.
+COMMAND Describe
+MOUSE 2 15.000 7.000
+MOUSE 4 15.000 7.000
+PARAMETER linkNote title Changed link
+PARAMETER linkNote name https://example.com/changed
+PARAMETER linkNote ok
+REGRESSION START 13 - link note changed
+DRAW 1 0 0 0 0 0.000000 0.000000 0 0.000000
+	Z 0 2.000000 30.000000 0.000000 0 40.000000 "first text of the object" 0 0
+	END$SEGS
+NOTE 2 0 0 0 5.000000 7.000000 0 0 "first text of the note"
+NOTE 3 0 0 0 15.000000 7.000000 0 1 "https://example.com/changed" "Changed link"
+NOTE 4 0 0 0 25.000000 7.000000 0 2 "/tmp/first-file.txt" "First file"
+NOTE 5 0 0 0 35.000000 7.000000 0 3 "{""kind"": ""station""}"
+REGRESSION END
+UNDOSTEP
+REGRESSION START 13 - link note back after Undo
+DRAW 1 0 0 0 0 0.000000 0.000000 0 0.000000
+	Z 0 2.000000 30.000000 0.000000 0 40.000000 "first text of the object" 0 0
+	END$SEGS
+NOTE 2 0 0 0 5.000000 7.000000 0 0 "first text of the note"
+NOTE 3 0 0 0 15.000000 7.000000 0 1 "https://example.com/first" "First link"
+NOTE 4 0 0 0 25.000000 7.000000 0 2 "/tmp/first-file.txt" "First file"
+NOTE 5 0 0 0 35.000000 7.000000 0 3 "{""kind"": ""station""}"
+REGRESSION END
+REDOSTEP
+REGRESSION START 13 - link note changed again after Redo
+DRAW 1 0 0 0 0 0.000000 0.000000 0 0.000000
+	Z 0 2.000000 30.000000 0.000000 0 40.000000 "first text of the object" 0 0
+	END$SEGS
+NOTE 2 0 0 0 5.000000 7.000000 0 0 "first text of the note"
+NOTE 3 0 0 0 15.000000 7.000000 0 1 "https://example.com/changed" "Changed link"
+NOTE 4 0 0 0 25.000000 7.000000 0 2 "/tmp/first-file.txt" "First file"
+NOTE 5 0 0 0 35.000000 7.000000 0 3 "{""kind"": ""station""}"
+REGRESSION END
+UNDOSTEP
+REGRESSION START 13 - link note back after the second Undo
+DRAW 1 0 0 0 0 0.000000 0.000000 0 0.000000
+	Z 0 2.000000 30.000000 0.000000 0 40.000000 "first text of the object" 0 0
+	END$SEGS
+NOTE 2 0 0 0 5.000000 7.000000 0 0 "first text of the note"
+NOTE 3 0 0 0 15.000000 7.000000 0 1 "https://example.com/first" "First link"
+NOTE 4 0 0 0 25.000000 7.000000 0 2 "/tmp/first-file.txt" "First file"
+NOTE 5 0 0 0 35.000000 7.000000 0 3 "{""kind"": ""station""}"
+REGRESSION END
+# The file note.
+COMMAND Describe
+MOUSE 2 25.000 7.000
+MOUSE 4 25.000 7.000
+PARAMETER fileNote title Changed file
+PARAMETER fileNote filename /tmp/changed-file.txt
+PARAMETER fileNote ok
+REGRESSION START 13 - file note changed
+DRAW 1 0 0 0 0 0.000000 0.000000 0 0.000000
+	Z 0 2.000000 30.000000 0.000000 0 40.000000 "first text of the object" 0 0
+	END$SEGS
+NOTE 2 0 0 0 5.000000 7.000000 0 0 "first text of the note"
+NOTE 3 0 0 0 15.000000 7.000000 0 1 "https://example.com/first" "First link"
+NOTE 4 0 0 0 25.000000 7.000000 0 2 "/tmp/changed-file.txt" "Changed file"
+NOTE 5 0 0 0 35.000000 7.000000 0 3 "{""kind"": ""station""}"
+REGRESSION END
+UNDOSTEP
+REGRESSION START 13 - file note back after Undo
+DRAW 1 0 0 0 0 0.000000 0.000000 0 0.000000
+	Z 0 2.000000 30.000000 0.000000 0 40.000000 "first text of the object" 0 0
+	END$SEGS
+NOTE 2 0 0 0 5.000000 7.000000 0 0 "first text of the note"
+NOTE 3 0 0 0 15.000000 7.000000 0 1 "https://example.com/first" "First link"
+NOTE 4 0 0 0 25.000000 7.000000 0 2 "/tmp/first-file.txt" "First file"
+NOTE 5 0 0 0 35.000000 7.000000 0 3 "{""kind"": ""station""}"
+REGRESSION END
+REDOSTEP
+REGRESSION START 13 - file note changed again after Redo
+DRAW 1 0 0 0 0 0.000000 0.000000 0 0.000000
+	Z 0 2.000000 30.000000 0.000000 0 40.000000 "first text of the object" 0 0
+	END$SEGS
+NOTE 2 0 0 0 5.000000 7.000000 0 0 "first text of the note"
+NOTE 3 0 0 0 15.000000 7.000000 0 1 "https://example.com/first" "First link"
+NOTE 4 0 0 0 25.000000 7.000000 0 2 "/tmp/changed-file.txt" "Changed file"
+NOTE 5 0 0 0 35.000000 7.000000 0 3 "{""kind"": ""station""}"
+REGRESSION END
+UNDOSTEP
+REGRESSION START 13 - file note back after the second Undo
+DRAW 1 0 0 0 0 0.000000 0.000000 0 0.000000
+	Z 0 2.000000 30.000000 0.000000 0 40.000000 "first text of the object" 0 0
+	END$SEGS
+NOTE 2 0 0 0 5.000000 7.000000 0 0 "first text of the note"
+NOTE 3 0 0 0 15.000000 7.000000 0 1 "https://example.com/first" "First link"
+NOTE 4 0 0 0 25.000000 7.000000 0 2 "/tmp/first-file.txt" "First file"
+NOTE 5 0 0 0 35.000000 7.000000 0 3 "{""kind"": ""station""}"
+REGRESSION END
+# The JSON note.
+COMMAND Describe
+MOUSE 2 35.000 7.000
+MOUSE 4 35.000 7.000
+PARAMETER jsonNote text {"kind": "yard"}
+PARAMETER jsonNote ok
+REGRESSION START 13 - JSON note changed
+DRAW 1 0 0 0 0 0.000000 0.000000 0 0.000000
+	Z 0 2.000000 30.000000 0.000000 0 40.000000 "first text of the object" 0 0
+	END$SEGS
+NOTE 2 0 0 0 5.000000 7.000000 0 0 "first text of the note"
+NOTE 3 0 0 0 15.000000 7.000000 0 1 "https://example.com/first" "First link"
+NOTE 4 0 0 0 25.000000 7.000000 0 2 "/tmp/first-file.txt" "First file"
+NOTE 5 0 0 0 35.000000 7.000000 0 3 "{""kind"": ""yard""}"
+REGRESSION END
+UNDOSTEP
+REGRESSION START 13 - JSON note back after Undo
+DRAW 1 0 0 0 0 0.000000 0.000000 0 0.000000
+	Z 0 2.000000 30.000000 0.000000 0 40.000000 "first text of the object" 0 0
+	END$SEGS
+NOTE 2 0 0 0 5.000000 7.000000 0 0 "first text of the note"
+NOTE 3 0 0 0 15.000000 7.000000 0 1 "https://example.com/first" "First link"
+NOTE 4 0 0 0 25.000000 7.000000 0 2 "/tmp/first-file.txt" "First file"
+NOTE 5 0 0 0 35.000000 7.000000 0 3 "{""kind"": ""station""}"
+REGRESSION END
+REDOSTEP
+REGRESSION START 13 - JSON note changed again after Redo
+DRAW 1 0 0 0 0 0.000000 0.000000 0 0.000000
+	Z 0 2.000000 30.000000 0.000000 0 40.000000 "first text of the object" 0 0
+	END$SEGS
+NOTE 2 0 0 0 5.000000 7.000000 0 0 "first text of the note"
+NOTE 3 0 0 0 15.000000 7.000000 0 1 "https://example.com/first" "First link"
+NOTE 4 0 0 0 25.000000 7.000000 0 2 "/tmp/first-file.txt" "First file"
+NOTE 5 0 0 0 35.000000 7.000000 0 3 "{""kind"": ""yard""}"
+REGRESSION END
+UNDOSTEP
+REGRESSION START 13 - JSON note back after the second Undo
+DRAW 1 0 0 0 0 0.000000 0.000000 0 0.000000
+	Z 0 2.000000 30.000000 0.000000 0 40.000000 "first text of the object" 0 0
+	END$SEGS
+NOTE 2 0 0 0 5.000000 7.000000 0 0 "first text of the note"
+NOTE 3 0 0 0 15.000000 7.000000 0 1 "https://example.com/first" "First link"
+NOTE 4 0 0 0 25.000000 7.000000 0 2 "/tmp/first-file.txt" "First file"
+NOTE 5 0 0 0 35.000000 7.000000 0 3 "{""kind"": ""station""}"
+REGRESSION END

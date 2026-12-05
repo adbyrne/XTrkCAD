@@ -370,6 +370,154 @@ static void DeleteNote(track_p t)
 }
 
 
+/*
+ * Undo (Development Issues #122): a note owns its strings, and an Undo
+ * snapshot keeps its own copy of them (StoreNote()), as for compounds and
+ * draws (#110). So code that changes a note's text frees the old string at
+ * once, after UndoModify().
+ */
+
+#define NOTE_STRINGS_MAX (2)
+
+/**
+ * The string fields a note owns, by kind of note.
+ *
+ * \param xx IN the note's extra data
+ * \param fields OUT pointers to the fields
+ * \return how many there are
+ */
+static int NoteStrings( struct extraDataNote_t * xx,
+                        char ** fields[NOTE_STRINGS_MAX] )
+{
+	switch (xx->op) {
+	case OP_NOTETEXT:
+	case OP_NOTEJSON:
+		fields[0] = &xx->noteData.text;
+		return 1;
+	case OP_NOTELINK:
+		fields[0] = &xx->noteData.linkData.title;
+		fields[1] = &xx->noteData.linkData.url;
+		return 2;
+	case OP_NOTEFILE:
+		fields[0] = &xx->noteData.fileData.path;
+		fields[1] = &xx->noteData.fileData.title;
+		return 2;
+	default:
+		return 0;
+	}
+}
+
+static dynArr_t noteUndo_da;
+
+/**
+ * Copy a note's strings for an Undo snapshot. Layout: for each string its
+ * size with the terminating NUL (0 for none), then its bytes.
+ *
+ * \param trk IN the note
+ * \param data OUT the copy, valid until the next call
+ * \param len OUT its size
+ * \return TRUE if the note has strings
+ */
+static BOOL_T StoreNote( track_p trk, void ** data, long * len )
+{
+	struct extraDataNote_t *xx = GET_EXTRA_DATA( trk, T_NOTE, extraDataNote_t );
+	char ** fields[NOTE_STRINGS_MAX];
+	int cnt = NoteStrings( xx, fields );
+	if ( cnt == 0 ) {
+		return FALSE;
+	}
+	DYNARR_RESET( char, noteUndo_da );
+	for ( int inx = 0; inx < cnt; inx++ ) {
+		const char * str = *fields[inx];
+		long size = str ? (long)strlen( str ) + 1 : 0;
+		int off = noteUndo_da.cnt;
+		DYNARR_SET( char, noteUndo_da, off + (int)(sizeof size + size) );
+		memcpy( &DYNARR_N( char, noteUndo_da, off ), &size, sizeof size );
+		if ( size > 0 ) {
+			memcpy( &DYNARR_N( char, noteUndo_da, off + sizeof size ), str, size );
+		}
+	}
+	*data = &DYNARR_N( char, noteUndo_da, 0 );
+	*len = noteUndo_da.cnt;
+	return TRUE;
+}
+
+/**
+ * Give a note new strings from an Undo snapshot's copy (StoreNote()). The
+ * snapshot is read again on every Undo or Redo, so the note gets copies.
+ *
+ * \param trk IN the note, with the snapshot's extra data
+ * \param data IN the copy
+ * \param len IN its size
+ * \return TRUE if the copy is good; the note is not changed otherwise
+ */
+static BOOL_T ReplayNote( track_p trk, void * data, long len )
+{
+	struct extraDataNote_t *xx = GET_EXTRA_DATA( trk, T_NOTE, extraDataNote_t );
+	char ** fields[NOTE_STRINGS_MAX];
+	int cnt = NoteStrings( xx, fields );
+	const char * cp = data;
+	const char * end = cp + len;
+	// Check the sizes before allocating anything
+	const char * check = cp;
+	for ( int inx = 0; inx < cnt; inx++ ) {
+		long size;
+		if ( end - check < (long)sizeof size ) {
+			return FALSE;
+		}
+		memcpy( &size, check, sizeof size );
+		check += sizeof size;
+		if ( size < 0 || end - check < size ||
+		     ( size > 0 && check[size-1] != '\0' ) ) {
+			return FALSE;
+		}
+		check += size;
+	}
+	if ( cnt == 0 || check != end ) {
+		return FALSE;
+	}
+	for ( int inx = 0; inx < cnt; inx++ ) {
+		long size;
+		memcpy( &size, cp, sizeof size );
+		cp += sizeof size;
+		*fields[inx] = size > 0 ? memdup( cp, size ) : NULL;
+		cp += size;
+	}
+	return TRUE;
+}
+
+/**
+ * Free the strings a note's extra data owns, before Undo gives it the
+ * snapshot's copies (ReadObject(), cundo.c).
+ *
+ * \param extra IN a copy of the note's extra data
+ */
+static void ReleaseNote( void * extra )
+{
+	char ** fields[NOTE_STRINGS_MAX];
+	int cnt = NoteStrings( extra, fields );
+	for ( int inx = 0; inx < cnt; inx++ ) {
+		MyFree( *fields[inx] );
+	}
+}
+
+/**
+ * Give a note back its strings after Undo read a snapshot without a copy (a
+ * deleted object's) over its extra data.
+ *
+ * \param extra IN OUT the extra data read from the snapshot
+ * \param live IN a copy of the extra data the note had before
+ */
+static void KeepNote( void * extra, const void * live )
+{
+	struct extraDataNote_t * xx = extra;
+	const struct extraDataNote_t * lx = live;
+	if ( xx->op == lx->op ) {
+		xx->noteData = lx->noteData;
+	}
+}
+
+
 #if 0
 /**
  * Get the delimited marker for the current note. Markers start and end with
@@ -715,10 +863,12 @@ static trackCmd_t noteCmds = {
 	NULL,	    /*makeParallel*/
 	NULL,       /*drawDesc*/
 	NULL,       /*rebuildSegs*/
-	NULL,       /*replayData*/
-	NULL,       /*storeData*/
+	ReplayNote, /*replayData*/
+	StoreNote,  /*storeData*/
 	ActivateNote,
-	CompareNote
+	CompareNote,
+	ReleaseNote,
+	KeepNote
 };
 
 /*****************************************************************************

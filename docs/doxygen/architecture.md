@@ -596,12 +596,14 @@ from scratch, or worse, "fix" something that isn't broken.
   object had (`ReadObject()`, `cundo.c`, calls it only after `replayData` succeeds) and `keepData`
   puts them back when the snapshot has no copy (a deleted object's). Turnouts and structures
   (`StoreCompound()` and the rest in `compound.c`: segments with their points and text, the title
-  and the paths) and polygon draws (`cdraw.c`: the points) do this. So the object always owns its
-  arrays: code that replaces one frees the old one at once (Rescale, Flip, Split Turnout, Refresh,
-  `SetPaths()`), and `FlipSegs()` flips points in place. A segment array copied from a parameter
-  definition shares the definition's points and text until `CloneFilledDraw()` copies them. Other
-  types (text draws, notes) still share their strings with the snapshot and hand old ones to
-  `UndoDeferFree()`, which never frees them.
+  and the paths), draws (`cdraw.c`: a polygon's points, a text's string) and notes (`StoreNote()`
+  and the rest in `trknote.c`: the text, or the title and the URL or path) do this. So the object
+  always owns its arrays: code that replaces one frees the old one at once, after `UndoModify()`
+  (Rescale, Flip, Split Turnout, Refresh, `SetPaths()`, a new text or note text), and `FlipSegs()`
+  flips points in place. A segment array copied from a parameter definition shares the
+  definition's points and text until `CloneFilledDraw()` copies them. A new type whose extra data
+  points to anything it frees or replaces needs the same four hooks (\devissue{110},
+  \devissue{122}).
 
 # Topic pages {#architecture-topics}
 

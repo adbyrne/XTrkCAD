@@ -105,7 +105,9 @@ TextEditOK(const void *junk)
 	SetTrkLayer( trk, textNoteData.layer );
 
 	int len = wTextGetSize(textEntry);
-	UndoDeferFree( xx->noteData.text );
+	// The Undo snapshot has its own copy (StoreNote(); Development Issues
+	// #122)
+	MyFree( xx->noteData.text );
 	xx->noteData.text = (char*)MyMalloc(len + 2);
 	wTextGetText(textEntry, xx->noteData.text, len);
 
@@ -179,6 +181,7 @@ void DescribeTextNote(track_p trk, char * str, CSIZE_T len)
 	strcpy(str, DynStringToCStr(&statusLine));
 
 	DynStringFree(&statusLine);
+	MyFree(noteText);
 	if ( ! inDescribeCmd ) {
 		return;
 	}
