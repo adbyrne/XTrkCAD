@@ -25,6 +25,7 @@
 
 #include <stdio.h>
 #include <stdarg.h>
+#include <string.h>
 #include <wlib.h>
 
 #include <form.h>
@@ -79,7 +80,15 @@ void FormGroupRecord(
 		case PD_DROPLIST:
 		case PD_COMBOLIST:
 			if (p->control) {
-				wListGetValues(p->control, message, sizeof message, NULL, NULL);
+				/* the label is only the first column: write the whole row,
+				 * as playback finds it */
+				char rowText[sizeof message];
+				wIndex_t row = wListGetValues(p->control, message, sizeof message,
+				                              NULL, NULL);
+				if (row >= 0 &&
+				    wListGetRowText(p->control, row, rowText, sizeof rowText)) {
+					strcpy(message, rowText);
+				}
 			} else {
 				message[0] = '\0';
 			}

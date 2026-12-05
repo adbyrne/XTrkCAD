@@ -140,13 +140,17 @@ void wListSetIndex(
  * \return TRUE if identical, FALSE otherwise
  */
 
-int
-CompareListData(GtkTreeModel *model, GtkTreePath *path, GtkTreeIter *iter,
-                gpointer attributes)
+/**
+ * The text of a row as wListFindValue() compares it: the text columns,
+ * separated by tabs.
+ *
+ * \param model IN a list store made by wlibNewListStore()
+ * \param iter IN the row
+ * \param text OUT the row's text, appended
+ */
+static void
+ListRowText(GtkTreeModel *model, GtkTreeIter *iter, DynString *text)
 {
-	struct listSearch *search = (struct listSearch *)attributes;
-	DynString strKey;
-	DynStringMalloc( &strKey, 0 );
 	gint iColCnt = gtk_tree_model_get_n_columns (model);
 
 	for ( int inx = LISTCOL_TEXT; inx < iColCnt; inx++ ) {
@@ -157,13 +161,26 @@ CompareListData(GtkTreeModel *model, GtkTreePath *path, GtkTreeIter *iter,
 		                   &strP,
 		                   -1 );
 		if ( inx != LISTCOL_TEXT ) {
-			DynStringCatCStr( &strKey, "\t" );
+			DynStringCatCStr( text, "\t" );
 		}
-		DynStringCatCStr( &strKey, strP );
+		if ( strP ) {
+			DynStringCatCStr( text, strP );
+		}
 		// gtk_tree_model_get() returns a copy of a string column
 		// (Development Issues #112)
 		g_free( strP );
 	}
+}
+
+int
+CompareListData(GtkTreeModel *model, GtkTreePath *path, GtkTreeIter *iter,
+                gpointer attributes)
+{
+	struct listSearch *search = (struct listSearch *)attributes;
+	DynString strKey;
+	DynStringMalloc( &strKey, 0 );
+
+	ListRowText( model, iter, &strKey );
 	if ( iDebugList >= 4 ) {
 		printf( "  CompareListData %s <> %s\n", DynStringToCStr(&strKey),
 		        search->search );
@@ -177,6 +194,67 @@ CompareListData(GtkTreeModel *model, GtkTreePath *path, GtkTreeIter *iter,
 	}
 	DynStringFree( &strKey );
 	return search->found;
+}
+
+/**
+ * Get the text of a row as wListFindValue() finds it again: all its text
+ * columns, separated by tabs. A recording writes this text, so that playback
+ * finds the row. The label wListGetValues() and the list's callback return
+ * holds only the first column.
+ *
+ * A combo box gives the row's label. A list with its own data store
+ * (wListSetStore()) gives no text.
+ *
+ * \param b IN list
+ * \param row IN zero based row
+ * \param text OUT the row's text, always terminated
+ * \param size IN size of \a text
+ * \returns TRUE if the row exists and its text is known
+ */
+wBool_t wListGetRowText(
+        wControl_p b,
+        wIndex_t row,
+        char * text,
+        int size)
+{
+	GtkTreeModel *model;
+	GtkTreeIter iter;
+
+	g_assert(b != NULL);
+	g_assert(text != NULL && size > 0);
+	text[0] = '\0';
+
+	if (b->attributes.list.listStore == NULL || row < 0) {
+		return FALSE;
+	}
+	// NOLINTNEXTLINE(bugprone-casting-through-void)
+	model = GTK_TREE_MODEL(b->attributes.list.listStore);
+	if (!gtk_tree_model_iter_nth_child(model, &iter, NULL, row)) {
+		return FALSE;
+	}
+
+	if (gtk_tree_model_get_n_columns(model) <= LISTCOL_TEXT ||
+	    gtk_tree_model_get_column_type(model, LISTCOL_DATA) != G_TYPE_POINTER) {
+		// a store of the application's own: its columns are unknown here
+		return FALSE;
+	}
+
+	if (b->type == B_LIST) {
+		DynString rowText;
+
+		DynStringMalloc( &rowText, 0 );
+		ListRowText( model, &iter, &rowText );
+		g_strlcpy( text, DynStringToCStr( &rowText ), size );
+		DynStringFree( &rowText );
+	} else {
+		wListItem_p id_p = wlibListStoreGetContext(b->attributes.list.listStore,
+		                   row);
+
+		if (id_p && id_p->label) {
+			g_strlcpy( text, id_p->label, size );
+		}
+	}
+	return TRUE;
 }
 
 /**

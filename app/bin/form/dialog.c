@@ -149,7 +149,7 @@ static void ButtonOk(void *data)
 		return;
 	}
 
-	if (group->nameStr) {
+	if (group->nameStr && (group->options & PGO_NORECORD) == 0) {
 		FormMacroRecord("PARAMETER %s %s\n", group->nameStr, "ok");
 	}
 
@@ -175,7 +175,9 @@ static void ButtonCancel(void *data)
 {
 	paramGroup_p group = data;
 
-	FormMacroRecord("PARAMETER %s %s\n", group->nameStr, "cancel");
+	if (group->nameStr && (group->options & PGO_NORECORD) == 0) {
+		FormMacroRecord("PARAMETER %s %s\n", group->nameStr, "cancel");
+	}
 
 	if (group->cancelProc) {
 		group->cancelProc(group);

@@ -87,7 +87,8 @@ static paramData_t recordPLs[] = {
 		0
 	}
 };
-static paramGroup_t recordPG = {"record", PGO_FULLDIALOGFROMBUILDER, recordPLs,
+static paramGroup_t recordPG = {"record",
+                                PGO_FULLDIALOGFROMBUILDER | PGO_NORECORD, recordPLs,
                                 COUNT(recordPLs)
                                };
 
@@ -242,18 +243,45 @@ EXPORT int StartRecord(int cnt, char **pathName, void *context)
 	return TRUE;
 }
 
+/**
+ * End the recording: write its last step and close the file. Stop, Done and
+ * closing the window all end it.
+ */
+static void RecordStop(void)
+{
+	if (recordF == NULL) {
+		return;
+	}
+	RecordPrintf("CLEAR\nMESSAGE\n");
+	RecordPrintf("%s", N_("End of Playback.  Hit Step to exit\n"));
+	RecordPrintf("%s\nSTEP\n", END_MESSAGE);
+	fclose(recordF);
+	recordF = NULL;
+	FormStartRecord(NULL);
+}
+
+/** Done: end the recording, the dialog closes */
+static void RecordDone(const void *junk)
+{
+	RecordStop();
+}
+
+/** Closing the window (index -1) ends the recording */
+static wBool_t RecordDlgUpdate(paramGroup_cp pg, int inx, void *valueP)
+{
+	if (inx == -1) {
+		RecordStop();
+	}
+	return TRUE;
+}
+
 static void DoRecordButton(void *context)
 {
 	static wBool_t recordingMessage = FALSE;
 
 	switch ((int)VP2L(context)) {
 	case 0: /* Stop */
-		RecordPrintf("CLEAR\nMESSAGE\n");
-		RecordPrintf("%s", N_("End of Playback.  Hit Step to exit\n"));
-		RecordPrintf("%s\nSTEP\n", END_MESSAGE);
-		fclose(recordF);
-		recordF = NULL;
-		FormStartRecord(NULL);
+		RecordStop();
 		wHide(recordW);
 		break;
 
@@ -315,8 +343,8 @@ EXPORT void DoRecord(void *context)
 {
 	if (recordW == NULL) {
 		char *title = MakeWindowTitle(_("Record"));
-		recordW = FormCreateDialog(&recordPG, title, _("Finish"), FormOk_Null,
-		                           NULL, NULL, FALSE, F_RESIZE, NULL);
+		recordW = FormCreateDialog(&recordPG, title, _("Finish"), RecordDone,
+		                           NULL, NULL, FALSE, F_RESIZE, RecordDlgUpdate);
 		recordFile_fs = wFilSelCreate(mainW, FS_SAVE, 0, title, sRecordFilePattern,
 		                              StartRecord, NULL);
 	}
