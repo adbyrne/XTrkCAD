@@ -176,7 +176,7 @@ int HasCurrentPath(const char *pathType)
 /**
  * Find the name of a parameter file inside the parameter directory of an
  * installed XTrackCAD, of this or another version:
- * .../share/<app name>/params/<name>. <app name> is xtrkcad, optionally
+ * .../share/\<app name\>/params/\<name\>. \<app name\> is xtrkcad, optionally
  * followed by a version (xtrkcad-5.4.0, flatpak: xtrkcad5_4_0), -beta or -gtk.
  * Other directories, such as a user's xtrkcad-backup, don't match.
  *
