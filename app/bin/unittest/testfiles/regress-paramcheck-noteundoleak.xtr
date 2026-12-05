@@ -1,0 +1,233 @@
+# Change each kind of note, then Undo, Redo and Undo, over and over: memory
+# must not grow (Development Issues #122). OK gave the old strings to
+# UndoDeferFree(), which never frees, and Undo read the old pointers back over
+# the new strings, which were lost too. Each kind leaked about 35 to 60 bytes
+# a round. For each kind the first two rounds fill the caches and MEMCHECK
+# checks four more.
+VERSION 13 5.4.0
+DEMOINIT
+ROOMSIZE 40.000 x 20.000
+SCALE HO
+ORIG 0.000 0.000 0.000
+NOTE 1 0 0 0 5.000000 7.000000 0 0 "first text of the note"
+NOTE 2 0 0 0 15.000000 7.000000 0 1 "https://example.com/first" "First link"
+NOTE 3 0 0 0 25.000000 7.000000 0 2 "/tmp/first-file.txt" "First file"
+NOTE 4 0 0 0 35.000000 7.000000 0 3 "{""kind"": ""station""}"
+REDRAW
+UNDORESUME
+# Text note
+COMMAND Describe
+MOUSE 2 5.000 7.000
+MOUSE 4 5.000 7.000
+PARAMETER textNote text a changed text, round 1
+PARAMETER textNote ok
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+COMMAND Describe
+MOUSE 2 5.000 7.000
+MOUSE 4 5.000 7.000
+PARAMETER textNote text a changed text, round 2
+PARAMETER textNote ok
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+MEMCHECK mark
+COMMAND Describe
+MOUSE 2 5.000 7.000
+MOUSE 4 5.000 7.000
+PARAMETER textNote text a changed text, round 3
+PARAMETER textNote ok
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+COMMAND Describe
+MOUSE 2 5.000 7.000
+MOUSE 4 5.000 7.000
+PARAMETER textNote text a changed text, round 4
+PARAMETER textNote ok
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+COMMAND Describe
+MOUSE 2 5.000 7.000
+MOUSE 4 5.000 7.000
+PARAMETER textNote text a changed text, round 5
+PARAMETER textNote ok
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+COMMAND Describe
+MOUSE 2 5.000 7.000
+MOUSE 4 5.000 7.000
+PARAMETER textNote text a changed text, round 6
+PARAMETER textNote ok
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+MEMCHECK same
+# Link note: title and URL
+COMMAND Describe
+MOUSE 2 15.000 7.000
+MOUSE 4 15.000 7.000
+PARAMETER linkNote title Link 1
+PARAMETER linkNote name https://example.com/changed-1
+PARAMETER linkNote ok
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+COMMAND Describe
+MOUSE 2 15.000 7.000
+MOUSE 4 15.000 7.000
+PARAMETER linkNote title Link 2
+PARAMETER linkNote name https://example.com/changed-2
+PARAMETER linkNote ok
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+MEMCHECK mark
+COMMAND Describe
+MOUSE 2 15.000 7.000
+MOUSE 4 15.000 7.000
+PARAMETER linkNote title Link 3
+PARAMETER linkNote name https://example.com/changed-3
+PARAMETER linkNote ok
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+COMMAND Describe
+MOUSE 2 15.000 7.000
+MOUSE 4 15.000 7.000
+PARAMETER linkNote title Link 4
+PARAMETER linkNote name https://example.com/changed-4
+PARAMETER linkNote ok
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+COMMAND Describe
+MOUSE 2 15.000 7.000
+MOUSE 4 15.000 7.000
+PARAMETER linkNote title Link 5
+PARAMETER linkNote name https://example.com/changed-5
+PARAMETER linkNote ok
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+COMMAND Describe
+MOUSE 2 15.000 7.000
+MOUSE 4 15.000 7.000
+PARAMETER linkNote title Link 6
+PARAMETER linkNote name https://example.com/changed-6
+PARAMETER linkNote ok
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+MEMCHECK same
+# File note: title and path
+COMMAND Describe
+MOUSE 2 25.000 7.000
+MOUSE 4 25.000 7.000
+PARAMETER fileNote title File 1
+PARAMETER fileNote filename /tmp/changed-file-1
+PARAMETER fileNote ok
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+COMMAND Describe
+MOUSE 2 25.000 7.000
+MOUSE 4 25.000 7.000
+PARAMETER fileNote title File 2
+PARAMETER fileNote filename /tmp/changed-file-2
+PARAMETER fileNote ok
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+MEMCHECK mark
+COMMAND Describe
+MOUSE 2 25.000 7.000
+MOUSE 4 25.000 7.000
+PARAMETER fileNote title File 3
+PARAMETER fileNote filename /tmp/changed-file-3
+PARAMETER fileNote ok
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+COMMAND Describe
+MOUSE 2 25.000 7.000
+MOUSE 4 25.000 7.000
+PARAMETER fileNote title File 4
+PARAMETER fileNote filename /tmp/changed-file-4
+PARAMETER fileNote ok
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+COMMAND Describe
+MOUSE 2 25.000 7.000
+MOUSE 4 25.000 7.000
+PARAMETER fileNote title File 5
+PARAMETER fileNote filename /tmp/changed-file-5
+PARAMETER fileNote ok
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+COMMAND Describe
+MOUSE 2 25.000 7.000
+MOUSE 4 25.000 7.000
+PARAMETER fileNote title File 6
+PARAMETER fileNote filename /tmp/changed-file-6
+PARAMETER fileNote ok
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+MEMCHECK same
+# JSON note
+COMMAND Describe
+MOUSE 2 35.000 7.000
+MOUSE 4 35.000 7.000
+PARAMETER jsonNote text {"kind": "station", "round": 1}
+PARAMETER jsonNote ok
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+COMMAND Describe
+MOUSE 2 35.000 7.000
+MOUSE 4 35.000 7.000
+PARAMETER jsonNote text {"kind": "station", "round": 2}
+PARAMETER jsonNote ok
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+MEMCHECK mark
+COMMAND Describe
+MOUSE 2 35.000 7.000
+MOUSE 4 35.000 7.000
+PARAMETER jsonNote text {"kind": "station", "round": 3}
+PARAMETER jsonNote ok
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+COMMAND Describe
+MOUSE 2 35.000 7.000
+MOUSE 4 35.000 7.000
+PARAMETER jsonNote text {"kind": "station", "round": 4}
+PARAMETER jsonNote ok
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+COMMAND Describe
+MOUSE 2 35.000 7.000
+MOUSE 4 35.000 7.000
+PARAMETER jsonNote text {"kind": "station", "round": 5}
+PARAMETER jsonNote ok
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+COMMAND Describe
+MOUSE 2 35.000 7.000
+MOUSE 4 35.000 7.000
+PARAMETER jsonNote text {"kind": "station", "round": 6}
+PARAMETER jsonNote ok
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+MEMCHECK same

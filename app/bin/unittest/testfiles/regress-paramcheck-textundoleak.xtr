@@ -1,0 +1,66 @@
+# Change a text object's text, then Undo, Redo and Undo, over and over:
+# memory must not grow (Development Issues #122). The Describe dialog's Done
+# gave the old string to UndoDeferFree(), which never frees, and Undo read the
+# old pointer back over the new string, which was lost too. Each round leaked
+# about 70 bytes in 2 blocks. The first two rounds fill the caches; MEMCHECK
+# checks four more. Field 4 of Describe Text is the text.
+VERSION 13 5.4.0
+DEMOINIT
+ROOMSIZE 80.000000 x 60.000000
+SCALE HO
+ORIG 0.000 0.000 0.000
+DRAW 1 0 0 0 0 0.000000 0.000000 0 0.000000
+	Z 0 2.000000 30.000000 0.000000 0 40.000000 "first text of the object" 0 0
+	END$SEGS
+REDRAW
+UNDORESUME
+COMMAND Describe
+MOUSE 2 2.500 30.200
+MOUSE 4 2.500 30.200
+PARAMETER Describe Text 4 a changed text, round 1
+PARAMETER Describe Text cancel
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+COMMAND Describe
+MOUSE 2 2.500 30.200
+MOUSE 4 2.500 30.200
+PARAMETER Describe Text 4 a changed text, round 2
+PARAMETER Describe Text cancel
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+MEMCHECK mark
+COMMAND Describe
+MOUSE 2 2.500 30.200
+MOUSE 4 2.500 30.200
+PARAMETER Describe Text 4 a changed text, round 3
+PARAMETER Describe Text cancel
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+COMMAND Describe
+MOUSE 2 2.500 30.200
+MOUSE 4 2.500 30.200
+PARAMETER Describe Text 4 a changed text, round 4
+PARAMETER Describe Text cancel
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+COMMAND Describe
+MOUSE 2 2.500 30.200
+MOUSE 4 2.500 30.200
+PARAMETER Describe Text 4 a changed text, round 5
+PARAMETER Describe Text cancel
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+COMMAND Describe
+MOUSE 2 2.500 30.200
+MOUSE 4 2.500 30.200
+PARAMETER Describe Text 4 a changed text, round 6
+PARAMETER Describe Text cancel
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+MEMCHECK same
