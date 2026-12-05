@@ -54,8 +54,7 @@ bug:
   a real leak's count grows with what the test does. The check that counts is `MEMCHECK mark` and
   `same` (\ref advanced-optional-local-checks "below"), which sees only memory that grows; a fixed
   leak should get one. Of the leaks found in 2026-12, those not fixed yet are in
-  \devissue{103} (a Cornu drawn during Join) and \devissue{114} (Bezier and Cornu segments); text draws and
-  notes still hand old strings to `UndoDeferFree()`, which never frees them.
+  \devissue{103} (a Cornu drawn during Join) and \devissue{114} (Bezier and Cornu segments).
 - **Valgrind** — `ctest -T memcheck --overwrite MemoryCheckCommand=$(which valgrind)`.
   `-LE gtk-display` here too, for the same GTK3-internals reason.
 - **Regression test levels** — `-DXTRKCAD_REGRESSION_LEVEL=critical|ci|full` picks which
@@ -317,6 +316,12 @@ bug:
   snapshot and never freed. `undoshape` checks the shapes Undo and Redo give back, with a
   `REGRESSION` block after each step: a structure with polygons, text and a Bezier line, and a
   polygon draw, flipped and rescaled.
+  `textundoleak` and `noteundoleak` do the same for text (\devissue{122}): each changes the text
+  of a text object (field 4 of the Describe dialog) or of a text, link, file or JSON note, then
+  Undo, Redo and Undo, round after round. The snapshot keeps its own copy of the strings, so the
+  edit frees the old ones; before \devissue{122} they went to `UndoDeferFree()`, which never freed
+  them. `undotext` checks the text Undo and Redo give back, with a `REGRESSION` block after each
+  step.
   `record` checks that playback reads what recording writes (\devissue{108}): one line of
   each kind of field, in exactly the format Macro > Record writes it (a whole number, a radio
   button, a toggle, a distance, a string, a colour, a combo list and a list, each with its row's
@@ -425,8 +430,8 @@ bug:
   `regression-ci` so the sanitizer job runs it: Undo of Split Turnout gave the turnout back paths
   that `SetPaths()` had freed (`compound.c`), and a normal build only failed now and then. Since
   \devissue{110} a turnout's or structure's snapshot has its own copy of the paths (see
-  "Who owns a track's arrays under Undo" in \ref architecture); data of other types that an Undo
-  step may still restore goes to `UndoDeferFree()`, not `MyFree()`.
+  "Who owns a track's arrays under Undo" in \ref architecture), and since \devissue{122} so do
+  text draws and notes.
 - **Checkpoints (`RegressionCheckpoint.*`)** — `-Tcheckpoint:<layout>` checks the checkpoint, the
   only copy of unsaved work after a crash (`LayoutCheckpointTest()`, `fileio.c`). It's written once
   the Preferences' checkpoint interval of changes has been made and not before, matches the layout,
