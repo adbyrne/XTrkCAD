@@ -29,7 +29,7 @@ END
 STEP
 CLEAR
 MESSAGE
-The various controls are disabled when it would be inappropiate to click on them.  When the demo is running the Step button is disabled.  When the demo is paused the Step button is enabled and you can click it when you are ready to view the next part of the demo.
+The various controls are disabled when it would be inappropriate to click on them.  When the demo is running the Step button is disabled.  When the demo is paused the Step button is enabled and you can click it when you are ready to view the next part of the demo.
 
 You can click on Quit to return to XTrackCAD at any time.
 

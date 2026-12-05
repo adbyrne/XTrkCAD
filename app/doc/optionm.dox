@@ -151,7 +151,7 @@ The <b>Labels</b> tab has these settings:
 
 - <b>Car Labels</b> - controls the grouping and display of <b>Cars</b> on the <b>Hot Bar</b> (\ref cmdHotBar) during the <b>Train</b> (\ref cmdTrain) command.  This can be a combination of <b>Prototype</b>, <b>Manufacturer</b>, <b>Part Number</b> and <b>Item</b>.
 
-- <b>Dont Hide System Cursor</b> - when XTrackCAD substitutes a specialized cursor to show actions that will occur (or are occuring) it will normallly hide the System Cursor.  This option suppresses this behaviour and leaves the system cursor in place.
+- <b>Dont Hide System Cursor</b> - when XTrackCAD substitutes a specialized cursor to show actions that will occur (or are occurring) it will normally hide the System Cursor.  This option suppresses this behaviour and leaves the system cursor in place.
 
 ![](displayoptmap.png)
 
@@ -314,7 +314,7 @@ The <b>Background</b> tab has these settings:
 
 - <b>Image</b> file name - The last 40 characters of the full file pathname for the image used for a temporary background behind all the drawn objects. It is set using the <b>Browse</b> and reset with the <b>Clear</b> buttons.
 It is also cleared along with all the other background values after a <b>Open</b> or <b>New</b> command.
-The file is initally specified to be in the local file system. In order to send it along with the layout, use <b>Save As</b> command and specify the <i>Archive</i> \anchor idx_Archive_241  Archive format (\*.xtce).
+The file is initially specified to be in the local file system. In order to send it along with the layout, use <b>Save As</b> command and specify the <i>Archive</i> \anchor idx_Archive_241  Archive format (\*.xtce).
 This will create a single zipped package file containing the layout and the image file which can be sent and will open on a different system.
 If this has been done, after <b>Open</b> of the archive, the image file path will point into the extracted archive file directory.
 It can be changed to a new local file and the next <b>Save</b> will rebuild the package using the new image file instead of the old one.

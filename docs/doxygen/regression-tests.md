@@ -118,7 +118,7 @@ First we select the mainline tracks...
 
 # Straight to straight (`dmjnss.xtr`) {#demo-dmjnss}
 
-Two straight tracks can be joined by selecting the two endoints.  The selected endpoints will be those closest to the cursor when the track is selected.
+Two straight tracks can be joined by selecting the two endpoints.  The selected endpoints will be those closest to the cursor when the track is selected.
 
 First, we will select Easements None and then select Join
 
@@ -204,13 +204,13 @@ We'll start with a simple turnout and add a switch machine.
 
 \image html dmgroup-final.png "Group and Ungroup -- final state"
 
-# Triming Turnout Ends (`dmtotrim.xtr`) {#demo-dmtotrim}
+# Trimming Turnout Ends (`dmtotrim.xtr`) {#demo-dmtotrim}
 
-Sometimes it's useful to modify turnouts triming one of the ends.
+Sometimes it's useful to modify turnouts trimming one of the ends.
 
 We use the &lt;Split&gt; command for this.
 
-\image html dmtotrim-final.png "Triming Turnout Ends -- final state"
+\image html dmtotrim-final.png "Trimming Turnout Ends -- final state"
 
 # Handlaid Turnouts (`dmhndld.xtr`) {#demo-dmhndld}
 

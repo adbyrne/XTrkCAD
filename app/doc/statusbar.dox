@@ -11,7 +11,7 @@ The <i>Status Bar</i> contains fields that can be modified depending on command:
 
 - The type, size and orientation of lumber used for <i>Bench-work</i> (regular rectangular, L-Girder or T-Girder).
 
-- The seperation and radius factor for Parallel commands
+- The separation and radius factor for Parallel commands
 
 - The diameter of a Turntable
 

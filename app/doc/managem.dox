@@ -186,7 +186,7 @@ The middle section contains:
 - <b>Coupled Length = Car Length + 2 \* Coupler Length</b>
 
 - The <i>Center Offset</i> moves the center of the two trucks from the center of the Car.
-This is a common feature of steam locomotives and means the envelope of the engine requires greater seperation between tracks on small radius curves.
+This is a common feature of steam locomotives and means the envelope of the engine requires greater separation between tracks on small radius curves.
 The minimum clearance needed can be seen by placing the car with the greatest distance from the center of the trucks to the corner on the inner radius and the car with the greatest distance between the trucks on the outer radius.
 See NMRA TN-7 Curved Track Centerline and Obstacle Clearance Calculation Methodology. 
 
@@ -717,7 +717,7 @@ Each dialog shows a diagram of the turnout and has fields to enter dimensions.  
 
 - <b>Manufacturer</b> - name of the Manufacturer
 
-- <b>Description</b> - description of the turnout including size and rail code number, e.g., 'Left Hand #4'. This information is shown when a place the mouse pointer over the respective symbol on th <b>Tool-bar</b>. Therefor it should be made sure that the data entered here are helpful in finding the correct turnout.
+- <b>Description</b> - description of the turnout including size and rail code number, e.g., 'Left Hand #4'. This information is shown when a place the mouse pointer over the respective symbol on the <b>Tool-bar</b>. Therefore it should be made sure that the data entered here are helpful in finding the correct turnout.
 
 - <b>#</b> - part number, e.g., '999-123'.
 
@@ -776,7 +776,7 @@ If an object has been updated then it is unselected, otherwise it will remain se
 <b>Ungroup</b> allows existing definitions to be modified and the resulting objects recombined with the <b>Group</b> (\ref cmdGroup) command to update the definition.  Turnouts are composed of individual straight and curved segments.  Segments that form the points (\ref generalTerms) of the turnout remain combined as an <i>Ungrouped Turnout</i>, and the other segments are replaced by straight and curved tracks.
 
 One-ended Turnouts (AKA Bumpers) are converted to Staight tracks by <b>Ungroup</b>.
-These can be converted back to a Bumper by manually editting the <b>Grouped</b> definition and removing the unwanted End-Point by deleting the correspnding <b>E</b> line.
+These can be converted back to a Bumper by manually editing the <b>Grouped</b> definition and removing the unwanted End-Point by deleting the corresponding <b>E</b> line.
 
 */
 

@@ -109,7 +109,7 @@ Command button groups displayed on the <b>Toolbar</b> are selected using the Too
 
 ![](bgzoom.png)
 
-The <b>Zoom In</b> and <b>Zoom Out</b> actions can also be accessed using buttons on the Tool Bar or usig the <b>Pan/Zoom</b> Mode button.  The Mouse Wheel, PAGE DOWN and PAGE UP keys can also be used to zoom in and out.
+The <b>Zoom In</b> and <b>Zoom Out</b> actions can also be accessed using buttons on the Tool Bar or using the <b>Pan/Zoom</b> Mode button.  The Mouse Wheel, PAGE DOWN and PAGE UP keys can also be used to zoom in and out.
 
 Holding down the Shift key while clicking the <b>Zoom In</b> or <b>Zoom Out</b> buttons sets the Drawing Scale to a <i>Programmed Zoom</i> value.
 
@@ -129,7 +129,7 @@ Normally a zoom in more of more than 1:1 is not possible, however if the Ctrl ke
 
 Pressing the middle Zoom button on the Tool Bar pop-ups a list of Zoom factors that can be select from.
 
-<i>Note</i> - The value of Zoom 1:1 will be set using 96 dpi as a default, it can be overriden using a Configuration Value in the Preferences section of ScreenDPI.
+<i>Note</i> - The value of Zoom 1:1 will be set using 96 dpi as a default, it can be overridden using a Configuration Value in the Preferences section of ScreenDPI.
 
 - See <b>Main Window Overview</b> (\ref mainW) for details on how to <b>Pan</b> the <b>Main Canvas</b>.
 

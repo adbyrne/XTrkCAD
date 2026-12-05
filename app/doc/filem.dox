@@ -8,7 +8,7 @@
 The <b>File Menu</b> shows file oriented commands for loading and saving layout files.
 <i>File Types</i> \anchor idx_File_Types_190  The main two filetypes that XTrackCAD uses are normal Layout Files (\*.xtc) and Archive Files (\*.xtce). The internals of both formats are described in the XtrkCAD Wiki at [Wiki FileFormats](http://www.xtrkcad.org/Wikka/FileFormats).
 
-<i>Layout File</i> \anchor idx_Layout_File_191  The layout file is named with a <i>\*.xtc</i> extenstion and is a text-based description file of all the objects used in the layout plus some information about the options currently in use.
+<i>Layout File</i> \anchor idx_Layout_File_191  The layout file is named with a <i>\*.xtc</i> extension and is a text-based description file of all the objects used in the layout plus some information about the options currently in use.
 <i>Archive</i> \anchor idx_Archive_192  An archive is named with a <i>\*.xtce</i> extension, is a zipped collection of -
 
 - a <i>manifest</i> JSON file that lists the contents,
@@ -34,7 +34,7 @@ or used for publishing on the web.
 
 - ![](bimportmod.png) <b>Import Module</b> - Displays the file selection dialog which allows selection of an existing <i>XTrackCAD</i> Import (\ref cmdExport \*.xti) file. The imported parts are put into a empty layer, sets the layer name to the imported filename and sets the layer to be a module - see (\ref cmdLayer).
 
-- ![](bimportdxf.png) <b>Import DXF</b> - Displays a dialog which allows selection of options for (\subpage cmdImportDxf \*.dxf) file. The "Layer 0 Track" option will create track from lines (STRAIGHT) and arcs (CURVE) in DXF layer 0. The DXF file is converted to an XTI file in the same folder as the DXF file. If "Import XTI" is slected, the XTI will be imported into the layout. if "Import Module" is selected it will be imported into an empty layer as a module - see (\ref cmdLayer).
+- ![](bimportdxf.png) <b>Import DXF</b> - Displays a dialog which allows selection of options for (\subpage cmdImportDxf \*.dxf) file. The "Layer 0 Track" option will create track from lines (STRAIGHT) and arcs (CURVE) in DXF layer 0. The DXF file is converted to an XTI file in the same folder as the DXF file. If "Import XTI" is selected, the XTI will be imported into the layout. if "Import Module" is selected it will be imported into an empty layer as a module - see (\ref cmdLayer).
 
 - <b>File List</b> - List of the five most recently used <i>XTrackCAD</i> files or archives.
 
@@ -54,7 +54,7 @@ or used for publishing on the web.
 
 - ![](bsave.png) <b>Save</b> - Saves the layout under the current file name and with the same file type as was opened. If a filename has not yet been assigned then the <b>File Save</b> dialog is shown so you enter a file (.xtc) or archive name (.xtce).
 
-- ![](bsaveas.png) <b>Save As</b> - This command lets you make a copy of the track plan you are currently working on as an file (.xtc) or an archive (.xtce). It differs from the regular Save command. Save stores your data back into the folder (directory) it originally came from in the same filetype. "Save As" lets you give your plan a different name and/or put it in a different folder on your hard disk and chnage its filetype using the selection box at the bottom of the list of files or by hardcoding the extensions .xtc or .xtce (for an archive).
+- ![](bsaveas.png) <b>Save As</b> - This command lets you make a copy of the track plan you are currently working on as a file (.xtc) or an archive (.xtce). It differs from the regular Save command. Save stores your data back into the folder (directory) it originally came from in the same filetype. "Save As" lets you give your plan a different name and/or put it in a different folder on your hard disk and change its filetype using the selection box at the bottom of the list of files or by hardcoding the extensions .xtc or .xtce (for an archive).
 
 - \subpage ExportDXF
 - \subpage ExportSVG
@@ -111,7 +111,7 @@ Note: This command can create a very large file and consume a lot of memory and 
 
 Pressing the <b>OK</b> button invokes a <b>File Save</b> dialog so you can choose the file name for the Bitmap.
 
-You can select to create JPEG or PNG files. As a rule of thumb JPEG results in smaller files  when you use a backgound image, PNG
+You can select to create JPEG or PNG files. As a rule of thumb JPEG results in smaller files  when you use a background image, PNG
 does so for trackplans without an image background.
 
 */
@@ -144,7 +144,7 @@ Files in SVG format can be used for different purposes.
 allowing lossless resizing.
 
 - Most modern browsers support SVG as an image format. So the resulting file can directly be used to publish your plan on the web. By adding a bit of
-Javascript, zooming and panning can be enabled. Appropiate scripts can easily be found using your favorite search engine.
+Javascript, zooming and panning can be enabled. Appropriate scripts can easily be found using your favorite search engine.
 The generated SVG uses the layout description as a title that is shown by some browser. Also the drawing has an 'id' for manipulation by Javascript.
 This id is derived from the filename by removing all spaces and sticking the word 'id' in front. Eg exporting `stonega.xtc` the resulting id will be `idstonega`.
 
@@ -273,7 +273,7 @@ This makes it possible to keep a list of preferred parameter sets between
 runs of XTrackCAD but hide temporary unused files from the hotbar. That
 way the hotbar contents can be kept short containing only the currently needed elements.
 
-In order to update the defintion of an already loaded file from disk, you can use the <i>Reload</i> button. This will reload the file contents - with any changes made.
+In order to update the definition of an already loaded file from disk, you can use the <i>Reload</i> button. This will reload the file contents - with any changes made.
 It is the equivalent of using <b>Browse</b> and selecting the file again.
 
 Files can be listed by either their file name or by their contents description.

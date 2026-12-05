@@ -46,7 +46,7 @@ PARAMETER linestyle linecolor 0
 MESSAGE
 _________________________________________
 
-Lines are drawn by clicking at the starting postion and dragging to the final position.
+Lines are drawn by clicking at the starting position and dragging to the final position.
 
 By default, the new line will snap to existing objects.  Hold down the <Alt> keys to prevent this from happening.
 END

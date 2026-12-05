@@ -165,7 +165,7 @@ The six methods (with their Shortcut keys) used to create a Curved Track are:
 Drag out the end and then set its radius by dragging the endpoint.
 
 - ![](bcurve2.png) \subpage cmdCurveTangent `Control+5` - \anchor idx_Tangent_Curved_Track_52  \anchor idx_Curved_Track_Tangent_53 
-Drag from the an endpoint to the center and then drag the second enpoint around that center.
+Drag from an endpoint to the center and then drag the second endpoint around that center.
 
 - ![](bcurve3.png) \subpage cmdCurveCenter `Control+6` - \anchor idx_Center_Curved_Track_54  \anchor idx_Curved_Track_Center_55 
 Drag from the Center of the Curved track to one of the endpoints. Position the second endpoint around the center.
@@ -177,7 +177,7 @@ Drag from one endpoint to the other endpoint to form the Chord of the Curve.  Dr
 
 - ![](bcornu.png) \subpage cmdCornu - Construct a <i>Cornu Track</i> \anchor idx_Cornu_Track_60  \anchor idx_Track_Cornu_61  curve by selecting the end points and dragging to set the curve values.
 
-For the first four curve mthods, two Red arrow heads will be drawn after the first step to indicate where you can `Left-Drag` to complete the second step.
+For the first four curve methods, two Red arrow heads will be drawn after the first step to indicate where you can `Left-Drag` to complete the second step.
 
 A straight track will be created if the second endpoint is lined up with the first endpoint except for Bezier and Cornu tracks.
 
@@ -253,7 +253,7 @@ If Magnetic Snap does not find a end, if <b>SnapGrid</b> is enabled, the end wil
 ![](bcurve4.png)
 
 (`Ctrl+7`) Drag from one endpoint to the other endpoint to form the Chord of the Curve and release.  `Left-Click` on the center of the track and Drag to form the Curve.
-The first end point acts like "CurvedTrack From End". If an exitsing track end is selected, the Chord will only move along line orthogonal to the track.
+The first end point acts like "CurvedTrack From End". If an existing track end is selected, the Chord will only move along line orthogonal to the track.
 
 While the endpoints are being placed, if <b>MagneticSnap</b> (\ref cmdMagneticSnap) is enabled, unless `Alt` is held down, they will "Snap" to an open track endpoint of the tracks underneath the cursor and you can only drag out the control point aligned to the end of those tracks.
 After the new track is completed, it will be connected to these existing track.
@@ -308,7 +308,7 @@ The radius and angle of the selected open Cornu end can also be set with text en
 When either endpoint is being moved it will "Snap" to an open track endpoint of the tracks underneath the cursor unless `Shift` is held.
 You can then only move the endpoint along that track if it is splitable, or in an extension of it. After the new track is completed, it will be connected to these existing tracks.
 
-Cornu Track Pins are further explained in \ref joinCornu - they constrain the Cornu curve to smoothly pass through thier position as well as satisfying the end conditions. You can place them by clicking on the Cornu and select, <i>Drag</i> to move them around or hit <i>Delete</i> to remove them.
+Cornu Track Pins are further explained in \ref joinCornu - they constrain the Cornu curve to smoothly pass through their position as well as satisfying the end conditions. You can place them by clicking on the Cornu and select, <i>Drag</i> to move them around or hit <i>Delete</i> to remove them.
 
 If the end is not connected, an anchor will enable the end-angle and radius to be set by dragging. Initially the end radius is set to be zero and the angle will be picked to create a smooth curve given the end angle.  Altering the end angle with the anchor resets the radius to zero.
 
@@ -400,11 +400,11 @@ Select the Track you want to parallel with `Left-Click`, and the new parallel tr
 
 The <b>Parallel Separation</b> control (Visible in the Status Bar) displays the intended separation between parallel tracks/line.  This value can be changed before selecting a track.  The value must be greater than 0.0 if the gauges are equal.
 
-- If the gauges are equal, a value of 0.0 means that the rail of the second track is overlaid on the first to simulate dual guage track. The railside that the new track "shares" is set by which side of center the cursor is on when released.
+- If the gauges are equal, a value of 0.0 means that the rail of the second track is overlaid on the first to simulate dual gauge track. The railside that the new track "shares" is set by which side of center the cursor is on when released.
 The new track will have NoTies set on.
 
-- The seperation can be automatically increased using the <b>Radius Factor</b> value. If this is set to 0.0 (default) the seperation value will be used regardless of radius.
-If the value is set to 1.0, the seperation will be increased by a scaled 2864 inches per inch of curvature of the paralled track - this is in accordance with North American prototype practice.
+- The separation can be automatically increased using the <b>Radius Factor</b> value. If this is set to 0.0 (default) the separation value will be used regardless of radius.
+If the value is set to 1.0, the separation will be increased by a scaled 2864 inches per inch of curvature of the parallel track - this is in accordance with North American prototype practice.
 Other values of Radius Factor will alter by an equivalent percentage. For example, 0.5 would use 50% of this increase.
 
 This command is very useful for creating sidings and yards as well as dual track.
@@ -582,7 +582,7 @@ orientation, number of heads, and the aspects.
 The create/edit signal dialog has spaces for the name of the signal, its
 location and orientation, the number of heads (1, 2, or 3), and a list of
 aspects.  Each aspect has a name and a script.  The name could be a rule book
-name (Clear, Aproach, Stop, etc.) or the actual color(s) displayed (green,
+name (Clear, Approach, Stop, etc.) or the actual color(s) displayed (green,
 yellow, red, etc.).  The script is just some information for the layout
 control software to actually effect the display of the aspect -- this could be
 the LCC event id to trigger the aspect or it could be a code snippet that

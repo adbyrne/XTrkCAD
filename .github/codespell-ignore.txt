@@ -10,3 +10,9 @@ siz
 co-ordinate
 realy
 te
+co-ordinates
+pre-select
+pre-selected
+re-declared
+requestor
+statics

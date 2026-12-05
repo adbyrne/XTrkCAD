@@ -28,7 +28,7 @@ For <i>Turnouts</i>, see below for additional details on the <i>Active EndPoint<
 
 \anchor idx_Flex_track_209
 
-A Flex-track unit can be placed for convienience on the left-hand side of the HotBar. 
+A Flex-track unit can be placed for convenience on the left-hand side of the HotBar. 
 This is can be hidden by an option in \ref cmdPref. It can be recognised because it is the only diagonally facing track element and has a label "FLEX". 
 It is used by `Left-Click` selecting it, and `Left-Click` clicking on the layout where the first end should be placed, and then `Left-Click` for the second end. 
 If either end is over an unconnected end and <b>Shift</b> was not held, the flex-track will be connected to the track and the end angle and radius will be set from the track. 

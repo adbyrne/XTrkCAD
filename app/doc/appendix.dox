@@ -170,7 +170,7 @@ curves were variously called easements, Talbot or Euler spirals.
 These include Turnouts, Sectional tracks and Grouped objects.
 They are defined in Parameter Files (\ref cmdPrmfile), or created using the <b>Turnout Designer</b> (\ref cmdTurnoutNew) or the <b>Group</b> (\ref cmdGroup) command.
 They are selected for placement on the layout using the <b>Hot Bar</b> (\ref cmdHotBar) or the <b>Fixed-Track</b> (\ref cmdNewFixedTrack) dialog.
-They can not be directly altered, but can be decomposed with the <b>Ungroup</b> (\ref cmdUngroup) command and some cases trimed (\ref splitDivide).
+They can not be directly altered, but can be decomposed with the <b>Ungroup</b> (\ref cmdUngroup) command and some cases trimmed (\ref splitDivide).
 
 \anchor idx_Flex_track_270 <b>Flex-track</b> -
 Flexible sections of track used on a layout.
