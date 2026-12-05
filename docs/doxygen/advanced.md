@@ -94,9 +94,9 @@ Some of the guide is a test input, not only text. `building.md`'s Windows sectio
 starting `pacman -S --needed $MINGW_PACKAGE_PREFIX`, and CI runs it as written, so a package that
 MSYS2 renames or drops fails CI instead of leaving the guide wrong:
 
-- `building-md.yml` runs it whenever `building.md` changes, in MINGW64 and UCRT64, on an updated
-  MSYS2 with nothing installed beforehand, so the line itself installs every package. This is
-  the check for an edit to the page, and it takes a few minutes.
+- `building-md.yml` runs it whenever `building.md` changes, in UCRT64 (the environment the
+  guide recommends), on an updated MSYS2 with nothing installed beforehand, so the line itself
+  installs every package. This is the check for an edit to the page, and it takes a few minutes.
 - `regression-windows` (`ci-gtk3.yml`) runs it too, on every app change. Its packages are
   installed by then, so it only checks that the names still exist: this catches a rename in
   MSYS2 when nobody has touched the page.
