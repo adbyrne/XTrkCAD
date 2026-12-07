@@ -3132,7 +3132,6 @@ static void SetupCurveControls(void);
 static void SetupLineAndPolyControls(void);
 static void SetupBoxControls(void);
 
-static void PopulateLineTypeList(void);
 static void PopulateDimArrowSizeList(void);
 
 static void InitializeBenchLists(void);
@@ -3262,8 +3261,6 @@ static void SetupLineControls()
 {
 	CreateDrawControls(&linestylePG);
 
-	PopulateLineTypeList();
-
 	FormLoadControls(&linestylePG);
 	InfoSetControls(mainW, PAGE_PRE_LINE);
 }
@@ -3308,20 +3305,6 @@ static void CreateDrawControls(paramGroup_p pg)
 		FormRegister( pg );
 		FormCreateControls(pg);
 	}
-}
-
-static void PopulateLineTypeList(void)
-{
-#ifdef LATER
-	//will be populated with strings by builder
-	if (wListGetCount(drawLineTypePD.control) == 0) {
-		wComboBoxAddValue(drawLineTypePD.control, _("Solid"), NULL, NULL);
-		wComboBoxAddValue(drawLineTypePD.control, _("Dot"), NULL, NULL);
-		wComboBoxAddValue(drawLineTypePD.control, _("Dash"), NULL, NULL);
-		wComboBoxAddValue(drawLineTypePD.control, _("Dash-Dot"), NULL, NULL);
-		wComboBoxAddValue(drawLineTypePD.control, _("Dash-Dot-Dot"), NULL, NULL);
-	}
-#endif
 }
 
 static void PopulateDimArrowSizeList(void)

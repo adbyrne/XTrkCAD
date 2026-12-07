@@ -936,11 +936,6 @@ EXPORT EPINX_T GetNextTrk(
 		}
 		trk = GetTrkEndTrk( trk1, ep );
 		if (trk==NULL) {
-#ifdef LATER
-			if (isElev) {
-				epRet = ep;
-			}
-#endif
 			continue;
 		}
 		if ( (mode&GNTignoreIgnore) &&

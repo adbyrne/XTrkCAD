@@ -782,43 +782,6 @@ double FindArcCenter(
 }
 
 
-#ifdef LATER
-BOOL_T ClipArc( double a0, double a1, coOrd pos, double radius, coOrd orig,
-                double angle, double size )
-{
-	i = -1;
-	state = unknown;
-	if (pos.y + radius < 0.0 ||
-	    pos.y - radius > size.y ||
-	    pos.x + radius < 0.0 ||
-	    pos.x - radius > size.x ) {
-		return 0;
-	}
-
-	if (pos.y + radius <= size.y ||
-	    pos.y - radius >= 0.0 ||
-	    pos.x + radius <= size.x ||
-	    pos.x - radius >= 0.0 ) {
-		return 1;
-	}
-
-	if (pos.y + radius > size.y) {
-		a = R2D(acos( (size.y-pos.y) / radius ) ));
-		if (pos.x + radius*cos(R2D(a)) > size.x) {
-			state = outside;
-		} else {
-			state = inside;
-			i++;
-			aa[i].a0 = a;
-		}
-	} else {
-		state = inside;
-		i++;
-		aa[i].a0 = 0;
-	}
-}
-#endif
-
 #ifdef TEST
 void Test( double p0x, double p0y, double p1x, double p1y, double origx,
            double origy, double angle, double sizex, double sizey )

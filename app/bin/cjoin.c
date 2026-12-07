@@ -353,20 +353,6 @@ static STATUS_T AdjustJoint(
 		return FALSE;
 	}
 
-#ifdef LATER
-	for (inx=0; inx<2; inx++) {
-		if (Dj.inp[inx].params.type == curveTypeStraight ) {
-			d = FindDistance( Dj.inp[inx].params.lineOrig, Dj.inp_pos[inx] );
-			if (d < Dj.jointD[inx].d0) {
-				InfoMessage( _("Track (%d) is too short for transition-curve by %0.3f"),
-				             GetTrkIndex(Dj.inp[inx].trk),
-				             PutDim(fabs(Dj.jointD[inx].d0-d)) );
-				return FALSE;
-			}
-		}
-	}
-#endif
-
 	l = Dj.jointD[0].d0 + Dj.jointD[1].d0;
 	if (Dj.jRes.type == curveTypeCurve ) {
 		d = Dj.jRes.arcR * Dj.jRes.arcA1 * 2.0*M_PI/360.0;
@@ -412,18 +398,8 @@ static STATUS_T DoMoveToJoin( coOrd pos )
 	Dj.inp[Dj.joinMoveState].params.ep = PickUnconnectedEndPoint( pos,
 	                                     Dj.inp[Dj.joinMoveState].trk ); /* CHECKME */
 	if ( Dj.inp[Dj.joinMoveState].params.ep == -1 ) {
-#ifdef LATER
-		ErrorMessage( MSG_NO_ENDPTS );
-#endif
 		return C_CONTINUE;
 	}
-#ifdef LATER
-	if ( GetTrkEndTrk( Dj.inp[Dj.joinMoveState].trk,
-	                   Dj.inp[Dj.joinMoveState].params.ep ) ) {
-		ErrorMessage( MSG_SEL_EP_CONN );
-		return C_CONTINUE;
-	}
-#endif
 	if (Dj.joinMoveState == 0) {
 		Dj.joinMoveState++;
 		InfoMessage( GetTrkSelected(Dj.inp[0].trk)?

@@ -1849,15 +1849,6 @@ static DIST_T BezierMathDistance( coOrd * pos, coOrd p[4], int segments,
 	return dd;
 }
 
-#ifdef LATER
-static coOrd BezierMathFindNearestPoint(coOrd *pos, coOrd p[4], int segments)
-{
-	double t = 0.0;
-	BezierMathDistance(pos, p, segments, &t);
-	return BezierPointByParameter(p, t);
-}
-#endif
-
 void BezierSlice(coOrd input[], coOrd output[], double t)
 {
 	coOrd p1,p12,p2,p23,p3,p34,p4;
@@ -1942,19 +1933,6 @@ double BezierAddLengthIfClose(coOrd start[4], double error)
 
 }
 
-#ifdef LATER
-/**
- * Use recursive splitting to get close approximation of length of bezier
- *
- */
-static double BezierMathLength(coOrd p[4], double error)
-{
-	if (error == 0.0) { error = 0.01; }
-	return BezierAddLengthIfClose(p, error);  /* kick off recursion */
-
-}
-#endif
-
 coOrd  BezierFirstDerivative(coOrd p[4], double t)
 {
 	//checkParameterT(t);
@@ -1994,50 +1972,3 @@ coOrd BezierSecondDerivative(coOrd p[4], double t)
 	v.y = resultY;
 	return v;
 }
-
-#ifdef LATER
-/**
- * Get curvature of a Bezier at a point
-*/
-static double BezierCurvature(coOrd p[4], double t, coOrd * center)
-{
-	//checkParameterT(t);
-
-	coOrd d1 = BezierFirstDerivative(p, t);
-	coOrd d2 = BezierSecondDerivative(p, t);
-
-	if (center) {
-		double curvnorm = (d1.x * d1.x + d1.y* d1.y)/(d1.x * d2.y - d2.x * d1.y);
-		coOrd p1 = BezierPointByParameter(p, t);
-		center->x = p1.x-d1.y*curvnorm;
-		center->y = p1.y+d1.x*curvnorm;
-	}
-
-	double r1 = sqrt(pow(d1.x * d1.x + d1.y* d1.y, 3.0));
-	double r2 = fabs(d1.x * d2.y - d2.x * d1.y);
-	return r2 / r1;
-}
-
-/**
- * Get Maximum Curvature
- */
-static double BezierMaxCurve(coOrd p[4])
-{
-	double maxCurve = 0;
-	for (int t = 0; t<100; t++) {
-		double curv = BezierCurvature(p, t/100, NULL);
-		if (maxCurve<curv) { maxCurve = curv; }
-	}
-	return maxCurve;
-}
-
-/**
- * Get Minimum Radius
- */
-static double BezierMathMinRadius(coOrd p[4])
-{
-	double curv = BezierMaxCurve(p);
-	if (curv >= 1000.0 || curv <= 0.001 ) { return 0.0; }
-	return 1/curv;
-}
-#endif

@@ -2988,19 +2988,6 @@ static STATUS_T CmdTrain(wAction_t action, coOrd pos)
 }
 
 
-#ifdef LATER
-/*
- *
- */
-
-static STATUS_T CmdCarDescAction(
-        wAction_t action,
-        coOrd pos)
-{
-	return CmdTrain(action, pos);
-}
-#endif
-
 static void CmdTrainStopGo(void * unused)
 {
 	wIcon_p icon;

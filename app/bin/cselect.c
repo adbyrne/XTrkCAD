@@ -3047,9 +3047,6 @@ static STATUS_T CmdFlip(
 		state = 0;
 		return C_TERMINATE;
 
-#ifdef LATER
-	case C_CANCEL:
-#endif
 	case C_REDRAW:
 		DrawHighlightBoxes(FALSE,FALSE,NULL);
 		HighlightSelectedTracks(NULL, TRUE, TRUE);

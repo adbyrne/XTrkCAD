@@ -220,25 +220,6 @@ EXPORT void UngroupCompound(
 	DYNARR_RESET( segTrack_t, segTrack_da );
 	GroupCopyTitle( xtitle(xx) );
 
-#ifdef LATER
-	for ( sp=sq=xx->segs; sp<&xx->segs[xx->segCnt]; sp++ ) {
-		if ( IsSegTrack(sp) ) {
-			*sq = *sp;
-			sq++;
-		} else {
-			track_p trk1 = MakeDrawFromSeg( xx->orig, xx->angle, sp );
-			if ( trk1 ) {
-				SetTrkBits( trk1, TB_SELECTED );
-				DrawNewTrack( trk1 );
-			}
-		}
-	}
-	if ( GetTrkEndPtCnt(trk) <= 0 ) {
-		UndoDelete( trk );
-		return;
-	}
-#endif
-
 	LOG( log_group, 1, ( "Ungroup( T%d )\n", GetTrkIndex(trk) ) );
 	epCnt = GetTrkEndPtCnt(trk);
 	segCnt = xx->segCnt;
