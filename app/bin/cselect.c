@@ -56,7 +56,6 @@ static long moveMode = MAXMOVEMODE;
 static BOOL_T enableMoveDraw = TRUE;
 static BOOL_T move0B;
 
-static wDrawBitMap_p endpt_bm;
 static wDrawBitMap_p angle_bm[4];
 track_p IsInsideABox(coOrd pos);
 
@@ -94,7 +93,6 @@ static wMenuPush_p rotateAlignMI;
 static wMenuPush_p descriptionMI;
 static wMenuPush_p hideMI;
 static wMenuPush_p bridgeMI;
-static wMenuPush_p roadbedMI;
 static wMenuPush_p tiesMI;
 
 
@@ -1281,14 +1279,12 @@ static drawCmd_t moveD = {
 */
 
 
-static int movedCnt;
 static void AccumulateTracks( void )
 {
 	wIndex_t inx;
 	coOrd lo, hi;
 
 	/*wDrawDelayUpdate( moveD.d, TRUE );*/
-	movedCnt =0;
 	for ( inx = 0; inx<tlist_da.cnt; inx++ ) {
 		track_p trk = Tlist(inx);
 		if (trk) {
@@ -1299,7 +1295,6 @@ static void AccumulateTracks( void )
 					DrawTrack( trk, &moveD, wDrawColorBlack );
 				}
 			}
-			movedCnt++;
 		}
 	}
 	/*wDrawDelayUpdate( moveD.d, FALSE );*/
@@ -1345,7 +1340,6 @@ static void GetMovedTracks( BOOL_T undraw )
 	AddEndCornus();							//Include Cornus that are attached at ends of selected
 	DYNARR_RESET( trkSeg_p, tempSegs_da );
 	moveOrig = mainD.orig;
-	movedCnt = 0;
 	wSetCursor( mainD.d, defaultCursor );
 	moveD_hi = moveD_lo = mainD.orig;
 	moveD_hi.x += mainD.size.x;
@@ -3047,9 +3041,6 @@ static STATUS_T CmdFlip(
 		state = 0;
 		return C_TERMINATE;
 
-#ifdef LATER
-	case C_CANCEL:
-#endif
 	case C_REDRAW:
 		DrawHighlightBoxes(FALSE,FALSE,NULL);
 		HighlightSelectedTracks(NULL, TRUE, TRUE);
@@ -3923,8 +3914,6 @@ EXPORT void InitCmdSelect2( wMenu_p menu )
 {
 
 
-	endpt_bm = wDrawBitMapCreate( mainD.d,  7, 7, XTRKCAD_SYMBOLS_PATH,
-	                              "bmendpt.png");
 	angle_bm[0] = wDrawBitMapCreate( mainD.d,  7, 7, XTRKCAD_SYMBOLS_PATH,
 	                                 "bma90.png");
 	angle_bm[1] = wDrawBitMapCreate( mainD.d, 7, 7, XTRKCAD_SYMBOLS_PATH,
@@ -4008,8 +3997,8 @@ EXPORT void InitCmdSelect2( wMenu_p menu )
 	                         I2VP( 0));
 	bridgeMI = wMenuPushCreate(selectPopup2M, "", _("Bridge/NoBridge"), 0,
 	                           SelectBridge, I2VP( 0));
-	roadbedMI = wMenuPushCreate(selectPopup2M, "", _("Roadbed/NoRoadbed"), 0,
-	                            SelectRoadbed, I2VP( 0));
+	wMenuPushCreate(selectPopup2M, "", _("Roadbed/NoRoadbed"), 0,
+	                SelectRoadbed, I2VP( 0));
 	tiesMI = wMenuPushCreate(selectPopup2M, "", _("NoTies/Ties"), 0, SelectTies,
 	                         I2VP( 0));
 	selectPopup2TM = wMenuMenuCreate(selectPopup2M, "", _("Thickness..."));

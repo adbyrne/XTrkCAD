@@ -39,7 +39,6 @@ long programMode;
 long maxCouplingSpeed = 100;
 long hideTrainsInTunnels;
 
-static int doDrawTurnoutPosition = 1;
 
 static TRKTYP_T T_CAR = -1;
 
@@ -2628,7 +2627,6 @@ static STATUS_T CmdTrain(wAction_t action, coOrd pos)
 		UndoSuspend();
 		programMode = MODE_TRAIN;
 		drawCarEnable = FALSE;
-		doDrawTurnoutPosition = 1;
 		DoChangeNotification(CHANGE_PARAMS|CHANGE_TOOLBAR);
 
 		SetAllTrackSelect( FALSE );
@@ -2944,7 +2942,6 @@ static STATUS_T CmdTrain(wAction_t action, coOrd pos)
 		TrainTimeEndPause();
 		LOG(log_trainMove, 1, ("Train Cancel\n"))
 		Dtrain.state = 0;
-		doDrawTurnoutPosition = 0;
 		drawCarEnable = TRUE;
 		programMode = MODE_DESIGN;
 		UpdateTrainAttachment();
@@ -2988,19 +2985,6 @@ static STATUS_T CmdTrain(wAction_t action, coOrd pos)
 }
 
 
-#ifdef LATER
-/*
- *
- */
-
-static STATUS_T CmdCarDescAction(
-        wAction_t action,
-        coOrd pos)
-{
-	return CmdTrain(action, pos);
-}
-#endif
-
 static void CmdTrainStopGo(void * unused)
 {
 	wIcon_p icon;

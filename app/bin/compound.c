@@ -1894,14 +1894,6 @@ BOOL_T EnumerateCompound( track_p trk )
 		if ( xx->flipped ) {
 			listLabelsOption |= LABEL_FLIPPED;
 		}
-#ifdef LATER
-		if ( xx->ungrouped ) {
-			listLabelsOption |= LABEL_UNGROUPED;
-		}
-		if ( xx->split ) {
-			listLabelsOption |= LABEL_SPLIT;
-		}
-#endif
 		FormatCompoundTitle( listLabelsOption, xtitle(xx) );
 		if (message[0] == '\0') {
 			return FALSE;        //No content

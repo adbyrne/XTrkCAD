@@ -703,110 +703,6 @@ static toDesignDesc_t CrvSectionDesc = {
 	0, COUNT(CrvSectionLines), CrvSectionLines
 };
 
-#ifdef LATER
-static signed char BumperPaths[] = {
-	'N', 'o', 'r', 'm', 'a', 'l', 0, 1, 0, 0, 0
-};
-static toDesignSchema_t BumperSchema = {
-	BumperPaths,
-	"010"
-};
-static toDesignDesc_t BumperDesc = {
-	NTO_BUMPER,
-	N_("Bumper"),
-	"td_bumper_stack",
-	1,
-	&BumperSchema, 0
-};
-
-static signed char TurntablePaths[] = {
-	'1', 0, 1, 0, 0,
-	'2', 0, 2, 0, 0,
-	'3', 0, 3, 0, 0,
-	'4', 0, 4, 0, 0,
-	'5', 0, 5, 0, 0,
-	'6', 0, 6, 0, 0,
-	'7', 0, 7, 0, 0,
-	'8', 0, 8, 0, 0,
-	'9', 0, 9, 0, 0,
-	'1', '0', 0, 10, 0, 0,
-	'1', '1', 0, 11, 0, 0,
-	'1', '2', 0, 12, 0, 0,
-	'1', '3', 0, 13, 0, 0,
-	'1', '4', 0, 14, 0, 0,
-	'1', '5', 0, 15, 0, 0,
-	'1', '6', 0, 16, 0, 0,
-	'1', '7', 0, 17, 0, 0,
-	'1', '8', 0, 18, 0, 0,
-	'1', '9', 0, 19, 0, 0,
-	'2', '0', 0, 20, 0, 0,
-	'2', '1', 0, 21, 0, 0,
-	'2', '2', 0, 22, 0, 0,
-	'2', '3', 0, 23, 0, 0,
-	'2', '4', 0, 24, 0, 0,
-	'2', '5', 0, 25, 0, 0,
-	'2', '6', 0, 26, 0, 0,
-	'2', '7', 0, 27, 0, 0,
-	'2', '8', 0, 28, 0, 0,
-	'2', '9', 0, 29, 0, 0,
-	'3', '0', 0, 30, 0, 0,
-	'3', '1', 0, 31, 0, 0,
-	'3', '2', 0, 32, 0, 0,
-	'3', '3', 0, 33, 0, 0,
-	'3', '4', 0, 34, 0, 0,
-	'3', '5', 0, 35, 0, 0,
-	'3', '6', 0, 36, 0, 0,
-	'3', '7', 0, 37, 0, 0,
-	'3', '8', 0, 38, 0, 0,
-	'3', '9', 0, 39, 0, 0,
-	'4', '0', 0, 40, 0, 0,
-	'4', '1', 0, 41, 0, 0,
-	'4', '2', 0, 42, 0, 0,
-	'4', '3', 0, 43, 0, 0,
-	'4', '4', 0, 44, 0, 0,
-	'4', '5', 0, 45, 0, 0,
-	'4', '6', 0, 46, 0, 0,
-	'4', '7', 0, 47, 0, 0,
-	'4', '8', 0, 48, 0, 0,
-	'4', '9', 0, 49, 0, 0,
-	'5', '0', 0, 50, 0, 0,
-	'5', '1', 0, 51, 0, 0,
-	'5', '2', 0, 52, 0, 0,
-	'5', '3', 0, 53, 0, 0,
-	'5', '4', 0, 54, 0, 0,
-	'5', '5', 0, 55, 0, 0,
-	'5', '6', 0, 56, 0, 0,
-	'5', '7', 0, 57, 0, 0,
-	'5', '8', 0, 58, 0, 0,
-	'5', '9', 0, 59, 0, 0,
-	'6', '0', 0, 60, 0, 0,
-	'6', '1', 0, 61, 0, 0,
-	'6', '2', 0, 62, 0, 0,
-	'6', '3', 0, 63, 0, 0,
-	'6', '4', 0, 64, 0, 0,
-	'6', '5', 0, 65, 0, 0,
-	'6', '6', 0, 66, 0, 0,
-	'6', '7', 0, 67, 0, 0,
-	'6', '8', 0, 68, 0, 0,
-	'6', '9', 0, 69, 0, 0,
-	'7', '0', 0, 70, 0, 0,
-	'7', '1', 0, 71, 0, 0,
-	'7', '2', 0, 72, 0, 0,
-	0
-};
-static toDesignSchema_t TurntableSchema = {
-	TurntablePaths,
-	"010" "020" "030" "040" "050" "060" "070" "080" "090" "0A0" "0B0"
-};
-static toDesignDesc_t TurntableDesc = {
-	NTO_TURNTABLE,
-	N_("Turntable Section"),
-	"td_turntable_stack",
-	1,
-	&TurntableSchema, 0
-};
-#endif
-
 static toDesignDesc_t * curDesign;
 
 static toDesignDesc_t * designDescs[] = {
@@ -834,54 +730,6 @@ static toDesignDesc_t * designDescs[] = {
  */
 
 int debugComputeRoadbed = 0;
-#ifdef LATER
-typedef struct {
-	int start;
-	unsigned long bits;
-	unsigned long mask;
-	int width;
-} searchTable_t;
-static searchTable_t searchTable[] = {
-	{ 0,    0xFFFF0000, 0xFFFF0000, 32000},
-	{ 32,   0x0000FFFF, 0x0000FFFF, 32000},
-
-	{ 16,   0x00FFFF00, 0x00FFFF00, 16},
-
-	{ 8,    0x0FF00000, 0x0FF00000, 8},
-	{ 24,   0x00000FF0, 0x00000FF0, 8},
-
-	{ 4,    0x3C000000, 0x3C000000, 4},
-	{ 12,   0x003C0000, 0x003C0000, 4},
-	{ 20,   0x00003C00, 0x00003C00, 4},
-	{ 28,   0x0000003C, 0x0000003C, 4},
-
-	{ 2,    0x60000000, 0x60000000, 2},
-	{ 6,    0x06000000, 0x06000000, 2},
-	{ 10,   0x00600000, 0x00600000, 2},
-	{ 14,   0x00060000, 0x00060000, 2},
-	{ 18,   0x00006000, 0x00006000, 2},
-	{ 22,   0x00000600, 0x00000600, 2},
-	{ 26,   0x00000060, 0x00000060, 2},
-	{ 30,   0x00000006, 0x00000006, 2},
-
-	{ 1,    0x40000000, 0x60000000, 1},
-	{ 3,    0x10000000, 0x30000000, 1},
-	{ 5,    0x04000000, 0x06000000, 1},
-	{ 7,    0x01000000, 0x03000000, 1},
-	{ 9,    0x00400000, 0x00600000, 1},
-	{ 11,   0x00100000, 0x00300000, 1},
-	{ 13,   0x00040000, 0x00060000, 1},
-	{ 15,   0x00010000, 0x00030000, 1},
-	{ 17,   0x00004000, 0x00006000, 1},
-	{ 19,   0x00001000, 0x00003000, 1},
-	{ 21,   0x00000400, 0x00000600, 1},
-	{ 23,   0x00000100, 0x00000300, 1},
-	{ 25,   0x00000040, 0x00000060, 1},
-	{ 27,   0x00000010, 0x00000030, 1},
-	{ 29,   0x00000004, 0x00000006, 1},
-	{ 31,   0x00000001, 0x00000003, 1}
-};
-#endif
 
 
 static double LineSegDistance( coOrd p, coOrd p0, coOrd p1 )
@@ -984,11 +832,6 @@ static BOOL_T HittestTurnoutRoadbed(
 		default:
 			continue;
 		}
-#ifdef LATER
-		if (inx==segInx) {
-			d *= .999;
-		}
-#endif
 		if ( d < dd ) {
 			dd = d;
 			closest = inx;
@@ -1000,54 +843,6 @@ static BOOL_T HittestTurnoutRoadbed(
 		return TRUE;
 	}
 }
-
-#ifdef LATER
-EXPORT long ComputeTurnoutRoadbedSide(
-        trkSeg_p segPtr,
-        int segCnt,
-        int segInx,
-        ANGLE_T side,
-        DIST_T roadbedWidth )
-{
-	DIST_T length;
-	int rbw;
-	unsigned long res;
-	searchTable_t * p;
-	trkSeg_p sp;
-
-	sp = &segPtr[segInx];
-	if (sp->type == SEG_STRTRK) {
-		length = FindDistance( sp->u.l.pos[0], sp->u.l.pos[1] );
-	} else {
-		length = (fabs(sp->u.c.radius) + (side>0?roadbedWidth/2.0:-roadbedWidth/2.0) ) *
-		         2 * M_PI * sp->u.c.a1 / 360.0;
-	}
-	rbw = (int)(roadbedWidth/length*32/2);
-	/*printf( "L=%0.3f G=%0.3f [%0.3f %0.3f] RBW=%d\n", length, gapWidth, first, last, rbw );*/
-	res = 0xFF0000FF;
-	for ( p=searchTable; p<&searchTable[COUNT( searchTable )]; p++) {
-		if ( (p->width < rbw && res==0xFFFFFFFF) || res==0 ) {
-			break;
-		}
-		unsigned long res1 = (p->mask & res);
-		double where = p->start*length/32.0;
-		if (p->width >= rbw || (res1!=p->mask && res1!=0)) {
-			if (HittestTurnoutRoadbed(segPtr, segCnt, segInx, side, p->start)) {
-				res &= ~p->bits;
-				if (debugComputeRoadbed>=1) { printf( "res=%08lx *p={%02d %08lx %08lx %02d} res1=%08lx W=%0.3f HIT\n", res, p->start, p->bits, p->mask, p->width, res1, where ); }
-			} else {
-				res |= p->bits;
-				if (debugComputeRoadbed>=1) { printf( "res=%08lx *p={%02d %08lx %08lx %02d} res1=%08lx W=%0.3f MISS\n", res, p->start, p->bits, p->mask, p->width, res1, where ); }
-			}
-		} else {
-			if (debugComputeRoadbed>=2) { printf( "res=%08lx *p={%02d %08lx %08lx %02d} res1=%08lx W=%0.3f SKIP\n", res, p->start, p->bits, p->mask, p->width, res1, where ); }
-		}
-	}
-	if (debugComputeRoadbed>=1) { printf( "res=%08lx\n", res ); }
-	return res;
-}
-#endif
-
 
 EXPORT long ComputeTurnoutRoadbedSide(
         trkSeg_p segPtr,

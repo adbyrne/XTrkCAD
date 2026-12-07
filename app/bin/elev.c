@@ -238,7 +238,6 @@ static void FindDefElev( void )
 }
 
 
-static int foundNewDefElev;
 static void FindAttachedDefElev( track_p trk, BOOL_T remove )
 /* Find all DefElev's attached (directly or not) to this trk
  *   if 'remove' then clr ELEVPATH bit
@@ -246,7 +245,6 @@ static void FindAttachedDefElev( track_p trk, BOOL_T remove )
  *      elist_da
  * Outputs:
  *      defelev_da       - list of DefElev
- *      foundNewDefElev  - found a DefElev not already on ElevPath
  */
 {
 	int i1;
@@ -254,7 +252,6 @@ static void FindAttachedDefElev( track_p trk, BOOL_T remove )
 	EPINX_T ep, cnt;
 	defelev_t * dep;
 
-	foundNewDefElev = FALSE;
 	DYNARR_RESET( elist_t, elist_da );
 	elistAppend( trk, 0, 0 );
 	SetTrkBits( trk, TB_PROCESSED );
@@ -274,25 +271,9 @@ static void FindAttachedDefElev( track_p trk, BOOL_T remove )
 				dep->trk = trk;
 				dep->ep = ep;
 				dep->elev = GetTrkEndElevHeight(trk,ep);
-				if ( !(GetTrkBits(trk)&TB_ELEVPATH) ) {
-					foundNewDefElev = TRUE;
-				}
 			} else {
 				trk1 = GetTrkEndTrk(trk,ep);
 				if (trk1) {
-#ifdef LATER
-					if ( defElevOnIsland == FALSE && (GetTrkBits(trk1)&TB_ELEVPATH) ) {
-						/* so far this island is only connected to forks */
-						DYNARR_APPEND( fork_t, fork_da, 10 );
-						n = &fork(fork_da.cnt-1);
-						n->trk = trk1;
-						n->ep = ep;
-						n->dist = dist;
-						n->elev = dep->elev;
-						n->ntrk = dep->trk;
-						n->nep = dep->ep;
-					}
-#endif
 					if ( !(GetTrkBits(trk1)&TB_PROCESSED) ) {
 						elistAppend( trk1, 0, 0 );
 						SetTrkBits( trk1, TB_PROCESSED );
@@ -405,10 +386,6 @@ static int FillElevShortestPathFunc(
 				n->ep2 = ep2;
 				n->dist = dist;
 				n->elev = dep->elev;
-#ifdef LATER
-				n->ntrk = dep->trk;
-				n->nep = dep->ep;
-#endif
 			} else {
 				LOG( log_shortPath, 4, ( "Normal " ) )
 			}

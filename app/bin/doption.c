@@ -140,9 +140,6 @@ static void DoDisplay( void * junk )
 EXPORT addButtonCallBack_t DisplayInit( void )
 {
 	FormRegister( &displayPG );
-#ifdef LATER
-	RegisterChangeNotification( DisplayChange );
-#endif
 	return &DoDisplay;
 }
 

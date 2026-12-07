@@ -103,32 +103,6 @@ static track_p NewTurntable( coOrd p, DIST_T r )
 	return t;
 }
 
-#ifdef LATER
--static void PruneTurntable( track_p trk )
--
-{
-	-	 EPINX_T inx0;
-	-	 EPINX_T inx1;
-	-	 for (inx0=inx1=0; inx0<trk->endCnt; inx0++) {
-		-		if (GetTrkEndTrk(trk,inx0) == NULL) {
-			-			continue;
-			-
-		} else {
-			-			if (inx0 != inx1) {
-				-				trk->endPt[inx1] = GetTrkEndTrk(trk,inx0);
-				-
-			}
-			-			inx1++;
-			-
-		}
-		-
-	}
-	-	 trk->endPt = Realloc( trk->endPt, inx1*sizeof trk->endPt[0] );
-	-	 trk->endCnt = inx1;
-	-
-}
-#endif
-
 static ANGLE_T ConstrainTurntableAngle( track_p trk, coOrd pos )
 {
 	const struct extraDataTurntable_t *xx = GET_EXTRA_DATA(trk, T_TURNTABLE,
@@ -475,16 +449,6 @@ static BOOL_T FindTurntableEndPt(
 			*reverseR = FALSE;
 			angle0 = angle1;
 		}
-#ifdef LATER
-		if ( angle1 > 90.0 ) {
-			angle1 = 180.0-angle1;
-			if ( angle1 < angle0 ) {
-				*epR = ep;
-				*reverseR = TRUE;
-				angle0 = angle1;
-			}
-		}
-#endif
 	}
 	if ( angle0 < 360.0 ) {
 		*angleR = angle0;

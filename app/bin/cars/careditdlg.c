@@ -88,7 +88,6 @@ carItem_p carDlgUpdateItemPtr;
 carPart_p carDlgUpdatePartPtr;
 carProto_p carDlgUpdateProtoPtr;
 static carPart_p carDlgNewPartPtr;
-static carProto_p carDlgNewProtoPtr;
 
 static resState_e resCatalog = RS_UNRESOLVED;   /* car flow only */
 static resState_e resProto   =
@@ -2346,7 +2345,6 @@ static wBool_t CarDlgUpdate(
 static void CarDlgNewDesc( void )
 {
 	carDlgNewPartPtr = NULL;
-	carDlgNewProtoPtr = NULL;
 	carDlgUpdatePartPtr = NULL;
 	carDlgNumberStr[0] = '\0';
 	FormLoadSingleControl( &carDlgPG, I_CD_NUMBER );
@@ -3040,7 +3038,6 @@ static void CarDlgOk( const void * unused )
 		         carDlgPartnoStr, carDlgProtoStr, carDlgDescStr,
 		         carDlgRepmarkStr[0]?carDlgRepmarkStr:carDlgRoadnameStr, carDlgNumberStr );
 	} else if ( S_PROTO ) {
-		carDlgNewProtoPtr = result.protoP;
 		sprintf( message, _("%s Prototype: %s%s."),
 		         carDlgUpdateProtoPtr==NULL?_("Added new"):_("Updated"), carDlgProtoStr,
 		         carDlgUpdateProtoPtr==NULL?_(". Enter new values or press Close"):"" );
