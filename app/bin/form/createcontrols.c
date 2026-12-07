@@ -110,7 +110,7 @@ static void ChoicePush(long valL, void* dp)
 	}
 }
 
-/**  val is apparently unused */
+/** A list row was picked: record it, store its index, tell the dialog */
 
 static void ListPush(wIndex_t inx, const char* val, wIndex_t op,
                      void* dp, void* itemContext)
@@ -140,8 +140,16 @@ static void ListPush(wIndex_t inx, const char* val, wIndex_t op,
 	case PD_LIST:
 	case PD_DROPLIST:
 		if (DO_MACRO_RECORD(p)) {
+			/* val is only the row's first column: record the whole row, as
+			 * playback finds it (wListFindValue()) */
+			char rowText[1024];
+
+			if (inx < 0 || p->control == NULL ||
+			    !wListGetRowText(p->control, inx, rowText, sizeof rowText)) {
+				snprintf(rowText, sizeof rowText, "%s", val ? val : "");
+			}
 			FormMacroRecord("PARAMETER %s %s %d %s\n", p->group->nameStr, p->nameStr, inx,
-			                val);
+			                rowText);
 		}
 
 		if ((p->option & PDO_NOPSHUPD) == 0 && p->valueP) {

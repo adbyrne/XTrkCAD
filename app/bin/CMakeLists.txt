@@ -294,7 +294,6 @@ add_subdirectory(parts)
 target_sources(xtrkcad-lib
     PRIVATE
     "$<${XTRKCAD_IF_WINDOWS}:${CMAKE_CURRENT_SOURCE_DIR}/utf8convert.c>"
-    "$<${XTRKCAD_IF_WINDOWS}:${CMAKE_CURRENT_SOURCE_DIR}/winstubs.c>"
     "$<${XTRKCAD_IF_WINDOWS}:${CMAKE_CURRENT_SOURCE_DIR}/include/utf8convert.h>"
     "$<${XTRKCAD_IF_WINDOWS}:${CMAKE_CURRENT_SOURCE_DIR}/include/win32/dirent.h>"
 )
