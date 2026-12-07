@@ -579,7 +579,11 @@ XTRKCADGTKLIB=/tmp/xtrkcad-scratch/share/xtrkcad-gtk /tmp/xtrkcad-scratch/bin/xt
 A few checks are compiled in only when you edit the source to turn them on. Nothing in the
 build defines them, and CI never builds them, so expect to fix the code around one before it
 compiles. Anything worth having in every build belongs in a `-d` category instead (above); the
-code that used switches nobody defined was removed in \devissue{123}.
+code that used switches nobody defined was removed in \devissue{123}, and CI's
+`preprocessor-switches-check` (`tools/check-preprocessor-switches.py`) fails on a new one. A
+switch you turn on by editing the source keeps a commented-out `#define` there, as `DTO_DEBUG`
+does; one you pass as `-D` yourself, like `LOG_CHECK_COVERAGE`, is listed in the script's
+`SWITCHES`.
 
 | Switch | Where | What it does |
 |---|---|---|

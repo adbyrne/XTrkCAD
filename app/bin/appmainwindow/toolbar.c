@@ -538,8 +538,8 @@ EXPORT void PlaybackButtonMouse(wIndex_t buttonInx)
 	       mainD.size.x, mainD.size.y,
 	       cmdX, cmdY,
 	       pos.x, pos.y ) );
-	// This hilites the control and moves the cursor
-	MovePlaybackCursor(&mainD, pos, TRUE, buttonList[buttonInx].control);
+	// highlight the button
+	MovePlaybackCursor(buttonList[buttonInx].control);
 }
 
 

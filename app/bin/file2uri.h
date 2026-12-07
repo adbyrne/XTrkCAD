@@ -21,6 +21,7 @@
  */
 
 #ifndef HAVE_FILE2URI_H
+#define HAVE_FILE2URI_H
 unsigned File2URI(char *fileName, unsigned resultLen, char *resultBuffer);
 unsigned URI2File(char *encodedFileName, unsigned resultLen,
                   char *resultBuffer);

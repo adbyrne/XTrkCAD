@@ -25,9 +25,6 @@
 #include <glib-object.h>
 #include <stdio.h>
 #include <stdlib.h>
-#ifdef HAVE_MALLOC_H
-#include <malloc.h>
-#endif
 #ifdef WIN32
 #define _USE_MATH_DEFINES // for C
 #include <Windows.h>

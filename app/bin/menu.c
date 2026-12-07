@@ -120,7 +120,6 @@ static void MenuPlayback(char * line)
 	}
 	for (mt = &menuTrace(0); mt < &menuTrace(menuTrace_da.cnt); mt++) {
 		if (strcmp(mt->label, menuName) == 0) {
-			MovePlaybackCursor(&mainD, pos, FALSE, NULL);
 			oldMarker = cmdMenuPos = pos;
 			wMenuAction(mt->menu, _(itemName));
 			return;
