@@ -326,6 +326,11 @@ static struct wFilSel_t * examplesFile_fs = NULL;
 static char * checkPtFileName1;
 static char * checkPtFileName2;
 static char * checkPtFileNameBackup;
+/** Number of the next checkpoint backup, <layout>NN.bkp */
+static wIndex_t generations_count = 0;
+wIndex_t max_generations_count = 10;
+/** Checkpoints since the last save (or autosave) */
+static wIndex_t autosave_count = 0;
 
 /**
  * Compute checkPtFileName1/checkPtFileName2 if not already done. DoCheckPoint()
@@ -570,6 +575,7 @@ int LoadTracks(
 	ResetLayers();
 	NoteNameResetAll();
 	checkPtMark = changed = 0;
+	ResetCheckPointCounts();
 	if (!data) {
 		LayoutBackGroundInit(
 		        TRUE);        //Keep values of background -> will be overridden by archive
@@ -997,6 +1003,8 @@ static int SaveTracks(
 		wMenuListAdd(fileList_ml, 0, nameOfFile, MyStrdup(fileName[0]));
 		RecentFilesMenuUpdate();
 		checkPtMark = changed = 0;
+		// The next autosave counts its checkpoints from this save
+		autosave_count = 0;
 
 		SetLayoutFullPath(fileName[0]);
 		// Only now is the checkpoint obsolete. After a failed save it may
@@ -1031,7 +1039,6 @@ static void SetAutoSave()
 		saveFile_fs = wFilSelCreate( mainW, FS_SAVE, 0, _("AutoSave Tracks As"),
 		                             sSourceFilePattern, SaveTracks, NULL );
 	wFilSelect( saveFile_fs, GetCurrentPath(LAYOUTPATHKEY));
-	checkPtMark = 1;
 	SetWindowTitle();
 	SaveState();
 
@@ -1045,7 +1052,6 @@ EXPORT void DoSave( void * doAfterSaveVP )
 			saveFile_fs = wFilSelCreate( mainW, FS_SAVE, 0, _("Save Tracks"),
 			                             sSourceFilePattern, SaveTracks, NULL );
 		wFilSelect( saveFile_fs, GetCurrentPath(LAYOUTPATHKEY));
-		checkPtMark = 1;
 	} else {
 		char *temp = GetLayoutFullPath();
 		SaveTracks( 1, &temp, NULL );
@@ -1061,7 +1067,6 @@ EXPORT void DoSaveAs( void * doAfterSaveVP )
 		saveFile_fs = wFilSelCreate( mainW, FS_SAVE, 0, _("Save Tracks As"),
 		                             sSaveFilePattern, SaveTracks, NULL );
 	wFilSelect( saveFile_fs, GetCurrentPath(LAYOUTPATHKEY));
-	checkPtMark = 1;
 	SetWindowTitle();
 	SaveState();
 }
@@ -1092,8 +1097,6 @@ EXPORT void DoExamples( void )
 	SaveState();
 }
 
-static wIndex_t generations_count = 0;
-wIndex_t max_generations_count = 10;
 static char sCheckPointBF[STR_LONG_SIZE];
 
 
@@ -1140,11 +1143,21 @@ static void DoCheckPoint( void )
 	wShow( mainW );
 }
 
-
-static wIndex_t autosave_count = 0;
 EXPORT wIndex_t checkPtMark = 0;
 EXPORT long checkPtInterval = 10;
 EXPORT long autosaveChkPoints = 0;
+
+/**
+ * Start counting checkpoints and autosaves anew, for a layout that was just
+ * loaded or created with File > New: its first autosave comes after
+ * autosaveChkPoints checkpoints of its own, and its first checkpoint backup
+ * is <layout>00.bkp. Call it together with resetting changed and checkPtMark.
+ */
+EXPORT void ResetCheckPointCounts( void )
+{
+	autosave_count = 0;
+	generations_count = 0;
+}
 
 EXPORT void TryCheckPoint()
 {
@@ -1750,7 +1763,9 @@ static int CheckpointTestCount( void )
  *   layout: under its old name ("Resume") or under none ("Resume with New
  *   Name"), counting as changed either way;
  * - a save that fails, or a Save or Open dialog that is cancelled, leaves
- *   the checkpoint in place, and a save that succeeds removes it.
+ *   the checkpoint in place, and a save that succeeds removes it;
+ * - the autosave counts its checkpoints from the last save, and a cancelled
+ *   Save or Save As dialog doesn't move the next checkpoint.
  *
  * \param pathName IN the layout
  * \return number of failed checks
@@ -1915,6 +1930,58 @@ EXPORT int LayoutCheckpointTest( const char * pathName )
 	}
 	if ( !SavedLayoutsMatch( reference, restored ) ) {
 		lprintf( "  FAIL: the restored layout isn't the layout\n" );
+		nFail++;
+	}
+
+	// The autosave comes after autosaveChkPoints checkpoints since the last
+	// save, whether that was an autosave or not
+	autosaveChkPoints = 2;
+	remove( restored );
+	for ( int i = 0; i < 2 && access( restored, F_OK ) != 0; i++ ) {
+		changed += 10;
+		TryCheckPoint();
+	}
+	if ( access( restored, F_OK ) != 0 ) {
+		lprintf( "  FAIL: no autosave after %ld checkpoints\n",
+		         autosaveChkPoints );
+		nFail++;
+	}
+	changed += 10;                          // just after an autosave
+	TryCheckPoint();                        // checkpoint 1 of 2
+	SaveTracks( 1, &restored, NULL );       // File > Save
+	remove( restored );
+	changed = 10;
+	TryCheckPoint();                        // 1 of 2 again
+	if ( access( restored, F_OK ) == 0 ) {
+		lprintf( "  FAIL: autosaved after 1 checkpoint since a save\n" );
+		nFail++;
+	}
+	changed = 20;
+	TryCheckPoint();                        // 2 of 2: autosave
+	if ( access( restored, F_OK ) != 0 ) {
+		lprintf( "  FAIL: no autosave after %ld checkpoints\n",
+		         autosaveChkPoints );
+		nFail++;
+	}
+	autosaveChkPoints = 0;
+
+	// A Save or Save As dialog that is cancelled doesn't move the next
+	// checkpoint
+	checkPtMark = 10;
+	changed = 15;
+	wFilSelSetPlayback( "" );
+	DoSaveAs( NULL );
+	if ( checkPtMark != 10 ) {
+		lprintf( "  FAIL: cancelling Save As moved the checkpoint mark"
+		         " to %d\n", checkPtMark );
+		nFail++;
+	}
+	SetLayoutFullPath( "" );
+	wFilSelSetPlayback( "" );
+	DoSave( NULL );
+	if ( checkPtMark != 10 ) {
+		lprintf( "  FAIL: cancelling Save moved the checkpoint mark"
+		         " to %d\n", checkPtMark );
 		nFail++;
 	}
 

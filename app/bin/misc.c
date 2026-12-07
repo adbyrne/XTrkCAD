@@ -601,6 +601,7 @@ static void DoClearAfter(void)
 
 	DoLayout(NULL);
 	checkPtMark = changed = 0;
+	ResetCheckPointCounts();
 	DoChangeNotification( CHANGE_MAIN|CHANGE_MAP );
 	bReadOnly = TRUE;
 	EnableCommands();
