@@ -21,6 +21,15 @@ xtrkcad_add_unit_test(mrulisttest MRUListTest
 	INCLUDES ${_xtrkcad_wlib_ut_includes}
 	LIBS PkgConfig::GTK3)
 
+# the tooltip lookup and the list of tooltips nothing asked for
+# (-d unusedhints=1): tooltip.c alone, so it runs without a display and the
+# sanitizer job checks it for leaks (Development Issues #123)
+xtrkcad_add_unit_test(tooltiptest TooltipTest
+	FOLDER UnitTestsWLib
+	SOURCES ../tooltip.c
+	INCLUDES ${_xtrkcad_wlib_ut_includes}
+	LIBS PkgConfig::GTK3)
+
 # the menu lists (Recent files): contexts are freed when an entry leaves the
 # list (Development Issues #112)
 xtrkcad_add_unit_test(recentusetest RecentUseTest

@@ -35,8 +35,6 @@
 #include "track.h"
 #include "wlib.h"
 
-// #define PERFORMANCE_TEST		/**< set to measure performance of redraw */
-
 #undef BBORDER
 #undef LBORDER
 static int lborder, bborder;
@@ -88,7 +86,6 @@ static int log_timemainredraw = 0;
  */
 
 EXPORT BOOL_T drawEnable = TRUE;
-EXPORT long currRedraw = 0;
 EXPORT long constrainMain = 0;
 EXPORT long liveMap = 0;
 EXPORT long descriptionFontSize = 72;
@@ -380,10 +377,6 @@ EXPORT void MainRedraw(void)
 	orig.y -= bborder / mainD.dpi * mainD.scale;
 
 	// measure redraw of main canvas
-#ifdef PERFORMANCE_TEST
-	struct timespec start, end;
-	clock_gettime(CLOCK_MONOTONIC, &start);
-#endif
 
 	wDrawStart(mainD.d);
 
@@ -453,15 +446,6 @@ EXPORT void MainRedraw(void)
 
 	wDrawFinish(mainD.d);
 
-#ifdef PERFORMANCE_TEST
-	// end measuring main canvas
-	clock_gettime(CLOCK_MONOTONIC, &end);
-	double time_spent = (end.tv_sec - start.tv_sec) + (end.tv_nsec -
-	                    start.tv_nsec) / 1e9;
-
-	LogPrintf("MainRedraw No. %d took %f sec\n", currRedraw, time_spent);
-#endif
-	currRedraw++;
 
 	InfoScale();
 	LOG(log_timemainredraw, 1,

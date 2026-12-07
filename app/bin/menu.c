@@ -639,53 +639,18 @@ static void ShowMessageHelp(int index, const char * label, void * data)
 // defined in ${BUILDIR}/app/bin/bllnhlp.c
 extern wTooltip_t tooltipTexts[];
 
-#ifdef DEBUG
-#define CHECK_BALLOONHELP
-/*#define CHECK_UNUSED_BALLOONHELP*/
-#endif
-#ifdef CHECK_UNUSED_BALLOONHELP
-static void ShowUnusedBalloonHelp(void);
-#endif
-
-
-#ifdef CHECK_UNUSED_BALLOONHELP
-int * balloonHelpCnts;
-#endif
-
+/**
+ * The text of the tooltip named \a helpKey, translated.
+ *
+ * \param helpKey IN the tooltip's name
+ * \return its text, or "No Help"
+ */
 EXPORT const char * GetBalloonHelpStr(const char * helpKey)
 {
-	wTooltip_t * bh;
-#ifdef CHECK_UNUSED_BALLOONHELP
-	if ( balloonHelpCnts == NULL ) {
-		for ( bh=tooltipTexts; bh->name; bh++ );
-		balloonHelpCnts = (int*)malloc( (sizeof *(int*)0) * (bh-tooltipTexts) );
-		memset( balloonHelpCnts, 0, (sizeof *(int*)0) * (bh-tooltipTexts) );
-	}
-#endif
-	for (bh = tooltipTexts; bh->name; bh++) {
-		if (strcmp(bh->name, helpKey) == 0) {
-#ifdef CHECK_UNUSED_BALLOONHELP
-			balloonHelpCnts[(bh-tooltipTexts)]++;
-#endif
-			return _(bh->value);
-		}
-	}
-#ifdef CHECK_BALLOONHELP
-	fprintf( stderr, _("No balloon help for %s\n"), helpKey );
-#endif
-	return _("No Help");
-}
+	const char * text = wTooltipFind( helpKey );
 
-#ifdef CHECK_UNUSED_BALLOONHELP
-static void ShowUnusedBalloonHelp( void )
-{
-	int cnt;
-	for ( cnt=0; tooltipTexts[cnt].name; cnt++ )
-		if ( balloonHelpCnts[cnt] == 0 ) {
-			fprintf( stderr, "unused BH %s\n", tooltipTexts[cnt].name );
-		}
+	return text ? _(text) : _("No Help");
 }
-#endif
 
 /*****************************************************************************
  *
@@ -1226,9 +1191,19 @@ EXPORT void CreateMenus(void)
 	wInitTooltip( tooltipTexts, TooltipsGetCount() );
 	// -d missinghints=1 lists the menu items and buttons without a hint
 	// (RegressionHints.main).
+	/** @logcmd @showrefby `missinghints=1` `menu.c` — print `Missing Help String: <name>`
+	 * for each control created without a hover hint */
 	int log_missinghints = LogFindIndex( "missinghints" );
 	if ( log_missinghints > 0 && logTable( log_missinghints ).level > 0 ) {
 		wTooltipListMissing( TRUE );
+	}
+	// -d unusedhints=1 lists, at Quit or the end of -T, the hints nothing
+	// asked for; only the dialogs and menus that were opened count
+	/** @logcmd @showrefby `unusedhints=1` `menu.c` — at Quit or the end of `-T`, print
+	 * `Unused Help String: <name>` for each hover hint nothing looked up */
+	int log_unusedhints = LogFindIndex( "unusedhints" );
+	if ( log_unusedhints > 0 && logTable( log_unusedhints ).level > 0 ) {
+		wTooltipTrackUnused( TRUE );
 	}
 	fileM = wMenuBarAdd(mainW, "menuFile", _("_File"));
 	editM = wMenuBarAdd(mainW, "menuEdit", _("_Edit"));

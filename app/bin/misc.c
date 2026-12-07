@@ -580,9 +580,7 @@ EXPORT void DoQuit(void * unused)
 {
 	if (Confirm(_("Quit"), DoQuitAfter)) {
 
-#ifdef CHECK_UNUSED_BALLOONHELP
-		ShowUnusedBalloonHelp();
-#endif
+		wTooltipListUnused();        // -d unusedhints=1
 		LogClose();
 		wExit(0);
 	}
@@ -1067,6 +1065,7 @@ EXPORT wControl_p wMain(int argc, char * argv[])
 
 	if ( bRunTests ) {
 		int nFail = RegressionTestAll(testTarget);
+		wTooltipListUnused();        // -d unusedhints=1
 		if ( nFail == 0 ) {
 			lprintf( "Regression Tests Pass\n" );
 			exit( 0 );

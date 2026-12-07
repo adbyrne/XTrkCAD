@@ -450,9 +450,7 @@ EXPORT wBool_t DoCurCommand(wAction_t action, coOrd pos)
 			break;
 		case C_ERROR:
 			Reset();
-#ifdef VERBOSE
-			lprintf( "Start returns Error");
-#endif
+			LOG( log_command, 1, ( "Start returns Error\n" ) )
 			break;
 		case C_TERMINATE:
 			InfoMessage("");
@@ -600,9 +598,7 @@ EXPORT void DoCommandB(void * data)
 		break;
 	case C_ERROR:
 		Reset();
-#ifdef VERBOSE
-		lprintf( "Start returns Error");
-#endif
+		LOG( log_command, 1, ( "Start returns Error\n" ) )
 		break;
 	case C_TERMINATE:
 		if (rc == C_TERMINATE) {

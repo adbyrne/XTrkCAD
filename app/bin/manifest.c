@@ -113,9 +113,6 @@ char* ParseManifest(char* manifest, char* zip_directory)
 #endif // UTFCONVERT
 
 	LOG(log_zip, 1, ("Zip-Manifest %s \n", layoutname ? layoutname : "(none)"))
-#if DEBUG
-	fprintf(stderr, "Layout name %s \n", layoutname ? layoutname : "(none)");
-#endif
 
 	cJSON* dependencies = cJSON_GetObjectItemCaseSensitive(json_manifest,
 	                      "dependencies");
@@ -137,9 +134,7 @@ char* ParseManifest(char* manifest, char* zip_directory)
 			             file, NULL);
 			MyFree(file);
 			MyFree(path);
-#if DEBUG
-			printf("Link to background image %s \n", background_file[0]);
-#endif
+			LOG(log_zip, 1, ("Zip-Background %s \n", background_file[0]))
 			LoadImageFile(1, &background_file[0], NULL);
 			const cJSON* size = cJSON_GetObjectItemCaseSensitive(dependency, "size");
 			SetLayoutBackGroundSize(size->valuedouble);

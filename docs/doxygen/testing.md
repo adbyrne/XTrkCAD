@@ -399,7 +399,10 @@ bug:
   `-d missinghints=1` the program prints `Missing Help String: <name>` for each control created
   without one, `(no name)` and its label for a menu item that has no help name at all; the test
   fails on that line. A new control needs a hint, or this test fails. Not on Windows, where the
-  output doesn't reach ctest.
+  output doesn't reach ctest. The other way round, `-d unusedhints=1` prints
+  `Unused Help String: <name>` at Quit (or at the end of a `-T` run) for each hint nothing looked
+  up. Dialogs and menus are created when first opened, so only a run that opened them all gives a
+  meaningful list; a hint it lists may still belong to a control that is created only sometimes.
 - **Parameter files (`RegressionParams.*`)** — every `.xtp` installed with the program has to load.
   A new user starts with only a few of them, so nothing else reads the rest. `setup` writes a
   preferences file that lists them all (`unittest/ParamFilesIni.cmake`); it fails on a file without a
@@ -570,3 +573,18 @@ lookup finds everything automatically. If the scratch prefix lives somewhere els
 cmake --install build --prefix /tmp/xtrkcad-scratch
 XTRKCADGTKLIB=/tmp/xtrkcad-scratch/share/xtrkcad-gtk /tmp/xtrkcad-scratch/bin/xtrkcad -d join=3
 ```
+
+# Compile-time debugging switches {#compile-time-debugging-switches}
+
+A few checks are compiled in only when you edit the source to turn them on. Nothing in the
+build defines them, and CI never builds them, so expect to fix the code around one before it
+compiles. Anything worth having in every build belongs in a `-d` category instead (above); the
+code that used switches nobody defined was removed in \devissue{123}.
+
+| Switch | Where | What it does |
+|---|---|---|
+| `CHECK_EXTRA_DATA` | `track.c` | **On** (defined at the top of the file). `GetTrkExtraData()` checks that a track's extra data belongs to its type, so a mismatch stops the program at once instead of corrupting memory. Leave it on. |
+| `LOG_CHECK_COVERAGE` | `misc.h` | Define it to log every `CHECK()` and `CHECKMSG()` that runs, with its file and line, to see which checks a test reaches. |
+| `MEMWATCH` | `partcatalog.c` | Define it to build `RunMemoryTest()`, which loads, searches and frees the parts catalog of a directory under the external memwatch library (`mwInit()`, not part of the build). Nothing calls it; the sanitizer build (above) checks every test for leaks without it. |
+| `DTO_DEBUG` | `turnout.c` | Set it to a turnout type (`DTO_NORMAL`, `DTO_CURVED`, `DTO_XING`, `DTO_LCROSS`, ...) and the Turnout Designer draws its control points for that type. The commented-out `#define` is at the top of the file. |
+| `WLIB_FONT_DEBUG` | `wlib/gtk3lib/font.c` | 0 in the source; 2 prints each font chosen and its size on stderr, 3 also each text layout it creates. |

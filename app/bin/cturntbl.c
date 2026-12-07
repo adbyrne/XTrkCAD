@@ -143,9 +143,6 @@ static ANGLE_T ConstrainTurntableAngle( track_p trk, coOrd pos )
 	} else {
 		aaa = a;
 	}
-#ifdef VERBOSE
-	Lprintf( "CTA( %0.3f ) [ %0.3f .. %0.3f ] = %0.3f\n", a, ah, al, aaa );
-#endif
 	return aaa;
 }
 

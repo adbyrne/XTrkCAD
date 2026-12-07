@@ -1218,11 +1218,11 @@ static STATUS_T CmdJoin(
 		/*return C_CONTINUE;*/
 
 		if (beyond < -0.000001) {
-#ifdef VERBOSE
-			printf("pos=[%0.3f,%0.3f] lineOrig=[%0.3f,%0.3f], angle=%0.3f = off=[%0.3f,%0.3f], beyond=%0.3f\n",
-			       pos.x, pos.y, Dj.inp[1].params.lineOrig.x, Dj.inp[1].params.lineOrig.y,
-			       Dj.inp[1].params.angle, off.x, off.y, beyond );
-#endif
+			LOG( log_join, 2, ( "pos=[%0.3f,%0.3f] lineOrig=[%0.3f,%0.3f], angle=%0.3f"
+			                    " = off=[%0.3f,%0.3f], beyond=%0.3f\n",
+			                    pos.x, pos.y, Dj.inp[1].params.lineOrig.x,
+			                    Dj.inp[1].params.lineOrig.y, Dj.inp[1].params.angle,
+			                    off.x, off.y, beyond ) )
 			InfoMessage( _("Beyond end of 2nd track") );
 			goto errorReturn;
 		}

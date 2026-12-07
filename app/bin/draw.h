@@ -132,7 +132,6 @@ extern long dragTimeout;
 extern long autoPan;
 extern long minGridSpacing;
 extern BOOL_T drawEnable;
-extern long currRedraw;
 extern long constrainMain;
 extern long liveMap;
 extern long descriptionFontSize;
