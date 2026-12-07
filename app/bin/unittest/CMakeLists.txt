@@ -57,7 +57,7 @@ add_dependencies(getargstest msgfiles)
 # cleanup for any other genuinely-unused code in the two linked files.
 #
 # Side effect: any misc.c static that's only reachable from wMain() (e.g.
-# SetAccelKeys/OfferCheckpoint/AccelKeyDispatch/NextWindow, SF #796) shows up
+# OfferCheckpoint, SF #796) shows up
 # as "defined but not used" in this target's -Wall -Wextra build once its
 # only caller is excluded, and must be wrapped in the same #ifndef guard.
 # SF #797 tracks extracting ConvertToEscapedText()/ConvertFromEscapedText()

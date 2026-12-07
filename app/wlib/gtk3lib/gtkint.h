@@ -468,18 +468,9 @@ GtkApplication *wlibGetApp(void);
 /* menu.c */
 
 /* misc.c */
-typedef struct accelData_t {
-	wAccelKey_e key;
-	int modifier;
-	wAccelKeyCallBack_p action;
-	void *data;
-} accelData_t;
-
 void wlibAddLabel(wControl_p b, wWinPix_t x, wWinPix_t y, const char *labelStr);
 void wlibControlGetSize(wControl_p b);
 char *wlibConvertInput(const char *inString);
-struct accelData_t *wlibFindAccelKey(GdkEventKey *event);
-wBool_t wlibHandleAccelKey(GdkEventKey *event);
 
 /* notice.c */
 

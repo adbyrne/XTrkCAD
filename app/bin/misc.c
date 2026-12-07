@@ -683,127 +683,8 @@ EXPORT void DefaultProc(wControl_p win, winProcEvent e, const void * data)
 	}
 }
 
-#ifndef XTRKCAD_TESTBUILD_NO_WMAIN
-static void NextWindow(void)
-{
-}
-#endif /* XTRKCAD_TESTBUILD_NO_WMAIN */
-
 
 
-/*****************************************************************************
- *
- * ACCEL KEYS
- *
- */
-
-enum eAccelAction_t { EA_ZOOMUP, EA_ZOOMDOWN, EA_REDRAW, EA_DELETE, EA_UNDO, EA_COPY, EA_PASTE, EA_CUT, EA_NEXT, EA_HELP };
-struct accelKey_s {
-	const char * sPrefName;
-	wAccelKey_e eKey;
-	int iMode;
-	enum eAccelAction_t iAction;
-	int iContext;
-} aAccelKeys[] = {
-	{ "zoomUp", wAccelKey_Pgdn, 0, EA_ZOOMUP, 1 },
-	{ "zoomDown", wAccelKey_Pgup, 0, EA_ZOOMDOWN, 1 },
-	{ "redraw", wAccelKey_F5, 0, EA_REDRAW, 0 },
-#ifdef WINDOWS
-	{ "delete", wAccelKey_Del, 0, EA_DELETE, 0 },
-#endif
-	{ "undo", wAccelKey_Back, WKEY_SHIFT, EA_UNDO, 0 },
-	{ "copy", wAccelKey_Ins, WKEY_CTRL, EA_COPY, 0 },
-	{ "paste", wAccelKey_Ins, WKEY_SHIFT, EA_PASTE, 0 },
-	{ "cut", wAccelKey_Del, WKEY_SHIFT, EA_CUT, 0 },
-	{ "nextWindow", wAccelKey_F6, 0, EA_NEXT, 0 },
-	{ "zoomUp", wAccelKey_Numpad_Add, WKEY_CTRL, EA_ZOOMUP, 1 },
-	{ "zoomDown", wAccelKey_Numpad_Subtract, WKEY_CTRL, EA_ZOOMDOWN, 1 },
-	{ "help", wAccelKey_F1, WKEY_SHIFT, EA_HELP, 1 },
-	{ "help-context", wAccelKey_F1, 0, EA_HELP, 3 }
-};
-
-#ifndef XTRKCAD_TESTBUILD_NO_WMAIN
-static void AccelKeyDispatch( wAccelKey_e key, void * accelKeyIndexVP )
-{
-	int iAccelKeyIndex = (int)VP2L(accelKeyIndexVP);
-	switch( aAccelKeys[iAccelKeyIndex].iAction ) {
-	case EA_ZOOMUP:
-		DoZoomUp( I2VP(aAccelKeys[iAccelKeyIndex].iContext) );
-		break;
-	case EA_ZOOMDOWN:
-		DoZoomDown( I2VP(aAccelKeys[iAccelKeyIndex].iContext) );
-		break;
-	case EA_REDRAW:
-		MainRedraw();
-		break;
-	case EA_DELETE:
-		TrySelectDelete();
-		break;
-	case EA_UNDO:
-		UndoUndo(NULL);
-		break;
-	case EA_COPY:
-		EditCopy(NULL);
-		break;
-	case EA_PASTE:
-		EditPaste(NULL);
-		break;
-	case EA_CUT:
-		EditCut(NULL);
-		break;
-	case EA_NEXT:
-		NextWindow();
-		break;
-	case EA_HELP:
-		wDoAccelHelp(key, I2VP(aAccelKeys[iAccelKeyIndex].iContext));
-		break;
-	default:
-		CHECK(FALSE);
-	}
-}
-
-static char * accelKeyNames[] = { "Del", "Ins", "Home", "End", "Pgup", "Pgdn",
-                                  "Up", "Down", "Right", "Left", "Back", "F1", "F2", "F3", "F4", "F5",
-                                  "F6", "F7", "F8", "F9", "F10", "F11", "F12", "NumpadAdd", "NumpadSub"
-                                };
-
-static void SetAccelKeys()
-{
-	for ( int iAccelKey = 0; iAccelKey < COUNT( aAccelKeys ); iAccelKey++ ) {
-		const struct accelKey_s * akP = &aAccelKeys[iAccelKey];
-		int eKey = akP->eKey;
-		int iMode = akP->iMode;
-		const char * sPrefValue = wPrefGetString("accelKey", akP->sPrefName);
-		if (sPrefValue != NULL) {
-			int iMode1 = 0;
-			while (sPrefValue[1] == '-') {
-				switch (sPrefValue[0]) {
-				case 'S':
-					iMode1 |= WKEY_SHIFT;
-					break;
-				case 'C':
-					iMode1 |= WKEY_CTRL;
-					break;
-				case 'A':
-					iMode1 |= WKEY_ALT;
-					break;
-				default:
-					;
-				}
-				sPrefValue += 2;
-			}
-			for (int inx = 0; inx < COUNT( accelKeyNames ); inx++) {
-				if (strcmp(sPrefValue, accelKeyNames[inx]) == 0) {
-					eKey = inx + 1;
-					iMode = iMode1;
-					break;
-				}
-			}
-		}
-		wAttachAccelKey(eKey, iMode, AccelKeyDispatch, I2VP(iAccelKey));
-	}
-}
-#endif /* XTRKCAD_TESTBUILD_NO_WMAIN */
 
 
 /****************************************************************************
@@ -1064,8 +945,6 @@ EXPORT wControl_p wMain(int argc, char * argv[])
 	wSetSplashInfo(_("Initializing menus"));
 	LOG1(log_init, ( "createMenus\n" ))
 	CreateMenus();
-
-	SetAccelKeys();
 
 	LOG1(log_init, ( "initialize\n" ))
 	if (!Initialize()) {
