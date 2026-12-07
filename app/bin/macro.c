@@ -373,7 +373,6 @@ static wDrawBitMap_p arrow0_ctl_bm;
 static wDrawBitMap_p arrow3_bm;
 static wDrawBitMap_p arrow3_shift_bm;
 static wDrawBitMap_p arrow3_ctl_bm;
-static wDrawBitMap_p arrows_bm;
 static wDrawBitMap_p arrowr3_bm;
 static wDrawBitMap_p arrowr3_shift_bm;
 static wDrawBitMap_p arrowr3_ctl_bm;
@@ -385,7 +384,6 @@ static long stepTO = 100;
 EXPORT unsigned long
 playbackTimer; /** if >0 performance measurement in progress */
 
-static wBool_t didPause;
 static wBool_t flashTwice = FALSE;
 
 int DBMCount = 0;
@@ -536,7 +534,7 @@ static void MoveCursor(drawCmd_p d, playbackProc proc, wAction_t action,
 		return;
 	}
 
-	if (playbackTimer == 0 /*&& !didPause*/) {
+	if (playbackTimer == 0) {
 		playbackBm = bm;
 		playbackColor = color;
 		DIST_T dist = FindDistance(playbackPos, pos);
@@ -681,7 +679,6 @@ EXPORT void PlaybackMouse(playbackProc proc, drawCmd_p d, wAction_t action,
                           coOrd pos, wDrawColor color)
 {
 	PlaybackCursor(d, proc, action, pos, wDrawColorBlack);
-	didPause = FALSE;
 }
 
 // #define MOVECURSORTOCOMMANDBUTTON
@@ -781,9 +778,6 @@ static wBool_t backgroundShown;
 
 static wBool_t pauseDemo = FALSE;
 static long bigPause = 2000;
-#ifdef DEMOPAUSE
-static wButton_p demoPause;
-#endif
 static BOOL_T playbackNonStop = FALSE;
 
 static int playbackKeyState;
@@ -1241,9 +1235,6 @@ static void EnableButtons(BOOL_T enable)
 	wControlActive((wControl_p)demoStep, enable);
 	wControlActive((wControl_p)demoNext, enable);
 	wControlActive((wControl_p)demoPlay, enable);
-#ifdef DEMOPAUSE
-	wButtonSetBusy(demoPause, enable);
-#endif
 }
 
 EXPORT void PlaybackMessage(char *line)
@@ -1433,7 +1424,6 @@ static void Playback(void)
 		if (strncmp(paramLine, "STEP", 5) == 0) {
 			wWinTop(demoW);
 			demoWinOnTop = TRUE;
-			didPause = FALSE;
 			EnableButtons(TRUE);
 			if (!demoWinOnTop) {
 				wWinTop(demoW);
@@ -1461,7 +1451,6 @@ static void Playback(void)
 		if (strncmp(paramLine, "CLEAR", 5) == 0) {
 			wTextClear(demoT);
 		} else if (strncmp(paramLine, "MESSAGE", 7) == 0) {
-			didPause = FALSE;
 			wWinTop(demoW);
 			demoWinOnTop = TRUE;
 			while ((fgets(paramLine, STR_LONG_SIZE, paramFile)) != NULL) {
@@ -1539,8 +1528,6 @@ static void Playback(void)
 			DoRedraw();
 
 		} else if (strncmp(paramLine, "PAUSE ", 6) == 0) {
-			didPause = TRUE;
-
 			if (!GetArgs(paramLine + 6, "l", &timeout)) {
 				continue;
 			}
@@ -1556,8 +1543,6 @@ static void Playback(void)
 				demoWinOnTop = FALSE;
 			}
 		} else if (strncmp(paramLine, "BIGPAUSE ", 6) == 0) {
-			didPause = FALSE;
-
 			if (playbackTimer == 0) {
 				timeout = bigPause * playbackDelay / 100;
 				if (timeout <= dragTimeout) {
@@ -2275,22 +2260,6 @@ static void ParamPlayback(char *line)
 	}
 #endif
 	if (strncmp(line, "GROUP ", 6) == 0) {
-#ifdef PGPROC
-		pg = DialogGroupFind(line + 6);
-		if (pg == NULL) {
-			return;
-		}
-		//		for ( inx=0; inx<paramGroups_da.cnt; inx++ ) {
-		//			pg = paramGroups(inx);
-		//			if ( pg->name && strncmp( line+6, pg->name, strlen(
-		// pg->name ) ) == 0 ) {
-		if (pg->proc) {
-			pg->proc(PGACT_PARAM, pg->action);
-		}
-		pg->action = 0;
-//			}
-//		}
-#endif
 		return;
 	}
 
@@ -2550,9 +2519,6 @@ static void ParamPlayback(char *line)
 				if (p->control) {
 					wControlHilite(p->control, FALSE);
 				}
-#ifdef HUH
-			pg->action |= p->change;
-#endif
 			return;
 		}
 		button = NULL;
@@ -3046,11 +3012,6 @@ static long ParamIntRestore(paramGroup_cp pg, int class)
 			break;
 		}
 	}
-#ifdef PGPROC
-	if (pg->proc) {
-		pg->proc(PGACT_RESTORE, change);
-	}
-#endif
 	return change;
 }
 
@@ -3402,8 +3363,6 @@ EXPORT BOOL_T MacroInit(void)
 	                                     "arrowr3_shift.png");
 	arrowr3_ctl_bm = wDrawBitMapCreate(mainD.d, 12, 12, XTRKCAD_SYMBOLS_PATH,
 	                                   "arrowr3_ctl.png");
-	arrows_bm =
-	        wDrawBitMapCreate(mainD.d, 12, 12, XTRKCAD_SYMBOLS_PATH, "arrows.png");
 	flash_bm =
 	        wDrawBitMapCreate(mainD.d, 12, 12, XTRKCAD_SYMBOLS_PATH, "flash.png");
 

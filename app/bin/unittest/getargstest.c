@@ -155,6 +155,7 @@ void TrySelectDelete(void) { }
 void UndoUndo(void *unused) { (void)unused; }
 void wBeep(void) { }
 void wExit(int code) { (void)code; }
+int wTooltipListUnused(void) { return 0; }
 const char *wGetAppLibDir(void) { return NULL; }
 void wMenuListAdd(wControl_p ml, int index, const char *labelStr,
 		   const void *attributes)

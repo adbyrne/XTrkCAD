@@ -148,7 +148,6 @@ static void DDrawLine(drawCmd_p d, coOrd p0, coOrd p1, wDrawWidth width,
 	}
 	d->CoOrd2Pix(d, p0, &x0, &y0);
 	d->CoOrd2Pix(d, p1, &x1, &y1);
-	drawCount++;
 	wDrawLineType_e lineOpt = wDrawLineSolid;
 	unsigned long NotSolid = DC_NOTSOLIDLINE;
 	unsigned long opt = d->options & NotSolid;
@@ -216,7 +215,6 @@ static void DDrawArc(drawCmd_p d, coOrd p, DIST_T r, ANGLE_T angle0,
 		angle0 = NormalizeAngle(angle0 - d->angle);
 	}
 	d->CoOrd2Pix(d, p, &x, &y);
-	drawCount++;
 	wDrawLineType_e lineOpt = wDrawLineSolid;
 	unsigned long NotSolid = DC_NOTSOLIDLINE;
 	unsigned long opt = d->options & NotSolid;
@@ -364,7 +362,6 @@ static void DDrawFillCircle(drawCmd_p d, coOrd p, DIST_T r, wDrawColor color)
 			return;
 		}
 	}
-	drawCount++;
 	if (drawEnable) {
 		wDrawFilledCircle(d->d, x, y, (wDrawPix_t)(rr), color, DRAWOPTS(d));
 	}
@@ -381,7 +378,6 @@ static void DDrawRectangle(drawCmd_p d, coOrd orig, coOrd size,
 	d->CoOrd2Pix(d, orig, &x, &y);
 	w = (wDrawPix_t)((size.x / d->scale) * d->dpi + 0.5);
 	h = (wDrawPix_t)((size.y / d->scale) * d->dpi + 0.5);
-	drawCount++;
 	if (drawEnable) {
 		wDrawOpts opts = DRAWOPTS(d);
 		coOrd p1, p2;
@@ -884,7 +880,6 @@ static void BDrawLine(drawCmd_p d, coOrd p0, coOrd p1, wDrawWidth width,
 	}
 	d->CoOrd2Pix(d, p0, &x0, &y0);
 	d->CoOrd2Pix(d, p1, &x1, &y1);
-	drawCount++;
 	wDrawLineType_e lineOpt = wDrawLineSolid;
 	unsigned long opt = d->options & DC_NOTSOLIDLINE;
 	if (opt == DC_DASH) { lineOpt = wDrawLineDash; }
@@ -940,7 +935,6 @@ static void BDrawArc(drawCmd_p d, coOrd p, DIST_T r, ANGLE_T angle0,
 		angle0 = NormalizeAngle(angle0 - d->angle);
 	}
 	d->CoOrd2Pix(d, p, &x, &y);
-	drawCount++;
 	wDrawLineType_e lineOpt = wDrawLineSolid;
 	unsigned long opt = d->options & DC_NOTSOLIDLINE;
 	if (opt == DC_DASH) { lineOpt = wDrawLineDash; }
@@ -1036,7 +1030,6 @@ static void BDrawFillCircle(drawCmd_p d, coOrd p, DIST_T r, wDrawColor color)
 	} else {
 		if (x + rr < 0 || x - rr > w || y + rr < 0 || y - rr > h) { return; }
 	}
-	drawCount++;
 	if (drawEnable) {
 		wBasicDrawFillCircle(d->d, x, y, (wDrawPix_t)(rr), color, DRAWOPTS(d));
 	}
@@ -1051,7 +1044,6 @@ static void BDrawRectangle(drawCmd_p d, coOrd orig, coOrd size,
 	d->CoOrd2Pix(d, orig, &x, &y);
 	w = (wDrawPix_t)((size.x / d->scale) * d->dpi + 0.5);
 	h = (wDrawPix_t)((size.y / d->scale) * d->dpi + 0.5);
-	drawCount++;
 	if (drawEnable) {
 		wDrawOpts opts = DRAWOPTS(d);
 		coOrd p1, p2;

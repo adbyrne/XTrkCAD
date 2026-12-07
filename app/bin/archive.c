@@ -33,10 +33,20 @@
 #include "common-ui.h"
 #include "fileio.h"
 
-/** @logcmd @showrefby `zip=n` `archive.c` — per-entry detail while unpacking a zip archive
- * (`UnpackArchiveFor`) */
+/** @logcmd @showrefby `zip=n` `archive.c` — per-entry detail while writing a zip archive
+ * (`CreateArchive`) or unpacking one (`UnpackArchiveFor`), and the manifest's
+ * layout and background image (`manifest.c`) */
 int log_zip = 0;
 static BOOL_T log_zipInitted = FALSE;
+
+/** Look up the zip log category (-d zip) on first use */
+static void ZipLogInit(void)
+{
+	if ( !log_zipInitted ) {
+		log_zip = LogFindIndex( "zip" );
+		log_zipInitted = TRUE;
+	}
+}
 
 //char *
 //NativeToUtf8(const char *nativeString)
@@ -198,9 +208,7 @@ BOOL_T AddDirectoryToArchive(
 				// 1.11 reads an uninitialized variable for a directory
 				// entry in zip_close() (add_data(), have_dos_time)
 				zip_file_set_mtime(za, index, stat_entry.st_mtime, 0);
-#if DEBUG
-				printf("Added Directory %s \n", arch_path);
-#endif
+				LOG(log_zip, 1, ("Zip-Added Directory %s \n", arch_path))
 			}
 
 			if (AddDirectoryToArchive(za, full_path, arch_path) != TRUE) {
@@ -238,9 +246,7 @@ BOOL_T AddDirectoryToArchive(
 			zip_file_set_mtime(za, index, stat_entry.st_mtime, 0);
 			MyFree(fullPathUtf8);
 			MyFree(archPathUtf8);
-#if DEBUG
-			printf("Added File %s", full_path);
-#endif
+			LOG(log_zip, 1, ("Zip-Added File %s \n", full_path))
 		}
 		free(arch_path);
 		free(full_path);
@@ -267,6 +273,7 @@ BOOL_T CreateArchive(
 	int err;
 	zip_error_t error;
 
+	ZipLogInit();
 	char * archive = MyStrdup(fileName);  	// Because of const char
 	char * archive_name = FindFilename(archive);
 	char * archive_path;
@@ -296,10 +303,7 @@ BOOL_T CreateArchive(
 		MyFree(archiveUtf8);
 		return FALSE;
 	}
-#if DEBUG
-	printf("====================== \n");
-	printf("Started Archive %s", archive_path);
-#endif
+	LOG(log_zip, 1, ("Zip-Started Archive %s \n", archive_path))
 
 	if (AddDirectoryToArchive(za, dir_path, "") != TRUE) {
 		// It told the user what failed; don't write a partial archive
@@ -335,10 +339,7 @@ BOOL_T CreateArchive(
 	free(archive_path);
 	MyFree(archiveUtf8);
 
-#if DEBUG
-	printf("Moved Archive to %s", fileName);
-	printf("====================== \n");
-#endif
+	LOG(log_zip, 1, ("Zip-Moved Archive to %s \n", fileName))
 	return TRUE;
 }
 
@@ -369,10 +370,7 @@ BOOL_T UnpackArchiveFor(
 	FILE  *fd;
 	long long sum;
 
-	if ( !log_zipInitted ) {
-		log_zip = LogFindIndex( "zip" );
-		log_zipInitted = TRUE;
-	}
+	ZipLogInit();
 	char *destBuffer = MyStrdup(pathName);
 #ifdef UTFCONVERT
 	destBuffer = Convert2UTF8(destBuffer);
@@ -395,14 +393,6 @@ BOOL_T UnpackArchiveFor(
 	for (i = 0; i < zip_get_num_entries(za, 0); i++) {
 		if (zip_stat_index(za, i, 0, &sb) == 0) {
 			len = strlen(sb.name);
-
-#if DEBUG
-			printf("==================\n");
-			printf("Name: [%s], ", sb.name);
-			printf("Size: [%llu], ", sb.size);
-			printf("mtime: [%u]\n", (unsigned int)sb.mtime);
-			printf("mtime: [%u]\n", (unsigned int)sb.mtime);
-#endif
 
 			LOG(log_zip, 1, ("================= \n"))
 			LOG(log_zip, 1, ("Zip-Name [%s] \n", sb.name))
@@ -459,9 +449,6 @@ BOOL_T UnpackArchiveFor(
 			}
 		} else {
 			LOG(log_zip, 1, ("Zip-Unknown File[%s] Line[%d] \n", __FILE__, __LINE__))
-#if DEBUG
-			printf("File[%s] Line[%d]\n", __FILE__, __LINE__);
-#endif
 		}
 	}
 

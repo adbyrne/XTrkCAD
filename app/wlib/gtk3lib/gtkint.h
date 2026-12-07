@@ -46,15 +46,6 @@
 
 extern int wlibRecursionTrace;
 
-#ifdef CURSOR_SURFACE
-typedef struct {
-	cairo_surface_t *surface;
-	wWinPix_t width;
-	wWinPix_t height;
-	wBool_t show;
-} wCursorSurface_t, *wSurface_p;
-#endif
-
 typedef struct {
 	GQueue *elements; // GLib Queue for MRU list
 	int max_capacity; // mamimum number of entries, -1 for unlimited

@@ -133,7 +133,6 @@ EXPORT trkEndPt_p TempEndPt( EPINX_T ep )
 }
 
 
-#ifndef MKTURNOUT
 
 EXPORT trkEndPt_p TempEndPtsAppend( void )
 {
@@ -686,4 +685,3 @@ wBool_t CompareEndPt(
 	REGRESS_CHECK_INT( "Option", epp1, epp2, option )
 	return TRUE;
 }
-#endif

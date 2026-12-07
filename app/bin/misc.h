@@ -52,9 +52,6 @@ extern long labelEnable;
 extern long labelWhen;
 
 extern long dontHideCursor;	// not used
-#ifdef HIDESELECTIONWINDOW
-extern long hideSelectionWindow;	// not used
-#endif
 
 #define GetDim(X) ((units==UNITS_METRIC)?(X)/2.54:(X))
 #define PutDim(X) ((units==UNITS_METRIC)?(X)*2.54:(X))

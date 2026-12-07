@@ -37,6 +37,8 @@ wBool_t listMissingHelpStrings = FALSE;
 
 static wTooltip_t * tooltipsTexts;
 static int tooltipsCount;
+/** One flag per tooltip, set when it is looked up; NULL when not tracking */
+static unsigned char * tooltipsUsed;
 
 /**
  * Initialize tooltip array
@@ -61,6 +63,46 @@ void wInitTooltip( wTooltip_t * bh, unsigned int count )
 void wTooltipListMissing( wBool_t list )
 {
 	listMissingHelpStrings = list;
+}
+
+/**
+ * Start (or stop) recording which tooltips are looked up, for
+ * wTooltipListUnused(). Starting again forgets what was recorded.
+ *
+ * \param track IN TRUE to record lookups from now on
+ */
+
+void wTooltipTrackUnused( wBool_t track )
+{
+	g_free( tooltipsUsed );
+	tooltipsUsed = NULL;
+	if ( track && tooltipsCount > 0 ) {
+		tooltipsUsed = g_new0( unsigned char, tooltipsCount );
+	}
+}
+
+/**
+ * Print "Unused Help String: <name>" for each tooltip no control or menu
+ * looked up since wTooltipTrackUnused( TRUE ). Only the dialogs and menus
+ * that were created count, so open them all first.
+ *
+ * \return the number of tooltips listed, 0 when not tracking
+ */
+
+int wTooltipListUnused( void )
+{
+	int count = 0;
+
+	if ( tooltipsUsed == NULL ) {
+		return 0;
+	}
+	for ( int inx = 0; inx < tooltipsCount; inx++ ) {
+		if ( !tooltipsUsed[inx] ) {
+			printf( "Unused Help String: %s\n", tooltipsTexts[inx].name );
+			count++;
+		}
+	}
+	return count;
 }
 
 /**
@@ -144,9 +186,23 @@ FindTooltip(const char* field)
 
 	if (res == -1) {
 		return(NULL);
-	} else {
-		return(tooltipsTexts[res].value);
 	}
+	if ( tooltipsUsed ) {
+		tooltipsUsed[res] = 1;
+	}
+	return(tooltipsTexts[res].value);
+}
+
+/**
+ * Look up a tooltip by name, as a control does. The text is untranslated.
+ *
+ * \param name IN the tooltip's name
+ * \return the tooltip's text, NULL if there is none
+ */
+
+const char * wTooltipFind( const char * name )
+{
+	return FindTooltip( name );
 }
 
 

@@ -1862,7 +1862,6 @@ static STATUS_T CmdMove(
 		DYNARR_RESET(track_p,auto_select_da);
 		GetMovedTracks(TRUE);
 		SetMoveD( TRUE, base, 0.0 );
-		drawCount = 0;
 		state = 1;
 		return C_CONTINUE;
 	case C_MOVE:
@@ -1885,12 +1884,7 @@ static STATUS_T CmdMove(
 				CreateEndAnchor(GetTrkEndPos(t1,ep1),TRUE);
 			}
 		}
-#ifdef DRAWCOUNT
-		InfoMessage( "   [%s %s] #%ld", FormatDistance(base.x), FormatDistance(base.y),
-		             drawCount );
-#else
 		InfoMessage( "   [%s %s]", FormatDistance(base.x), FormatDistance(base.y) );
-#endif
 		drawEnable = TRUE;
 		return C_CONTINUE;
 	case C_UP:
@@ -2273,12 +2267,8 @@ static STATUS_T CmdRotate(
 				}
 			}
 
-#ifdef DRAWCOUNT
-			InfoMessage( _("Angle %0.3f #%ld"), fabs(diff_angle), drawCount );
-#else
 			InfoMessage( _("Angle %0.3f %s"), fabs(diff_angle),
 			             clockwise?"Clockwise":"Counter-Clockwise" );
-#endif
 			wFlush();
 			drawEnable = TRUE;
 		} else {

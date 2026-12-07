@@ -70,7 +70,6 @@ EXPORT long
 onStartup; /**< controls behaviour after startup: load last layout if zero, else start with blank canvas */
 
 #ifndef XTRKCAD_TESTBUILD_NO_WMAIN
-static int verbose = 0;
 #endif /* XTRKCAD_TESTBUILD_NO_WMAIN */
 
 EXPORT long units = 0;				/**< measurement units: 0 = English, 1 = metric */
@@ -81,9 +80,6 @@ EXPORT long labelEnable = (LABELENABLE_ENDPT_ELEV|LABELENABLE_CARS);
 EXPORT long labelWhen = 2;
 
 EXPORT long dontHideCursor = 0;
-#ifdef HIDESELECTIONWINDOW
-EXPORT long hideSelectionWindow = 0;
-#endif
 
 
 
@@ -584,9 +580,7 @@ EXPORT void DoQuit(void * unused)
 {
 	if (Confirm(_("Quit"), DoQuitAfter)) {
 
-#ifdef CHECK_UNUSED_BALLOONHELP
-		ShowUnusedBalloonHelp();
-#endif
+		wTooltipListUnused();        // -d unusedhints=1
 		LogClose();
 		wExit(0);
 	}
@@ -806,8 +800,8 @@ EXPORT wControl_p wMain(int argc, char * argv[])
 				exit(1);
 			}
 			break;
-		case 'v': /* verbose flag  */
-			verbose++;
+		case 'v': // obsolete, accepted so existing command lines still work
+			fprintf(stderr, _("Option -v is obsolete and has no effect\n"));
 			break;
 		case 'd': /* define loglevel for a group */
 			cp = strchr(optarg, '=');
@@ -1071,6 +1065,7 @@ EXPORT wControl_p wMain(int argc, char * argv[])
 
 	if ( bRunTests ) {
 		int nFail = RegressionTestAll(testTarget);
+		wTooltipListUnused();        // -d unusedhints=1
 		if ( nFail == 0 ) {
 			lprintf( "Regression Tests Pass\n" );
 			exit( 0 );

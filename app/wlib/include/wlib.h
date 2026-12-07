@@ -15,15 +15,6 @@
 #include <stdbool.h>
 #include <stddef.h>
 
-#ifdef USE_SIMPLE_GETTEXT
-char *bindtextdomain(char *domainname, char *dirname);
-char *bind_textdomain_codeset(char *domainname, char *codeset);
-char *textdomain(char *domainname);
-char *gettext(const char *msgid);
-
-// char *g_win32_getlocale (void);
-#endif
-
 // conversion routines to and from UTF-8
 bool wSystemToUTF8(const char *inString, char *outString,
                    unsigned outStringLength);
@@ -93,6 +84,9 @@ unsigned TooltipsGetCount(void);
 void wInitTooltip(wTooltip_t *, unsigned int count);
 
 void wTooltipListMissing(wBool_t list);
+const char * wTooltipFind(const char * name);
+void wTooltipTrackUnused(wBool_t track);
+int wTooltipListUnused(void);
 
 /*----------------------------------------------------------------------------
 
@@ -718,14 +712,6 @@ typedef int wDrawOpts;
 #define wDrawOptNoClip (1 << 1)
 #define wDrawOptTransparent (1 << 2)
 #define wDrawOutlineFont (1 << 3)
-#ifdef CURSOR_SURFACE
-#define wDrawOptCursor (1 << 4)
-#define wDrawOptCursorClr (1 << 5)
-#define wDrawOptCursorClr (1 << 6)
-#define wDrawOptCursorRmv (1 << 7)
-#define wDrawOptCursorQuit (1 << 8)
-#define wDrawOptOpaque (1 << 9)
-#endif
 
 /*
  * Draw destinations for a drawable (struct draw / struct wDraw_t).

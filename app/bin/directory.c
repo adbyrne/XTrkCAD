@@ -119,10 +119,6 @@ BOOL_T DeleteDirectory(const char *dir_path)
 			DynStringFree(&path);
 			closedir(dir);
 			return FALSE;
-		} else {
-#if DEBUG
-			printf("Removed a file: %s \n", full_path);
-#endif
 		}
 	}
 
@@ -133,10 +129,6 @@ BOOL_T DeleteDirectory(const char *dir_path)
 	if (rmdir(dir_path)) {
 		NoticeMessage(MSG_RMDIR_FAIL, _("Continue"), NULL, dir_path);
 		return FALSE;
-	} else {
-#if DEBUG
-		printf("Removed a directory: %s \n", dir_path);
-#endif
 	}
 	return TRUE;
 }

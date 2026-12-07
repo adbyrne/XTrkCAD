@@ -35,8 +35,6 @@
 #include "track.h"
 #include "wlib.h"
 
-// #define PERFORMANCE_TEST		/**< set to measure performance of redraw */
-
 #undef BBORDER
 #undef LBORDER
 static int lborder, bborder;
@@ -87,9 +85,7 @@ static int log_timemainredraw = 0;
  *
  */
 
-EXPORT long drawCount;
 EXPORT BOOL_T drawEnable = TRUE;
-EXPORT long currRedraw = 0;
 EXPORT long constrainMain = 0;
 EXPORT long liveMap = 0;
 EXPORT long descriptionFontSize = 72;
@@ -381,10 +377,6 @@ EXPORT void MainRedraw(void)
 	orig.y -= bborder / mainD.dpi * mainD.scale;
 
 	// measure redraw of main canvas
-#ifdef PERFORMANCE_TEST
-	struct timespec start, end;
-	clock_gettime(CLOCK_MONOTONIC, &start);
-#endif
 
 	wDrawStart(mainD.d);
 
@@ -454,15 +446,6 @@ EXPORT void MainRedraw(void)
 
 	wDrawFinish(mainD.d);
 
-#ifdef PERFORMANCE_TEST
-	// end measuring main canvas
-	clock_gettime(CLOCK_MONOTONIC, &end);
-	double time_spent = (end.tv_sec - start.tv_sec) + (end.tv_nsec -
-	                    start.tv_nsec) / 1e9;
-
-	LogPrintf("MainRedraw No. %d took %f sec\n", currRedraw, time_spent);
-#endif
-	currRedraw++;
 
 	InfoScale();
 	LOG(log_timemainredraw, 1,
@@ -2062,9 +2045,6 @@ static STATUS_T CmdPan(wAction_t action, coOrd pos)
 
 	return C_CONTINUE;
 }
-static wMenuPush_p zoomExtents, panOrig, panHere;
-static wMenuPush_p zoomLvl1, zoomLvl2, zoomLvl3, zoomLvl4, zoomLvl5, zoomLvl6,
-       zoomLvl7, zoomLvl8, zoomLvl9;
 
 EXPORT void PanMenuEnter(void *keyVP)
 {
@@ -2096,30 +2076,30 @@ EXPORT void InitCmdPan2(wMenu_p menu)
 	                GetBalloonHelpStr("cmdModifyMode"), 0, DoCommandB,
 	                I2VP(modifyCmdInx));
 	wMenuSeparatorCreate(panPopupM);
-	zoomExtents = wMenuPushCreate(panPopupM, "", _("Zoom to extents - 'e'"), 0,
-	                              PanMenuEnter, I2VP('e'));
-	zoomLvl1 = wMenuPushCreate(panPopupM, "", _("Zoom to 1:1 - '1'"), 0,
-	                           PanMenuEnter, I2VP('1'));
-	zoomLvl2 = wMenuPushCreate(panPopupM, "", _("Zoom to 1:2 - '2'"), 0,
-	                           PanMenuEnter, I2VP('2'));
-	zoomLvl3 = wMenuPushCreate(panPopupM, "", _("Zoom to 1:3 - '3'"), 0,
-	                           PanMenuEnter, I2VP('3'));
-	zoomLvl4 = wMenuPushCreate(panPopupM, "", _("Zoom to 1:4 - '4'"), 0,
-	                           PanMenuEnter, I2VP('4'));
-	zoomLvl5 = wMenuPushCreate(panPopupM, "", _("Zoom to 1:5 - '5'"), 0,
-	                           PanMenuEnter, I2VP('5'));
-	zoomLvl6 = wMenuPushCreate(panPopupM, "", _("Zoom to 1:6 - '6'"), 0,
-	                           PanMenuEnter, I2VP('6'));
-	zoomLvl7 = wMenuPushCreate(panPopupM, "", _("Zoom to 1:7 - '7'"), 0,
-	                           PanMenuEnter, I2VP('7'));
-	zoomLvl8 = wMenuPushCreate(panPopupM, "", _("Zoom to 1:8 - '8'"), 0,
-	                           PanMenuEnter, I2VP('8'));
-	zoomLvl9 = wMenuPushCreate(panPopupM, "", _("Zoom to 1:9 - '9'"), 0,
-	                           PanMenuEnter, I2VP('9'));
-	panOrig = wMenuPushCreate(panPopupM, "", _("Pan to Origin - 'o'/'0'"), 0,
-	                          PanMenuEnter, I2VP('o'));
+	wMenuPushCreate(panPopupM, "", _("Zoom to extents - 'e'"), 0,
+	                PanMenuEnter, I2VP('e'));
+	wMenuPushCreate(panPopupM, "", _("Zoom to 1:1 - '1'"), 0,
+	                PanMenuEnter, I2VP('1'));
+	wMenuPushCreate(panPopupM, "", _("Zoom to 1:2 - '2'"), 0,
+	                PanMenuEnter, I2VP('2'));
+	wMenuPushCreate(panPopupM, "", _("Zoom to 1:3 - '3'"), 0,
+	                PanMenuEnter, I2VP('3'));
+	wMenuPushCreate(panPopupM, "", _("Zoom to 1:4 - '4'"), 0,
+	                PanMenuEnter, I2VP('4'));
+	wMenuPushCreate(panPopupM, "", _("Zoom to 1:5 - '5'"), 0,
+	                PanMenuEnter, I2VP('5'));
+	wMenuPushCreate(panPopupM, "", _("Zoom to 1:6 - '6'"), 0,
+	                PanMenuEnter, I2VP('6'));
+	wMenuPushCreate(panPopupM, "", _("Zoom to 1:7 - '7'"), 0,
+	                PanMenuEnter, I2VP('7'));
+	wMenuPushCreate(panPopupM, "", _("Zoom to 1:8 - '8'"), 0,
+	                PanMenuEnter, I2VP('8'));
+	wMenuPushCreate(panPopupM, "", _("Zoom to 1:9 - '9'"), 0,
+	                PanMenuEnter, I2VP('9'));
+	wMenuPushCreate(panPopupM, "", _("Pan to Origin - 'o'/'0'"), 0,
+	                PanMenuEnter, I2VP('o'));
 	wMenu_p zoomPanM = wMenuMenuCreate(panPopupM, "", _("_Zoom"));
 	InitCmdZoom(NULL, NULL, NULL, zoomPanM);
-	panHere = wMenuPushCreate(panPopupM, "", _("Pan center here - 'c'"), 0,
-	                          PanHere, I2VP(3));
+	wMenuPushCreate(panPopupM, "", _("Pan center here - 'c'"), 0,
+	                PanHere, I2VP(3));
 }

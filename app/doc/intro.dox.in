@@ -442,7 +442,8 @@ developers.
 
 - <b>`v`</b>
 
-  - verbose mode.
+  - obsolete: accepted so that existing command lines keep working, but it has no
+effect.
 
 - <b>`d logcontrol`</b>
 

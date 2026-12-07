@@ -546,10 +546,6 @@ static BOOL_T IntersectLine( POS_T *fx0, POS_T *fy0, POS_T x1, POS_T y1,
 {
 	POS_T x0=*fx0, y0=*fy0, dx, dy;
 	BOOL_T rc;
-#ifdef TEST
-	printf("        IntersectLine( P0=[%0.2f %0.2f] P1=[%0.2f %0.2f] X=%0.2f Y=%0.2f\n",
-	       x0, y0, x1, y1, x, y );
-#endif
 	dx = x1-x0;
 	dy = y1-y0;
 	if (dy==0.0) {
@@ -568,13 +564,6 @@ static BOOL_T IntersectLine( POS_T *fx0, POS_T *fy0, POS_T x1, POS_T y1,
 			rc = TRUE;
 		}
 	}
-#ifdef TEST
-	if (rc) {
-		printf("        = TRUE [%0.2f %0.2f]\n", *fx0, *fy0 );
-	} else {
-		printf("        = FALSE\n");
-	}
-#endif
 	return rc;
 }
 
@@ -593,10 +582,6 @@ static BOOL_T IntersectLine( POS_T *fx0, POS_T *fy0, POS_T x1, POS_T y1,
  */
 static void IntersectBox( coOrd *p1, coOrd p0, coOrd size, int x1, int y1 )
 {
-#ifdef TEST
-	printf("    IntersectBox( P1=[%0.2f %0.2f] P0=[%0.2f %0.2f] S=[%0.2f %0.2f] X1=%d Y1=%d\n",
-	       p1->x, p1->y, p0.x, p0.y, size.x, size.y, x1, y1 );
-#endif
 	if ( y1!=0 &&
 	     IntersectLine( &p1->x, &p1->y, p0.x, p0.y, size.x,
 	                    (y1==-1?(POS_T)0.0:size.y) )) {
@@ -627,11 +612,6 @@ BOOL_T ClipLine( coOrd *fp0, coOrd *fp1, coOrd orig, double angle, coOrd size )
 	coOrd p0 = *fp0, p1 = * fp1;
 	int x0, y0, x1, y1;
 
-#ifdef TEST
-	printf("ClipLine( P0=[%0.2f %0.2f] P1=[%0.2f %0.2f] O=[%0.2f %0.2f] A=%0.2f S=[%0.2f %0.2f]\n",
-	       p0.x, p0.y, p1.x, p1.y, orig.x, orig.y, angle, size.x, size.y );
-#endif
-
 	Rotate( &p0, orig, -angle );
 	Rotate( &p1, orig, -angle );
 	p0.x -= orig.x; p0.y -= orig.y;
@@ -656,10 +636,6 @@ BOOL_T ClipLine( coOrd *fp0, coOrd *fp1, coOrd orig, double angle, coOrd size )
 	if ( p1.y < 0.0-EPSILON ) { y1 = -1; }
 	else if ( p1.y > size.y+EPSILON ) { y1 = 1; }
 	else { y1 = 0; }
-
-#ifdef TEST
-	printf("  X0=%d Y0=%d X1=%d Y1=%d\n", x0, y0, x1, y1 );
-#endif
 
 	/* simple cases: one or both points within box */
 	if ( x0==0 && y0==0 ) {
@@ -691,10 +667,6 @@ BOOL_T ClipLine( coOrd *fp0, coOrd *fp1, coOrd orig, double angle, coOrd size )
 	     (y0!=0 && y0==y1) ) { /* both above or below */
 		return 0;
 	}
-
-#ifdef TEST
-	printf("  complex intersection\n");
-#endif
 
 	/* possible intersection */
 	if ( y0!=0 &&
@@ -781,36 +753,3 @@ double FindArcCenter(
 	return a1*2.0;
 }
 
-
-#ifdef TEST
-void Test( double p0x, double p0y, double p1x, double p1y, double origx,
-           double origy, double angle, double sizex, double sizey )
-{
-
-	coOrd p0, p1, orig, size, p0a, p1a;
-	BOOL_T rc;
-	p0.x = p0x; p0.y = p0y; p1.x = p1x; p1.y = p1y;
-	orig.x = origx; orig.y = origy;
-	size.x = sizex; size.y = sizey;
-	p0a = p0; p1a = p1;
-	rc = ClipLine( &p0, &p1, orig, angle, size );
-	printf("clipLine=%d P0=[%0.3f %0.3f] P1=[%0.3f %0.3f]\n", rc,
-	       p0.x, p0.y, p1.x, p1.y );
-}
-
-INT_T Main( INT_T argc, char *argv[] )
-{
-	double a[9];
-	int i;
-	if (argc != 10) {
-		printf("usage: a x0 y0 x1 y1 xo yo a xs ys\n");
-		Exit(1);
-	}
-	argv++;
-	for (i=0; i<9; i++) {
-		a[i] = atof( *argv++ );
-	}
-
-	Test( a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7], a[8] );
-}
-#endif

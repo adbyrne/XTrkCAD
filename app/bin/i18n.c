@@ -53,10 +53,5 @@ void InitGettext( void )
 	bind_textdomain_codeset(XTRKCAD_PACKAGE, "UTF-8");
 	textdomain(XTRKCAD_PACKAGE);
 
-#ifdef VERBOSE
-	printf(_("Gettext initialized (PACKAGE=%s, LOCALEDIR=%s, LC_ALL=%s).\n"),
-	       XTRKCAD_PACKAGE, directory, setlocale(LC_ALL, NULL));
-#endif
-
 #endif /* XTRKCAD_USE_GETTEXT */
 }

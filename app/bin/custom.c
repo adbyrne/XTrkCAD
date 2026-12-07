@@ -110,16 +110,6 @@ void DoEasementRedir( void * unused )
 	}
 }
 
-#ifdef STRUCTDESIGNER
-static addButtonCallBack_t structDesignerP;
-void DoStructDesignerRedir( void )
-{
-	if (structDesignerP) {
-		structDesignerP(NULL);
-	}
-}
-#endif
-
 /**
  * Initialize track commands
  *

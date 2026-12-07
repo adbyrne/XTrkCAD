@@ -58,10 +58,8 @@ void AdjustStraightEndPt( track_p t, EPINX_T inx, coOrd pos )
 	          ("AdjustLIneEndPt( %d, %d ) not on STRAIGHT %d\n",
 	           GetTrkIndex(t), inx, GetTrkType(t) ) );
 	UndoModify( t );
-#ifdef VERBOSE
-	lprintf("adjustStraightEndPt T%d[%d] p=[%0.3f %0.3f]\n",
-	        GetTrkIndex(t), inx, pos.x, pos.y );
-#endif
+	LOG( log_straight, 1, ( "AdjustStraightEndPt T%d[%d] p=[%0.3f %0.3f]\n",
+	                        GetTrkIndex(t), inx, pos.x, pos.y ) )
 	SetTrkEndPoint( t, inx, pos, GetTrkEndAngle(t,inx));
 	ComputeBoundingBox( t );
 	CheckTrackLength( t );
