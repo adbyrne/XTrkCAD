@@ -145,6 +145,7 @@ void MainRedraw(void) { }
 void MapWindowShow(int state) { (void)state; }
 void MessageListAppend(const char *a, const char *b) { (void)a; (void)b; }
 void Reset(void) { }
+void ResetCheckPointCounts(void) { }
 void ResetLayers(void) { }
 void SaveState(void) { }
 void SetLayoutFullPath(const char *fileName) { (void)fileName; }

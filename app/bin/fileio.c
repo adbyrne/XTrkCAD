@@ -326,7 +326,7 @@ static struct wFilSel_t * examplesFile_fs = NULL;
 static char * checkPtFileName1;
 static char * checkPtFileName2;
 static char * checkPtFileNameBackup;
-/** Number of the next checkpoint backup, <layout>NN.bkp */
+/** Number of the next checkpoint backup, \<layout\>NN.bkp */
 static wIndex_t generations_count = 0;
 wIndex_t max_generations_count = 10;
 /** Checkpoints since the last save (or autosave) */
@@ -1151,7 +1151,7 @@ EXPORT long autosaveChkPoints = 0;
  * Start counting checkpoints and autosaves anew, for a layout that was just
  * loaded or created with File > New: its first autosave comes after
  * autosaveChkPoints checkpoints of its own, and its first checkpoint backup
- * is <layout>00.bkp. Call it together with resetting changed and checkPtMark.
+ * is \<layout\>00.bkp. Call it together with resetting changed and checkPtMark.
  */
 EXPORT void ResetCheckPointCounts( void )
 {
