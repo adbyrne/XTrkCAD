@@ -1683,13 +1683,6 @@ static void RescaleDraw( track_p trk, FLOAT_T ratio )
 	RescaleSegs( xx->segCnt, xx->segs, ratio, ratio, ratio );
 }
 
-#if 0
-static void DoConvertFill(void)
-{
-
-}
-#endif
-
 static drawModContext_t drawModCmdContext = {
 	InfoMessage,
 	DoRedraw,
@@ -1703,22 +1696,6 @@ static paramFloatRange_t r100_100 = { -100.0, 100.0, 50 };  //Allow negative num
 static paramFloatRange_t r0_10000 = { 0, 10000 };
 static paramFloatRange_t r360_360 = { -360, 360, 80 };
 static paramFloatRange_t r0_360 = { 0, 360, 80 };
-
-#ifdef TODO_UNUSED
-static void DrawModDlgUpdate(
-        paramGroup_p pg,
-        int inx,
-        void * valueP )
-{
-	DrawGeomModify(C_UPDATE,zero,&drawModCmdContext);
-	FormLoadSingleControl(&drawModPG,
-	                      drawModRotCenterInx-1);	  	//Make sure the angle is updated in case center moved
-	FormLoadSingleControl(&drawModPG,drawModRadius);			 	// Make sure Radius updated
-	FormLoadSingleControl(&drawModPG,drawModRelAngle);				//Relative Angle as well
-	MainRedraw();
-
-}
-#endif
 
 static paramData_t drawModPolyPLs[] = {
 	{ PD_FLOAT, &drawModCmdContext.length, "dmp-length", PDO_NOPREF|PDO_DIM|PDO_NORECORD|BO_ENTER, &r0_10000, N_("Seg Lth") },

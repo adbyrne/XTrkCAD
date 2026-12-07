@@ -147,19 +147,6 @@ EXPORT char * CreateSegPathList(track_p trk)
 }
 
 
-#if 0
-static void GetCornuAngles( ANGLE_T *a0, ANGLE_T *a1, track_p trk )
-{
-	CHECK( trk != NULL );
-
-	*a0 = NormalizeAngle( GetTrkEndAngle(trk,0) );
-	*a1 = NormalizeAngle( GetTrkEndAngle(trk,1)  );
-
-	LOG( log_cornu, 4, ( "getCornuAngles: = %0.3f %0.3f\n", *a0, *a1 ) )
-}
-#endif
-
-
 static void ComputeCornuBoundingBox( track_p trk, struct extraDataCornu_t * xx )
 {
 	coOrd orig, size;

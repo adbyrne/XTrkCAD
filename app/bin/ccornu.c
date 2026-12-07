@@ -1921,21 +1921,6 @@ EXPORT STATUS_T AdjustCornuCurve(
 
 }
 
-#ifdef TODO_UNUSED
-static void cornuModDlgUpdate(
-        paramGroup_p pg,
-        int inx,
-        void * valueP )
-{
-	AdjustCornuCurve(C_UPDATE, zero, InfoMessage);
-	FormLoadSingleControl(&cornuModPG,
-	                      cornuModEndRadius);			 	// Make sure Radius updated
-	FormLoadSingleControl(&cornuModPG,cornuModEndAngle);				//Relative Angle as well
-	TempRedraw();
-
-}
-#endif
-
 /**
  * CmdCornuModify
  *

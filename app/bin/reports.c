@@ -508,8 +508,8 @@ static void ReportsShowDialog(reportsDialog_t *rd, const char *title)
 		 * was added). This also means rd->text is created via
 		 * wTextCreate()'s standalone/no-.ui-needed code path (parent
 		 * lacks F_DEFINEDINBUILDER) -- otherwise unexercised anywhere in
-		 * this codebase (checked: not even wlib/test/testapp.c calls
-		 * wTextCreate() against a non-builder parent). */
+		 * this codebase (nothing else calls wTextCreate() against a
+		 * non-builder parent). */
 		{
 			wControl_p textBacking = wWinDialogCreate( NULL, NULL, NULL,
 			                         "reportstextbacking", 0L, NULL, NULL );

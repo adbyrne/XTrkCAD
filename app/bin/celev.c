@@ -122,48 +122,6 @@ static void CreateSplitAnchor(coOrd pos, track_p t)
 }
 
 
-#if 0
-static void CreateMoveAnchor(coOrd pos)
-{
-	DYNARR_SET(trkSeg_t,anchors_da,anchors_da.cnt+5);
-	DrawArrowHeads(&DYNARR_N(trkSeg_t,anchors_da,anchors_da.cnt-5),pos,0,TRUE,
-	               wDrawColorBlue);
-	DYNARR_SET(trkSeg_t,anchors_da,anchors_da.cnt+5);
-	DrawArrowHeads(&DYNARR_N(trkSeg_t,anchors_da,anchors_da.cnt-5),pos,90,TRUE,
-	               wDrawColorBlue);
-	DYNARR_APPEND(trkSeg_t,anchors_da,1);
-	CreateSquareAnchor(pos);
-}
-#endif
-
-#ifdef TODO_UNUSED
-static void LayoutElevW(
-        paramData_t * pd,
-        int inx,
-        wWinPix_t colX,
-        wWinPix_t * x,
-        wWinPix_t * y )
-{
-	static wWinPix_t h = 0;
-	switch ( inx ) {
-	case I_HEIGHT:
-		h = wControlGetHeight( elevationPLs[I_MODE].control )/(COUNT(
-		                elevModeLabels )-1);
-#ifndef WINDOWS
-		h += 3;
-#endif
-		*y = DlgSepTop+h+h/2;
-		break;
-	case I_COMPUTED:
-	case I_GRADE:
-	case I_STATION:
-		*y = DlgSepTop+h*(inx+1);
-		break;
-	}
-}
-#endif
-
-
 static int GetElevMode( void )
 {
 	int mode;
