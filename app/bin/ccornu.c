@@ -164,7 +164,6 @@ static struct {
 
 } Da;
 
-static trkSeg_p curCornu;
 static wIndex_t cornuHotBarCmdInx;
 
 static struct {
@@ -185,7 +184,6 @@ static char * CmdCornuHotBarProc(
 	switch ( op ) {
 	case HB_SELECT:
 		CmdCornu( C_CANCEL, zero );
-		curCornu = trkseg;
 		DoCommandB( I2VP(cornuHotBarCmdInx) );
 		return NULL;
 	case HB_LISTTITLE:

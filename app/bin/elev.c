@@ -238,7 +238,6 @@ static void FindDefElev( void )
 }
 
 
-static int foundNewDefElev;
 static void FindAttachedDefElev( track_p trk, BOOL_T remove )
 /* Find all DefElev's attached (directly or not) to this trk
  *   if 'remove' then clr ELEVPATH bit
@@ -246,7 +245,6 @@ static void FindAttachedDefElev( track_p trk, BOOL_T remove )
  *      elist_da
  * Outputs:
  *      defelev_da       - list of DefElev
- *      foundNewDefElev  - found a DefElev not already on ElevPath
  */
 {
 	int i1;
@@ -254,7 +252,6 @@ static void FindAttachedDefElev( track_p trk, BOOL_T remove )
 	EPINX_T ep, cnt;
 	defelev_t * dep;
 
-	foundNewDefElev = FALSE;
 	DYNARR_RESET( elist_t, elist_da );
 	elistAppend( trk, 0, 0 );
 	SetTrkBits( trk, TB_PROCESSED );
@@ -274,9 +271,6 @@ static void FindAttachedDefElev( track_p trk, BOOL_T remove )
 				dep->trk = trk;
 				dep->ep = ep;
 				dep->elev = GetTrkEndElevHeight(trk,ep);
-				if ( !(GetTrkBits(trk)&TB_ELEVPATH) ) {
-					foundNewDefElev = TRUE;
-				}
 			} else {
 				trk1 = GetTrkEndTrk(trk,ep);
 				if (trk1) {

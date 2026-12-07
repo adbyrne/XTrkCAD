@@ -850,8 +850,6 @@ void AddAnchorJoin(coOrd pos, ANGLE_T angle)
 }
 
 static BOOL_T infoSubst = FALSE;
-static track_p anchor_trk;
-static coOrd anchor_pos;
 static ANGLE_T anchor_angle = 0.0;
 
 static STATUS_T CmdJoin(
@@ -892,7 +890,6 @@ static STATUS_T CmdJoin(
 		Dj.cornuMode = FALSE;
 		/*FormGroupRecord( &easementPG );*/
 		infoSubst = FALSE;
-		anchor_trk = NULL;
 		if (easementVal < 0.0) {
 			commandContext = I2VP(cornuJoinTrack);
 			return CmdCornu(action, pos);
@@ -900,7 +897,6 @@ static STATUS_T CmdJoin(
 		return C_CONTINUE;
 
 	case wActionMove:
-		anchor_trk = NULL;
 		DYNARR_RESET(rkSeg_t,Dj.anchors);
 		if ((easementVal < 0) && Dj.joinMoveState == 0 ) {
 			commandContext = I2VP(cornuJoinTrack);
@@ -933,8 +929,6 @@ static STATUS_T CmdJoin(
 		} else {
 			anchor_angle = FindAngle(pos,GetTrkEndPos(trk,ep));
 		}
-		anchor_trk = trk;
-		anchor_pos = pos;
 		AddAnchorJoin(pos,anchor_angle);
 		break;
 		
