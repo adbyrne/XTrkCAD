@@ -116,6 +116,7 @@ void DoLoad( void );
 void DoExamples( void );
 void DoFileList( int, const char *, void * );
 void TryCheckPoint( void );
+void ResetCheckPointCounts( void );
 void CleanupCheckpointFiles( void );
 void CleanupTempArchive( void );
 int ExistsCheckpoint( void );
