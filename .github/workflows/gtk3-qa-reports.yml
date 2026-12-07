@@ -215,11 +215,10 @@ jobs:
     # Conservative check-set (bugprone-*/performance-*/portability-*)
     # scoped to app/bin+app/dynstring+app/cornu+app/help+app/tools (the last
     # two added SF #701/#729-730 follow-up, bug-tracker.md Action Queue item
-    # 22). Excludes bdf2xtp.c and ppedit_gtk1.c (dead code, not referenced by
-    # any CMakeLists.txt target) and helphelper.c (macOS-only, if(APPLE) in
-    # app/bin/CMakeLists.txt) -- none of the three are part of the Linux
+    # 22). Excludes helphelper.c (macOS-only, if(APPLE) in
+    # app/bin/CMakeLists.txt) -- it isn't part of the Linux
     # build's compile_commands.json, so clang-tidy can't get real compile
-    # flags for them and errors out. Also excludes app/tools/dirent.c/
+    # flags for it and errors out. Also excludes app/tools/dirent.c/
     # dirent.h, a vendored public-domain Win32 dirent shim (Kevlin Henney,
     # 1997/2003) -- same treatment as the other vendored exclusions below.
     # readability-*/modernize-* deliberately excluded for now -- expected to
@@ -248,7 +247,7 @@ jobs:
     # two exclusions are explicit rather than by construction: win32/ (Windows-only sources,
     # gtk3lib/CMakeLists.txt guards them behind if(WIN32) so they're never in this Linux build's
     # compile_commands.json -- same "clang-tidy can't get real compile flags" problem as
-    # bdf2xtp.c/helphelper.c/ppedit_gtk1.c above) and wrapbox/ (vendored GTK "eggwrapbox" widget,
+    # helphelper.c above) and wrapbox/ (vendored GTK "eggwrapbox" widget,
     # same treatment as astyle-check's --exclude=wrapbox -- it IS built on Linux via its own
     # add_subdirectory(), so it needs an explicit exclude unlike win32/). gtk3lib/unix/ has no
     # exclusion -- it's real project code, built and in scope.
@@ -316,7 +315,7 @@ jobs:
           # compile_commands.json entries each -- clang-tidy's own "[N/139]" progress counter can
           # exceed the 139 filename arguments below by a couple as a result. That's expected, not
           # a sign of a duplicate/broken entry.
-          mapfile -t FILES < <(find app/bin app/dynstring app/cornu app/help app/tools app/wlib/gtk3lib -name "*.c" | grep -v unittest | grep -vE 'bdf2xtp\.c|helphelper\.c|ppedit_gtk1\.c|app/tools/dirent\.c|app/bin/stringxtc\.c|app/wlib/gtk3lib/win32/|app/wlib/gtk3lib/wrapbox/')
+          mapfile -t FILES < <(find app/bin app/dynstring app/cornu app/help app/tools app/wlib/gtk3lib -name "*.c" | grep -v unittest | grep -vE 'helphelper\.c|app/tools/dirent\.c|app/bin/stringxtc\.c|app/wlib/gtk3lib/win32/|app/wlib/gtk3lib/wrapbox/')
           # --header-filter='.*/app/' matters beyond style: without it, clang-tidy
           # reports on every system header (GTK/glib/atk from /usr/include, pulled
           # in via plain -I not -isystem so clang-tidy's own default system-header

@@ -3104,60 +3104,6 @@ static void CarDlgOk( const void * unused )
 
 
 
-#ifdef TODO_UNUSED
-static void CarDlgLayout(
-        paramData_t * pd,
-        int inx,
-        wWinPix_t currX,
-        wWinPix_t *xx,
-        wWinPix_t *yy )
-{
-	static wWinPix_t col2pos = 0;
-	wWinPix_t y0, y1;
-
-	switch (inx) {
-	case I_CD_PROTOTYPE_STR:
-	case I_CD_PARTNO_STR:
-	case I_CD_ISLOCO:
-	case I_CD_IMPORT:
-	case I_CD_TYPE_LIST:
-		*yy = wControlGetPosY(carDlgPLs[inx-1].control);
-		break;
-	case I_CD_NEWPROTO:
-		*yy = wControlGetPosY(carDlgPLs[I_CD_NEW].control);
-		break;
-	case I_CD_CPLRLEN:
-	case I_CD_CARWIDTH:
-		if ( col2pos == 0 ) {
-			col2pos = wLabelWidth( _("Coupler Length") )+20;
-		}
-		*xx = wControlBeside(carDlgPLs[inx-1].control) + col2pos;
-		break;
-	case I_CD_DESC_STR:
-		*yy = wControlBelow(carDlgPLs[I_CD_PARTNO_STR].control) + 3;
-		break;
-	case I_CD_CPLRMNT:
-		*yy = wControlBelow(carDlgPLs[I_CD_TRKOFFSET].control) + 3;
-		break;
-	case I_CD_CPLDLEN:
-		*yy = wControlBelow(carDlgPLs[I_CD_CPLRMNT].control) + 3;
-		break;
-	case I_CD_CANVAS:
-		*yy = wControlBelow(carDlgPLs[I_CD_CPLDLEN].control)+5;
-		break;
-	case I_CD_ITEMINDEX:
-		*yy = wControlGetPosY(carDlgPLs[I_CD_ROADNAME_LIST].control);
-		break;
-	case I_CD_MSG:
-		y0 = wControlBelow(carDlgPLs[I_CD_ITEMINDEX-1].control);
-		y1 = wControlBelow(carDlgPLs[I_CD_MSG-1].control);
-		*yy = ((y0>y1)?y0:y1) + 10;
-		break;
-	}
-}
-#endif
-
-
 void DoCarPartDlg( void )
 {
 	paramData_t * pd;

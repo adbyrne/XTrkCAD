@@ -104,19 +104,6 @@ EXPORT void FixUpBezierSegs(trkSeg_p p,int segCnt)
 }
 
 
-#if 0
-static void GetBezierAngles( ANGLE_T *a0, ANGLE_T *a1, track_p trk )
-{
-	CHECK( trk != NULL );
-
-	*a0 = NormalizeAngle( GetTrkEndAngle(trk,0) );
-	*a1 = NormalizeAngle( GetTrkEndAngle(trk,1)  );
-
-	LOG( log_bezier, 4, ( "getBezierAngles: = %0.3f %0.3f\n", *a0, *a1 ) )
-}
-#endif
-
-
 static void ComputeBezierBoundingBox( track_p trk,
                                       struct extraDataBezier_t * xx )
 {

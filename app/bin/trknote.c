@@ -518,35 +518,6 @@ static void KeepNote( void * extra, const void * live )
 }
 
 
-#if 0
-/**
- * Get the delimited marker for the current note. Markers start and end with
- * a delimiter. The marker itself is a single digit number. For plain text notes
- * no marker is used for backwards compatibility
- *
- * \param command IN the note's command code
- * \return a pointer to the marker string.
- */
-
-static char *
-GetNoteMarker(enum noteCommands command )
-{
-	static char marker[2 * sizeof(DELIMITER) + 3];
-
-	switch (command) {
-	case OP_NOTEFILE:
-	case OP_NOTELINK:
-		sprintf(marker, DELIMITER "%d" DELIMITER, command);
-		break;
-	case OP_NOTETEXT:
-	default:
-		*marker = '\0';
-		break;
-	}
-	return(marker);
-}
-#endif
-
 /**
  * Write the note to file. Handles the complete syntax for a note statement
  *

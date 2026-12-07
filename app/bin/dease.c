@@ -239,22 +239,6 @@ static wBool_t EasementDlgUpdate(
 }
 
 
-#ifdef TODO_UNUSED
-static void LayoutEasementW(
-        paramData_t * pd,
-        int inx,
-        wWinPix_t colX,
-        wWinPix_t * x,
-        wWinPix_t * y )
-{
-	if ( inx == 2 ) {
-		wControlSetPos( easementPLs[0].control, *x,
-		                wControlGetPosY(easementPLs[0].control) );
-	}
-}
-#endif
-
-
 static void DoEasement( void * unused )
 {
 	if (easementW == NULL) {

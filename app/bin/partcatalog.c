@@ -91,30 +91,6 @@ DestroyCatalog(Catalog *catalog)
 	catalog->head = NULL;
 }
 
-#if 0
-/**
- * Create a new CatalogEntry and add it to the linked list. The newly
- * created entry is inserted into the list after the given position
- *
- * \param entry IN insertion point
- * \return pointer to new entry
- */
-
-static CatalogEntry *
-InsertIntoCatalogAfter(CatalogEntry *entry)
-{
-	CatalogEntry *newEntry = (CatalogEntry *)MyMalloc(sizeof(CatalogEntry));
-	newEntry->next = entry->next;
-	newEntry->prev = entry;
-	entry->next = newEntry;
-	newEntry->files = 0;
-	newEntry->contents = NULL;
-	newEntry->tag = NULL;
-
-	return (newEntry);
-}
-#endif
-
 /**
  * Count the elements in the linked list
  *
