@@ -214,6 +214,14 @@ Its pushes use `GITHUB_TOKEN`, which never triggers push-event workflows, so it 
   `unittest/` directories are
   excluded by design. The command, version and exclude list live in `tools/astyle-check.sh`;
   run it locally before pushing.
+- **`preprocessor-switches-check`** — `tools/check-preprocessor-switches.py` fails on `#if 0`
+  and on a `#if`, `#ifdef`, `#ifndef` or `#elif` that tests a symbol nothing defines, so the
+  code under it is never compiled, or always is (\devissue{123}). Defined means a `#define`
+  anywhere in the repository (commented out counts: that is how a switch is turned on by hand),
+  a `#cmakedefine`, or a CMake compile definition; macros the compiler, platform or a library
+  defines are listed in the script's `EXTERNAL`, with what defines them. Vendored code is left
+  out. Debug output belongs in a `-d` log category instead (\ref testing "Testing"). Run it
+  locally with `--list` to see every symbol tested and where it is defined.
 - **`fuzz-getargs`** — a bounded-time libFuzzer regression run of the `fuzz_getargs` harness (not
   continuous fuzzing; catches regressions in previously-fixed `GetArgs()` bugs like \sfbug{645}).
 

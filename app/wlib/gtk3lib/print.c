@@ -33,9 +33,6 @@
  */
 
 #include <stdlib.h>
-#ifdef HAVE_MALLOC_H
-#include <malloc.h>
-#endif
 #include <math.h>
 #include <string.h>
 
@@ -99,7 +96,6 @@ static wControl_p printControl =
 
 static wBool_t printContinue;	/**< control print job, FALSE for cancelling */
 
-static wIndex_t pageCount;		/**< unused, could be used for progress indicator */
 
 static double paperWidth;		/**< physical paper width */
 static double paperHeight;		/**< physical paper height */
@@ -620,8 +616,6 @@ wDraw_p wPrintPageStart(void)
 	wControl_p ctl = GetPrintControl();
 	struct draw *bd;
 
-	pageCount++;
-
 	if (!ctl) {
 		return NULL;
 	}
@@ -672,7 +666,6 @@ doBeginPrint(GtkPrintOperation *op, GtkPrintContext *context, gpointer data)
 {
 	WlibSetupResolution(context);
 
-	pageCount = 0;
 	printContinue = TRUE;
 
 	gtk_print_operation_set_n_pages(op, gNumPages > 0 ? gNumPages : 1);

@@ -550,6 +550,21 @@ jobs:
       - name: Check the app workflows' paths lists match
         run: sh tools/check-workflow-paths.sh
 
+  preprocessor-switches-check:
+    # Gating: no code that is never compiled. Fails on "#if 0" and on a
+    # #if/#ifdef/#ifndef/#elif testing a symbol nothing defines (Development
+    # Issues #123: "#ifdef DEBUG" code was never built, since CMake's Debug
+    # build doesn't define DEBUG). The self-test runs first, so a scanner that
+    # stopped catching anything fails too.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Self-test the scanner
+        run: python3 tools/check-preprocessor-switches.py --self-test
+      - name: Check for code that is never compiled
+        run: python3 tools/check-preprocessor-switches.py
+
   astyle-check:
     # Gating: fails if any tracked app/bin, app/wlib, app/help, or app/tools file is not
     # conformant with app/lib/astylerc (the last two added SF #701/#729-730 follow-up,
