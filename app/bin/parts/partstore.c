@@ -27,6 +27,7 @@
 #include <parts.h>
 #include <wlib.h>
 #include <datastore.h>
+#include <string.h>
 
 DataStore *
 PartListStoreNew(void *selectChange, const char *editRenderer,
@@ -84,15 +85,70 @@ PartListStoreAddPart(DataStore* store, const Part* part)
 	                                      NULL) - 1);
 }
 
-void PartListStoreGetPart(DataStore* store, unsigned index, Part* part)
+/**
+ * Number of rows in the list.
+ *
+ * \param store IN the list
+ * \return the number of rows
+ */
+unsigned
+PartListStoreCount(DataStore* store)
+{
+	// NOLINTNEXTLINE(bugprone-casting-through-void)
+	return((unsigned)gtk_tree_model_iter_n_children(
+	               GTK_TREE_MODEL(store->listStore), NULL));
+}
+
+/**
+ * Number of rows whose price is marked invalid.
+ *
+ * \param store IN the list
+ * \return the number of invalid rows
+ */
+unsigned
+PartListStoreCountInvalid(DataStore* store)
 {
 	GtkTreeIter iter;
-	GtkTreePath* treepath = gtk_tree_path_new_from_indices(index, -1);
+	unsigned count = 0;
+	// NOLINTNEXTLINE(bugprone-casting-through-void)
+	GtkTreeModel *model = GTK_TREE_MODEL(store->listStore);
+	gboolean valid = gtk_tree_model_get_iter_first(model, &iter);
+
+	while (valid) {
+		gboolean invalid;
+
+		gtk_tree_model_get(model, &iter, COLUMN_INVALIDPRICE, &invalid, -1);
+		if (invalid) {
+			count++;
+		}
+		valid = gtk_tree_model_iter_next(model, &iter);
+	}
+	return(count);
+}
+
+/**
+ * Get a copy of a row. The strings in \a part are copies: free them with
+ * PartListStoreFreePart().
+ *
+ * \param store IN the list
+ * \param index IN zero based row number
+ * \param part OUT the row's data, all NULL or 0 if the row doesn't exist
+ * \return true if the row exists
+ */
+bool PartListStoreGetPart(DataStore* store, unsigned index, Part* part)
+{
+	GtkTreeIter iter;
+	gboolean invalid = FALSE;
+
+	memset(part, 0, sizeof(*part));
 
 	// GTK_TREE_MODEL() is GTK's own type-check-cast macro; required,
 	// unavoidable GTK idiom.
 	// NOLINTNEXTLINE(bugprone-casting-through-void)
-	gtk_tree_model_get_iter(GTK_TREE_MODEL(store->listStore), &iter,  treepath);
+	if (!gtk_tree_model_iter_nth_child(GTK_TREE_MODEL(store->listStore),
+	                                   &iter, NULL, (gint)index)) {
+		return(false);
+	}
 
 	// NOLINTNEXTLINE(bugprone-casting-through-void)
 	gtk_tree_model_get(GTK_TREE_MODEL(store->listStore), &iter,
@@ -100,23 +156,52 @@ void PartListStoreGetPart(DataStore* store, unsigned index, Part* part)
 	                   COLUMN_MANUFACTURER, &part->manufacturer,
 	                   COLUMN_PARTNO, &part->partno,
 	                   COLUMN_PRICE, &(part->price),
+	                   COLUMN_INVALIDPRICE, &invalid,
 	                   COLUMN_COUNT, &(part->count),
 	                   -1
 	                  );
+	part->is_invalid = invalid;
 
-	gtk_tree_path_free(treepath);
+	return(true);
 }
 
+/**
+ * Free the strings PartListStoreGetPart() copied into \a part.
+ *
+ * \param part IN OUT the part, its strings are NULL afterwards
+ */
+void PartListStoreFreePart(Part* part)
+{
+	g_free(part->description);
+	g_free(part->manufacturer);
+	g_free(part->partno);
+	g_free(part->price);
+	part->description = NULL;
+	part->manufacturer = NULL;
+	part->partno = NULL;
+	part->price = NULL;
+}
 
+/**
+ * Set the price text of a row and mark it valid or invalid.
+ *
+ * \param store IN the list
+ * \param index IN zero based row number
+ * \param price IN the price text
+ * \param invalid IN true if the price is invalid
+ * \return true if the row was marked invalid before
+ */
 bool PartListUpdatePrice(DataStore* store, unsigned index, char * price,
                          bool invalid)
 {
 	GtkTreeIter iter;
-	GtkTreePath* treepath = gtk_tree_path_new_from_indices(index, -1);
-	unsigned wasInvalid;
+	gboolean wasInvalid = FALSE;
 
 	// NOLINTNEXTLINE(bugprone-casting-through-void)
-	gtk_tree_model_get_iter(GTK_TREE_MODEL(store->listStore), &iter,  treepath);
+	if (!gtk_tree_model_iter_nth_child(GTK_TREE_MODEL(store->listStore),
+	                                   &iter, NULL, (gint)index)) {
+		return(false);
+	}
 
 	// NOLINTNEXTLINE(bugprone-casting-through-void)
 	gtk_tree_model_get(GTK_TREE_MODEL(store->listStore), &iter,
@@ -128,8 +213,6 @@ bool PartListUpdatePrice(DataStore* store, unsigned index, char * price,
 	                   COLUMN_INVALIDPRICE, invalid,
 	                   -1
 	                  );
-
-	gtk_tree_path_free(treepath);
 
 	return(wasInvalid);
 }

@@ -28,6 +28,12 @@ xtrkcad_add_unit_test(recentusetest RecentUseTest
 	INCLUDES ${_xtrkcad_wlib_ut_includes}
 	LIBS xtrkcad-wlib PkgConfig::GTK3)
 
+# the text of a list row that recording writes and playback finds again
+xtrkcad_add_unit_test(listrowtexttest ListRowTextTest
+	FOLDER UnitTestsWLib
+	INCLUDES ${_xtrkcad_wlib_ut_includes}
+	LIBS xtrkcad-wlib PkgConfig::GTK3)
+
 # the file selector helpers
 # fileselector.c is included by the test, so xtrkcad-wlib is not linked
 xtrkcad_add_unit_test(fileselectortest FileSelectorTest

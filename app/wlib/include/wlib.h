@@ -703,6 +703,7 @@ wIndex_t wListAddValueVar(wControl_p b, wIcon_p bm, void *itemData,
 
 wIndex_t wListGetValues(wControl_p bl, char *labelStr, int labelSize,
                         void **listDataRet, void **itemDataRet);
+wBool_t wListGetRowText(wControl_p b, wIndex_t row, char *text, int size);
 
 void wListSetValue(wControl_p bl, const char *val);
 void wListSetStore(wControl_p list, DataStore *liststore);

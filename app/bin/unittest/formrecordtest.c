@@ -6,7 +6,9 @@
  *
  * RecordVPrintf() (macro.c) is replaced by one that keeps what is written,
  * and DialogGroupIter() by one that walks this file's groups. The list
- * control is a stand-in: wListGetValues() gives the text of its current row.
+ * control is a stand-in with three columns: wListGetValues() gives the label
+ * of its current row, the first column, and wListGetRowText() the whole row,
+ * which is what playback finds.
  */
 
 /*  XTrackCad - Model Railroad CAD
@@ -59,22 +61,37 @@ void RecordPrintf(const char *format, ...)
 	va_end(args);
 }
 
-/* The stand-in list control: its current row's text */
-static char listRow[] = "Peco Code 83";
-#define LIST_CONTROL ((wControl_p)listRow)
+/* The stand-in list control: its current row (-1: text typed into a combo
+ * box), that row's label and its whole text */
+static char listControl;
+#define LIST_CONTROL ((wControl_p)&listControl)
+#define LIST_ROW 4
+static wIndex_t listCurrent;
+static const char *listLabel;
 
 wIndex_t wListGetValues(wControl_p bl, char *labelStr, int labelSize,
                         void **listDataRet, void **itemDataRet)
 {
 	assert_ptr_equal(bl, LIST_CONTROL);
-	snprintf(labelStr, labelSize, "%s", (char *)bl);
+	snprintf(labelStr, labelSize, "%s", listLabel);
 	if (listDataRet) {
 		*listDataRet = NULL;
 	}
 	if (itemDataRet) {
 		*itemDataRet = NULL;
 	}
-	return 0;
+	return listCurrent;
+}
+
+wBool_t wListGetRowText(wControl_p b, wIndex_t row, char *text, int size)
+{
+	assert_ptr_equal(b, LIST_CONTROL);
+	if (row != LIST_ROW) {
+		text[0] = '\0';
+		return FALSE;
+	}
+	snprintf(text, size, "%s", "Peco\tCode 83\tHO");
+	return TRUE;
 }
 
 /* The dialogs FormStartRecord() walks through */
@@ -145,6 +162,8 @@ static int Setup(void **state)
 		testPLs[i].control = NULL;
 	}
 	testPLs[3].control = LIST_CONTROL;
+	listCurrent = LIST_ROW;
+	listLabel = "Peco";
 	recordFile = tmpfile();
 	assert_non_null(recordFile);
 	return 0;
@@ -179,13 +198,25 @@ static void RecordsEachKind(void **state)
 	                    "PARAMETER test count 42\n"
 	                    "PARAMETER test mode 2\n"
 	                    "PARAMETER test flags 5\n"
-	                    "PARAMETER test list 3 Peco Code 83\n"
+	                    "PARAMETER test list 3 Peco\tCode 83\tHO\n"
 	                    "PARAMETER test droplist 1 \n"
 	                    "PARAMETER test combolist 0 \n"
 	                    "PARAMETER test color 16744448\n"
 	                    "PARAMETER test length 12.500000\n"
 	                    "PARAMETER test name Main yard\n"
 	                    "PARAMETER GROUP test\n");
+}
+
+/* Text typed into a combo box, not a row of its list, is written as typed */
+static void RecordsTypedText(void **state)
+{
+	(void)state;
+	dialogs[0] = NULL;
+	listCurrent = -1;
+	listLabel = "Code 100";
+	FormStartRecord(recordFile);
+	FormGroupRecord(&testPG);
+	assert_non_null(strstr(recorded, "PARAMETER test list 3 Code 100\n"));
 }
 
 /* An empty string field gives an empty value, which plays back as empty */
@@ -258,6 +289,7 @@ int main(void)
 	const struct CMUnitTest tests[] = {
 		cmocka_unit_test_setup_teardown(NotRecording, Setup, Teardown),
 		cmocka_unit_test_setup_teardown(RecordsEachKind, Setup, Teardown),
+		cmocka_unit_test_setup_teardown(RecordsTypedText, Setup, Teardown),
 		cmocka_unit_test_setup_teardown(RecordsEmptyString, Setup, Teardown),
 		cmocka_unit_test_setup_teardown(RecordsDistanceExactly, Setup, Teardown),
 		cmocka_unit_test_setup_teardown(StartRecordWritesRecordGroups, Setup, Teardown),

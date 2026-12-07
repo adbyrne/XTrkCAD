@@ -107,6 +107,13 @@ xtrkcad_add_unit_test(formtest FormTest MATH
     SOURCES ../form/formatdistance.c ../form/formatval.c
     INCLUDES ${_xtrkcad_ut_includes} ${CMAKE_CURRENT_SOURCE_DIR}/../form)
 
+# the price list's parts list and price checks (parts/partstore.c,
+# parts/partprice.c, SF gtk3issues #111). A plain GtkListStore, so no display.
+xtrkcad_add_unit_test(partstoretest PartStoreTest
+    SOURCES ../parts/partstore.c ../parts/partprice.c
+    INCLUDES ${_xtrkcad_ut_includes} ${CMAKE_CURRENT_SOURCE_DIR}/../parts
+    LIBS PkgConfig::GTK3)
+
 # recording dialogs: form/macro.c's FormGroupRecord() (Development Issues #108)
 xtrkcad_add_unit_test(formrecordtest FormRecordTest MATH
     SOURCES ../form/macro.c

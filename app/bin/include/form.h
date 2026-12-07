@@ -166,6 +166,9 @@ typedef struct {
 /** close the dialog before a new layout replaces the current one; for
  * dialogs that depend on a selection, a track or the active command */
 #define PGO_LAYOUT_CLOSE		(1L<<14)
+/** the dialog's OK and Cancel aren't recorded: a dialog that playback
+ * doesn't show, like Macro > Record */
+#define PGO_NORECORD			(1L<<15)
 
 typedef void (*paramActionOkProc)( void const * );
 typedef void (*paramActionCancelProc)( paramGroup_cp group );
