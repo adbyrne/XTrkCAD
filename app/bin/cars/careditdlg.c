@@ -2124,21 +2124,6 @@ static wBool_t CarDlgUpdate(
 
 	case I_CD_TRKOFFSET:
 		carDlgChanged++;
-#ifdef TRUCK_OFFSET
-		if ( carDlgDim.truckCenterOffset == 0 ) {
-			carDlgTruckOffsetL = carDlgDim.truckCenter/2;
-			carDlgTruckOffsetR = carDlgTruckOffsetL;
-		} else if (carDlgDim.carLength - carDlgDim.truckCenter > 2*fabs(
-		                   carDlgDim.truckCenterOffset)) {
-			carDlgTruckOffsetL = (carDlgDim.carLength-carDlgDim.truckCenter)/2 -
-			                     carDlgDim.truckCenterOffset;
-			carDlgTruckOffsetR = (carDlgDim.carLength-carDlgDim.truckCenter)/2 +
-			                     carDlgDim.truckCenterOffset;
-		} else {
-			carDlgTruckOffsetL = 0;
-			carDlgTruckOffsetR = 0;
-		}
-#endif
 		if ( 2*carDlgDim.truckCenterOffset > carDlgDim.carLength -
 		     carDlgDim.truckCenter) {
 			ok = FALSE;

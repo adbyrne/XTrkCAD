@@ -44,7 +44,6 @@ static int log_compound = -1;
  */
 
 
-#ifndef NEWPATH
 /* GetPaths()
  *
  * Return the paths for 'trk'.
@@ -63,7 +62,6 @@ EXPORT PATHPTR_T GetPaths( track_p trk )
 	}
 	return xx->paths;
 }
-#endif
 
 /* GetPathsLength()
  *
@@ -82,7 +80,6 @@ EXPORT wIndex_t GetPathsLength( PATHPTR_T paths )
 }
 
 
-#ifndef NEWPATH
 /* SetPaths()
  *
  * Set the paths for 'trk'.
@@ -115,7 +112,6 @@ EXPORT void SetPaths( track_p trk, PATHPTR_T paths )
 	xx->currPath = NULL;
 	xx->currPathIndex = 0;
 }
-#endif
 
 
 /* GetCurrPath()
@@ -170,7 +166,6 @@ EXPORT void SetCurrPathIndex( track_p trk, long position )
 	xx->currPath = NULL;
 }
 
-#ifndef NEWPATH
 /* GetParamPaths()
  *
  * Return the paths for turnout parameter 'to'.
@@ -199,7 +194,6 @@ void SetParamPaths( turnoutInfo_t * to, PATHPTR_T paths )
 		to->paths = NULL;
 	}
 }
-#endif
 
 /*****************************************************************************
  *

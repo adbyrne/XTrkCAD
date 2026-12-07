@@ -734,12 +734,6 @@ EXPORT STATUS_T CmdDescribe(wAction_t action, coOrd pos)
 			// Not a track - ignore
 			return C_CONTINUE;
 		}
-#ifdef TODO_CANCEL
-		if ( clicked == descTrk ) {
-			// Same track - ignore
-			return C_CONTINUE;
-		}
-#endif
 		InfoMessage( "" );
 		DescribeDone( NULL );
 		if (GetLayerFrozen(GetTrkLayer(clicked)) && !(MyGetKeyState()& WKEY_SHIFT)) {

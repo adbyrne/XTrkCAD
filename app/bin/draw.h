@@ -131,7 +131,6 @@ extern long dragPixels;
 extern long dragTimeout;
 extern long autoPan;
 extern long minGridSpacing;
-extern long drawCount;
 extern BOOL_T drawEnable;
 extern long currRedraw;
 extern long constrainMain;

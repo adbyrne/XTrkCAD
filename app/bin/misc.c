@@ -81,9 +81,6 @@ EXPORT long labelEnable = (LABELENABLE_ENDPT_ELEV|LABELENABLE_CARS);
 EXPORT long labelWhen = 2;
 
 EXPORT long dontHideCursor = 0;
-#ifdef HIDESELECTIONWINDOW
-EXPORT long hideSelectionWindow = 0;
-#endif
 
 
 

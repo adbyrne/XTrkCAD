@@ -20,9 +20,7 @@
 
 #ifdef XTRKCAD_USE_GETTEXT
 /* Use gettext */
-#ifndef USE_SIMPLE_GETTEXT
 #include <libintl.h>
-#endif
 
 #include <string.h>
 

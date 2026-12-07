@@ -2868,10 +2868,6 @@ EXPORT STATUS_T CmdTurnoutAction(
 	ANGLE_T angle;
 	static BOOL_T validAngle;
 	static coOrd origPos;
-#ifdef NEWROTATE
-	static ANGLE_T baseAngle;
-	static ANGLE_T origAngle;
-#endif
 
 	switch (action & 0xFF) {
 
@@ -2925,13 +2921,9 @@ EXPORT STATUS_T CmdTurnoutAction(
 		Dto.rot0 = Dto.rot1 = pos;
 		Dto.state = 2;
 		origPos = Dto.pos;
-#ifdef NEWROTATE
-		origAngle = Dto.angle;
-#else
 		Rotate(&origPos, Dto.rot0,
 		       -(Dto.angle + GetEndPtAngle(EndPtIndex(curTurnout->endPt,
 		                                   (EPINX_T)curTurnoutEp))));
-#endif
 		validAngle = FALSE;
 		return C_CONTINUE;
 
@@ -2942,21 +2934,13 @@ EXPORT STATUS_T CmdTurnoutAction(
 		if (FindDistance(Dto.rot0, Dto.rot1) > 0.1 * mainD.scale) {
 			angle = FindAngle(Dto.rot0, Dto.rot1);
 			if (!validAngle) {
-#ifdef NEWROTATE
-				baseAngle = angle/* - Dto.angle*/;
-#endif
 				validAngle = TRUE;
 			}
 			Dto.pos = origPos;
 			LOG(log_turnout, 1, ("RMOVE pre @ %0.3fx%0.3f\n", Dto.pos.x, Dto.pos.y));
-#ifdef NEWROTATE
-			angle -= baseAngle;
-			Dto.angle = NormalizeAngle(origAngle + angle);
-#else
 			angle += 180.0;
 			Dto.angle = angle - GetEndPtAngle(EndPtIndex(curTurnout->endPt,
 			                                  (EPINX_T)curTurnoutEp));
-#endif
 			Rotate(&Dto.pos, Dto.rot0, angle);
 			LOG(log_turnout, 1, ("RMOVE post @ %0.3fx%0.3f\n", Dto.pos.x, Dto.pos.y));
 		}

@@ -101,9 +101,6 @@ EXPORT turnoutInfo_t * CreateNewStructure(
         BOOL_T updateList )
 {
 	turnoutInfo_t * to;
-#ifdef REORIGSTRUCT
-	coOrd orig;
-#endif
 
 	if (segCnt == 0) {
 		return NULL;
@@ -135,13 +132,6 @@ EXPORT turnoutInfo_t * CreateNewStructure(
 	CopyPoly(to->segs,segCnt);
 	FixUpBezierSegs(to->segs, segCnt);
 	GetSegBounds( zero, 0.0, to->segCnt, to->segs, &to->orig, &to->size );
-#ifdef REORIGSTRUCT
-	GetSegBounds( zero, 0.0, to->segCnt, to->segs, &orig, &to->size );
-	orig.x = - orig.x;
-	orig.y = - orig.y;
-	MoveSegs( to->segCnt, to->segs, orig );
-	to->orig = zero;
-#endif
 	to->paramFileIndex = curParamFileIndex;
 	if (curParamFileIndex == PARAM_CUSTOM) {
 		to->contentsLabel = MyStrdup("Custom Structures");

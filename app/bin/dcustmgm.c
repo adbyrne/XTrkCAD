@@ -143,10 +143,6 @@ static void CustomEdit( void * action )
 		return;
 	}
 	context->proc( CUSTMGM_DO_EDIT, context->data );
-#ifdef OBSOLETE
-	context->proc( CUSTMGM_GET_TITLE, context->data );
-	wListSetValues( customSelL, inx, message, context->icon, context );
-#endif
 }
 
 static void
