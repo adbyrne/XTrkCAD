@@ -397,10 +397,6 @@ typedef enum {
 	DRAW,
 	RESET,
 	ORIG,
-	MOVE_PLYBCK1,
-	MOVE_PLYBCK2,
-	MOVE_PLYBCK3,
-	MOVE_PLYBCK4,
 	QUIT
 } DrawBitMap_e;
 
@@ -421,14 +417,6 @@ char *DrawBitMapToString(DrawBitMap_e dbm)
 		return "RESET";
 	case ORIG:
 		return "ORIG";
-	case MOVE_PLYBCK1:
-		return "MPBC1";
-	case MOVE_PLYBCK2:
-		return "MPBC2";
-	case MOVE_PLYBCK3:
-		return "MPBC3";
-	case MOVE_PLYBCK4:
-		return "MPBC4";
 	case QUIT:
 		return "Quit";
 	default:
@@ -681,63 +669,21 @@ EXPORT void PlaybackMouse(playbackProc proc, drawCmd_p d, wAction_t action,
 	PlaybackCursor(d, proc, action, pos, wDrawColorBlack);
 }
 
-// #define MOVECURSORTOCOMMANDBUTTON
-//  Defining this shows the cursor move towards the active toolbar button
-//  However it only is displayed over the main canvas, we can't draw over the
-//  toolbar
-
 /**
- * Highlight (and, if `MOVECURSORTOCOMMANDBUTTON` is defined, animate the
- * simulated cursor moving to) a toolbar button during demo playback, e.g.
- * from `PlaybackButtonMouse()` selecting a command. The pacing pause is
- * skipped under `bRunTests` (-T) -- nothing is watching a regression run,
- * and at one full second per `COMMAND` step this was unconditionally
- * padding every `-T` run's total time, same reasoning as the sibling
- * `wPause(bRunTests ? 0 : 1000)` a few hundred lines below in
- * `PlaybackMain()`.
+ * Highlight a toolbar button during demo playback, e.g. from
+ * `PlaybackButtonMouse()` selecting a command. The pacing pause is skipped
+ * under `bRunTests` (-T): nothing is watching a regression run, and at one
+ * full second per `COMMAND` step it padded every `-T` run's total time.
  *
- * \param d IN the draw context the cursor animation would draw into
- * \param pos IN target position (only used by the `MOVECURSORTOCOMMANDBUTTON` path)
- * \param direct IN whether to draw/pause directly (only used by the `MOVECURSORTOCOMMANDBUTTON` path)
  * \param control IN the toolbar button control to highlight
  */
-EXPORT void MovePlaybackCursor(drawCmd_p d, coOrd pos, wBool_t direct,
-                               wControl_p control)
+EXPORT void MovePlaybackCursor(wControl_p control)
 {
-#ifdef MOVECURSORTOCOMMANDBUTTON
-	// Show the cursor clicking on the command button
-	// Not possible with current structure
-	playbackD = &tempD;
-	if (!direct) {
-		MoveCursor(d, NULL, wActionMove, pos, arrow0_bm, wDrawColorBlack);
-	}
-	unsigned long options = d->options;
-	d->options |= DC_TEMP;
-	wBool_t bTemp = wDrawSetTempMode(d->d, TRUE);
-	DoCurCommand(C_REDRAW, zero);
-	MacroDrawBitMap(MOVE_PLYBCK1, arrow0_bm, pos, wDrawColorBlack);
-	MacroDrawBitMap(MOVE_PLYBCK2, arrow3_bm, pos, rightDragColor);
-
-	Flash(rightDragColor);
-	if (direct) {
-		wControlHilite(control, TRUE);
-	}
-	MacroDrawBitMap(MOVE_PLYBCK3, arrow3_bm, pos, rightDragColor);
-	MacroDrawBitMap(MOVE_PLYBCK4, arrow0_bm, pos, wDrawColorBlack);
-	if (direct) {
-		wPause(bRunTests ? 0 : 1000);
-		wControlHilite(control, FALSE);
-	}
-	wDrawSetTempMode(d->d, bTemp);
-	d->options = options;
-#else
-	// Just highlight the button
 	if (control) {
 		wControlHilite(control, TRUE);
 		wPause(bRunTests ? 0 : 1000);
 		wControlHilite(control, FALSE);
 	}
-#endif
 }
 
 /*****************************************************************************

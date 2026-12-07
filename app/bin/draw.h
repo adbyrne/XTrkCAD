@@ -315,7 +315,7 @@ void FakeDownMouseState(void);
 void GetMousePosition(wDrawPix_t  *x, wDrawPix_t *y);
 void RecordMouse(const char *, wAction_t, POS_T, POS_T);
 extern long playbackDelay;
-void MovePlaybackCursor(drawCmd_p, coOrd pos, wBool_t, wControl_p);
+void MovePlaybackCursor(wControl_p);
 typedef void (*playbackProc)(wAction_t, coOrd);
 void PlaybackMouse(playbackProc, drawCmd_p, wAction_t, coOrd, wDrawColor);
 void RedrawPlaybackCursor();
