@@ -60,7 +60,6 @@ EXPORT const char * libDir;
 EXPORT char * clipBoardN;
 static coOrd paste_offset, cursor_offset;
 
-EXPORT wBool_t bExample = FALSE;
 EXPORT wBool_t bReadOnly = FALSE;
 
 /** @logcmd @showrefby `timereadfile=n` `fileio.c` */
@@ -547,10 +546,21 @@ BOOL_T ReadTrackFile(
 	return ret;
 }
 
-int LoadTracks(
+/**
+ * Load a layout, replacing the one in memory.
+ *
+ * \param cnt IN number of files, must be 1
+ * \param fileName IN the layout file
+ * \param data IN not NULL: keep the background settings
+ * \param isExample IN TRUE for File > Examples: the layout is read-only, and
+ *        its folder is not the last layout folder
+ * \return TRUE, unless the file can't be read
+ */
+static int LoadTracksAs(
         int cnt,
         char **fileName,
-        void * data)
+        void * data,
+        BOOL_T isExample )
 {
 	char *nameOfFile = NULL;
 
@@ -568,10 +578,10 @@ int LoadTracks(
 		return FALSE;
 	}
 
-	if ( ! bExample ) {
+	if ( ! isExample ) {
 		SetCurrentPath(LAYOUTPATHKEY, fileName[0]);
 	}
-	bReadOnly = bExample;
+	bReadOnly = isExample;
 	paramVersion = -1;
 	wSetCursor( mainD.d, wCursorWait );
 	// Cancel the active command while its tracks still exist
@@ -673,7 +683,7 @@ int LoadTracks(
 
 	}
 
-	bReadOnly = bExample || ( access( fileName[0], W_OK ) == -1 );
+	bReadOnly = isExample || ( access( fileName[0], W_OK ) == -1 );
 
 	char *copyOfFileName = MyStrdup(fileName[0]);
 
@@ -686,13 +696,16 @@ int LoadTracks(
 		//nameOfFile = NULL;
 		//extOfFile = NULL;
 		// An example's folder is not where the user's layouts are
-		if ( !bExample ) {
+		if ( !isExample ) {
 			SetCurrentPath( LAYOUTPATHKEY, copyOfFileName );
 		}
-		SetLayoutFullPath(copyOfFileName);
+		SetLayoutFullPath( copyOfFileName, isExample );
 		SetWindowTitle();
 
-		AddToRecentFiles(nameOfFile, fileName[0]);
+		// Examples never go in the Recent Files list
+		if ( !isExample ) {
+			AddToRecentFiles(nameOfFile, fileName[0]);
+		}
 		// The work the checkpoint held has been replaced. Not before: after
 		// a failed load the checkpoint is the only copy of it.
 		CleanupCheckpointFiles();
@@ -711,7 +724,7 @@ int LoadTracks(
 		ResetLayers();
 		NoteNameResetAll();
 		checkPtMark = changed = 0;
-		SetLayoutFullPath("");
+		SetLayoutFullPath( "", FALSE );
 		SetWindowTitle();
 		DoChangeNotification( CHANGE_MAIN|CHANGE_MAP );
 	}
@@ -732,9 +745,72 @@ int LoadTracks(
 	return TRUE;
 }
 
+/**
+ * The File > Open callback: load a layout of the user's own.
+ *
+ * \param cnt IN number of files, must be 1
+ * \param fileName IN the layout file
+ * \param data IN not NULL: keep the background settings
+ * \return TRUE, unless the file can't be read
+ */
+int LoadTracks(
+        int cnt,
+        char **fileName,
+        void * data)
+{
+	return LoadTracksAs( cnt, fileName, data, FALSE );
+}
+
+/**
+ * The File > Examples callback: load an example, read-only.
+ *
+ * \param cnt IN number of files, must be 1
+ * \param fileName IN the example
+ * \param data IN ignored
+ * \return TRUE, unless the file can't be read
+ */
+static int LoadExample(
+        int cnt,
+        char **fileName,
+        void * data)
+{
+	return LoadTracksAs( cnt, fileName, data, TRUE );
+}
+
+/**
+ * Load a layout XTrackCAD reopens itself: at startup, or with Revert.
+ *
+ * \param path IN the layout file
+ * \param keepBackground IN TRUE: keep the background settings
+ * \param isExample IN TRUE if it is an example, as it was when last open
+ * \return TRUE, unless the file can't be read
+ */
+EXPORT int LoadLayout( const char * path, BOOL_T keepBackground,
+                       BOOL_T isExample )
+{
+	// The name may be the layout's own, which the load replaces
+	char * copy = MyStrdup( path );
+	int rc = LoadTracksAs( 1, &copy, keepBackground ? I2VP( 1 ) : NULL,
+	                       isExample );
+	MyFree( copy );
+	return rc;
+}
+
+/**
+ * Whether the last layout, which startup and Resume reopen, is an example.
+ *
+ * \return the misc.lastlayoutexample preference SaveState() wrote
+ */
+EXPORT BOOL_T GetLastLayoutExample( void )
+{
+	long iExample;
+	wPrefGetInteger( "misc", "lastlayoutexample", &iExample, 0 );
+	return iExample == 1;
+}
+
 void AddToRecentFiles(const char* displayFileName, const char* fullFileName)
 {
-	if (!bExample && (displayFileName != NULL)) {
+	if (displayFileName != NULL) {
 		// The list frees copyFile; the label is copied into the menu
 		char* copyFile = MyStrdup(fullFileName);
 		const char* listName = FindFilename(copyFile);
@@ -766,10 +842,10 @@ SaveRecentFileList()
 }
 
 /**
- * Load the layout specified by data. Filename may contain a full
- * path.
+ * Load the layout specified by data, from the Recent Files list: never an
+ * example. Filename may contain a full path.
  * \param index IN ignored
- * \param label IN if not NULL - during startup - set flag to not load background
+ * \param label IN if not NULL, keep the background settings
  * \param data IN path and filename
  */
 
@@ -778,13 +854,7 @@ EXPORT void DoFileList(
         const char * label,
         void * data )
 {
-	char *pathName = (char*)data;
-	bExample = FALSE;
-	if (label) {
-		LoadTracks( 1, &pathName, I2VP(1));
-	} else {
-		LoadTracks( 1, &pathName, NULL );
-	}
+	LoadLayout( (char*)data, label != NULL, FALSE );
 }
 
 /**
@@ -1029,7 +1099,8 @@ static int SaveTracks(
 		// ... and the copy the last one wrote is obsolete
 		RemoveAutoSaveFile( fileName[0] );
 
-		SetLayoutFullPath(fileName[0]);
+		// Saved under a name of the user's choosing: no longer an example
+		SetLayoutFullPath( fileName[0], FALSE );
 		// Only now is the checkpoint obsolete. After a failed save it may
 		// be the only copy of the work left, as saving empties the old
 		// file first; after Cancel nothing was saved at all.
@@ -1052,7 +1123,7 @@ EXPORT void SaveState(void)
 	FormUpdatePrefs();
 
 	wPrefSetString( "misc", "lastlayout", GetLayoutFullPath());
-	wPrefSetInteger( "misc", "lastlayoutexample", bExample );
+	wPrefSetInteger( "misc", "lastlayoutexample", GetLayoutExample() );
 
 	wPrefFlush("");
 }
@@ -1088,7 +1159,6 @@ EXPORT void DoLoad( void )
 	if (loadFile_fs == NULL)
 		loadFile_fs = wFilSelCreate( mainW, FS_LOAD, 0, _("Open Tracks"),
 		                             sSourceFilePattern, LoadTracks, NULL );
-	bExample = FALSE;
 	wFilSelect( loadFile_fs, GetCurrentPath(LAYOUTPATHKEY));
 	paste_offset = zero;
 	cursor_offset = zero;
@@ -1101,9 +1171,8 @@ EXPORT void DoExamples( void )
 	if (examplesFile_fs == NULL) {
 		examplesFile_fs = wFilSelCreate( mainW, FS_LOAD, FSO_SETFOLDERALWAYS,
 		                                 _("Example Tracks"),
-		                                 sSourceFilePattern, LoadTracks, NULL );
+		                                 sSourceFilePattern, LoadExample, NULL );
 	}
-	bExample = TRUE;
 	sprintf( message, "%s" FILE_SEP_CHAR "examples" FILE_SEP_CHAR, libDir );
 	wFilSelect( examplesFile_fs, message );
 	SaveState();
@@ -1376,21 +1445,27 @@ EXPORT int LoadCheckpoint( BOOL_T sameName )
 		LayoutBackGroundSave();		    //Save Background Values
 
 		if (sameName) {
-			long iExample;
+			BOOL_T isExample = GetLastLayoutExample();
 			const char * initialFile = (char*)wPrefGetString("misc", "lastlayout");
-			wPrefGetInteger("misc", "lastlayoutexample", &iExample, 0);
-			bExample = (iExample == 1);
 			if (initialFile && strlen(initialFile)) {
-				SetCurrentPath( LAYOUTPATHKEY, initialFile );
-				SetLayoutFullPath(initialFile);
-			}
-		} else { SetLayoutFullPath(""); }
+				// As LoadTracksAs() does: an example stays read-only, and its
+				// folder isn't the last layout folder. A file that is gone
+				// isn't read-only: Save writes it again.
+				if ( !isExample ) {
+					SetCurrentPath( LAYOUTPATHKEY, initialFile );
+				}
+				bReadOnly = isExample
+				            || ( access( initialFile, F_OK ) == 0
+				                 && access( initialFile, W_OK ) != 0 );
+				SetLayoutFullPath( initialFile, isExample );
+			} else { SetLayoutFullPath( "", FALSE ); }
+		} else { SetLayoutFullPath( "", FALSE ); }
 
 		RecomputeElevations(NULL);
 		AttachTrains();
 		DoChangeNotification( CHANGE_ALL );
 
-	} else { SetLayoutFullPath(""); }
+	} else { SetLayoutFullPath( "", FALSE ); }
 
 	LayerSetCounts();
 	UpdateLayerDlg(curLayer);
@@ -1845,7 +1920,47 @@ static void CheckpointTestClear( void )
 	ClearTracks();
 	ResetLayers();
 	checkPtMark = changed = 0;
-	SetLayoutFullPath( "" );
+	SetLayoutFullPath( "", FALSE );
+}
+
+/**
+ * Check the layout after one way of opening or saving it (Development Issues
+ * #124): whether it is an example, read-only if so, and stored as such for
+ * the next start, and that an example's folder didn't become the last
+ * layout folder.
+ *
+ * \param step IN what was done, for the log
+ * \param isExample IN TRUE if the layout has to be an example
+ * \param layoutDir IN the last layout folder, which an example leaves
+ *        alone, or NULL
+ * \return number of failed checks
+ */
+static int CheckpointTestExample( const char * step, BOOL_T isExample,
+                                  const char * layoutDir )
+{
+	int nFail = 0;
+	SaveState();
+	if ( GetLayoutExample() != isExample ) {
+		lprintf( "  FAIL: %s: the layout is %san example\n", step,
+		         isExample ? "not " : "" );
+		nFail++;
+	}
+	if ( GetLastLayoutExample() != isExample ) {
+		lprintf( "  FAIL: %s: the next start opens it as %san example\n",
+		         step, isExample ? "not " : "" );
+		nFail++;
+	}
+	if ( isExample && !bReadOnly ) {
+		lprintf( "  FAIL: %s: the example isn't read-only\n", step );
+		nFail++;
+	}
+	if ( layoutDir && strcmp( GetCurrentPath( LAYOUTPATHKEY ),
+	                          layoutDir ) != 0 ) {
+		lprintf( "  FAIL: %s: the last layout folder is now %s\n", step,
+		         GetCurrentPath( LAYOUTPATHKEY ) );
+		nFail++;
+	}
+	return nFail;
 }
 
 /**
@@ -1878,7 +1993,11 @@ static int CheckpointTestCount( void )
  * - the autosave of a layout without a name, or a read-only one, is a copy
  *   in the first writable of the last layout folder and the home folder,
  *   overwritten by the next autosave and removed by a save; the layout
- *   keeps its name, or none, and stays read-only.
+ *   keeps its name, or none, and stays read-only;
+ * - an example stays one after a cancelled Open, at the next start, with
+ *   Revert and Resume, its AutoSave is a copy, and its folder never becomes
+ *   the last layout folder; Save As, a cancelled File > Examples and
+ *   opening its file from Recent Files make it a layout like any other.
  *
  * \param pathName IN the layout
  * \return number of failed checks
@@ -1989,7 +2108,7 @@ EXPORT int LayoutCheckpointTest( const char * pathName )
 
 	// A save that fails keeps the checkpoint: by then the old file may
 	// already be emptied, and the checkpoint is the only copy left
-	SetLayoutFullPath( missing );
+	SetLayoutFullPath( missing, FALSE );
 	bReadOnly = FALSE;
 	DoSave( NULL );
 	if ( !ExistsCheckpoint() ) {
@@ -2000,7 +2119,7 @@ EXPORT int LayoutCheckpointTest( const char * pathName )
 	// The same for a .xtce archive. Its layout file is written in the
 	// working directory and works; only moving the archive into place fails
 	// (CreateArchive()). That has to count as a failed save too.
-	SetLayoutFullPath( missingArchive );
+	SetLayoutFullPath( missingArchive, FALSE );
 	bReadOnly = FALSE;
 	DoSave( NULL );
 	if ( !ExistsCheckpoint() ) {
@@ -2018,7 +2137,7 @@ EXPORT int LayoutCheckpointTest( const char * pathName )
 	}
 
 	// So does Cancel in the Save dialog of a layout with no name
-	SetLayoutFullPath( "" );
+	SetLayoutFullPath( "", FALSE );
 	wFilSelSetPlayback( "" );
 	DoSave( NULL );
 	if ( !ExistsCheckpoint() ) {
@@ -2036,7 +2155,7 @@ EXPORT int LayoutCheckpointTest( const char * pathName )
 
 	// A save that works makes the checkpoint obsolete, and has to hold
 	// what the checkpoint restored
-	SetLayoutFullPath( restored );
+	SetLayoutFullPath( restored, FALSE );
 	bReadOnly = FALSE;
 	DoSave( NULL );
 	if ( ExistsCheckpoint() ) {
@@ -2091,7 +2210,7 @@ EXPORT int LayoutCheckpointTest( const char * pathName )
 		         " to %d\n", checkPtMark );
 		nFail++;
 	}
-	SetLayoutFullPath( "" );
+	SetLayoutFullPath( "", FALSE );
 	wFilSelSetPlayback( "" );
 	DoSave( NULL );
 	if ( checkPtMark != 10 ) {
@@ -2109,7 +2228,7 @@ EXPORT int LayoutCheckpointTest( const char * pathName )
 	remove( autosaveCopy );                 // left from an earlier run
 	remove( autosaveNext );
 	SetCurrentPath( LAYOUTPATHKEY, autosaveCopy );
-	SetLayoutFullPath( "" );
+	SetLayoutFullPath( "", FALSE );
 	ResetCheckPointCounts();                // as File > New does
 	bReadOnly = TRUE;
 	autosaveChkPoints = 1;
@@ -2160,7 +2279,7 @@ EXPORT int LayoutCheckpointTest( const char * pathName )
 
 	// A read-only layout in a folder that is gone: the copy is named after
 	// the layout and goes to the home folder
-	SetLayoutFullPath( missing );
+	SetLayoutFullPath( missing, FALSE );
 	SetCurrentPath( LAYOUTPATHKEY, missing );
 	ResetCheckPointCounts();                // as a load does
 	bReadOnly = TRUE;
@@ -2188,20 +2307,63 @@ EXPORT int LayoutCheckpointTest( const char * pathName )
 		nFail++;
 	}
 
-	// Loading an example leaves the last layout folder alone, so the
-	// example's AutoSave copy doesn't go to the examples folder
+	// An example stays an example however XTrackCAD reopens it, and stops
+	// being one when it is saved under a name of the user's choosing
+	// (Development Issues #124). Loading it leaves the last layout folder
+	// alone, so its AutoSave copy doesn't go to the examples folder.
+	autosaveChkPoints = 0;
 	SetCurrentPath( LAYOUTPATHKEY, autosaveCopy );
 	layoutDir = MyStrdup( GetCurrentPath( LAYOUTPATHKEY ) );
-	bExample = TRUE;
-	if ( !LoadTracks( 1, &reference, NULL ) ) {
-		lprintf( "  FAIL: can't load %s as an example\n", reference );
-		nFail++;
-	} else if ( strcmp( GetCurrentPath( LAYOUTPATHKEY ), layoutDir ) != 0 ) {
-		lprintf( "  FAIL: loading an example made %s the layout folder\n",
-		         GetCurrentPath( LAYOUTPATHKEY ) );
+	wFilSelSetPlayback( reference );
+	DoExamples();
+	nFail += CheckpointTestExample( "File > Examples", TRUE, layoutDir );
+	wFilSelSetPlayback( "" );
+	DoLoad();
+	nFail += CheckpointTestExample( "cancelled Open", TRUE, layoutDir );
+	LoadLayout( wPrefGetString( "misc", "lastlayout" ), TRUE,
+	            GetLastLayoutExample() );       // the next start, as wMain()
+	nFail += CheckpointTestExample( "the next start", TRUE, layoutDir );
+	LoadLayout( GetLayoutFullPath(), TRUE, GetLayoutExample() );    // Revert
+	nFail += CheckpointTestExample( "Revert", TRUE, layoutDir );
+	checkPtMark = 0;                        // a crash, then Resume
+	changed = checkPtInterval;
+	TryCheckPoint();
+	CheckpointTestClear();
+	LoadCheckpoint( TRUE );
+	nFail += CheckpointTestExample( "Resume", TRUE, layoutDir );
+	if ( strcmp( GetLayoutFullPath(), reference ) != 0 ) {
+		lprintf( "  FAIL: Resume named the example \"%s\", not %s\n",
+		         GetLayoutFullPath(), reference );
 		nFail++;
 	}
-	bExample = FALSE;
+	// The AutoSave of the reopened example is a copy in the last layout
+	// folder, not the example itself
+	autosaveChkPoints = 1;
+	changed = 2 * checkPtInterval;
+	TryCheckPoint();
+	if ( autosaveFile == NULL
+	     || strncmp( autosaveFile, layoutDir, strlen( layoutDir ) ) != 0 ) {
+		lprintf( "  FAIL: the resumed example's AutoSave copy is %s, not in"
+		         " %s\n", autosaveFile ? autosaveFile : "missing", layoutDir );
+		nFail++;
+	}
+	if ( autosaveFile ) {
+		remove( autosaveFile );
+	}
+	autosaveChkPoints = 0;
+	SaveTracks( 1, &restored, NULL );       // Save As
+	nFail += CheckpointTestExample( "Save As", FALSE, NULL );
+	wFilSelSetPlayback( "" );
+	DoExamples();
+	nFail += CheckpointTestExample( "cancelled Examples", FALSE, NULL );
+	LoadLayout( wPrefGetString( "misc", "lastlayout" ), TRUE,
+	            GetLastLayoutExample() );
+	nFail += CheckpointTestExample( "the next start after Save As", FALSE,
+	                                NULL );
+	// Opened as a file, from Recent Files or File > Open, an example is a
+	// layout like any other
+	DoFileList( 0, NULL, reference );
+	nFail += CheckpointTestExample( "Recent Files", FALSE, NULL );
 	MyFree( layoutDir );
 
 	ResetCheckPointCounts();
@@ -3240,7 +3402,7 @@ EXPORT void FileInit( void )
 	workingDir = wGetAppWorkDir();
 	CHECK( workingDir );
 
-	SetLayoutFullPath("");
+	SetLayoutFullPath( "", FALSE );
 	MakeFullpath(&clipBoardN, workingDir, sClipboardF, NULL);
 	LocaleInit();
 

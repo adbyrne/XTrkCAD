@@ -599,7 +599,7 @@ static void DoClearAfter(void)
 	DoChangeNotification( CHANGE_MAIN|CHANGE_MAP );
 	bReadOnly = TRUE;
 	EnableCommands();
-	SetLayoutFullPath("");
+	SetLayoutFullPath( "", FALSE );
 	SetWindowTitle();
 	LayoutBackGroundInit(TRUE);
 	FormReloadLayoutDialogs();
@@ -1037,16 +1037,16 @@ EXPORT wControl_p wMain(int argc, char * argv[])
 	}
 
 	if (!resumeWork) {
+		// A file named on the command line is never an example
+		BOOL_T isExample = FALSE;
 		/* if work is not to be resumed and no filename was given on startup, load last layout */
 		if ((onStartup == 0) && (!initialFile || !strlen(initialFile))) {
-			long iExample;
 			initialFile = (char*)wPrefGetString("misc", "lastlayout");
-			wPrefGetInteger("misc", "lastlayoutexample", &iExample, 0);
-			bExample = (iExample == 1);
+			isExample = GetLastLayoutExample();
 		}
 		if (initialFile && strlen(initialFile)) {
-			DoFileList(0, "1",
-			           initialFile);   //Will load Background values, if archive, leave
+			LoadLayout(initialFile, TRUE,
+			           isExample);   //Will load Background values, if archive, leave
 			if (onStartup == 1) {
 				LayoutBackGroundInit(TRUE);        //Wipe Out Prior Background
 			} else {

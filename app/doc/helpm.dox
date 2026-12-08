@@ -36,7 +36,7 @@ The <b>Tip of the Day</b> item displays a useful tip about the operation of <i>X
 
 The <b>Demos</b> command (\subpage cmdDemo) opens a cascading menu which invokes various demonstrations of <i>XTrackCAD</i> features.
 
-The <b>Examples</b> command displays the list of included example programs which you can examine.
+The <b>Examples</b> command displays the list of included example programs which you can examine. An example opens read-only, so your changes never overwrite it: <b>Save</b> asks for a new name, and AutoSave writes a copy instead (see <b>AutoSave</b> in \ref cmdPref). It stays read-only when <i>XTrackCAD</i> opens it again at the next start, after <b>Revert</b>, or when you resume after a crash. Once you save it under a new name, it is your own layout. An example file opened with <b>File&gt;Open</b> is an ordinary layout.
 
 The <b>About</b> command displays the <i>XTrackCAD</i> version, license and copyright information.
 

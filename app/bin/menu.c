@@ -334,9 +334,9 @@ static void ChkRevert(void * unused)
 		                       "Revert will cause all changes done since last save to be lost."),
 		                     _("_Revert"), _("_Cancel"));
 		if (rc) {
-			/* load the file */
-			char *filename = GetLayoutFullPath();
-			LoadTracks(1, &filename, I2VP(1));   //Keep background
+			/* load the file, an example again as an example */
+			LoadLayout(GetLayoutFullPath(), TRUE,
+			           GetLayoutExample());   //Keep background
 		}
 	}
 }

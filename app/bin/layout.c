@@ -63,6 +63,7 @@ struct sLayoutProps {
 struct sDataLayout {
 	struct sLayoutProps props;
 	DynString	fullFileName;
+	wBool_t		isExample;	/** opened with File > Examples: never saved over */
 	DynString
 	backgroundFileName; /** This is used to hold the entire path string */
 	struct sLayoutProps
@@ -74,6 +75,7 @@ struct sDataLayout {
 static struct sDataLayout thisLayout = {
 	{ "", "", 0, 0, 0, 0.0, 0.0, {0.0, 0.0}, "", {0.0, 0.0}, 0.0, 0, 0.0},
 	NaS,
+	FALSE,
 	NaS,
 	NULL,
 	NaS
@@ -107,14 +109,18 @@ static void ImageFileBrowse(void* unused);
 static wBool_t LayoutDlgUpdate(paramGroup_cp pg, int inx, void * valueP);
 
 /**
-* Update the full file name. Do not do anything if the new filename is identical to the old one.
+* Name the layout, and say whether it is an example. The two always change
+* together, so a layout stops being an example as soon as it gets another
+* name, or none (Development Issues #124).
 *
-* \param fileName IN the new filename
+* \param fileName IN the new filename, "" or NULL for none
+* \param isExample IN TRUE if the layout was opened with File > Examples
 */
 
 void
-SetLayoutFullPath(const char *fileName)
+SetLayoutFullPath(const char *fileName, BOOL_T isExample)
 {
+	thisLayout.isExample = ( fileName && fileName[0] ) ? isExample : FALSE;
 	if (fileName && fileName[0]) {
 		if (DynStringSize(&thisLayout.fullFileName)) {
 			if (strcmp(DynStringToCStr(&thisLayout.fullFileName),fileName)==0) {
@@ -130,6 +136,19 @@ SetLayoutFullPath(const char *fileName)
 		DynStringMalloc(&thisLayout.fullFileName, 2);
 		DynStringCatCStr(&thisLayout.fullFileName, "");
 	}
+}
+
+/**
+* Whether the layout was opened with File > Examples. An example is read-only:
+* Save asks for a new name and AutoSave writes a copy.
+*
+* \return TRUE for an example
+*/
+
+BOOL_T
+GetLayoutExample(void)
+{
+	return thisLayout.isExample;
 }
 
 /**
@@ -1138,7 +1157,6 @@ static void SettingsRead( void )
 	if (settingsRead_fs == NULL)
 		settingsRead_fs = wFilSelCreate( mainW, FS_LOAD, 0, _("Read Settings"),
 		                                 _("Settings File (*.xset)|*.xset"), DoSettingsRead, NULL );
-	bExample = FALSE;
 	wFilSelect( settingsRead_fs, wGetAppWorkDir());
 }
 
