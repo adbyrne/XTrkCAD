@@ -20,6 +20,7 @@
  *  Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
  */
 
+#include <ctype.h>
 #include <cJSON.h>
 
 #include "archive.h"
@@ -331,6 +332,10 @@ static wIndex_t generations_count = 0;
 wIndex_t max_generations_count = 10;
 /** Checkpoints since the last save (or autosave) */
 static wIndex_t autosave_count = 0;
+/** The copy AutoSaveCopy() writes for the current layout, NULL before the
+ * first one */
+static char * autosaveFile = NULL;
+static void RemoveAutoSaveFile( const char * savedFile );
 
 /**
  * Compute checkPtFileName1/checkPtFileName2 if not already done. DoCheckPoint()
@@ -680,7 +685,10 @@ int LoadTracks(
 
 		//nameOfFile = NULL;
 		//extOfFile = NULL;
-		SetCurrentPath( LAYOUTPATHKEY, copyOfFileName );
+		// An example's folder is not where the user's layouts are
+		if ( !bExample ) {
+			SetCurrentPath( LAYOUTPATHKEY, copyOfFileName );
+		}
 		SetLayoutFullPath(copyOfFileName);
 		SetWindowTitle();
 
@@ -779,8 +787,17 @@ EXPORT void DoFileList(
 	}
 }
 
+/**
+ * Write the layout to a file. Leaves the layout's name and bReadOnly alone:
+ * the caller decides whether the file is now the layout's own.
+ *
+ * \param fileName IN the file
+ * \param complain IN FALSE: no message if the file can't be written, and a
+ *        partly written file is removed
+ * \return TRUE if the file was written
+ */
 static BOOL_T DoSaveTracks(
-        const char * fileName )
+        const char * fileName, BOOL_T complain )
 {
 	FILE * f;
 	time_t clock;
@@ -789,8 +806,10 @@ static BOOL_T DoSaveTracks(
 
 	f = fopen( fileName, "w" );
 	if (f==NULL) {
-		NoticeMessage( MSG_OPEN_FAIL, _("Continue"), NULL, _("Track"), fileName,
-		               strerror(errno) );
+		if ( complain ) {
+			NoticeMessage( MSG_OPEN_FAIL, _("Continue"), NULL, _("Track"),
+			               fileName, strerror(errno) );
+		}
 		return FALSE;
 	}
 	SetCLocale();
@@ -823,11 +842,12 @@ static BOOL_T DoSaveTracks(
 		rc = FALSE;
 		if ( !err ) { err = errno; }
 	}
-	if ( !rc ) {
+	if ( !rc && complain ) {
 		NoticeMessage( MSG_WRITE_FAILURE, _("Ok"), NULL, strerror(err ? err : EIO),
 		               fileName );
+	} else if ( !rc ) {
+		remove( fileName );
 	}
-	bReadOnly = FALSE;
 
 	if ( rc ) {
 		checkPtMark = changed;
@@ -981,7 +1001,7 @@ static int SaveTracks(
 			free(json_Manifest);
 		}
 
-		success &= DoSaveTracks(ArchiveName);
+		success &= DoSaveTracks(ArchiveName, TRUE);
 
 		if (success) {
 			if (CreateArchive(zip_output, fileName[0]) != TRUE) {
@@ -995,7 +1015,7 @@ static int SaveTracks(
 		free(ArchiveName);
 
 	} else {
-		success = DoSaveTracks(fileName[0]);
+		success = DoSaveTracks(fileName[0], TRUE);
 	}
 
 	if (success) {
@@ -1003,8 +1023,11 @@ static int SaveTracks(
 		wMenuListAdd(fileList_ml, 0, nameOfFile, MyStrdup(fileName[0]));
 		RecentFilesMenuUpdate();
 		checkPtMark = changed = 0;
+		bReadOnly = FALSE;
 		// The next autosave counts its checkpoints from this save
 		autosave_count = 0;
+		// ... and the copy the last one wrote is obsolete
+		RemoveAutoSaveFile( fileName[0] );
 
 		SetLayoutFullPath(fileName[0]);
 		// Only now is the checkpoint obsolete. After a failed save it may
@@ -1033,17 +1056,6 @@ EXPORT void SaveState(void)
 
 	wPrefFlush("");
 }
-static void SetAutoSave()
-{
-	if (saveFile_fs == NULL)
-		saveFile_fs = wFilSelCreate( mainW, FS_SAVE, 0, _("AutoSave Tracks As"),
-		                             sSourceFilePattern, SaveTracks, NULL );
-	wFilSelect( saveFile_fs, GetCurrentPath(LAYOUTPATHKEY));
-	SetWindowTitle();
-	SaveState();
-
-}
-
 EXPORT void DoSave( void * doAfterSaveVP )
 {
 	doAfterSave = doAfterSaveVP;
@@ -1107,14 +1119,16 @@ static void DoCheckPoint( void )
 	EnsureCheckpointFileNames();
 
 	if (!checkPtFileNameBackup || (changed <= checkPtInterval+1)) {
-		sprintf(sCheckPointBF,"%s00.bkp",GetLayoutFilename());
+		const char * name = GetLayoutFilename();
+		sprintf( sCheckPointBF, "%s00.bkp",
+		         ( name && *name ) ? name : "unnamed" );
 		free(checkPtFileNameBackup);
 		MakeFullpath(&checkPtFileNameBackup, workingDir, sCheckPointBF, NULL);
 	}
 
 	rename( checkPtFileName1, checkPtFileName2 );
 
-	rc = DoSaveTracks( checkPtFileName1 );
+	rc = DoSaveTracks( checkPtFileName1, TRUE );
 
 	/* could the check point file be written ok? */
 	if ( rc ) {
@@ -1157,6 +1171,101 @@ EXPORT void ResetCheckPointCounts( void )
 {
 	autosave_count = 0;
 	generations_count = 0;
+	// The copy of the previous layout stays: it may be all that's left of it
+	free( autosaveFile );
+	autosaveFile = NULL;
+}
+
+/** Whether two paths name the same file, as far as their text tells. */
+static BOOL_T SamePath( const char * path1, const char * path2 )
+{
+#ifdef WINDOWS
+	for ( ; *path1 && *path2; path1++, path2++ ) {
+		char c1 = ( *path1 == '/' ) ? '\\' : tolower( ( unsigned char )*path1 );
+		char c2 = ( *path2 == '/' ) ? '\\' : tolower( ( unsigned char )*path2 );
+		if ( c1 != c2 ) {
+			return FALSE;
+		}
+	}
+	return *path1 == *path2;
+#else
+	return strcmp( path1, path2 ) == 0;
+#endif
+}
+
+/**
+ * The layout was saved: remove the copy AutoSaveCopy() wrote, unless the
+ * layout was saved over that very file.
+ *
+ * \param savedFile IN the file the layout was saved to
+ */
+static void RemoveAutoSaveFile( const char * savedFile )
+{
+	if ( autosaveFile && !SamePath( autosaveFile, savedFile ) ) {
+		remove( autosaveFile );
+	}
+	free( autosaveFile );
+	autosaveFile = NULL;
+}
+
+/**
+ * AutoSave a layout that can't be saved under its own name: one without a
+ * name, an example, or a file without write access. The layout keeps its
+ * name (or none) and stays read-only and changed. The copy is \<stem\>NN.xtc,
+ * stem being the layout's file name without extension or "unnamed", with the
+ * first free NN from 01, in the first folder that takes it: the last layout
+ * folder, the home folder, the working directory. Later autosaves of the
+ * layout overwrite the same file; a real save removes it.
+ */
+static void AutoSaveCopy( void )
+{
+	const char * dirs[3];
+	const char * name = GetLayoutFilename();
+	char * stem;
+	char * dot;
+
+	if ( autosaveFile && DoSaveTracks( autosaveFile, FALSE ) ) {
+		InfoMessage( _("File AutoSaved as %s"), autosaveFile );
+		return;
+	}
+	// First autosave, or its folder is gone: find a new place
+	free( autosaveFile );
+	autosaveFile = NULL;
+
+	stem = MyStrdup( ( name && *name ) ? name : "unnamed" );
+	dot = strrchr( stem, '.' );
+	if ( dot && dot != stem ) {
+		*dot = '\0';
+	}
+	dirs[0] = GetCurrentPath( LAYOUTPATHKEY );
+	dirs[1] = wGetUserHomeDir();
+	dirs[2] = workingDir;
+	for ( int d = 0; d < 3 && autosaveFile == NULL; d++ ) {
+		for ( int n = 1; n < 100; n++ ) {
+			char fileName[STR_LONG_SIZE];
+			char * path = NULL;
+			snprintf( fileName, sizeof fileName, "%s%02d.xtc", stem, n );
+			MakeFullpath( &path, dirs[d], fileName, NULL );
+			if ( access( path, F_OK ) == 0 ) {
+				free( path );
+				continue;
+			}
+			if ( DoSaveTracks( path, FALSE ) ) {
+				autosaveFile = path;
+			} else {
+				free( path );
+			}
+			// A folder that can't take this file won't take the next one
+			break;
+		}
+	}
+	MyFree( stem );
+
+	if ( autosaveFile ) {
+		InfoMessage( _("File AutoSaved as %s"), autosaveFile );
+	} else {
+		InfoMessage( _("AutoSave failed: no folder could be written") );
+	}
 }
 
 EXPORT void TryCheckPoint()
@@ -1171,11 +1280,11 @@ EXPORT void TryCheckPoint()
 
 		if ((autosaveChkPoints>0) && (autosave_count>=autosaveChkPoints)) {
 			if ( bReadOnly || *(GetLayoutFilename()) == '\0') {
-				SetAutoSave();
+				AutoSaveCopy();
 			} else {
 				DoSave(NULL);
+				InfoMessage(_("File AutoSaved"));
 			}
-			InfoMessage(_("File AutoSaved"));
 			autosave_count = 0;
 		}
 	}
@@ -1765,7 +1874,11 @@ static int CheckpointTestCount( void )
  * - a save that fails, or a Save or Open dialog that is cancelled, leaves
  *   the checkpoint in place, and a save that succeeds removes it;
  * - the autosave counts its checkpoints from the last save, and a cancelled
- *   Save or Save As dialog doesn't move the next checkpoint.
+ *   Save or Save As dialog doesn't move the next checkpoint;
+ * - the autosave of a layout without a name, or a read-only one, is a copy
+ *   in the first writable of the last layout folder and the home folder,
+ *   overwritten by the next autosave and removed by a save; the layout
+ *   keeps its name, or none, and stays read-only.
  *
  * \param pathName IN the layout
  * \return number of failed checks
@@ -1775,6 +1888,8 @@ EXPORT int LayoutCheckpointTest( const char * pathName )
 	char * source = MyStrdup( pathName );
 	char * dir = NULL, * reference = NULL, * restored = NULL;
 	char * backup = NULL, * missing = NULL, * missingArchive = NULL;
+	char * autosaveDir = NULL, * autosaveCopy = NULL, * autosaveNext = NULL;
+	char * layoutDir = NULL;
 	char backupName[STR_LONG_SIZE];
 	long savedInterval = checkPtInterval;
 	long savedAutosave = autosaveChkPoints;
@@ -1985,6 +2100,114 @@ EXPORT int LayoutCheckpointTest( const char * pathName )
 		nFail++;
 	}
 
+	// The AutoSave of a layout without a name is a copy, unnamed01.xtc in the
+	// last layout folder; the layout stays unnamed, read-only and changed
+	MakeFullpath( &autosaveDir, dir, "autosave", NULL );
+	SafeCreateDir( autosaveDir );
+	MakeFullpath( &autosaveCopy, autosaveDir, "unnamed01.xtc", NULL );
+	MakeFullpath( &autosaveNext, autosaveDir, "unnamed02.xtc", NULL );
+	remove( autosaveCopy );                 // left from an earlier run
+	remove( autosaveNext );
+	SetCurrentPath( LAYOUTPATHKEY, autosaveCopy );
+	SetLayoutFullPath( "" );
+	ResetCheckPointCounts();                // as File > New does
+	bReadOnly = TRUE;
+	autosaveChkPoints = 1;
+	checkPtMark = 0;
+	changed = 10;
+	TryCheckPoint();
+	if ( access( autosaveCopy, F_OK ) != 0 ) {
+		lprintf( "  FAIL: no autosave copy %s\n", autosaveCopy );
+		nFail++;
+	} else if ( !SavedLayoutsMatch( reference, autosaveCopy ) ) {
+		lprintf( "  FAIL: the autosave copy isn't the layout\n" );
+		nFail++;
+	}
+	if ( GetLayoutFullPath()[0] != '\0' ) {
+		lprintf( "  FAIL: the autosave named the layout \"%s\"\n",
+		         GetLayoutFullPath() );
+		nFail++;
+	}
+	if ( !bReadOnly ) {
+		lprintf( "  FAIL: after the autosave the layout isn't read-only\n" );
+		nFail++;
+	}
+	if ( changed <= 0 ) {
+		lprintf( "  FAIL: after the autosave the layout doesn't count as"
+		         " changed\n" );
+		nFail++;
+	}
+	changed = 20;                           // the next one overwrites it
+	TryCheckPoint();
+	if ( access( autosaveNext, F_OK ) == 0 ) {
+		lprintf( "  FAIL: the second autosave wrote a second file\n" );
+		nFail++;
+	}
+	if ( !bReadOnly ) {
+		lprintf( "  FAIL: a checkpoint made the layout writable\n" );
+		nFail++;
+	}
+	// A real save makes the copy obsolete
+	SaveTracks( 1, &restored, NULL );
+	if ( access( autosaveCopy, F_OK ) == 0 ) {
+		lprintf( "  FAIL: the autosave copy is still there after a save\n" );
+		nFail++;
+	}
+	if ( bReadOnly ) {
+		lprintf( "  FAIL: after a save the layout is still read-only\n" );
+		nFail++;
+	}
+
+	// A read-only layout in a folder that is gone: the copy is named after
+	// the layout and goes to the home folder
+	SetLayoutFullPath( missing );
+	SetCurrentPath( LAYOUTPATHKEY, missing );
+	ResetCheckPointCounts();                // as a load does
+	bReadOnly = TRUE;
+	checkPtMark = 0;
+	changed = 10;
+	TryCheckPoint();
+	if ( autosaveFile == NULL ) {
+		lprintf( "  FAIL: no autosave copy of a layout in a missing folder\n" );
+		nFail++;
+	} else {
+		const char * home = wGetUserHomeDir();
+		const char * copyName = FindFilename( autosaveFile );
+		if ( strncmp( autosaveFile, home, strlen( home ) ) != 0
+		     || strncmp( copyName, "reference", 9 ) != 0
+		     || access( autosaveFile, F_OK ) != 0 ) {
+			lprintf( "  FAIL: autosave copy %s, not referenceNN.xtc in %s\n",
+			         autosaveFile, home );
+			nFail++;
+		}
+		remove( autosaveFile );
+	}
+	if ( strcmp( GetLayoutFullPath(), missing ) != 0 ) {
+		lprintf( "  FAIL: the autosave renamed the layout to \"%s\"\n",
+		         GetLayoutFullPath() );
+		nFail++;
+	}
+
+	// Loading an example leaves the last layout folder alone, so the
+	// example's AutoSave copy doesn't go to the examples folder
+	SetCurrentPath( LAYOUTPATHKEY, autosaveCopy );
+	layoutDir = MyStrdup( GetCurrentPath( LAYOUTPATHKEY ) );
+	bExample = TRUE;
+	if ( !LoadTracks( 1, &reference, NULL ) ) {
+		lprintf( "  FAIL: can't load %s as an example\n", reference );
+		nFail++;
+	} else if ( strcmp( GetCurrentPath( LAYOUTPATHKEY ), layoutDir ) != 0 ) {
+		lprintf( "  FAIL: loading an example made %s the layout folder\n",
+		         GetCurrentPath( LAYOUTPATHKEY ) );
+		nFail++;
+	}
+	bExample = FALSE;
+	MyFree( layoutDir );
+
+	ResetCheckPointCounts();
+	autosaveChkPoints = 0;
+	bReadOnly = FALSE;
+
 done:
 	checkPtInterval = savedInterval;
 	autosaveChkPoints = savedAutosave;
@@ -1994,6 +2217,9 @@ done:
 	free( backup );
 	free( missing );
 	free( missingArchive );
+	free( autosaveDir );
+	free( autosaveCopy );
+	free( autosaveNext );
 	MyFree( source );
 	return nFail;
 }
