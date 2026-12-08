@@ -547,6 +547,26 @@ BOOL_T ReadTrackFile(
 }
 
 /**
+ * Whether a layout file can be written. access(W_OK) isn't enough: on Windows
+ * it only looks at the read-only attribute, not at the folder's permissions,
+ * so a layout under Program Files looked writable and every AutoSave of it
+ * failed with a notice (Development Issues #124). Opening the file for update
+ * asks for what a save needs, and changes nothing.
+ *
+ * \param path IN a layout file that exists
+ * \return TRUE if it can be written
+ */
+static BOOL_T LayoutWritable( const char * path )
+{
+	FILE * f = fopen( path, "r+" );
+	if ( f == NULL ) {
+		return FALSE;
+	}
+	fclose( f );
+	return TRUE;
+}
+
+/**
  * Load a layout, replacing the one in memory.
  *
  * \param cnt IN number of files, must be 1
@@ -683,7 +703,7 @@ static int LoadTracksAs(
 
 	}
 
-	bReadOnly = isExample || ( access( fileName[0], W_OK ) == -1 );
+	bReadOnly = isExample || !LayoutWritable( fileName[0] );
 
 	char *copyOfFileName = MyStrdup(fileName[0]);
 
@@ -1337,6 +1357,36 @@ static void AutoSaveCopy( void )
 	}
 }
 
+/**
+ * AutoSave a layout over its own file. If that fails, a notice on every
+ * AutoSave would be no help: the save shows none, the layout becomes
+ * read-only, so the next Save asks for a new name, and AutoSaveCopy() writes
+ * the copy.
+ */
+static void AutoSaveOwnFile( void )
+{
+	char * path = MyStrdup( GetLayoutFullPath() );
+	BOOL_T saved;
+
+	doAfterSave = NULL;
+	NoticesQuiet( TRUE );
+	saved = SaveTracks( 1, &path, NULL );
+	NoticesQuiet( FALSE );
+	if ( saved ) {
+		SaveState();                    // as DoSave() does
+		InfoMessage( _("File AutoSaved") );
+	} else {
+		bReadOnly = TRUE;
+		SetWindowTitle();
+		AutoSaveCopy();
+		if ( autosaveFile ) {
+			InfoMessage( _("%s can't be written: AutoSaved as %s"),
+			             FindFilename( path ), autosaveFile );
+		}
+	}
+	MyFree( path );
+}
+
 EXPORT void TryCheckPoint()
 {
 	if (checkPtInterval > 0
@@ -1351,8 +1401,7 @@ EXPORT void TryCheckPoint()
 			if ( bReadOnly || *(GetLayoutFilename()) == '\0') {
 				AutoSaveCopy();
 			} else {
-				DoSave(NULL);
-				InfoMessage(_("File AutoSaved"));
+				AutoSaveOwnFile();
 			}
 			autosave_count = 0;
 		}
@@ -1456,7 +1505,7 @@ EXPORT int LoadCheckpoint( BOOL_T sameName )
 				}
 				bReadOnly = isExample
 				            || ( access( initialFile, F_OK ) == 0
-				                 && access( initialFile, W_OK ) != 0 );
+				                 && !LayoutWritable( initialFile ) );
 				SetLayoutFullPath( initialFile, isExample );
 			} else { SetLayoutFullPath( "", FALSE ); }
 		} else { SetLayoutFullPath( "", FALSE ); }
@@ -1954,6 +2003,11 @@ static int CheckpointTestExample( const char * step, BOOL_T isExample,
 		lprintf( "  FAIL: %s: the example isn't read-only\n", step );
 		nFail++;
 	}
+	if ( !isExample && bReadOnly ) {
+		lprintf( "  FAIL: %s: the layout, which can be written, is"
+		         " read-only\n", step );
+		nFail++;
+	}
 	if ( layoutDir && strcmp( GetCurrentPath( LAYOUTPATHKEY ),
 	                          layoutDir ) != 0 ) {
 		lprintf( "  FAIL: %s: the last layout folder is now %s\n", step,
@@ -1997,7 +2051,10 @@ static int CheckpointTestCount( void )
  * - an example stays one after a cancelled Open, at the next start, with
  *   Revert and Resume, its AutoSave is a copy, and its folder never becomes
  *   the last layout folder; Save As, a cancelled File > Examples and
- *   opening its file from Recent Files make it a layout like any other.
+ *   opening its file from Recent Files make it a layout like any other;
+ * - the AutoSave of a layout that can't be written, though it looked
+ *   writable, shows no notice, writes a copy and makes the layout
+ *   read-only.
  *
  * \param pathName IN the layout
  * \return number of failed checks
@@ -2365,6 +2422,36 @@ EXPORT int LayoutCheckpointTest( const char * pathName )
 	DoFileList( 0, NULL, reference );
 	nFail += CheckpointTestExample( "Recent Files", FALSE, NULL );
 	MyFree( layoutDir );
+
+	// A layout that looked writable but can't be written (on Windows, one
+	// under Program Files): its AutoSave holds back the notice, writes a
+	// copy and makes the layout read-only, so Save asks for a new name
+	SetLayoutFullPath( missing, FALSE );
+	bReadOnly = FALSE;
+	ResetCheckPointCounts();
+	autosaveChkPoints = 1;
+	checkPtMark = 0;
+	changed = checkPtInterval;
+	TryCheckPoint();
+	if ( autosaveFile == NULL || access( autosaveFile, F_OK ) != 0 ) {
+		lprintf( "  FAIL: no AutoSave copy of a layout that can't be"
+		         " written\n" );
+		nFail++;
+	}
+	if ( !bReadOnly ) {
+		lprintf( "  FAIL: after its AutoSave failed the layout isn't"
+		         " read-only\n" );
+		nFail++;
+	}
+	if ( strcmp( GetLayoutFullPath(), missing ) != 0 ) {
+		lprintf( "  FAIL: the failed AutoSave renamed the layout to \"%s\"\n",
+		         GetLayoutFullPath() );
+		nFail++;
+	}
+	if ( autosaveFile ) {
+		remove( autosaveFile );
+	}
+	autosaveChkPoints = 0;
 
 	ResetCheckPointCounts();
 	autosaveChkPoints = 0;

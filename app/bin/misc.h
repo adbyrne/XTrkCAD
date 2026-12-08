@@ -85,6 +85,7 @@ extern wBool_t CheckHelpTopicExists(const char * topic);
 extern void InfoMessage( const char *, ... );
 extern void ErrorMessage( const char *, ... );
 extern int NoticeMessage( const char *, const char*, const char *, ... );
+int NoticesQuiet( BOOL_T quiet );
 extern int NoticeMessage2( int, const char *, const char*, const char *, ... );
 
 extern bool Confirm( char *, doSaveCallBack_p );
