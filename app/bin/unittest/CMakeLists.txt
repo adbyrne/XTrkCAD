@@ -131,6 +131,16 @@ xtrkcad_add_unit_test(pathstest PathsTest
     INCLUDES ${_xtrkcad_ut_includes}
     LIBS dynstring xtrkcad-wlib)
 
+# replacing a file in one step, keeping the previous version (savefile.c,
+# Development Issues #125). Its Windows cases are the only test of
+# ReplaceFile() and MoveFileEx(). It writes in SAVEFILETEST_DIR, which it
+# creates.
+xtrkcad_add_unit_test(savefiletest SaveFileTest
+    SOURCES ../savefile.c
+    INCLUDES ${CMAKE_CURRENT_SOURCE_DIR}/..)
+target_compile_definitions(savefiletest PRIVATE
+    SAVEFILETEST_DIR="${CMAKE_CURRENT_BINARY_DIR}/savefiletest-files")
+
 xtrkcad_add_unit_test(shortentest ShortenTest
     SOURCES ../shortentext.c
     INCLUDES ${CMAKE_CURRENT_SOURCE_DIR}/..)

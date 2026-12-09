@@ -630,7 +630,7 @@ ZipProblemData(const char* src)
 	MakeFullpath(&out, wGetAppWorkDir(), timestamp, NULL);
 	ProblemrepUpdateW(_("Create zip archive %s\n"), out);
 
-	CreateArchive(src, out);
+	CreateArchive(src, out, FALSE);
 	free(out);
 }
 

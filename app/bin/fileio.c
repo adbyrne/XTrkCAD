@@ -41,6 +41,7 @@
 #include "include/paramfile.h"
 #include "include/paramfilelist.h"
 #include "paths.h"
+#include "savefile.h"
 #include "scale.h"
 #include "include/stringxtc.h"
 #include "include/utf8convert.h"
@@ -896,25 +897,36 @@ EXPORT void DoFileList(
  * Write the layout to a file. Leaves the layout's name and bReadOnly alone:
  * the caller decides whether the file is now the layout's own.
  *
+ * The layout is written to \<file\>.tmp next to the file (next to the file a
+ * symbolic link points to), which replaces the file only once it is complete
+ * (SaveFileReplace(), Development Issues #125). Until then the file is as it
+ * was, so a save that fails loses nothing. A folder that doesn't take the
+ * temporary file fails the save before anything is written.
+ *
  * \param fileName IN the file
- * \param complain IN FALSE: no message if the file can't be written, and a
- *        partly written file is removed
+ * \param complain IN FALSE: no message if the file can't be written
+ * \param backup IN TRUE to keep the previous version as \<file\>.bak
  * \return TRUE if the file was written
  */
 static BOOL_T DoSaveTracks(
-        const char * fileName, BOOL_T complain )
+        const char * fileName, BOOL_T complain, BOOL_T backup )
 {
 	FILE * f;
 	time_t clock;
 	BOOL_T rc = TRUE;
+	char * target = SaveFileTarget( fileName );
+	char * temp = SaveFileSibling( target, ".tmp" );
+	char * backupName = backup ? SaveFileSibling( target, ".bak" ) : NULL;
 
-
-	f = fopen( fileName, "w" );
+	f = FOpenWriteRestricted( temp );
 	if (f==NULL) {
 		if ( complain ) {
-			NoticeMessage( MSG_OPEN_FAIL, _("Continue"), NULL, _("Track"),
-			               fileName, strerror(errno) );
+			NoticeMessage( MSG_SAVE_TEMP_FAIL, _("Ok"), NULL, fileName,
+			               strerror(errno) );
 		}
+		free( target );
+		free( temp );
+		free( backupName );
 		return FALSE;
 	}
 	SetCLocale();
@@ -949,16 +961,34 @@ static BOOL_T DoSaveTracks(
 		rc = FALSE;
 		if ( !err ) { err = errno; }
 	}
+	// On the disk before it replaces the file, or a crash could leave the
+	// file empty after all
+	if ( rc && SaveFileSync( f ) != 0 ) {
+		rc = FALSE;
+		err = errno;
+	}
 	if ( fclose(f) != 0 ) {
 		rc = FALSE;
 		if ( !err ) { err = errno; }
 	}
-	if ( !rc && complain ) {
-		NoticeMessage( MSG_WRITE_FAILURE, _("Ok"), NULL, strerror(err ? err : EIO),
-		               fileName );
-	} else if ( !rc ) {
-		remove( fileName );
+	if ( !rc ) {
+		if ( complain ) {
+			NoticeMessage( MSG_WRITE_FAILURE, _("Ok"), NULL,
+			               strerror(err ? err : EIO), fileName );
+		}
+	} else if ( SaveFileReplace( temp, target, backupName ) != 0 ) {
+		rc = FALSE;
+		if ( complain ) {
+			NoticeMessage( MSG_SAVE_REPLACE_FAIL, _("Ok"), NULL,
+			               strerror(errno), fileName );
+		}
 	}
+	if ( !rc ) {
+		remove( temp );
+	}
+	free( target );
+	free( temp );
+	free( backupName );
 
 	if ( rc ) {
 		checkPtMark = changed;
@@ -1112,10 +1142,10 @@ static int SaveTracks(
 			free(json_Manifest);
 		}
 
-		success &= DoSaveTracks(ArchiveName, TRUE);
+		success &= DoSaveTracks(ArchiveName, TRUE, FALSE);
 
 		if (success) {
-			if (CreateArchive(zip_output, fileName[0]) != TRUE) {
+			if (CreateArchive(zip_output, fileName[0], TRUE) != TRUE) {
 				NoticeMessage(MSG_ARCHIVE_FAIL, _("Continue"), NULL, fileName[0], zip_output);
 				// Not saved: keep the changed flag and the checkpoint
 				success = FALSE;
@@ -1126,7 +1156,7 @@ static int SaveTracks(
 		free(ArchiveName);
 
 	} else {
-		success = DoSaveTracks(fileName[0], TRUE);
+		success = DoSaveTracks(fileName[0], TRUE, TRUE);
 	}
 
 	if (success) {
@@ -1238,7 +1268,7 @@ static void DoCheckPoint( void )
 
 	rename( checkPtFileName1, checkPtFileName2 );
 
-	rc = DoSaveTracks( checkPtFileName1, TRUE );
+	rc = DoSaveTracks( checkPtFileName1, TRUE, FALSE );
 
 	/* could the check point file be written ok? */
 	if ( rc ) {
@@ -1334,7 +1364,7 @@ static void AutoSaveCopy( void )
 	char * stem;
 	char * dot;
 
-	if ( autosaveFile && DoSaveTracks( autosaveFile, FALSE ) ) {
+	if ( autosaveFile && DoSaveTracks( autosaveFile, FALSE, FALSE ) ) {
 		InfoMessage( _("File AutoSaved as %s"), autosaveFile );
 		return;
 	}
@@ -1360,7 +1390,7 @@ static void AutoSaveCopy( void )
 				free( path );
 				continue;
 			}
-			if ( DoSaveTracks( path, FALSE ) ) {
+			if ( DoSaveTracks( path, FALSE, FALSE ) ) {
 				autosaveFile = path;
 			} else {
 				free( path );
@@ -2749,8 +2779,10 @@ static int SaveTestGone( const char * path, const char * what )
  *   archive that can't be moved into place) reports failure, leaves the
  *   file and its backup as they were and leaves no temporary file next to
  *   it or in the working directory;
- * - (not on Windows) a save keeps the file's permissions, and saving to a
- *   symbolic link replaces the file it points to and keeps the link.
+ * - (not on Windows) a save keeps the file's permissions, saving to a
+ *   symbolic link replaces the file it points to and keeps the link, and
+ *   (not as root) a save in a folder that takes no new file fails before
+ *   the file is touched.
  *
  * \param pathName IN the layout
  * \return number of failed checks
@@ -2876,6 +2908,22 @@ EXPORT int LayoutSaveTest( const char * pathName )
 				remove( link );
 			}
 			free( link );
+
+			// A folder that takes no new file, with a file that could be
+			// written: the save fails before the file is touched. Root
+			// writes anyway, so not as root.
+			if ( geteuid() != 0 ) {
+				Copyfile( layout, v1 );
+				chmod( dir, 0555 );
+				if ( SaveTestSave( layout, "save test 7", NULL ) ) {
+					lprintf( "  FAIL: %s: the save in a folder without write"
+					         " access reported success\n", layout );
+					nFail++;
+				}
+				chmod( dir, 0755 );
+				nFail += SaveTestSame( layout, v1, "folder without write access" );
+				nFail += SaveTestGone( temp, "folder without write access" );
+			}
 		}
 #endif
 

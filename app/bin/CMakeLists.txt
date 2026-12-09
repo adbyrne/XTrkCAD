@@ -207,6 +207,7 @@ target_sources(xtrkcad-lib
     problemrepui.c
     reports.c
     reportsformat.c
+    savefile.c
     scale.c
     shortentext.c
     shrtpath.c
@@ -263,6 +264,7 @@ target_sources(xtrkcad-lib
     include/notenames.h
     note.h
     paths.h
+    savefile.h
     scale.h
     shortentext.h
     shrtpath.h

@@ -854,9 +854,12 @@ else()
         PASS_REGULAR_EXPRESSION "NOTICE ID: MSG_UPGRADE_VERSION[12]\nNOTICE: [^\n]* 99 "
         FAIL_REGULAR_EXPRESSION "roundtrip-newer-version.xtc: current layout \"[^\"]+\"")
 endif()
-# Saving onto a full disk: the user must be told, and the save must count as
-# failed. Linux only: the save file is pointed at /dev/full, where every write
-# fails with "No space left on device".
+# A save that can't be done: the user must be told, and the save must count as
+# failed. Linux only: the save file is a link to /dev/full. Until Development
+# Issues #125 the save wrote into it and every write failed with "No space left
+# on device"; now a save writes a temporary file next to the file the link
+# points to, and /dev takes no new file, so the save fails before anything is
+# written. RegressionSave.objects makes the full disk itself, on every platform.
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
     set(_xtrkcad_diskfull_home "${XTRKCAD_REGRESSION_HOME_ROOT}/notice-diskfull")
     set(_xtrkcad_diskfull_dir "${_xtrkcad_diskfull_home}/.${XTRKCAD_BIN}/roundtrip")
@@ -875,7 +878,7 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
         TIMEOUT 60
         ENVIRONMENT "HOME=${_xtrkcad_diskfull_home}"
         RUN_SERIAL TRUE
-        PASS_REGULAR_EXPRESSION "NOTICE: Error \"No space left on device\" occurred while writing"
+        PASS_REGULAR_EXPRESSION "NOTICE ID: MSG_SAVE_TEMP_FAIL\nNOTICE: Can't save [^\n]*roundtrip1\\.xtc: "
     )
 endif()
 # A work directory that can't be created ends the program: it has to exit with
