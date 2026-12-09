@@ -324,9 +324,14 @@ BOOL_T CreateArchive(
 		return FALSE;
 	}
 
+	// LayoutSaveTest(): moving it into place fails
+	BOOL_T moveFault = SaveTestFault( SAVE_FAULT_MOVE );
 	unlink(fileName); 							//Delete Old
-	if (rename(archive_path, fileName) == -1) {	//Move zip into place
-		if ( Copyfile( archive_path, fileName ) == -1 ) {
+	if (moveFault || rename(archive_path, fileName) == -1) {	//Move zip into place
+		if ( moveFault || Copyfile( archive_path, fileName ) == -1 ) {
+			if ( moveFault ) {
+				errno = EACCES;
+			}
 			NoticeMessage(MSG_ZIP_RENAME_FAIL, _("Continue"), NULL, archiveUtf8,
 			              fileName, strerror(errno));
 			free(archive_path);

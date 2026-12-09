@@ -2121,6 +2121,9 @@ EXPORT int RegressionTestAll(const char *target)
 	if (target != NULL && strncmp(target, "checkpoint:", 11) == 0) {
 		return LayoutCheckpointTest(target + 11);
 	}
+	if (target != NULL && strncmp(target, "save:", 5) == 0) {
+		return LayoutSaveTest(target + 5);
+	}
 	if (target != NULL && strncmp(target, "undo:", 5) == 0) {
 		// The demo runs as usual, and UndoCheckRun() checks it at its end
 		undoCheck = TRUE;

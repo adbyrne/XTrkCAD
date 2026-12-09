@@ -69,6 +69,21 @@ static int log_timereadfile = 0;
 #define rename( F1, F2 ) Copyfile( F1, F2 )
 #endif
 
+/** The fault LayoutSaveTest() has the next saves run into */
+static enum saveTestFault_e saveTestFault = SAVE_FAULT_NONE;
+
+/**
+ * Whether the save test wants a save to fail with \a fault here. Always
+ * FALSE outside -Tsave:.
+ *
+ * \param fault IN the fault the caller can produce
+ * \return TRUE if the caller has to fail as if \a fault had happened
+ */
+EXPORT BOOL_T SaveTestFault( enum saveTestFault_e fault )
+{
+	return fault != SAVE_FAULT_NONE && saveTestFault == fault;
+}
+
 /**
  * Create or truncate a file for writing with an explicit mode, owner read
  * and write, instead of leaving it all to the umask as fopen() does
@@ -915,11 +930,17 @@ static BOOL_T DoSaveTracks(
 	rc &= fprintf(f, "MAPSCALE %ld\n", (long)mapD.scale )>0;
 	rc &= fprintf(f, "ROOMSIZE %0.6f x %0.6f\n", mapD.size.x, mapD.size.y )>0;
 	rc &= fprintf(f, "SCALE %s\n", curScaleName )>0;
-	rc &= WriteLayers( f );
-	rc &= WriteNoteNames( f );
-	rc &= WriteMainNote( f );
-	rc &= WriteTracks( f, TRUE );
-	rc &= fprintf(f, "%s\n", END_TRK_FILE)>0;
+	if ( SaveTestFault( SAVE_FAULT_WRITE ) ) {
+		// LayoutSaveTest(): the disk is full from here on
+		rc = FALSE;
+		errno = ENOSPC;
+	} else {
+		rc &= WriteLayers( f );
+		rc &= WriteNoteNames( f );
+		rc &= WriteMainNote( f );
+		rc &= WriteTracks( f, TRUE );
+		rc &= fprintf(f, "%s\n", END_TRK_FILE)>0;
+	}
 	// Writes are buffered, so a full disk may only show up in fclose(), and
 	// fprintf() can succeed while an earlier write failed (Development Issues
 	// #75). Check both, or a failed save is reported as done.
@@ -2654,6 +2675,226 @@ EXPORT int LayoutBackgroundUTF8Test( const char * pathName )
 	return BackgroundTestNamed( pathName,
 	                            "M\xC3\xBCller-Stra\xC3\x9F" "e.xtce",
 	                            "\xC5\x81\xC3\xB3" "d\xC5\xBA.png", TRUE );
+}
+
+/**
+ * Save the layout in memory to \a path under the title \a title, so each
+ * saved version can be told from the others, and keep a copy of the result
+ * as \a copy.
+ *
+ * \param path IN the file to save to
+ * \param title IN the layout title to save with
+ * \param copy IN where to copy the saved file, or NULL
+ * \return TRUE if the save reported success
+ */
+static BOOL_T SaveTestSave( char * path, const char * title,
+                            const char * copy )
+{
+	BOOL_T saved;
+	SetLayoutTitle( title );
+	saved = SaveTracks( 1, &path, NULL );
+	if ( saved && copy ) {
+		remove( copy );
+		Copyfile( path, copy );
+	}
+	return saved;
+}
+
+/**
+ * Check that \a path holds the same bytes as \a expected.
+ *
+ * \param path IN the file to check
+ * \param expected IN the copy of the version it has to hold
+ * \param what IN what is checked, for the log
+ * \return number of failed checks
+ */
+static int SaveTestSame( const char * path, const char * expected,
+                         const char * what )
+{
+	if ( access( path, F_OK ) != 0 ) {
+		lprintf( "  FAIL: %s: %s is gone\n", what, path );
+		return 1;
+	}
+	if ( !BackgroundTestSameFile( path, expected ) ) {
+		lprintf( "  FAIL: %s: %s isn't %s\n", what, path, expected );
+		return 1;
+	}
+	return 0;
+}
+
+/**
+ * Check that no file \a path is left behind.
+ *
+ * \param path IN the file that mustn't exist
+ * \param what IN what was done, for the log
+ * \return number of failed checks
+ */
+static int SaveTestGone( const char * path, const char * what )
+{
+	if ( access( path, F_OK ) == 0 ) {
+		lprintf( "  FAIL: %s: %s is left behind\n", what, path );
+		return 1;
+	}
+	return 0;
+}
+
+/**
+ * Regression test for -Tsave:&lt;layout&gt; (Development Issues #125): saving
+ * replaces the layout file in one step, so a save that fails leaves the
+ * file as it was. Load a layout and check, for a .xtc file and a .xtce
+ * archive alike, that:
+ * - the first save of a new file leaves no backup;
+ * - each save keeps the version before it as \<file\>.bak, and only that one;
+ * - a save that fails (a disk that fills up halfway through the file, an
+ *   archive that can't be moved into place) reports failure, leaves the
+ *   file and its backup as they were and leaves no temporary file next to
+ *   it or in the working directory;
+ * - (not on Windows) a save keeps the file's permissions, and saving to a
+ *   symbolic link replaces the file it points to and keeps the link.
+ *
+ * \param pathName IN the layout
+ * \return number of failed checks
+ */
+EXPORT int LayoutSaveTest( const char * pathName )
+{
+	static const char * const exts[] = { "xtc", "xtce" };
+	char * source = MyStrdup( pathName );
+	char * dir = NULL;
+	char * savedTitle = MyStrdup( GetLayoutTitle() );
+	int nFail = 0;
+	int count = RoundTripLoad( source );
+
+	if ( count <= 0 ) {
+		MyFree( savedTitle );
+		MyFree( source );
+		return 1;
+	}
+	lprintf( "%s: %d tracks\n", source, count );
+	MakeFullpath( &dir, workingDir, "savetest", NULL );
+	SafeCreateDir( dir );
+
+	for ( int e = 0; e < 2; e++ ) {
+		char name[STR_SHORT_SIZE];
+		char * layout = NULL, * backup = NULL, * temp = NULL;
+		char * workTemp = NULL, * v1 = NULL, * v2 = NULL, * v3 = NULL;
+		BOOL_T archive = ( e == 1 );
+		enum saveTestFault_e fault = archive ? SAVE_FAULT_MOVE :
+		                             SAVE_FAULT_WRITE;
+
+		snprintf( name, sizeof name, "layout.%s", exts[e] );
+		MakeFullpath( &layout, dir, name, NULL );
+		snprintf( name, sizeof name, "layout.%s.bak", exts[e] );
+		MakeFullpath( &backup, dir, name, NULL );
+		snprintf( name, sizeof name, "layout.%s.tmp", exts[e] );
+		MakeFullpath( &temp, dir, name, NULL );
+		MakeFullpath( &workTemp, workingDir, name, NULL );
+		snprintf( name, sizeof name, "v1.%s", exts[e] );
+		MakeFullpath( &v1, dir, name, NULL );
+		snprintf( name, sizeof name, "v2.%s", exts[e] );
+		MakeFullpath( &v2, dir, name, NULL );
+		snprintf( name, sizeof name, "v3.%s", exts[e] );
+		MakeFullpath( &v3, dir, name, NULL );
+		remove( layout );               // left from an earlier run
+		remove( backup );
+		remove( temp );
+		remove( workTemp );
+
+		// The first save of a new file: nothing to back up
+		if ( !SaveTestSave( layout, "save test 1", v1 ) ) {
+			lprintf( "  FAIL: can't save %s\n", layout );
+			nFail++;
+			goto nextExt;
+		}
+		nFail += SaveTestGone( backup, "first save" );
+		nFail += SaveTestGone( temp, "first save" );
+
+		// The second keeps the first as the backup
+		if ( !SaveTestSave( layout, "save test 2", v2 ) ) {
+			lprintf( "  FAIL: can't save %s again\n", layout );
+			nFail++;
+			goto nextExt;
+		}
+		nFail += SaveTestSame( backup, v1, "second save, backup" );
+		nFail += SaveTestGone( temp, "second save" );
+
+		// A save that fails leaves the file and its backup alone
+		saveTestFault = fault;
+		if ( SaveTestSave( layout, "save test 3", NULL ) ) {
+			lprintf( "  FAIL: %s: the failed save reported success\n", layout );
+			nFail++;
+		}
+		saveTestFault = SAVE_FAULT_NONE;
+		nFail += SaveTestSame( layout, v2, "failed save, layout" );
+		nFail += SaveTestSame( backup, v1, "failed save, backup" );
+		nFail += SaveTestGone( temp, "failed save" );
+		nFail += SaveTestGone( workTemp, "failed save" );
+
+		// The next save that works: the backup is the version before it,
+		// not the one before that
+		if ( !SaveTestSave( layout, "save test 4", v3 ) ) {
+			lprintf( "  FAIL: can't save %s after a failed save\n", layout );
+			nFail++;
+			goto nextExt;
+		}
+		nFail += SaveTestSame( backup, v2, "save after a failed one, backup" );
+		nFail += SaveTestSame( layout, v3, "save after a failed one, layout" );
+		nFail += SaveTestGone( temp, "save after a failed one" );
+
+#ifndef WINDOWS
+		{
+			// The file keeps its permissions
+			struct stat st;
+			char * link = NULL;
+			chmod( layout, 0640 );
+			SaveTestSave( layout, "save test 5", NULL );
+			if ( stat( layout, &st ) != 0 || ( st.st_mode & 0777 ) != 0640 ) {
+				lprintf( "  FAIL: %s: the save changed its permissions from"
+				         " 0640 to 0%o\n", layout, ( unsigned )( st.st_mode & 0777 ) );
+				nFail++;
+			}
+			chmod( layout, 0600 );
+
+			// Saving to a symbolic link replaces the file it points to
+			snprintf( name, sizeof name, "link.%s", exts[e] );
+			MakeFullpath( &link, dir, name, NULL );
+			remove( link );
+			if ( symlink( FindFilename( layout ), link ) != 0 ) {
+				lprintf( "  FAIL: can't create the link %s\n", link );
+				nFail++;
+			} else {
+				Copyfile( layout, v1 );         // the version before
+				if ( !SaveTestSave( link, "save test 6", v2 ) ) {
+					lprintf( "  FAIL: can't save %s\n", link );
+					nFail++;
+				} else if ( lstat( link, &st ) != 0 || !S_ISLNK( st.st_mode ) ) {
+					lprintf( "  FAIL: saving %s replaced the link\n", link );
+					nFail++;
+				} else {
+					nFail += SaveTestSame( layout, v2, "save to a link, file" );
+					nFail += SaveTestSame( backup, v1, "save to a link, backup" );
+				}
+				remove( link );
+			}
+			free( link );
+		}
+#endif
+
+nextExt:
+		saveTestFault = SAVE_FAULT_NONE;
+		free( layout );
+		free( backup );
+		free( temp );
+		free( workTemp );
+		free( v1 );
+		free( v2 );
+		free( v3 );
+	}
+
+	SetLayoutTitle( savedTitle );
+	MyFree( savedTitle );
+	free( dir );
+	MyFree( source );
+	return nFail;
 }
 
 

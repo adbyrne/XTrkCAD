@@ -162,6 +162,14 @@ BOOL_T ReadTrackFile(const char* pathName, const char* fileName,
 BOOL_T MacroInit( void );
 
 int Copyfile( const char * fn1, const char * fn2);
+
+/** Faults the save test (-Tsave:, LayoutSaveTest()) makes a save run into */
+enum saveTestFault_e {
+	SAVE_FAULT_NONE,        ///< none, as outside the test
+	SAVE_FAULT_WRITE,       ///< the disk fills up halfway through the file
+	SAVE_FAULT_MOVE         ///< a .xtce archive can't be moved into place
+};
+BOOL_T SaveTestFault( enum saveTestFault_e fault );
 void SetCLocale();
 void SetUserLocale();
 void LocaleInit();

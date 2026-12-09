@@ -445,6 +445,16 @@ bug:
   failure and leave the layout counted as changed. `wFilSelSetPlayback("")` makes the next
   file dialog act as if Cancel was pressed. `objects` (`roundtrip-objects.xtc`) is `regression-ci`,
   `timesavr` only `regression`.
+- **Saving (`RegressionSave.objects`)** — `-Tsave:<layout>` checks that a save replaces the layout
+  file in one step (`LayoutSaveTest()`, `fileio.c`, \devissue{125}), for a `.xtc` file and a
+  `.xtce` archive alike. Each save keeps the version before it as `<file>.bak`, and the first save
+  of a new file leaves none. A save that fails has to report it and leave the file and its backup
+  as they were, with no temporary file next to it or in the working directory. The test makes the
+  failures itself through `SaveTestFault()`, so it runs on every platform: `SAVE_FAULT_WRITE` fills
+  the disk halfway through the `.xtc` file (`DoSaveTracks()`), `SAVE_FAULT_MOVE` stops a `.xtce`
+  archive from being moved into place (`CreateArchive()`). Outside the test `SaveTestFault()` is
+  always FALSE. Not on Windows, it also checks that a save keeps the file's permissions and that
+  saving to a symbolic link replaces the file it points to, not the link. `regression-critical`.
 - **Clipboard (`RegressionClipboard.*`)** — `-Tclipboard:<layout>` selects every object but the
   cars, which the clipboard leaves out (`ExportTracks()`), and checks Copy and Paste, Cut with Undo
   and Redo, and Clone (`LayoutClipboardTest()`, `fileio.c`). Each Undo has to give back the layout

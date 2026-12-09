@@ -317,6 +317,9 @@ process. Regression tests besides the demos:
   the layout each time; tracks are compared renumbered, as Redo renumbers them.
 - `RegressionCheckpoint.*`: `-Tcheckpoint:<layout>` writes, backs up and restores a checkpoint; a failed
   or cancelled save or Open must keep it, a `.xtce` whose archive can't be moved into place included.
+- `RegressionSave.objects`: `-Tsave:<layout>` a save replaces the file in one step (#125): each save
+  keeps the version before as `<file>.bak`; a failed one (`SaveTestFault()`) leaves file and backup as
+  they were, `.xtc` and `.xtce`; not on Windows, permissions and a symlink are kept.
 - `RegressionClipboard.*`: `-Tclipboard:<layout>` Copy/Paste, Cut with Undo/Redo, Clone of a whole
   layout; each Undo gives back the saved layout.
 - `RegressionBackground.objects`: `-Tbackground:<layout>` a background image saved into a

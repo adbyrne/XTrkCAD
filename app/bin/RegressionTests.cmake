@@ -85,6 +85,7 @@ list(APPEND _xtrkcad_regression_home_dirs "${XTRKCAD_REGRESSION_HOME_ROOT}/notic
 list(APPEND _xtrkcad_regression_home_dirs "${XTRKCAD_REGRESSION_HOME_ROOT}/archive-badmanifest")
 list(APPEND _xtrkcad_regression_home_dirs "${XTRKCAD_REGRESSION_HOME_ROOT}/notice-frozen")
 list(APPEND _xtrkcad_regression_home_dirs "${XTRKCAD_REGRESSION_HOME_ROOT}/notice-diskfull")
+list(APPEND _xtrkcad_regression_home_dirs "${XTRKCAD_REGRESSION_HOME_ROOT}/save-objects")
 foreach(_xtrkcad_checkpoint_case objects timesavr)
     list(APPEND _xtrkcad_regression_home_dirs "${XTRKCAD_REGRESSION_HOME_ROOT}/checkpoint-${_xtrkcad_checkpoint_case}")
 endforeach()
@@ -1005,6 +1006,21 @@ foreach(_xtrkcad_checkpoint_case objects timesavr)
     )
 endforeach()
 
+# Saving replaces the layout in one step (LayoutSaveTest(), fileio.c,
+# Development Issues #125): a save that fails leaves the file as it was, and
+# each save keeps the version before it as <file>.bak. Both .xtc and .xtce;
+# the failures are made by the test itself, so it runs on every platform.
+set(_xtrkcad_save_home "${XTRKCAD_REGRESSION_HOME_ROOT}/save-objects")
+xtrkcad_add_regression_test(RegressionSave.objects "${_xtrkcad_save_home}"
+    "${_xtrkcad_test_option}save:${CMAKE_CURRENT_LIST_DIR}/unittest/testfiles/roundtrip-objects.xtc")
+set_tests_properties(RegressionSave.objects PROPERTIES
+    FIXTURES_REQUIRED "regression_install;regression_clean_homes"
+    LABELS "regression;regression-ci"
+    TIMEOUT 120
+    ENVIRONMENT "HOME=${_xtrkcad_save_home}"
+    RUN_SERIAL TRUE
+)
+
 # Copy, Cut, Paste and Clone of a whole layout, with Undo and Redo
 # (LayoutClipboardTest(), fileio.c): every step has to give back the layout it
 # started from, and a clone has to sit at one offset, connected as the original.
@@ -1198,6 +1214,7 @@ set(_xtrkcad_critical_tests
     "^RegressionParamCheck\\."
     "^RegressionNotice\\."
     "^RegressionCompare\\."
+    "^RegressionSave\\."
     "^RegressionParams\\."
     "^RegressionHints\\."
     "^RegressionUtf8\\."
