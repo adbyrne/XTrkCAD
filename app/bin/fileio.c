@@ -243,12 +243,6 @@ EXPORT wBool_t ParseRoomSize(
 		if (*s == 'x' || *s == 'X') {
 			size.y = strtod( ++s, &cp );
 			if (cp != s) {
-#ifdef LATER
-				if (units == UNITS_METRIC) {
-					size.x /= 2.54;
-					size.y /= 2.54;
-				}
-#endif
 				*roomSizeRet = size;
 				return TRUE;
 			}
@@ -706,9 +700,6 @@ static int LoadTracksAs(
 				extOfFile[strlen(extOfFile)-1] = '\0';
 			}
 			LOG(log_zip, 1, ("Zip-File %s \n", full_path))
-#if DEBUG
-			printf("File Path: %s \n", full_path);
-#endif
 		} else {
 			loadXTC = FALSE; // when unzipping fails, don't attempt loading the trackplan
 		}
@@ -1028,10 +1019,6 @@ static BOOL_T CopyDependency(char * name, char * target_dir)
 			}
 			MyFree(buffer);
 			LOG(log_zip, 1, ("Zip-Include %s into %s \n", name, target_file))
-#if DEBUG
-			printf("xtrkcad: Included file %s into %s \n",
-			       name, target_file);
-#endif
 			fclose(target);
 		} else {
 			NoticeMessage(MSG_COPY_FAIL, _("Continue"), NULL, name, target_file);

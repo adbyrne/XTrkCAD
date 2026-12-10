@@ -55,13 +55,6 @@ SWITCHES = {
     'MEMWATCH',             # partcatalog.c: RunMemoryTest() under memwatch
 }
 
-# Waiting for its step of Development Issues #123: remove the entry with the
-# code. fileio.c comes last, after Martin's fix-autosave-gtk3 merges.
-PENDING = {
-    ('app/bin/fileio.c', 'LATER'),
-    ('app/bin/fileio.c', 'DEBUG'),
-}
-
 # Defined outside the repository: by the compiler, the platform, the C
 # library, GTK/GLib, or a library found at configure time. Add a symbol here
 # only when you know what defines it, with that in the comment.
@@ -230,8 +223,7 @@ def scan(f, text, defined, tested):
             names = [n for n in IDENT_RE.findall(expr) if n != 'defined']
         for name in names:
             tested.setdefault(name, f'{f}:{num}')
-            if (name in defined or name in EXTERNAL or name in SWITCHES
-                    or (f, name) in PENDING):
+            if name in defined or name in EXTERNAL or name in SWITCHES:
                 continue
             problems.append(f'{f}:{num}: #{kind} {name}: nothing defines'
                             f' {name}, so this branch never changes')
@@ -283,10 +275,6 @@ def self_test():
         found = scan('t.c', text, defined, {})
         if found:
             failures.append(f'{text!r}: expected nothing, got {found}')
-    if scan('app/bin/fileio.c', '#ifdef LATER', defined, {}):
-        failures.append('PENDING not honoured for fileio.c LATER')
-    if not scan('app/bin/other.c', '#ifdef LATER', defined, {}):
-        failures.append('PENDING for fileio.c applied to another file')
     for f in failures:
         print(f'self-test: {f}')
     print('self-test: ' + ('FAILED' if failures else 'OK'))
@@ -310,9 +298,7 @@ def main():
         for name in sorted(tested):
             where = (defined.get(name)
                      or ('external' if name in EXTERNAL else None)
-                     or ('switch' if name in SWITCHES else None)
-                     or ('pending #123' if any(n == name for _, n in PENDING)
-                         else 'NOT DEFINED'))
+                     or ('switch' if name in SWITCHES else 'NOT DEFINED'))
             print(f'{name}\t{where}\t(tested at {tested[name]})')
         return 0
     if problems:
