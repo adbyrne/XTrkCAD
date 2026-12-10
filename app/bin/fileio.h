@@ -40,7 +40,6 @@ extern const char * workingDir;
 extern const char * libDir;
 
 extern wBool_t bReadOnly;
-extern wBool_t bExample;
 
 #define PARAM_CUSTOM	(-2)
 #define PARAM_LAYOUT	(-3)
@@ -104,6 +103,8 @@ void ParamFileListLoad(int paramFileCnt, dynArr_t *paramFiles);
 void DoParamFiles(void * unused);
 
 int LoadTracks( int cnt, char **fileName, void *data );
+int LoadLayout( const char * path, BOOL_T keepBackground, BOOL_T isExample );
+BOOL_T GetLastLayoutExample( void );
 
 void AddToRecentFiles(const char* displayFileName, const char* fullFileName);
 

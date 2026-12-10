@@ -140,6 +140,12 @@ void FormResetInvalid(wControl_p win) { (void)win; }
 void InfoDefaultControls(void) { }
 void LayoutBackGroundInit(BOOL_T clear) { (void)clear; }
 int LoadCheckpoint(BOOL_T b) { (void)b; return 0; }
+int LoadLayout(const char *path, BOOL_T keepBackground, BOOL_T isExample)
+{
+	(void)path; (void)keepBackground; (void)isExample;
+	return 0;
+}
+BOOL_T GetLastLayoutExample(void) { return FALSE; }
 void LogClose(void) { }
 void MainRedraw(void) { }
 void MapWindowShow(int state) { (void)state; }
@@ -148,7 +154,10 @@ void Reset(void) { }
 void ResetCheckPointCounts(void) { }
 void ResetLayers(void) { }
 void SaveState(void) { }
-void SetLayoutFullPath(const char *fileName) { (void)fileName; }
+void SetLayoutFullPath(const char *fileName, BOOL_T isExample)
+{
+	(void)fileName; (void)isExample;
+}
 void SetMessage(char *infotext) { (void)infotext; }
 void SetWindowTitle(void) { }
 void TrySelectDelete(void) { }

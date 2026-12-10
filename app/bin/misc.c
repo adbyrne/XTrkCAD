@@ -481,6 +481,31 @@ EXPORT void ErrorMessage(const char * format, ...)
 	inError = TRUE;
 }
 
+/** While above 0, NoticeMessage() holds its notices back (NoticesQuiet()) */
+static int noticesQuiet = 0;
+/** How many notices were held back since NoticesQuiet(TRUE) */
+static int noticesHeld = 0;
+
+/**
+ * Hold back the notices NoticeMessage() would show, for work that deals with
+ * its own failure, such as AutoSave. A notice held back answers with its
+ * first button; a regression test logs it as "NOTICE HELD:". Calls nest.
+ *
+ * \param quiet IN TRUE to start, FALSE to stop
+ * \return when stopping, the number of notices held back since the start
+ */
+EXPORT int NoticesQuiet(BOOL_T quiet)
+{
+	if (quiet) {
+		if (noticesQuiet++ == 0) {
+			noticesHeld = 0;
+		}
+	} else if (noticesQuiet > 0) {
+		noticesQuiet--;
+	}
+	return noticesHeld;
+}
+
 EXPORT int NoticeMessage(const char * format, const char * yes, const char * no,
                          ...)
 {
@@ -491,6 +516,14 @@ EXPORT int NoticeMessage(const char * format, const char * yes, const char * no,
 	format = ParseMessage(format);
 	vsnprintf(message2, 1020, format, ap);
 	va_end(ap);
+	if (noticesQuiet > 0) {
+		noticesHeld++;
+		if (bRunTests) {
+			LogTestMessage("NOTICE HELD", message2);
+		}
+		testMessageId[0] = '\0';
+		return 1;
+	}
 	rc = wNotice(message2, yes, no);
 	testMessageId[0] = '\0';
 	return rc;
@@ -599,7 +632,7 @@ static void DoClearAfter(void)
 	DoChangeNotification( CHANGE_MAIN|CHANGE_MAP );
 	bReadOnly = TRUE;
 	EnableCommands();
-	SetLayoutFullPath("");
+	SetLayoutFullPath( "", FALSE );
 	SetWindowTitle();
 	LayoutBackGroundInit(TRUE);
 	FormReloadLayoutDialogs();
@@ -1037,16 +1070,16 @@ EXPORT wControl_p wMain(int argc, char * argv[])
 	}
 
 	if (!resumeWork) {
+		// A file named on the command line is never an example
+		BOOL_T isExample = FALSE;
 		/* if work is not to be resumed and no filename was given on startup, load last layout */
 		if ((onStartup == 0) && (!initialFile || !strlen(initialFile))) {
-			long iExample;
 			initialFile = (char*)wPrefGetString("misc", "lastlayout");
-			wPrefGetInteger("misc", "lastlayoutexample", &iExample, 0);
-			bExample = (iExample == 1);
+			isExample = GetLastLayoutExample();
 		}
 		if (initialFile && strlen(initialFile)) {
-			DoFileList(0, "1",
-			           initialFile);   //Will load Background values, if archive, leave
+			LoadLayout(initialFile, TRUE,
+			           isExample);   //Will load Background values, if archive, leave
 			if (onStartup == 1) {
 				LayoutBackGroundInit(TRUE);        //Wipe Out Prior Background
 			} else {

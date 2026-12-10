@@ -26,7 +26,7 @@
 #include "common.h"
 
 extern wControl_p backgroundB;		/** background visibility control */
-void SetLayoutFullPath(const char *fileName);
+void SetLayoutFullPath(const char *fileName, BOOL_T isExample);
 void LoadLayoutMinRadiusPref(char *scaleName, double defaultValue);
 void LoadLayoutMaxGradePref(char *scaleName, double defaultValue);
 void SetLayoutTitle(const char *title);
@@ -47,6 +47,7 @@ int DoSettingsRead(int files, char ** fileName, void * data );
 
 BOOL_T GetLayoutChanged(void);
 char *GetLayoutFullPath(void);
+BOOL_T GetLayoutExample(void);
 char *GetLayoutFilename(void);
 char *GetLayoutTitle(void);
 char *GetLayoutSubtitle(void);
