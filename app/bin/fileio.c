@@ -1424,7 +1424,8 @@ static void AutoSaveOwnFile( void )
 	saved = SaveTracks( 1, &path, NULL );
 	NoticesQuiet( FALSE );
 	if ( saved ) {
-		SaveState();                    // as DoSave() does
+		SetWindowTitle();               // as DoSave() does: drop the '*'
+		SaveState();
 		InfoMessage( _("File AutoSaved") );
 	} else {
 		bReadOnly = TRUE;
