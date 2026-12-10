@@ -591,6 +591,25 @@ void dumpHelp(FILE *hlpsrcF)
 }
 
 
+/**
+ * Whether \a text has a printf conversion. "%%", a literal percent sign,
+ * isn't one.
+ *
+ * \param text IN the text
+ * \return 1 if it has one
+ */
+static int HasConversion( const char * text )
+{
+	const char * cp = text;
+	while ( ( cp = strchr( cp, '%' ) ) != NULL ) {
+		if ( cp[1] != '%' ) {
+			return 1;
+		}
+		cp += 2;
+	}
+	return 0;
+}
+
 int main(int argc, char * argv[])
 {
 	FILE * hdrF;
@@ -720,6 +739,16 @@ int main(int argc, char * argv[])
 			mode = m_help;
 		} else if (strncmp(buff, "END", 3) == 0) {
 			/* the whole message has been read */
+			/* The short text goes into the same string as the message
+			 * itself, so a conversion in it would count twice for a
+			 * format check, and Help > Messages would show it raw
+			 * (Development Issues #126). */
+			if (msgHelp[0] && HasConversion(msgAlt)) {
+				fprintf(stderr, "%s: the short text \"%s\" has a %% conversion;"
+				                " give the message an ALT line without one\n",
+				        msgName, msgAlt);
+				exit(1);
+			}
 			/* create escape sequences */
 			tName = TranslateString(msgName, &toC);
 			tTitle = TranslateString(msgTitle, &toC);
