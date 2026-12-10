@@ -147,6 +147,8 @@ END
 MESSAGE MSG_SAVE_TEMP_FAIL
 Can't save %s: no new file can be created in its folder (%s).
 The file is unchanged. Use File > Save As to save the layout in another folder.
+ALT
+Can't save: no new file can be created in its folder...
 HELP
 \e{XTrackCAD} saves a layout by writing it to a new file next to the layout file, and replaces the layout file only once the new one is complete. If the save fails, the layout file is as it was before. This needs a folder in which new files can be created. Writing to the layout file itself is not enough.
 
@@ -416,6 +418,8 @@ END
 MESSAGE MSG_SAVE_REPLACE_FAIL
 Error "%s" occurred while replacing %s with the saved layout.
 The file is unchanged.
+ALT
+Error occurred while replacing the layout file with the saved layout...
 HELP
 The new version of the layout was written completely, but it could not replace the layout file. Another program may have the file open, or it may be read-only. The layout file is as it was before.
 
@@ -436,6 +440,8 @@ MESSAGE MSG_UPGRADE_VERSION1
 File version %ld is greater than supported
 version %d. You need to upgrade %s
 to at least version %s.
+ALT
+File version is greater than supported...
 HELP
 The layout file that you're attempting to load was created using a newer version
 of \e{XTrackCAD}. In order to load this file it will be necessary to upgrade your version of \e{XTrackCAD} to at least the version identified within the error message.
@@ -448,6 +454,8 @@ MESSAGE MSG_UPGRADE_VERSION2
 File version %ld is greater than supported
 version %d. You need to upgrade your
 version of %s
+ALT
+File version is greater than supported...
 HELP
 The layout file that you're attempting to load was created using a newer version of \e{XTrackCAD}. In order to load this file it will be
 necessary to upgrade your version of \e{XTrackCAD} to at least the version identified within the error message.
@@ -489,6 +497,8 @@ END
 MESSAGE MSG_DXF_LINE_LEN
 While processing DXF file %s, a line that is too long was generated. 
 The line was %d, the maximum is %d.
+ALT
+While processing a DXF file, a line that is too long was generated...
 HELP
 The DXF file that you loaded generated a line longer than the maximum.
 END
@@ -499,6 +509,8 @@ MESSAGE MSG_PARAM_UPGRADE_VERSION1
 File version %ld is greater than supported
 version %d. You need to upgrade %s
 to at least version %s.
+ALT
+File version is greater than supported...
 HELP
 The parameter file that you're attempting to load was designed for a newer version
 of \e{XTrackCAD}. In order to load this file it will be necessary to upgrade your version of \e{XTrackCAD} to at least the version identified within the error message.
@@ -511,6 +523,8 @@ MESSAGE MSG_PARAM_UPGRADE_VERSION2
 File version %ld is greater than supported
 version %d. You need to upgrade your
 version of %s
+ALT
+File version is greater than supported...
 HELP
 The parameter file that you're attempting to load was designed for a newer version of \e{XTrackCAD}. In order to load this file it will be
 necessary to upgrade your version of \e{XTrackCAD} to at least the version identified within the error message.
@@ -792,6 +806,8 @@ MESSAGE MSG_PLAYBACK_VERSION_UPGRADE
 Playback file version %ld is
 greater than supported version %d
 You need to upgrade your version of %s
+ALT
+Playback file version is...
 HELP
 The layout file that you're attempting to load was created using a newer version of \e{XTrackCAD}. In order to load this file it will be
 necessary to upgrade your version of \e{XTrackCAD} to at least the version identified within the error message.
@@ -1216,6 +1232,8 @@ Undo assertion failure %s:%d
 Val = %ld(%lx)
 %s
 Please report this error to the XTrackCAD project development team at SourceForge.
+ALT
+Undo assertion failure...
 HELP
 Please report this error to the \e{XTrackCAD} project development team at SourceForge. The process for reporting errors is outlined in \k{bugs}.
 END

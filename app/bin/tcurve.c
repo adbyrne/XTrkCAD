@@ -1768,7 +1768,7 @@ EXPORT void CurveSegProc(
 		data->traverse1.segs_backwards = FALSE;
 		data->traverse1.BezSegInx = 0;
 		LOG( log_curveSegs, 2, ("  CrvSegs D=%0.3f A%0.3f B%d \n",data->traverse1.dist,
-		                        data->traverse1.backwards))
+		                        a2, data->traverse1.backwards))
 		break;
 
 	case SEGPROC_TRAVERSE2:
