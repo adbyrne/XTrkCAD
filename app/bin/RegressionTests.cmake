@@ -84,7 +84,7 @@ list(APPEND _xtrkcad_regression_home_dirs "${XTRKCAD_REGRESSION_HOME_ROOT}/notic
 list(APPEND _xtrkcad_regression_home_dirs "${XTRKCAD_REGRESSION_HOME_ROOT}/notice-newer")
 list(APPEND _xtrkcad_regression_home_dirs "${XTRKCAD_REGRESSION_HOME_ROOT}/archive-badmanifest")
 list(APPEND _xtrkcad_regression_home_dirs "${XTRKCAD_REGRESSION_HOME_ROOT}/notice-frozen")
-list(APPEND _xtrkcad_regression_home_dirs "${XTRKCAD_REGRESSION_HOME_ROOT}/notice-diskfull")
+list(APPEND _xtrkcad_regression_home_dirs "${XTRKCAD_REGRESSION_HOME_ROOT}/notice-nonewfile")
 list(APPEND _xtrkcad_regression_home_dirs "${XTRKCAD_REGRESSION_HOME_ROOT}/save-objects")
 foreach(_xtrkcad_checkpoint_case objects timesavr)
     list(APPEND _xtrkcad_regression_home_dirs "${XTRKCAD_REGRESSION_HOME_ROOT}/checkpoint-${_xtrkcad_checkpoint_case}")
@@ -855,28 +855,30 @@ else()
         FAIL_REGULAR_EXPRESSION "roundtrip-newer-version.xtc: current layout \"[^\"]+\"")
 endif()
 # A save that can't be done: the user must be told, and the save must count as
-# failed. Linux only: the save file is a link to /dev/full. Until Development
-# Issues #125 the save wrote into it and every write failed with "No space left
-# on device"; now a save writes a temporary file next to the file the link
-# points to, and /dev takes no new file, so the save fails before anything is
-# written. RegressionSave.objects makes the full disk itself, on every platform.
+# failed. Linux only: the save file is a link to /proc/version. A save writes a
+# temporary file next to the file the link points to (Development Issues #125),
+# and /proc takes no new file, not even from root, so the save fails before
+# anything is written. Until #125 this was a link to /dev/full, whose writes
+# failed with "No space left on device"; but root can create files in /dev,
+# and the package jobs run the tests as root in a container.
+# RegressionSave.objects makes the full disk itself, on every platform.
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
-    set(_xtrkcad_diskfull_home "${XTRKCAD_REGRESSION_HOME_ROOT}/notice-diskfull")
-    set(_xtrkcad_diskfull_dir "${_xtrkcad_diskfull_home}/.${XTRKCAD_BIN}/roundtrip")
-    add_test(NAME RegressionNotice.diskfull_setup
-        COMMAND sh -c "mkdir -p '${_xtrkcad_diskfull_dir}' && ln -sf /dev/full '${_xtrkcad_diskfull_dir}/roundtrip1.xtc'")
-    set_tests_properties(RegressionNotice.diskfull_setup PROPERTIES
+    set(_xtrkcad_nonewfile_home "${XTRKCAD_REGRESSION_HOME_ROOT}/notice-nonewfile")
+    set(_xtrkcad_nonewfile_dir "${_xtrkcad_nonewfile_home}/.${XTRKCAD_BIN}/roundtrip")
+    add_test(NAME RegressionNotice.nonewfile_setup
+        COMMAND sh -c "mkdir -p '${_xtrkcad_nonewfile_dir}' && ln -sf /proc/version '${_xtrkcad_nonewfile_dir}/roundtrip1.xtc'")
+    set_tests_properties(RegressionNotice.nonewfile_setup PROPERTIES
         FIXTURES_REQUIRED regression_clean_homes
-        FIXTURES_SETUP regression_diskfull
+        FIXTURES_SETUP regression_nonewfile
         LABELS "regression;regression-ci"
     )
-    xtrkcad_add_regression_test(RegressionNotice.diskfull "${_xtrkcad_diskfull_home}"
+    xtrkcad_add_regression_test(RegressionNotice.nonewfile "${_xtrkcad_nonewfile_home}"
         "${_xtrkcad_test_option}${CMAKE_CURRENT_LIST_DIR}/unittest/testfiles/roundtrip-objects.xtc")
-    set_tests_properties(RegressionNotice.diskfull PROPERTIES
-        FIXTURES_REQUIRED "regression_install;regression_clean_homes;regression_diskfull"
+    set_tests_properties(RegressionNotice.nonewfile PROPERTIES
+        FIXTURES_REQUIRED "regression_install;regression_clean_homes;regression_nonewfile"
         LABELS "regression;regression-ci"
         TIMEOUT 60
-        ENVIRONMENT "HOME=${_xtrkcad_diskfull_home}"
+        ENVIRONMENT "HOME=${_xtrkcad_nonewfile_home}"
         RUN_SERIAL TRUE
         PASS_REGULAR_EXPRESSION "NOTICE ID: MSG_SAVE_TEMP_FAIL\nNOTICE: Can't save [^\n]*roundtrip1\\.xtc: "
     )
