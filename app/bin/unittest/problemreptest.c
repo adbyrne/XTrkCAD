@@ -33,7 +33,8 @@ char *wGetUserID( void ) { return "jsmith"; }
 /* Stubs: the rest of problemrep.c, not called by these tests */
 void AbortProg( const char *a, const char *b, int c, const char *d ) { }
 int Copyfile( const char *fn1, const char *fn2 ) { return 0; }
-BOOL_T CreateArchive( const char *dir_path, const char *fileName ) { return TRUE; }
+BOOL_T CreateArchive( const char *dir_path, const char *fileName,
+                      BOOL_T backup ) { return TRUE; }
 BOOL_T DeleteDirectory( const char *dir_path ) { return TRUE; }
 char *GetLayoutFilename( void ) { return "layout.xtc"; }
 char *GetLayoutFullPath( void ) { return "/tmp/layout.xtc"; }

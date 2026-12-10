@@ -143,6 +143,16 @@ A bitmap can be written in PNG or JPEG format, and the format is chosen by the e
 Refer to \k{cmdOutputbitmap} for detail.
 END
 
+# fileio.c, archive.c
+MESSAGE MSG_SAVE_TEMP_FAIL
+Can't save %s: no new file can be created in its folder (%s).
+The file is unchanged. Use File > Save As to save the layout in another folder.
+HELP
+\e{XTrackCAD} saves a layout by writing it to a new file next to the layout file, and replaces the layout file only once the new one is complete. If the save fails, the layout file is as it was before. This needs a folder in which new files can be created. Writing to the layout file itself is not enough.
+
+Use \e{File>Save As} to save the layout in a folder you can write to, or ask the owner of the folder to let you create files in it.
+END
+
 # cprofile.c
 MESSAGE MSG_CHANGE_ELEV_MODE
 Cannot change elevation mode.
@@ -400,6 +410,16 @@ HELP
 An \e{endpoint} that is already on the \f{Profile Path} has been selected. Select a different \e{endpoint}; one that is on a track that is not drawn in Purple.
 
 Refer to \k{cmdProfile} for detail.
+END
+
+# fileio.c, archive.c
+MESSAGE MSG_SAVE_REPLACE_FAIL
+Error "%s" occurred while replacing %s with the saved layout.
+The file is unchanged.
+HELP
+The new version of the layout was written completely, but it could not replace the layout file. Another program may have the file open, or it may be read-only. The layout file is as it was before.
+
+Close any other program that uses the file and save again, or use \e{File>Save As} to save the layout under another name.
 END
 
 # fileio.c
@@ -1308,12 +1328,6 @@ END
 # fileio.c
 MESSAGE MSG_ZIP_CLOSE_FAIL
 Close failure for zip %s - %s
-#NOHELP
-END
-
-# fileio.c
-MESSAGE MSG_ZIP_RENAME_FAIL
-Rename failure for zip from %s to %s - %s
 #NOHELP
 END
 

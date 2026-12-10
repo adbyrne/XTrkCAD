@@ -277,6 +277,7 @@ int RegressionTestAll(const char *target);
 int LayoutRoundTripTest(const char *pathName);
 int LayoutExportTest(const char *pathName);
 int LayoutCheckpointTest(const char *pathName);
+int LayoutSaveTest(const char *pathName);
 int LayoutClipboardTest(const char *pathName);
 int LayoutBackgroundTest(const char *target);
 int LayoutBackgroundUTF8Test(const char *target);

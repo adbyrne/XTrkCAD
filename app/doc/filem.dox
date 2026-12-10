@@ -52,7 +52,7 @@ or used for publishing on the web.
 
 - ![](brevert.png) <b>Revert</b> - Undoes all changes and returns to the last saved layout plan.
 
-- ![](bsave.png) <b>Save</b> - Saves the layout under the current file name and with the same file type as was opened. If a filename has not yet been assigned then the <b>File Save</b> dialog is shown so you enter a file (.xtc) or archive name (.xtce).
+- ![](bsave.png) <b>Save</b> - Saves the layout under the current file name and with the same file type as was opened. If a filename has not yet been assigned then the <b>File Save</b> dialog is shown so you enter a file (.xtc) or archive name (.xtce). The layout is first written to a new file next to it (<i>name</i>.xtc.tmp), which replaces the layout file only once it is complete, so a save that fails, for example on a full disk, leaves the file as it was. The version before the save is kept as <i>name</i>.xtc.bak (<i>name</i>.xtce.bak for an archive); to go back to it, open it with <b>File&gt;Open</b> after renaming it to end in .xtc or .xtce. A folder in which no new file can be created can't be saved to, even if the layout file itself can be written: use <b>Save As</b> to save the layout elsewhere.
 
 - ![](bsaveas.png) <b>Save As</b> - This command lets you make a copy of the track plan you are currently working on as a file (.xtc) or an archive (.xtce). It differs from the regular Save command. Save stores your data back into the folder (directory) it originally came from in the same filetype. "Save As" lets you give your plan a different name and/or put it in a different folder on your hard disk and change its filetype using the selection box at the bottom of the list of files or by hardcoding the extensions .xtc or .xtce (for an archive).
 

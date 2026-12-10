@@ -32,6 +32,7 @@
 #include "utf8convert.h"
 #include "common-ui.h"
 #include "fileio.h"
+#include "savefile.h"
 
 /** @logcmd @showrefby `zip=n` `archive.c` — per-entry detail while writing a zip archive
  * (`CreateArchive`) or unpacking one (`UnpackArchiveFor`), and the manifest's
@@ -259,88 +260,93 @@ BOOL_T AddDirectoryToArchive(
 /***********************************************************************
  * Create Archive
  *
- * \param[in] dir_path The place to create the archive
+ * Pack the folder \a dir_path into the archive \a fileName. The archive is
+ * built as \<fileName\>.tmp next to the file it replaces (the file a
+ * symbolic link points to), then put in place in one step
+ * (SaveFileReplace()): if anything fails, the old archive is as it was
+ * (Development Issues #125).
+ *
+ * \param[in] dir_path The folder to pack
  * \param[in] fileName The name of the archive
+ * \param[in] backup TRUE to keep the previous archive as \<fileName\>.bak
  *
  * \return TRUE if ok
  */
 
 BOOL_T CreateArchive(
         const char * dir_path,
-        const char * fileName)
+        const char * fileName,
+        BOOL_T backup)
 {
 	struct zip *za;
 	int err;
 	zip_error_t error;
+	BOOL_T ok = FALSE;
 
 	ZipLogInit();
-	char * archive = MyStrdup(fileName);  	// Because of const char
-	char * archive_name = FindFilename(archive);
-	char * archive_path;
-	char * archiveUtf8;
-
-	// Build it under a temporary name, so it can't collide with the destination
-	// when that's in the working directory too, then move it into place.
-	char * temp_name = MyMalloc(strlen(archive_name) + 5);
-	sprintf(temp_name, "%s.tmp", archive_name);
-	MakeFullpath(&archive_path, workingDir, temp_name, NULL);
-	MyFree(temp_name);
-	unlink(archive_path);						// Left by an interrupted save
-
-	archiveUtf8 = MyStrdup(archive_path);
+	char * target = SaveFileTarget(fileName);
+	char * temp = SaveFileSibling(target, ".tmp");
+	char * backupName = backup ? SaveFileSibling(target, ".bak") : NULL;
+	char * archiveUtf8 = MyStrdup(temp);
 #ifdef UTFCONVERT
 	archiveUtf8 = Convert2UTF8(archiveUtf8);
 #endif // UTFCONVERT
 
-	MyFree(archive);
+	// Left by an interrupted save. Creating it first also tells whether the
+	// folder takes a new file at all, before libzip only finds out at the end.
+	remove(temp);
+	FILE * probe = FOpenWriteRestrictedBinary(temp);
+	if (probe == NULL) {
+		NoticeMessage(MSG_SAVE_TEMP_FAIL, _("Ok"), NULL, fileName,
+		              strerror(errno));
+		goto done;
+	}
+	fclose(probe);
+	remove(temp);
 
-	za = zip_open(archiveUtf8, ZIP_CREATE, &err);
+	za = zip_open(archiveUtf8, ZIP_CREATE | ZIP_TRUNCATE, &err);
 	if (za == NULL) {
 		zip_error_init_with_code(&error, err);
 		NoticeMessage(MSG_ZIP_CREATE_FAIL, _("Continue"), NULL, archiveUtf8,
 		              zip_error_strerror(&error));
 		zip_error_fini(&error);
-		MyFree(archiveUtf8);
-		return FALSE;
+		goto done;
 	}
-	LOG(log_zip, 1, ("Zip-Started Archive %s \n", archive_path))
+	LOG(log_zip, 1, ("Zip-Started Archive %s \n", temp))
 
 	if (AddDirectoryToArchive(za, dir_path, "") != TRUE) {
 		// It told the user what failed; don't write a partial archive
 		zip_discard(za);
-		unlink(archive_path);
-		free(archive_path);
-		MyFree(archiveUtf8);
-		return FALSE;
+		goto done;
 	}
 
 	if (zip_close(za) == -1) {
-		zip_error_init_with_code(&error, err);
 		NoticeMessage(MSG_ZIP_CLOSE_FAIL, _("Continue"), NULL, archiveUtf8,
-		              zip_error_strerror(&error));
-		zip_error_fini(&error);
-		free(archive_path);
-		MyFree(archiveUtf8);
-		return FALSE;
+		              zip_strerror(za));
+		zip_discard(za);
+		goto done;
 	}
 
-	unlink(fileName); 							//Delete Old
-	if (rename(archive_path, fileName) == -1) {	//Move zip into place
-		if ( Copyfile( archive_path, fileName ) == -1 ) {
-			NoticeMessage(MSG_ZIP_RENAME_FAIL, _("Continue"), NULL, archiveUtf8,
-			              fileName, strerror(errno));
-			free(archive_path);
-			MyFree(archiveUtf8);
-			return FALSE;
-		} else {
-			unlink( archive_path );
-		}
+	if (SaveTestFault(SAVE_FAULT_MOVE)) {
+		// LayoutSaveTest(): moving it into place fails
+		errno = EACCES;
+	} else if (SaveFileReplace(temp, target, backupName) == 0) {
+		LOG(log_zip, 1, ("Zip-Moved Archive to %s \n", target))
+		ok = TRUE;
+		goto done;
 	}
-	free(archive_path);
+	NoticeMessage(MSG_SAVE_REPLACE_FAIL, _("Ok"), NULL, strerror(errno),
+	              fileName);
+
+done:
+	if (!ok) {
+		remove(temp);
+	}
+	free(target);
+	free(temp);
+	free(backupName);
 	MyFree(archiveUtf8);
-
-	LOG(log_zip, 1, ("Zip-Moved Archive to %s \n", fileName))
-	return TRUE;
+	return ok;
 }
 
 /**************************************************************************

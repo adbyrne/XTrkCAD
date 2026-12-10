@@ -379,8 +379,10 @@ bug:
 - **What the user is told when something goes wrong (`RegressionNotice.*`)** — `badline` loads a
   layout with a bad number and an unknown line, and `badline_check` checks which tracks survived;
   `newer` opens a file from a newer version, which must not become the current layout (the
-  round-trip harness logs `current layout "..."` after loading); `diskfull` (Linux) saves onto
-  `/dev/full` and needs the write-failure message; `frozen` checks that Properties doesn't open on a
+  round-trip harness logs `current layout "..."` after loading); `diskfull` (Linux) saves to a
+  link to `/dev/full`: the save writes its temporary file next to the file the link points to,
+  `/dev` takes none, and it needs `MSG_SAVE_TEMP_FAIL` (before \devissue{125} it wrote into
+  `/dev/full` and needed the write-failure message, which `RegressionSave.objects` now covers); `frozen` checks that Properties doesn't open on a
   frozen layer unless Shift is held; `noworkdir` (not Windows) starts with a work directory that
   can't be created and needs exit code 1, checked by the shell, as a pass regex ignores the exit
   code; `noicons` (not Windows) points `<APP NAME>LIB` at an empty directory and needs exit code 1
@@ -445,6 +447,20 @@ bug:
   failure and leave the layout counted as changed. `wFilSelSetPlayback("")` makes the next
   file dialog act as if Cancel was pressed. `objects` (`roundtrip-objects.xtc`) is `regression-ci`,
   `timesavr` only `regression`.
+- **Saving (`RegressionSave.objects`)** — `-Tsave:<layout>` checks that a save replaces the layout
+  file in one step (`LayoutSaveTest()`, `fileio.c`, \devissue{125}), for a `.xtc` file and a
+  `.xtce` archive alike. Each save keeps the version before it as `<file>.bak`, and the first save
+  of a new file leaves none. A save that fails has to report it and leave the file and its backup
+  as they were, with no temporary file next to it or in the working directory. The test makes the
+  failures itself through `SaveTestFault()`, so it runs on every platform: `SAVE_FAULT_WRITE` fills
+  the disk halfway through the `.xtc` file (`DoSaveTracks()`), `SAVE_FAULT_MOVE` stops a `.xtce`
+  archive from being moved into place (`CreateArchive()`). Outside the test `SaveTestFault()` is
+  always FALSE. Not on Windows, it also checks that a save keeps the file's permissions, that
+  saving to a symbolic link replaces the file it points to, not the link, and (not as root, whom
+  permissions don't stop) that a save in a folder that takes no new file fails before the file is
+  touched. `regression-critical`. The file replacing itself (`savefile.c`) is unit-tested by
+  `SaveFileTest`, whose Windows cases are the only test of `ReplaceFile()` and `MoveFileEx()`: a
+  read-only file, a file another program holds open, a name in the system code page.
 - **Clipboard (`RegressionClipboard.*`)** — `-Tclipboard:<layout>` selects every object but the
   cars, which the clipboard leaves out (`ExportTracks()`), and checks Copy and Paste, Cut with Undo
   and Redo, and Clone (`LayoutClipboardTest()`, `fileio.c`). Each Undo has to give back the layout
