@@ -30,6 +30,7 @@
  */
 
 #include <errno.h>
+#include <fcntl.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -145,9 +146,15 @@ static int SaveFileCopy( const char * from, const char * to )
 	if ( in == NULL ) {
 		return -1;
 	}
-	out = fopen( to, "wb" );
+	// An explicit mode, not fopen()'s umask-only default, as
+	// FOpenWriteRestricted() (CodeQL cpp/world-writable-file-creation)
+	int fd = open( to, O_CREAT | O_WRONLY | O_TRUNC, 0644 );
+	out = fd < 0 ? NULL : fdopen( fd, "wb" );
 	if ( out == NULL ) {
 		err = errno;
+		if ( fd >= 0 ) {
+			close( fd );
+		}
 		fclose( in );
 		errno = err;
 		return -1;

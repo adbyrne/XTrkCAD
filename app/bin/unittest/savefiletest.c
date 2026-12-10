@@ -12,11 +12,13 @@
 #include <stdio.h>
 #include <setjmp.h>
 #include <errno.h>
+#include <fcntl.h>
 #include <sys/stat.h>
 #include <cmocka.h>
 
 #ifdef _WIN32
 #include <direct.h>
+#include <io.h>
 #include <windows.h>
 #else
 #include <unistd.h>
@@ -30,10 +32,26 @@
 #define TEMP DIR "/layout.xtc.tmp"
 #define BACKUP DIR "/layout.xtc.bak"
 
+/**
+ * Create or truncate \a path for writing, with an explicit mode instead of
+ * fopen()'s umask-only default (CodeQL cpp/world-writable-file-creation).
+ */
+static FILE * TestCreate( const char * path )
+{
+#ifdef _WIN32
+	int fd = _open( path, _O_CREAT | _O_WRONLY | _O_TRUNC | _O_BINARY,
+	                _S_IREAD | _S_IWRITE );
+	return fd < 0 ? NULL : _fdopen( fd, "wb" );
+#else
+	int fd = open( path, O_CREAT | O_WRONLY | O_TRUNC, 0644 );
+	return fd < 0 ? NULL : fdopen( fd, "wb" );
+#endif
+}
+
 /** Write \a text to \a path. */
 static void WriteText( const char * path, const char * text )
 {
-	FILE * f = fopen( path, "wb" );
+	FILE * f = TestCreate( path );
 	assert_non_null( f );
 	assert_int_equal( fputs( text, f ) >= 0, 1 );
 	assert_int_equal( fclose( f ), 0 );
@@ -143,7 +161,7 @@ static void ReplaceMissingTemp( void ** state )
 /** SaveFileSync() writes what is buffered. */
 static void SyncFile( void ** state )
 {
-	FILE * f = fopen( TEMP, "wb" );
+	FILE * f = TestCreate( TEMP );
 	(void)state;
 	assert_non_null( f );
 	fputs( "synced", f );
@@ -193,7 +211,7 @@ static void ReplaceCodePageName( void ** state )
 	const char * target = DIR "/M\xFCller.xtc";
 	const char * temp = DIR "/M\xFCller.xtc.tmp";
 	const char * backup = DIR "/M\xFCller.xtc.bak";
-	FILE * f = fopen( target, "wb" );
+	FILE * f = TestCreate( target );
 	(void)state;
 	if ( f == NULL ) {
 		skip();                 // not a name in this code page
