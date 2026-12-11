@@ -28,13 +28,8 @@
 # more fails the check, so remove it when its example is fixed. Regenerate
 # the entries with --write-exceptions (the header stays) and read the diff.
 
-nodef	2way2loop_mrklnhomde_v1_2013_04.xtc	HO	Maerklin M\t3x1\t3x5106
-nodef	2way2loop_mrklnhomde_v1_2013_04.xtc	HO	Maerklin Sq\t3x30°\t3x5100
-nodef	2way2loop_mrklnhomde_v1_2013_04.xtc	HO	Maerklin\t Kran \t7051
-
 nodef	2x8+L+layout+01c.xtc	N	Peco-80\t1.25" Cross Over\tXO 1.25
 nodef	2x8+L+layout+01c.xtc	N	Peco-80\tCurved Right\tSL-1734
-nodef	2x8+L+layout+01c.xtc	N	Peco-80\tLarge Right\tSL-1738
 nodef	2x8+L+layout+01c.xtc	N	Peco-80\tMedium Cross Over\tSL-1000
 nodef	2x8+L+layout+01c.xtc	N	Peco-80\tMedium Left\tSL-1705
 nodef	2x8+L+layout+01c.xtc	N	Peco-80\tMedium Right\tSL-1704
@@ -53,41 +48,21 @@ nodef	2x8+L+layout+01c.xtc	N	\t3" Shade Tree\t
 nodef	2x8+L+layout+01c.xtc	N	\t4" Fir Tree\t
 
 nodef	3_circles_loops_mrklnhomde_2013_06_jruppert.xtc	HO	Eigenbau Bahnsteig\t  \t  
-nodef	3_circles_loops_mrklnhomde_2013_06_jruppert.xtc	HO	Eigenbau Hbf\t Hauptbahnhof\t  
-
-nodef	3oval1circle_mrklnhomde_v1_2013_03.xtc	HO	 Maerklin M \t FBlocksig Hp0 Hp1\t7039
-nodef	3oval1circle_mrklnhomde_v1_2013_03.xtc	HO	 Maerklin M \t FSperrsig Sh0 Sh1 \t7042
-
-nodef	3oval2loops_mrklnhomde_v1_2013_04.xtc	HO	 Maerklin M \t HarfeL22°5 \t2x5138+1x5207+2x5210
-nodef	3oval2loops_mrklnhomde_v1_2013_04.xtc	HO	 Maerklin M \t HarfeR22°5 \t2x5139+1x5207+2x5210
-nodef	3oval2loops_mrklnhomde_v1_2013_04.xtc	HO	Maerklin M\t3x1\t3x5106
 
 geometry	3oval8_mrklnhomde_v1_2013_03.xtc	HO	 Maerklin M \t DKW24.3°P \t5207
-nodef	3oval8_mrklnhomde_v1_2013_03.xtc	HO	Maerklin\t Kran \t7051
 
 nodef	Bridge_over_central_station.xtc	HO	Eigenbau Bahnsteig\t  \t  
-nodef	Bridge_over_central_station.xtc	HO	Eigenbau Gebaeude\tHaus\t  
-nodef	Bridge_over_central_station.xtc	HO	Eigenbau Hbf\t Hauptbahnhof\t  
-nodef	Bridge_over_central_station.xtc	HO	Maerklin Sq\t3x30°\t3x5100
 
 geometry	cascade.xtc	N	Peco-55\tLarge Left\tSL-E389F
 geometry	cascade.xtc	N	Peco-55\tLarge Right\tSL-E388F
 nodef	cascade.xtc	N	Circuitron\tTortoise Switch Machine\t800-6000
 nodef	cascade.xtc	N	NA\t48" Flourescent\t0
-nodef	cascade.xtc	N	Peco-55\tDouble Slip\tSL-390F
-nodef	cascade.xtc	N	Peco-80\tLarge Left\tSL-1739
-nodef	cascade.xtc	N	Peco-80\tLarge Right\tSL-1738
 nodef	cascade.xtc	N	Walthers\tNew River Mining Co\t933-3221
 nodef	cascade.xtc	N	na\t50W bulb\t0
 nodef	cascade.xtc	N	na\tFlood lite 40D\t0
 
 geometry	Central_Station_City_mrklnhomde_2013_06_jruppert.xtc	HO	 Maerklin M \t 3x30°P \t3x5200
 nodef	Central_Station_City_mrklnhomde_2013_06_jruppert.xtc	HO	Eigenbau Bahnsteig\t  \t  
-nodef	Central_Station_City_mrklnhomde_2013_06_jruppert.xtc	HO	Eigenbau Gebaeude\tHaus\t  
-nodef	Central_Station_City_mrklnhomde_2013_06_jruppert.xtc	HO	Eigenbau Hbf\t Hauptbahnhof\t  
-
-nodef	Central_Station_mrklnhomde_2013_04_jruppert.xtc	HO	 Maerklin \t Universalfernschalter \t7245
-nodef	Central_Station_mrklnhomde_2013_04_jruppert.xtc	HO	Maerklin\t Kran \t7051
 
 nodef	Control-Panels.xtc	N	 \tArrow\t 
 nodef	Control-Panels.xtc	N	 \t¼" DOT\t 
@@ -181,8 +156,6 @@ nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	NIL\tWestfall Label\th
 nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	P2000\t65 ft Mill Gondola\t231-564
 nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Peco\tCurved Left\tSL-87/187
 nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Peco\tCurved Right\tSL-86/186
-nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Peco\tLH Medium turnout\tSL-96/196
-nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Peco\tRH Medium turnout\tSL-95/195
 nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Penn Line\tPlymouth Diesel Critter\t147-963
 nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Plastruct\tThe Moving Bridge - Fixed Section\tPL-7-1
 nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Plastruct\tThe Moving Bridge - Tower Section\tPL-7-3
@@ -277,13 +250,6 @@ nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	misc\tCoal Silos\t001-201
 nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	misc\ttruck scale\t333-444
 
 nodef	Eishindo T Track Test Layout.xtc	T	Eishindo\tCrossover\tR-019
-nodef	Eishindo T Track Test Layout.xtc	T	Eishindo\tCurved 120mm 30°\tR-004
-nodef	Eishindo T Track Test Layout.xtc	T	Eishindo\tCurved 132.5mm 30°\tR-005
-nodef	Eishindo T Track Test Layout.xtc	T	Eishindo\tCurved 145mm 30°\tR-006
-nodef	Eishindo T Track Test Layout.xtc	T	Eishindo\tLeft Turnout\tR-016
-nodef	Eishindo T Track Test Layout.xtc	T	Eishindo\tRight Turnout\tR-017
-nodef	Eishindo T Track Test Layout.xtc	T	Eishindo\tS Curved 90m/m\tR-018L
-nodef	Eishindo T Track Test Layout.xtc	T	Eishindo\tS Curved 90m/m\tR-018R
 
 nodef	G Scale Folded Dogbone.xtc	A	Lg Fall\t10"\tFall-10a
 nodef	G Scale Folded Dogbone.xtc	A	Lg Fall\t10"\tFall-10b
@@ -391,13 +357,6 @@ geometry	laurel_hon3.xtc	HOn3	NMRA HOn3\t#6 Left\t6L
 geometry	laurel_hon3.xtc	HOn3	NMRA HOn3\t#6 Right\t6R
 nodef	laurel_hon3.xtc	HOn3	Fasttracks\tWye #6\t6
 
-nodef	MaerklinLayout_ReverseLoop4.xtc	HO	Märklin C-Gleis\tGebogene linke Weiche R1=360mm 30°\t24671
-nodef	MaerklinLayout_ReverseLoop4.xtc	HO	Märklin C-Gleis\tGebogene rechte Weiche R1=360mm 30°\t24672
-nodef	MaerklinLayout_ReverseLoop4.xtc	HO	Märklin C-Gleis\tLinke Weiche 188.3mm R2=437.5mm 24.3°\t24611
-nodef	MaerklinLayout_ReverseLoop4.xtc	HO	Märklin C-Gleis\tPrellbock 77.5mm\t24977
-nodef	MaerklinLayout_ReverseLoop4.xtc	HO	Märklin C-Gleis\tPrellbock mit Lampe 77.5mm\t24978
-nodef	MaerklinLayout_ReverseLoop4.xtc	HO	Märklin C-Gleis\tRechte Weiche 188.3mm R2=437.5mm 24.3°\t24612
-
 nodef	Mianne Benchwork.xtc	HO	Benchwork\t12" I-Beam\t0012
 nodef	Mianne Benchwork.xtc	HO	Benchwork\t17"/45 I-Beam\t1245
 nodef	Mianne Benchwork.xtc	HO	Benchwork\t24" I-Beam\t0024
@@ -410,14 +369,6 @@ nodef	Mianne Benchwork.xtc	HO	Benchwork\tSingle Adapter\t10xx
 
 nodef	mr03.xtc	N	Peco-80\tMedium Left\tSL-1705
 nodef	mr03.xtc	N	Peco-80\tMedium Right\tSL-1704
-
-nodef	mrklnhomde_v1_geometry.xtc	HO	 Maerklin Modellgleis \t 58mm \t3900ZD
-
-nodef	ntrak4.xtc	N	Atlas\t2 1/2in Straight\tXXX
-
-nodef	ntrak6.xtc	N	Atlas\t2 1/2in Straight\tXXX
-
-nodef	ntrak8.xtc	N	Atlas\t2 1/2in Straight\tXXX
 
 geometry	Ondaville Franklin and Carolina RR.xtc	N	Atlas\t15 Degree Crossover\t2564
 geometry	Ondaville Franklin and Carolina RR.xtc	N	Atlas\tDeck Truss Bridge\t2547
@@ -497,7 +448,6 @@ nodef	Ondaville Franklin and Carolina RR.xtc	N	Osborn\tBUNGALOW\t3102
 nodef	Ondaville Franklin and Carolina RR.xtc	N	P-3\tfarm house large 2 story\tFM-1
 nodef	Ondaville Franklin and Carolina RR.xtc	N	PPP\t2 story company house (makes 2)\tCH-1
 nodef	Ondaville Franklin and Carolina RR.xtc	N	PPP\tFarm house\tFM1
-nodef	Ondaville Franklin and Carolina RR.xtc	N	Peco-55\tDouble Slip\tSL-390F
 nodef	Ondaville Franklin and Carolina RR.xtc	N	Peco-55\tLong Crossing 10d\tSL-394F
 nodef	Ondaville Franklin and Carolina RR.xtc	N	Piko\tTransformer station\t60016
 nodef	Ondaville Franklin and Carolina RR.xtc	N	Quality craft\tBryan's farm supply (farm and tractor)\t215
@@ -749,15 +699,6 @@ nodef	Station_2ladder_v1_2014_07_jruppert.xtc	HO	 Eigenbau Bahnsteig \t Gleis 1/
 nodef	Station_2ladder_v1_2014_07_jruppert.xtc	HO	 Eigenbau Bahnsteig \t Gleis 2 /3\t  
 nodef	Station_2ladder_v1_2014_07_jruppert.xtc	HO	 Eigenbau Bahnsteig \t Gleis 4/5\t  
 
-nodef	Station_and_Circles_mrklnhomde_2013_02_jruppert.xtc	HO	 Maerklin M \t FBlocksig Hp0 Hp1\t7039
-nodef	Station_and_Circles_mrklnhomde_2013_02_jruppert.xtc	HO	 Maerklin M \t FHauptsig Hp0 Hp1 Hp2\t7041
-nodef	Station_and_Circles_mrklnhomde_2013_02_jruppert.xtc	HO	 Maerklin M \t FHauptsig Hp0 Hp1 gekop \t7040
-nodef	Station_and_Circles_mrklnhomde_2013_02_jruppert.xtc	HO	 Maerklin M \t FSperrsig Sh0 Sh1 \t7042
-nodef	Station_and_Circles_mrklnhomde_2013_02_jruppert.xtc	HO	 Maerklin M \t FVorsig Vr0 Vr1 Vr2 \t7038
-nodef	Station_and_Circles_mrklnhomde_2013_02_jruppert.xtc	HO	 Maerklin M \t FVorsig Vr0 Vr1 \t7036
-nodef	Station_and_Circles_mrklnhomde_2013_02_jruppert.xtc	HO	 Maerklin \t Universalfernschalter \t7245
-nodef	Station_and_Circles_mrklnhomde_2013_02_jruppert.xtc	HO	Maerklin\t Kran \t7051
-
 geometry	stonega.xtc	HO	NMRA HO\t#6 Left\t6L
 geometry	stonega.xtc	HO	NMRA HO\t#6 Right\t6R
 nodef	stonega.xtc	HO	Pikestuff\tFre-Fab Metal Building\t541-4
@@ -775,7 +716,3 @@ nodef	stonega.xtc	HO	\t4" Fir Tree\t
 nodef	stonega.xtc	HO	\t4" Shade Tree\t
 nodef	stonega.xtc	HO	\t5" Shade Tree\t
 nodef	stonega.xtc	HO	\t6" Shade Tree\t
-
-nodef	timesavr.xtc	HO	Atlas\t#6 Mark 3 Left\t283
-nodef	timesavr.xtc	HO	Atlas\t#6 Mark 3 Right\t284
-nodef	timesavr.xtc	HO	Atlas\tMark 3 Wye\t280
