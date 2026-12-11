@@ -379,10 +379,11 @@ bug:
 - **What the user is told when something goes wrong (`RegressionNotice.*`)** — `badline` loads a
   layout with a bad number and an unknown line, and `badline_check` checks which tracks survived;
   `newer` opens a file from a newer version, which must not become the current layout (the
-  round-trip harness logs `current layout "..."` after loading); `diskfull` (Linux) saves to a
-  link to `/dev/full`: the save writes its temporary file next to the file the link points to,
-  `/dev` takes none, and it needs `MSG_SAVE_TEMP_FAIL` (before \devissue{125} it wrote into
-  `/dev/full` and needed the write-failure message, which `RegressionSave.objects` now covers); `frozen` checks that Properties doesn't open on a
+  round-trip harness logs `current layout "..."` after loading); `nonewfile` (Linux) saves to a
+  link to `/proc/version`: the save writes its temporary file next to the file the link points
+  to, `/proc` takes none, not even from root (the package jobs run the tests as root, and root
+  can create files in `/dev`), and it needs `MSG_SAVE_TEMP_FAIL`. A full disk is
+  `RegressionSave.objects`' `SaveTestFault()`; `frozen` checks that Properties doesn't open on a
   frozen layer unless Shift is held; `noworkdir` (not Windows) starts with a work directory that
   can't be created and needs exit code 1, checked by the shell, as a pass regex ignores the exit
   code; `noicons` (not Windows) points `<APP NAME>LIB` at an empty directory and needs exit code 1
