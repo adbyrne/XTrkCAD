@@ -222,6 +222,12 @@ Its pushes use `GITHUB_TOKEN`, which never triggers push-event workflows, so it 
   defines are listed in the script's `EXTERNAL`, with what defines them. Vendored code is left
   out. Debug output belongs in a `-d` log category instead (\ref testing "Testing"). Run it
   locally with `--list` to see every symbol tested and where it is defined.
+- **`example-titles-check`** — `tools/check-example-titles.py` fails when a turnout or structure
+  in an example layout has a title no parameter file of its scale has, or a turnout whose part's
+  end points no longer match it, as Manage > Update Turnouts and Structures compares them
+  (\devissue{84}). Known cases are in `tools/check-example-titles-exceptions.txt`, with the
+  reason; one that matches nothing any more fails too. A `--self-test` step runs first. What to
+  do when it fails: \ref parameter-part-rename "Renaming or reshaping a part".
 - **`fuzz-getargs`** — a bounded-time libFuzzer regression run of the `fuzz_getargs` harness (not
   continuous fuzzing; catches regressions in previously-fixed `GetArgs()` bugs like \sfbug{645}).
 

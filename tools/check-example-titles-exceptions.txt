@@ -1,0 +1,781 @@
+# Example layout parts known not to match the parameter files
+# (tools/check-example-titles.py, Development Issues #84).
+#
+# One line per example and part: kind, example, scale and title, separated
+# by tabs; a tab in the title is written \t. kind is
+#   nodef     no part of that scale has the title
+#   geometry  the part is there, but an end point is not where the object
+#             has it, so Manage > Update Turnouts and Structures refuses it
+#
+# Why they are here (December 2026, when the check came in; the parts that
+# were only renamed got their new titles then):
+# - Parts no parameter file we ship defines: home-made ("Eigenbau", scratch
+#   built, kitbashed), kits that were never added, labels, benchwork, trees.
+#   There is nothing to rename them to.
+# - Parts renamed and later redrawn, so no part of the new name has the
+#   object's shape: Peco N Code 80 turnouts (spagw*, mr03, 2x8+L, cascade),
+#   Kato Unitrack (katoxing, a 1998 file whose objects keep layout
+#   coordinates, so Update can't match them at all), Walthers/Shinohara
+#   and Fast Tracks in DVRR.
+# - Structures the layout's author renamed on purpose, e.g. "Merchant's Row 2
+#   modified", "crickets saloon (jewelry store)".
+# - geometry: the part kept its title but changed shape (Peco N Code 55
+#   SL-E389F's angle, NMRA HOn3 #6's length, Maerklin M DKW 24.3 in
+#   3oval8, and others).
+#
+# Fixing one means the example's part changes, which needs someone who knows
+# that layout: then remove its line here. An entry that matches nothing any
+# more fails the check, so remove it when its example is fixed. Regenerate
+# the entries with --write-exceptions (the header stays) and read the diff.
+
+nodef	2way2loop_mrklnhomde_v1_2013_04.xtc	HO	Maerklin M\t3x1\t3x5106
+nodef	2way2loop_mrklnhomde_v1_2013_04.xtc	HO	Maerklin Sq\t3x30°\t3x5100
+nodef	2way2loop_mrklnhomde_v1_2013_04.xtc	HO	Maerklin\t Kran \t7051
+
+nodef	2x8+L+layout+01c.xtc	N	Peco-80\t1.25" Cross Over\tXO 1.25
+nodef	2x8+L+layout+01c.xtc	N	Peco-80\tCurved Right\tSL-1734
+nodef	2x8+L+layout+01c.xtc	N	Peco-80\tLarge Right\tSL-1738
+nodef	2x8+L+layout+01c.xtc	N	Peco-80\tMedium Cross Over\tSL-1000
+nodef	2x8+L+layout+01c.xtc	N	Peco-80\tMedium Left\tSL-1705
+nodef	2x8+L+layout+01c.xtc	N	Peco-80\tMedium Right\tSL-1704
+nodef	2x8+L+layout+01c.xtc	N	Peco-80\tWye\tSL-1741
+nodef	2x8+L+layout+01c.xtc	N	TI Const.\t2 Ln G Bridge 1.25" centers\tG0125x5
+nodef	2x8+L+layout+01c.xtc	N	TI Const.\tDbl Trk Loco Shop\t2-2017
+nodef	2x8+L+layout+01c.xtc	N	TI Const.\tDuct Fan, 6 blade\t6b-0.75"
+nodef	2x8+L+layout+01c.xtc	N	Walthers Cornerstone Structures\tOffice/Scalehouse\t933-3246C
+nodef	2x8+L+layout+01c.xtc	N	Walthers Cornerstone Structures\tOil Tanks\t933-3246B
+nodef	2x8+L+layout+01c.xtc	N	\t1" Fir Tree\t
+nodef	2x8+L+layout+01c.xtc	N	\t1" Shade Tree\t
+nodef	2x8+L+layout+01c.xtc	N	\t2" Fir Tree\t
+nodef	2x8+L+layout+01c.xtc	N	\t2" Shade Tree\t
+nodef	2x8+L+layout+01c.xtc	N	\t3" Fir Tree\t
+nodef	2x8+L+layout+01c.xtc	N	\t3" Shade Tree\t
+nodef	2x8+L+layout+01c.xtc	N	\t4" Fir Tree\t
+
+nodef	3_circles_loops_mrklnhomde_2013_06_jruppert.xtc	HO	Eigenbau Bahnsteig\t  \t  
+nodef	3_circles_loops_mrklnhomde_2013_06_jruppert.xtc	HO	Eigenbau Hbf\t Hauptbahnhof\t  
+
+nodef	3oval1circle_mrklnhomde_v1_2013_03.xtc	HO	 Maerklin M \t FBlocksig Hp0 Hp1\t7039
+nodef	3oval1circle_mrklnhomde_v1_2013_03.xtc	HO	 Maerklin M \t FSperrsig Sh0 Sh1 \t7042
+
+nodef	3oval2loops_mrklnhomde_v1_2013_04.xtc	HO	 Maerklin M \t HarfeL22°5 \t2x5138+1x5207+2x5210
+nodef	3oval2loops_mrklnhomde_v1_2013_04.xtc	HO	 Maerklin M \t HarfeR22°5 \t2x5139+1x5207+2x5210
+nodef	3oval2loops_mrklnhomde_v1_2013_04.xtc	HO	Maerklin M\t3x1\t3x5106
+
+geometry	3oval8_mrklnhomde_v1_2013_03.xtc	HO	 Maerklin M \t DKW24.3°P \t5207
+nodef	3oval8_mrklnhomde_v1_2013_03.xtc	HO	Maerklin\t Kran \t7051
+
+nodef	Bridge_over_central_station.xtc	HO	Eigenbau Bahnsteig\t  \t  
+nodef	Bridge_over_central_station.xtc	HO	Eigenbau Gebaeude\tHaus\t  
+nodef	Bridge_over_central_station.xtc	HO	Eigenbau Hbf\t Hauptbahnhof\t  
+nodef	Bridge_over_central_station.xtc	HO	Maerklin Sq\t3x30°\t3x5100
+
+geometry	cascade.xtc	N	Peco-55\tLarge Left\tSL-E389F
+geometry	cascade.xtc	N	Peco-55\tLarge Right\tSL-E388F
+nodef	cascade.xtc	N	Circuitron\tTortoise Switch Machine\t800-6000
+nodef	cascade.xtc	N	NA\t48" Flourescent\t0
+nodef	cascade.xtc	N	Peco-55\tDouble Slip\tSL-390F
+nodef	cascade.xtc	N	Peco-80\tLarge Left\tSL-1739
+nodef	cascade.xtc	N	Peco-80\tLarge Right\tSL-1738
+nodef	cascade.xtc	N	Walthers\tNew River Mining Co\t933-3221
+nodef	cascade.xtc	N	na\t50W bulb\t0
+nodef	cascade.xtc	N	na\tFlood lite 40D\t0
+
+geometry	Central_Station_City_mrklnhomde_2013_06_jruppert.xtc	HO	 Maerklin M \t 3x30°P \t3x5200
+nodef	Central_Station_City_mrklnhomde_2013_06_jruppert.xtc	HO	Eigenbau Bahnsteig\t  \t  
+nodef	Central_Station_City_mrklnhomde_2013_06_jruppert.xtc	HO	Eigenbau Gebaeude\tHaus\t  
+nodef	Central_Station_City_mrklnhomde_2013_06_jruppert.xtc	HO	Eigenbau Hbf\t Hauptbahnhof\t  
+
+nodef	Central_Station_mrklnhomde_2013_04_jruppert.xtc	HO	 Maerklin \t Universalfernschalter \t7245
+nodef	Central_Station_mrklnhomde_2013_04_jruppert.xtc	HO	Maerklin\t Kran \t7051
+
+nodef	Control-Panels.xtc	N	 \tArrow\t 
+nodef	Control-Panels.xtc	N	 \t¼" DOT\t 
+nodef	Control-Panels.xtc	N	LED \tT1 Bi-Color LED\t 
+nodef	Control-Panels.xtc	N	LED \tT1 Green LED\t 
+nodef	Control-Panels.xtc	N	LED \tT1 Red LED\t 
+nodef	Control-Panels.xtc	N	LED \tT1 Yellow LED\t 
+nodef	Control-Panels.xtc	N	LED \tT1¾ Orange LED\t 
+nodef	Control-Panels.xtc	N	Signals \tDbl Signal\t2
+nodef	Control-Panels.xtc	N	Signals \tSgl Signal\t1
+nodef	Control-Panels.xtc	N	Switch\t¼" DPDT Toggle\t 
+nodef	Control-Panels.xtc	N	Switch\t¼" Push Button\t 
+
+geometry	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Fast Tracks\t#5 Left Turnout (min length)\tFT-T-L-5
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	AHM\tHelium Car\t5423
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	AMB\tLake Junction Station Station\t152-120
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Alexander\tCrane\t200
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Alexander\tFlagstop Station\t123-456
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Alexander\tFreight House\t202
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Alexander\tWater Tank\t200
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Alpine - Suydam\tFurniture Factory\t129-291
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Alpine Scale Models\tPurina Chows Feed Mill\t110-82
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Alpine\tAmerican Potash + Annex\t223-999
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Ambroid\tSnow Plow\t898-787
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Athearn Genesis\tF3 A-unit NYO&W Pass\t22098
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Athearn Genesis\tF3 B-unit NYO&W Pass\t1608
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Athearn Genesis\tF7 A-unit ATSF Pass\t22086
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Athearn Genesis\tF7 B-unit ATSF Pass\t1600
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Athearn\t2-Bay Hopper Car\t567-890
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Athearn\t250 Ton Wreck Crane\t199-991
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Athearn\t40 ft Gondola\t123-564
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Athearn\t40 ft Refrigerator Car\t123-565
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Athearn\t40 ft boxcar\t123-567
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Athearn\t40' Boxcar\t123-456
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Athearn\t50' Express Refrigerator Car Bordens green\t1234-5678
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Athearn\t50' Express Refrigerator Car\t1234-5678
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Athearn\tJohn Deere Tractor\ta
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Atlas\tALCO PRR S-1\t233-5432
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Atlas\tAlco RS-1 PRR Flipped\t654-323
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Atlas\tAlco RS-1 PRR\t654-322
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Atlas\tAlco RS-1 PRR\t654-323
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Atlas\tSignal Box\t502
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Bar Mills\tFred & Red Cafe\txxx123
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Bowser\tCaboose PRR N6B\t898-989
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	CMW Mini Metals\t32' Aero-Van Trailer\t31117
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	CMW Mini Metals\tSanta Fe Express Tractor\t31119
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	CMW Mini Metals\tSanta Fe Express Truck\t30166
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	CMW\t1941-1946 Chevrolet Box Truck Green\t221-30320
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Campbell\t2 Curved Trestles Combined\t200
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Campbell\tAyers Chairs\t200
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Campbell\tBrett's Brewery\t200-385
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Campbell\tSantangelo Fruit\t200-420
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Classic Mini Metals\tWhite 3000 1953 Fuel Delivery Truck\t30112
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Ertl\tFarmall Tractor\tx
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	General\tCoal Trestle Concrete\tCT-002
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	General\tOil Storage Tank\tGeneral-001
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	General\tTree Group 1\tTREE-1
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	General\tTree Group 2\tTREE-2
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	General\tTree Group 2\tTREE-4
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	General\tTree Group 3\tTREE-5
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	General\tTree Single\tTREE-3
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	IHC\tSignal Bridge 4 Track\t123-420
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Ideal\tSingle-track truss bridge\t889-998
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Label\tLabel\t1000
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Label\tLabel\t1001
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Laconia\t40 ft Reefer Purina\t654-321
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Lionel\tSingle Stall Engine House\t200
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	MEW\tHayes Bumper\t606-606
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Micro-Engineering\tSingle Track Viaduct Modified 90' +150'\t911-1492
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	MicroScale\t30 ft deck girder bridge\t001-001
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	MicroScale\t50' Deck Girder\t001-006
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	MicroScale\tAbutment\t001-010
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	MicroScale\tDouble Track Thru Girder\t255-155
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	MicroScale\tPier\t001-012
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Mil Scale\tBoat Dock\t123-456
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Misc\tRow Boat\txxx-lll
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Model Power - IHC\tBobs Hot Dog Stand\t490-441
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	NIL\tBushkill Label\td
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	NIL\tConashaugh Label\tg
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	NIL\tDingmans Ferry Label\tb
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	NIL\tEgypt Mills Label\tj
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	NIL\tGravel Place Label\te
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	NIL\tIndian Point Label\tm
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	NIL\tLower Staging Label\tf
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	NIL\tMatamoras Label\tc
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	NIL\tMilford Label\ta
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	NIL\tTamiment Label\tk
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	NIL\tTurn Villa Label\tf
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	NIL\tUpper Staging Label\tg
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	NIL\tWestfall Label\th
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	P2000\t65 ft Mill Gondola\t231-564
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Peco\tCurved Left\tSL-87/187
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Peco\tCurved Right\tSL-86/186
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Peco\tLH Medium turnout\tSL-96/196
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Peco\tRH Medium turnout\tSL-95/195
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Penn Line\tPlymouth Diesel Critter\t147-963
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Plastruct\tThe Moving Bridge - Fixed Section\tPL-7-1
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Plastruct\tThe Moving Bridge - Tower Section\tPL-7-3
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Plastruct\tThe Moving Bridge at Wilmington, Delaware - closed\tPL-7-1
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Plastruct\tThe Moving Bridge at Wilmington, Delaware - open\tPL-7-2
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Pola\tGruesome Casket\t200
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Pola\tSandhouse\t200
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Pola\tStation Kitbash\t202-202
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Praline\t1953 Ford Pick-up Truck Cream\t234C
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Praline\t1953 Ford Pick-up Truck Green\t234G
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Praline\t1953 Ford Pick-up Truck Red\t234R
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Praline\tCadillac 1954 Fleetwood Fawn\t123F
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Praline\tCadillac 1954 Fleetwood Grey\t123G
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Praline\tCadillac 1954 Fleetwood Maroon\t123M
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Praline\tCadillac 1954 Fleetwood Pink Continental Tire\t123P1
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Praline\tCadillac 1954 Fleetwood Pink\t123P
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Praline\tFord 1953 Pick Up Truck Grey\t234GY
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Praline\tFord 53 Pick Up Blue\t234B
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Praline\tFord 53 Pick Up Blue\t234W
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Praline\tFord 53 Pick Up White\t234W
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	RDA\tEaston Mill\t100-500
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Revell\tBoxcar Yard Office\t123-879
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Rivarossi\tStandard 60' Baggage Car\txxy
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Rivarossi\tStandard 80' Passenger Coach\txxx
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Rivarossi\tStreamline Passenger Coach\txxz
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Roundhouse\tBoxcar\t123-887
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Roundhouse\tCovered Hopper\t123-456
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Scartch\tFusel Oil Co Security Fence\tscr-107
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Scratch\t11' 8" Bridge\txxxx
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Scratch\tA D Abatic Processing Co\tSCR-105
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Scratch\tAngled Warehouse\t200
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Scratch\tAshpit & Hoist\txxx-sss
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Scratch\tC Raschen\t2000
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Scratch\tConcrete Oil Delivery Trackpan\tscr-207
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Scratch\tCrossing Shanty\t200
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Scratch\tCrossing Signal with gate\t200
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Scratch\tCrossing Signal\t200
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Scratch\tDiesel Fuel Tank & Pumphouse\tscr-789
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Scratch\tEnd Loading Ramp\tscr-108
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Scratch\tFishing Pier\txxx-ddd
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Scratch\tFlag Stop Station\txxx-ddd
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Scratch\tGrade Xing Road Marks\tDecal-1
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Scratch\tHandcar Shed\txxx-zzz
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Scratch\tIce Platform\t2000
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Scratch\tJan's Diner\t100
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Scratch\tLineside Lumber & Supply Yard\tMR May-July '60
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Scratch\tManual Crossing Gate\t200
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Scratch\tMilford Industry #1\tmil-1
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Scratch\tMilford Industry #2\tmil-2
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Scratch\tMilford Industry #3\tmil-3
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Scratch\tNew Albany Depot Modified\tscr-300
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Scratch\tOR&W Station & Warehouse\tMT Fall 60
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Scratch\tPony Truss Bridge\tscr-109
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Scratch\tRR Crossing Crossbuck\tsc-201
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Scratch\tRaised Storage Tanks\tscr-287
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Scratch\tS. Kiemo Cold Store & Ice Plant\t2000
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Scratch\tSkew Deck Girder Bridge 2 Track\tSk Br -1
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Scratch\tTank Car Unloading Pad\t200
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Smalltown\tTypical Building\t300
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Special\tBlock of Shops\t200
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Special\tDiesel Fuel & Water Station\t1.0002
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Special\tsupply shed\t104
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Stewart\tTrack Scale\t456-987
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Tichy\t10,000 Gal Tank Cat\t123-789
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Tichy\t53 ft Flat Car\t567-780
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Tichy\tBoom Car\t4022
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Tichy\tMilk Shed\t233-322
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Tichy\tTall Water Toiwer\t221
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Tichy\tWater Spout\t000-111
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Unknown\tAuxilliary Tender\tunk-10
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Various\tStone Abutment 4\t4
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Various\tStone Retaining Wall 2\t2
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Various\tStone Retaining Wall 5\t5
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Walthers Cornerstone\tPRR Block & Interlocking Station\t933-2982
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Walthers/Shinohara\tCode 83 #2 1/2 Wye Turnout\t849-8890
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Walthers/Shinohara\tCode 83 #6 Three-Way Turnout\t849-8808
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Walthers\t90' Turn Table\t933-2840
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Walthers\tAls Service Station\t933-
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Walthers\tConcrete Coaling Tower\t933-3042
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Walthers\tDouble-track truss bridge\t933-3012
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Walthers\tMagic Pan Bakery\t933-2915
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Walthers\tMerchant's Row 2 modified\t933-3029
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Walthers\tMerchants Row 2 Modified\t933-3029
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Walthers\tMill  Complex Kitbash\t100-456
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Walthers\tPRR 75' TrucTrain Flat Car\t233-3953
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Walthers\tService Station\t223-321
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Walthers\tSunrise Feed Mill\t933-3061
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Walthers\tTruss Bridge, Sgl Track\t933-3185
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Walthers\tUnion City Roundhouse\t933-3202
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	Williams\tBulk Oil Depot\t200
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	misc\tCoal Silos\t001-201
+nodef	DVRR v3.0 E Stroudsburg - Pt Jervis.xtc	HO	misc\ttruck scale\t333-444
+
+nodef	Eishindo T Track Test Layout.xtc	T	Eishindo\tCrossover\tR-019
+nodef	Eishindo T Track Test Layout.xtc	T	Eishindo\tCurved 120mm 30°\tR-004
+nodef	Eishindo T Track Test Layout.xtc	T	Eishindo\tCurved 132.5mm 30°\tR-005
+nodef	Eishindo T Track Test Layout.xtc	T	Eishindo\tCurved 145mm 30°\tR-006
+nodef	Eishindo T Track Test Layout.xtc	T	Eishindo\tLeft Turnout\tR-016
+nodef	Eishindo T Track Test Layout.xtc	T	Eishindo\tRight Turnout\tR-017
+nodef	Eishindo T Track Test Layout.xtc	T	Eishindo\tS Curved 90m/m\tR-018L
+nodef	Eishindo T Track Test Layout.xtc	T	Eishindo\tS Curved 90m/m\tR-018R
+
+nodef	G Scale Folded Dogbone.xtc	A	Lg Fall\t10"\tFall-10a
+nodef	G Scale Folded Dogbone.xtc	A	Lg Fall\t10"\tFall-10b
+nodef	G Scale Folded Dogbone.xtc	A	Lg Fall\t12"\tFall-12a
+nodef	G Scale Folded Dogbone.xtc	A	Lg Fall\t12"\tFall-12b
+nodef	G Scale Folded Dogbone.xtc	A	Lg Fall\t14"\tFall-14a
+nodef	G Scale Folded Dogbone.xtc	A	Lg Fall\t14"\tFall-14b
+nodef	G Scale Folded Dogbone.xtc	A	Lg Fall\t16"\tFall-16a
+nodef	G Scale Folded Dogbone.xtc	A	Lg Fall\t16"\tFall-16b
+nodef	G Scale Folded Dogbone.xtc	A	Lg Fall\t18"\tFall-18a
+nodef	G Scale Folded Dogbone.xtc	A	Lg Fall\t18"\tFall-18b
+nodef	G Scale Folded Dogbone.xtc	A	Lg Fall\t20"\tFall-20a
+nodef	G Scale Folded Dogbone.xtc	A	Lg Fall\t20"\tFall-20b
+nodef	G Scale Folded Dogbone.xtc	A	Lg Fall\t24"\tFall-24a
+nodef	G Scale Folded Dogbone.xtc	A	Lg Fall\t8"\tFall-8a
+nodef	G Scale Folded Dogbone.xtc	A	Lg Fall\t8"\tFall-8b
+nodef	G Scale Folded Dogbone.xtc	A	Sm Fall\t10"\tFall-10a
+nodef	G Scale Folded Dogbone.xtc	A	Sm Fall\t5"\tFall-5b
+nodef	G Scale Folded Dogbone.xtc	A	Sm Fall\t6"\tFall-6a
+nodef	G Scale Folded Dogbone.xtc	A	Sm Fall\t6"\tFall-6b
+nodef	G Scale Folded Dogbone.xtc	A	USA Trains\t#6 Left-hand\tR81615
+nodef	G Scale Folded Dogbone.xtc	A	USA Trains\t#6 Right-hand\tR81605
+nodef	G Scale Folded Dogbone.xtc	A	USA Trains\t12" Straight\tR81000
+nodef	G Scale Folded Dogbone.xtc	A	USA Trains\t16' Diameter\tR81800
+nodef	G Scale Folded Dogbone.xtc	A	USA Trains\t20' Diameter\tR81900
+nodef	G Scale Folded Dogbone.xtc	A	USA Trains\t24" Straight\tR81060
+nodef	G Scale Folded Dogbone.xtc	A	USA Trains\t60" Straight\tR81065
+
+nodef	Garden RGS.xtc	Fn3	Ames\tBridge 43-A\tB-43-A
+nodef	Garden RGS.xtc	Fn3	Custom\tFavorite Mine\tCustom1
+nodef	Garden RGS.xtc	Fn3	Custom\tGazebo\tCustom1
+nodef	Garden RGS.xtc	Fn3	Custom\tHigh Siding Bench\tCustom1
+nodef	Garden RGS.xtc	Fn3	Custom\tMatterhorn Bench\tCustom1
+nodef	Garden RGS.xtc	Fn3	Custom\tOphir Bench\tCustom1
+nodef	Garden RGS.xtc	Fn3	Custom\tOphir Depot\tOphir-1
+nodef	Garden RGS.xtc	Fn3	Custom\tRico Coal Pocket\tRico-3
+nodef	Garden RGS.xtc	Fn3	Custom\tRico Depot\tRico-1
+nodef	Garden RGS.xtc	Fn3	Custom\tRico Tank\tRico-2
+nodef	Garden RGS.xtc	Fn3	High\tBridge 46-B\tB-46-B
+nodef	Garden RGS.xtc	Fn3	High\tBridge 46-C\tB-46-C
+nodef	Garden RGS.xtc	Fn3	High\tBridge 46-D\tB-46-D
+nodef	Garden RGS.xtc	Fn3	Lg Conifer\t10" Tree\tConifer-10b
+nodef	Garden RGS.xtc	Fn3	Lg Conifer\t12" Tree\tConifer-12a
+nodef	Garden RGS.xtc	Fn3	Lg Conifer\t12" Tree\tConifer-12b
+nodef	Garden RGS.xtc	Fn3	Lg Conifer\t14" Tree\tConifer-14a
+nodef	Garden RGS.xtc	Fn3	Lg Conifer\t14" Tree\tConifer-14b
+nodef	Garden RGS.xtc	Fn3	Lg Conifer\t16" Tree\tConifer-16a
+nodef	Garden RGS.xtc	Fn3	Lg Conifer\t18" Tree\tConifer-18a
+nodef	Garden RGS.xtc	Fn3	Lg Conifer\t20" Tree\tConifer-20a
+nodef	Garden RGS.xtc	Fn3	Lg Conifer\t20" Tree\tConifer-20b
+nodef	Garden RGS.xtc	Fn3	Lg Conifer\t32" Tree\tConifer-32b
+nodef	Garden RGS.xtc	Fn3	Lg Shade\t32" Tree\tShade-32a
+nodef	Garden RGS.xtc	Fn3	Lg Shade\t8" Tree\tShade-8a
+nodef	Garden RGS.xtc	Fn3	Lg Shade\t8" Tree\tShade-8b
+nodef	Garden RGS.xtc	Fn3	LgTrees\t10" Conifer\tConif-10a
+nodef	Garden RGS.xtc	Fn3	LgTrees\t10" Conifer\tConif-10b
+nodef	Garden RGS.xtc	Fn3	LgTrees\t10" Shade\tShade-10a
+nodef	Garden RGS.xtc	Fn3	LgTrees\t10" Shade\tShade-10b
+nodef	Garden RGS.xtc	Fn3	LgTrees\t12" Conifer\tConif-12a
+nodef	Garden RGS.xtc	Fn3	LgTrees\t12" Conifer\tConif-12b
+nodef	Garden RGS.xtc	Fn3	LgTrees\t12" Shade\tShade-12a
+nodef	Garden RGS.xtc	Fn3	LgTrees\t12" Shade\tShade-12b
+nodef	Garden RGS.xtc	Fn3	LgTrees\t15" Conifer\tConif-15a
+nodef	Garden RGS.xtc	Fn3	LgTrees\t15" Conifer\tConif-15b
+nodef	Garden RGS.xtc	Fn3	LgTrees\t15" Shade\tShade-15a
+nodef	Garden RGS.xtc	Fn3	LgTrees\t15" Shade\tShade-15b
+nodef	Garden RGS.xtc	Fn3	LgTrees\t8" Conifer\tConif-8a
+nodef	Garden RGS.xtc	Fn3	LgTrees\t8" Conifer\tConif-8b
+nodef	Garden RGS.xtc	Fn3	LgTrees\t8" Shade\tShade-8a
+nodef	Garden RGS.xtc	Fn3	LgTrees\t8" Shade\tShade-8b
+nodef	Garden RGS.xtc	Fn3	NMRA G\t#2.5 NEW WYE\t2.5NY
+nodef	Garden RGS.xtc	Fn3	NMRA G\t#2.5 WYE\t2.5NY
+nodef	Garden RGS.xtc	Fn3	NMRA G\t#4 Right\t4R
+nodef	Garden RGS.xtc	Fn3	NMRA G\t#5 3-WAY (SYM)\t5-3WS
+nodef	Garden RGS.xtc	Fn3	NMRA G\t#5 Left\t5L
+nodef	Garden RGS.xtc	Fn3	NMRA G\t#5 Right\t5R
+nodef	Garden RGS.xtc	Fn3	Ophir\tBridge 45-A\tB-45-A
+nodef	Garden RGS.xtc	Fn3	Ophir\tBridge 45-B\tB-45-B
+nodef	Garden RGS.xtc	Fn3	Ophir\tButterfly\tB-Bfly
+nodef	Garden RGS.xtc	Fn3	Ophir\tHigh Line\tL
+nodef	Garden RGS.xtc	Fn3	Scratch\tFavorite Bin\tFav-2
+nodef	Garden RGS.xtc	Fn3	Trout\tBridge 51-A\tB-51-A
+nodef	Garden RGS.xtc	Fn3	\t4" Fir Tree\t
+nodef	Garden RGS.xtc	Fn3	\t5" Fir Tree\t
+nodef	Garden RGS.xtc	Fn3	\t6" Fir Tree\t
+nodef	Garden RGS.xtc	Fn3	\t7" Fir Tree\t
+nodef	Garden RGS.xtc	Fn3	\t8" Fir Tree\t
+
+geometry	iota.xtc	HO	NMRA HO\t#6 Left\t6L
+geometry	iota.xtc	HO	NMRA HO\t#6 Right\t6R
+
+geometry	katoxing.xtc	N	Kato Unitrack\tS45.5 (incl w/20-320)\t
+geometry	katoxing.xtc	N	Kato Unitrack\tStraight 7 5/16 186mm\t20-010
+geometry	katoxing.xtc	N	Kato Unitrack\tStraight 9.75 248mm\t20-000
+geometry	katoxing.xtc	N	Kato Unitrack\tTurnout 4-L\t20-220
+geometry	katoxing.xtc	N	Kato Unitrack\tTurnout 4-R\t20-221
+nodef	katoxing.xtc	N	Kato Unitrack\tCrossing 90° w/o S45.5\t20-320
+nodef	katoxing.xtc	N	Kato Unitrack\tCurve 11R 282mm 45°\t20-110
+nodef	katoxing.xtc	N	Kato Unitrack\tCurve 19R 481mm 15°\t20-160
+nodef	katoxing.xtc	N	Kato Unitrack\tCurve 9.75R 249mm 45°\t20-100
+nodef	katoxing.xtc	N	Kato Unitrack\tS60L {incl w/4}\t
+nodef	katoxing.xtc	N	Kato Unitrack\tS60R {incl w/4}\t
+
+geometry	laurel_hon3.xtc	HOn3	NMRA HOn3\t#6 Left\t6L
+geometry	laurel_hon3.xtc	HOn3	NMRA HOn3\t#6 Right\t6R
+nodef	laurel_hon3.xtc	HOn3	Fasttracks\tWye #6\t6
+
+nodef	MaerklinLayout_ReverseLoop4.xtc	HO	Märklin C-Gleis\tGebogene linke Weiche R1=360mm 30°\t24671
+nodef	MaerklinLayout_ReverseLoop4.xtc	HO	Märklin C-Gleis\tGebogene rechte Weiche R1=360mm 30°\t24672
+nodef	MaerklinLayout_ReverseLoop4.xtc	HO	Märklin C-Gleis\tLinke Weiche 188.3mm R2=437.5mm 24.3°\t24611
+nodef	MaerklinLayout_ReverseLoop4.xtc	HO	Märklin C-Gleis\tPrellbock 77.5mm\t24977
+nodef	MaerklinLayout_ReverseLoop4.xtc	HO	Märklin C-Gleis\tPrellbock mit Lampe 77.5mm\t24978
+nodef	MaerklinLayout_ReverseLoop4.xtc	HO	Märklin C-Gleis\tRechte Weiche 188.3mm R2=437.5mm 24.3°\t24612
+
+nodef	Mianne Benchwork.xtc	HO	Benchwork\t12" I-Beam\t0012
+nodef	Mianne Benchwork.xtc	HO	Benchwork\t17"/45 I-Beam\t1245
+nodef	Mianne Benchwork.xtc	HO	Benchwork\t24" I-Beam\t0024
+nodef	Mianne Benchwork.xtc	HO	Benchwork\t34"/45 I-Beam\t2445
+nodef	Mianne Benchwork.xtc	HO	Benchwork\t36" I-Beam\t0036
+nodef	Mianne Benchwork.xtc	HO	Benchwork\t40" Leg\t1040
+nodef	Mianne Benchwork.xtc	HO	Benchwork\t48" I-Beam\t0048
+nodef	Mianne Benchwork.xtc	HO	Benchwork\tDouble Adapter\t10yy
+nodef	Mianne Benchwork.xtc	HO	Benchwork\tSingle Adapter\t10xx
+
+nodef	mr03.xtc	N	Peco-80\tMedium Left\tSL-1705
+nodef	mr03.xtc	N	Peco-80\tMedium Right\tSL-1704
+
+nodef	mrklnhomde_v1_geometry.xtc	HO	 Maerklin Modellgleis \t 58mm \t3900ZD
+
+nodef	ntrak4.xtc	N	Atlas\t2 1/2in Straight\tXXX
+
+nodef	ntrak6.xtc	N	Atlas\t2 1/2in Straight\tXXX
+
+nodef	ntrak8.xtc	N	Atlas\t2 1/2in Straight\tXXX
+
+geometry	Ondaville Franklin and Carolina RR.xtc	N	Atlas\t15 Degree Crossover\t2564
+geometry	Ondaville Franklin and Carolina RR.xtc	N	Atlas\tDeck Truss Bridge\t2547
+nodef	Ondaville Franklin and Carolina RR.xtc	N	AMB\tDill's market\t622
+nodef	Ondaville Franklin and Carolina RR.xtc	N	AMB\tFeeder barn\t617
+nodef	Ondaville Franklin and Carolina RR.xtc	N	American Model Builders\tRailroad rooming house\t613
+nodef	Ondaville Franklin and Carolina RR.xtc	N	American model builder\tCOMPANY HOUSES (3)\t698
+nodef	Ondaville Franklin and Carolina RR.xtc	N	American model builders\t2 story farmhouse with front porch\t640
+nodef	Ondaville Franklin and Carolina RR.xtc	N	American model builders\t2 story section house\t628
+nodef	Ondaville Franklin and Carolina RR.xtc	N	American model builders\tNINE MILE HOUSE\t645
+nodef	Ondaville Franklin and Carolina RR.xtc	N	American model builders\thillview volunteer fire Co.\t647
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Animek\tDorothy's farmhouse\tAM-4001
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Atlas\tKates Colonial house\t2844
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Bar Mills\twicked wandas\t0961
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Bar mills\tDiesel oil tanks\t2002
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Bar mills\toil storage tanks\t2002
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Blair line\t6 room section house (house)\t094
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Blair line\tCash mine works (bon ami mine)\t086
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Blair line\tShotgun house\t079
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Blair line\tTourist trap (gen store &bait shop)\t070-M
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Blair line\tcompany house (door&porch on long side)\t076
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Blair scale\tBoston depot\t093
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Brasher\tloading ramp (team track)\t001
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Campbell scale models\tgrain elevator\t445
+nodef	Ondaville Franklin and Carolina RR.xtc	N	DPM (BASHED) REA TRANSFER\tKITTS TRANSFER; GRIPPS LUGGAGE\t6; 506
+nodef	Ondaville Franklin and Carolina RR.xtc	N	DPM mod (2) paragon HC modular \tHENNIS-SCHMIDT TRANSFER\t933-3296
+nodef	Ondaville Franklin and Carolina RR.xtc	N	DPM\tChars soda shop\t504
+nodef	Ondaville Franklin and Carolina RR.xtc	N	DPM\tHayes hardware (altered-shortened)\t502A
+nodef	Ondaville Franklin and Carolina RR.xtc	N	DPM\tReeds books (Grants)\t515
+nodef	Ondaville Franklin and Carolina RR.xtc	N	DPM\tRoadkill cafe (diner)\t512
+nodef	Ondaville Franklin and Carolina RR.xtc	N	DPM\tRoadkill cafe M shortened antiques\t512M
+nodef	Ondaville Franklin and Carolina RR.xtc	N	DPM\tWilhe. merchantile (SEARS)\t516
+nodef	Ondaville Franklin and Carolina RR.xtc	N	DPM\tWilhe. merchantile (chesterfied cigarettes)\t516 X2M 
+nodef	Ondaville Franklin and Carolina RR.xtc	N	DPM\tWilhe. merchantile (chesterfield cigarettes)\t516x2M
+nodef	Ondaville Franklin and Carolina RR.xtc	N	DPM\tWilhelmi's merchantile (theater)\t516 M
+nodef	Ondaville Franklin and Carolina RR.xtc	N	DPM\tcorner drugs\t7
+nodef	Ondaville Franklin and Carolina RR.xtc	N	DPM\tcredit union (A&P store)\t508
+nodef	Ondaville Franklin and Carolina RR.xtc	N	DPM\tcredit union (bank)\t508
+nodef	Ondaville Franklin and Carolina RR.xtc	N	DPM\tcrickets saloon (jewelry store)\t511
+nodef	Ondaville Franklin and Carolina RR.xtc	N	DPM\tcrickets saloon\t511
+nodef	Ondaville Franklin and Carolina RR.xtc	N	DPM\teriks emporium (JC Penney)\t516
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Design Preservations Models\tHayes Hardware (Oui Dresses)\t502
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Dimi trains\tfreight depot\t1002
+nodef	Ondaville Franklin and Carolina RR.xtc	N	GC laser\twest end shack\t0901
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Gloor craft\t3 stall modern diesel facility\t221
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Gloor craft\tC&C lumber storage shed\t201 C
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Gloor craft\tC&C lumber storeage rack\t201 B
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Gloor craft\tNland sporting supply (main only)\t208-A
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Gloor craft\tSUNSET FIREWORKS (Morton hardware and auto supply)\t200
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Gloor craft\tcash and carry lumber main\t201 A
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Gloor craft\tcoal loading tower\t214
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Gloor craft\tstore and warehouse\t2003
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Grandt Line\tReese st house\t8023
+nodef	Ondaville Franklin and Carolina RR.xtc	N	JL Design\tbrookside ice platform\tuk
+nodef	Ondaville Franklin and Carolina RR.xtc	N	JV models\tponty-pool farm supply (furniture)\t1023
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Kestral designs\tsmall bungalow (plastic)\tKD3
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Laser art structures\talbion house\t821
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Laser art\tcountry feed (steak house)\t884
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Laser art\tmeat packing plant\t882
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Laser art\tstoney brook bridge\t874
+nodef	Ondaville Franklin and Carolina RR.xtc	N	MONROE MODELS\tGantry crane (modified)\t9301M
+nodef	Ondaville Franklin and Carolina RR.xtc	N	MUIR MODELS\tkearsarge truck rail terminal (Barrel and crate)\t584
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Mainline and siding\tgarage (welding shop)\tN2006
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Manguson models\tTickners watchworks\tM526
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Micro trains\tGrain coop 2 stories (store)\t499 90 914
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Mike Brasher\tsection house #1\t01
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Mike Brasher\tsouthern farm house\tfh-1
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Muir models\tPonderosa barn\t610
+nodef	Ondaville Franklin and Carolina RR.xtc	N	N scale architect\tAndrews auto and gas\tAAG 404
+nodef	Ondaville Franklin and Carolina RR.xtc	N	N scale architect\tWALLY'S WATERSIDE WAREHOUSE\tWWW15
+nodef	Ondaville Franklin and Carolina RR.xtc	N	New rail models\t1920s single garage\tNR006N
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Northeastern scale models\tValley hardware & plumbing (machine tool)\t30017
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Northeastern scale models\tValley hardware & plumbing (woodenware)\t30017
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Nu comp Miniatures\tsm. single wide (redneck)\t613
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Nu comp miniatures\t44' single wide mobile home\t610
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Osborn\tBUNGALOW\t3102
+nodef	Ondaville Franklin and Carolina RR.xtc	N	P-3\tfarm house large 2 story\tFM-1
+nodef	Ondaville Franklin and Carolina RR.xtc	N	PPP\t2 story company house (makes 2)\tCH-1
+nodef	Ondaville Franklin and Carolina RR.xtc	N	PPP\tFarm house\tFM1
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Peco-55\tDouble Slip\tSL-390F
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Peco-55\tLong Crossing 10d\tSL-394F
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Piko\tTransformer station\t60016
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Quality craft\tBryan's farm supply (farm and tractor)\t215
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Quality craft\tHaydenton covered Depot M FRANKLINTON DEPOT\t204
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Quality craft\tHaydenton covered Depot M Ondaville depot\t204
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Quality craft\tSingle stall engine house with office\t206
+nodef	Ondaville Franklin and Carolina RR.xtc	N	RS Laser\tGUS'S SHOES\t3073
+nodef	Ondaville Franklin and Carolina RR.xtc	N	RS laser\tBrick farmhouse\t3055
+nodef	Ondaville Franklin and Carolina RR.xtc	N	RS laser\tcape cod (colonial)\t3032
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Tichy\twood water tower\t2600
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Ukn\tPrebuilt freight house (team track)\t000
+nodef	Ondaville Franklin and Carolina RR.xtc	N	Walthers Cornerstone Structures\tPump House\t933-3246D
+nodef	Ondaville Franklin and Carolina RR.xtc	N	\t1" Fir Tree\t
+nodef	Ondaville Franklin and Carolina RR.xtc	N	\t1" Shade Tree\t
+nodef	Ondaville Franklin and Carolina RR.xtc	N	\t2" Fir Tree\t
+nodef	Ondaville Franklin and Carolina RR.xtc	N	\t2" Shade Tree\t
+nodef	Ondaville Franklin and Carolina RR.xtc	N	\t3" Fir Tree\t
+nodef	Ondaville Franklin and Carolina RR.xtc	N	\t3" Shade Tree\t
+nodef	Ondaville Franklin and Carolina RR.xtc	N	\t4" Fir Tree\t
+nodef	Ondaville Franklin and Carolina RR.xtc	N	\t4" Shade Tree\t
+nodef	Ondaville Franklin and Carolina RR.xtc	N	\t5" Fir Tree\t
+nodef	Ondaville Franklin and Carolina RR.xtc	N	\t5" Shade Tree\t
+nodef	Ondaville Franklin and Carolina RR.xtc	N	\t6" Fir Tree\t
+nodef	Ondaville Franklin and Carolina RR.xtc	N	custom\tTUNNEL PORTAL\tCF003
+nodef	Ondaville Franklin and Carolina RR.xtc	N	custom\ttobacco barn\t001
+nodef	Ondaville Franklin and Carolina RR.xtc	N	dpm\tBRUCE'S BAKERY shortened (THRIFT SHOP)\t501M
+nodef	Ondaville Franklin and Carolina RR.xtc	N	gloor craft\tfreight house (produce)\t211 A
+nodef	Ondaville Franklin and Carolina RR.xtc	N	gloor craft\tyardmasters office (produce office)\t211 B
+nodef	Ondaville Franklin and Carolina RR.xtc	N	laser art\tDrayton house\t824
+nodef	Ondaville Franklin and Carolina RR.xtc	N	laser art\tFINLEY HOUSE\t825
+nodef	Ondaville Franklin and Carolina RR.xtc	N	me\televation key\t01
+nodef	Ondaville Franklin and Carolina RR.xtc	N	me\tstockyard gates\t001
+nodef	Ondaville Franklin and Carolina RR.xtc	N	model tech studios\tsmall town station & shed\tJN 1027
+nodef	Ondaville Franklin and Carolina RR.xtc	N	osborn models\tPete's market (veg stand)\tRR 3062
+nodef	Ondaville Franklin and Carolina RR.xtc	N	period miniatures\tBerghoff brewery (tex mill)\t203
+nodef	Ondaville Franklin and Carolina RR.xtc	N	prebuilt custom \tlarge house\t01
+nodef	Ondaville Franklin and Carolina RR.xtc	N	quality craft Con-cor\tgrain elevator with silos (FINE FURNITURE FACTORY)\tCC-01
+nodef	Ondaville Franklin and Carolina RR.xtc	N	showcase miniatures\tJJ valu fuel and oil\t1101
+nodef	Ondaville Franklin and Carolina RR.xtc	N	unk\tabandoned junk cars\t001
+nodef	Ondaville Franklin and Carolina RR.xtc	N	unk\tgroup of trees2\t02
+nodef	Ondaville Franklin and Carolina RR.xtc	N	unk\trun down shack\t001
+nodef	Ondaville Franklin and Carolina RR.xtc	N	walthers cornerstone\tMerchants Row II\t933-3224
+nodef	Ondaville Franklin and Carolina RR.xtc	N	walthers sand \t sand drying house\t939-3813
+
+geometry	pmi.xtc	HO	NMRA HO\t#4 Left\t4L
+geometry	pmi.xtc	HO	NMRA HO\t#4 Right\t4R
+nodef	pmi.xtc	HO	Custom\t60 degree crossing\t0
+
+nodef	port_dinllean.xtc	OO	Arrow\tAn Arrow\t1
+nodef	port_dinllean.xtc	OO	PECO\t3-way Asymetric code 75 OO/HO\t
+nodef	port_dinllean.xtc	OO	PECO\t3-way assymetric code 75 OO/HO\t
+nodef	port_dinllean.xtc	OO	Peco Code 83\t#7 Curved Right Turnout\tSL-8376/SLE-8376
+nodef	port_dinllean.xtc	OO	Peco\tCurved Left\tSL-87/187
+nodef	port_dinllean.xtc	OO	Peco\tCurved Right\tSL-86/186
+nodef	port_dinllean.xtc	OO	Peco\tDouble Slip\tSL-90/190
+nodef	port_dinllean.xtc	OO	Peco\tLH Long turnout\tSL-89/189
+nodef	port_dinllean.xtc	OO	Peco\tLH Medium turnout\tSL-96/196
+nodef	port_dinllean.xtc	OO	Peco\tLH Small turnout\tSL-92/192
+nodef	port_dinllean.xtc	OO	Peco\tLong Crossing SL-94/194
+nodef	port_dinllean.xtc	OO	Peco\tMedium Y turnout\tSL-98/198
+nodef	port_dinllean.xtc	OO	Peco\tRH Long turnout\tSL-88/188
+nodef	port_dinllean.xtc	OO	Peco\tRH Medium turnout\tSL-95/195
+nodef	port_dinllean.xtc	OO	Peco\tRH Small turnout\tSL-91/191
+nodef	port_dinllean.xtc	OO	Peco\tShort Crossing\tSL-93/193
+nodef	port_dinllean.xtc	OO	Peco\tShort Y turnout\tSL-97
+nodef	port_dinllean.xtc	OO	Peco\tSingle Slip\tSL-180
+
+nodef	PrinterMarginTest-A4.xtc	HO	test\tPrinter Margin test\tA4
+
+nodef	PrinterMarginTest-Letter.xtc	HO	test\tprinter margin - letter\t0
+
+nodef	psr.xtc	HO	AHM / Tyco\tKitbash Speedy Andrews / Ma's Place\t5822 / 7774
+nodef	psr.xtc	HO	AHM\tHelium Car\t5423
+nodef	psr.xtc	HO	Athearn Genesis\tATSF F-7 A Pass\t12345
+nodef	psr.xtc	HO	Athearn Genesis\tF7 A-unit ATSF Freight\t2208
+nodef	psr.xtc	HO	Athearn Genesis\tF7 A-unit ATSF Pass\t22086
+nodef	psr.xtc	HO	Athearn Genesis\tF7 A-unit SP Freight\t22052
+nodef	psr.xtc	HO	Athearn Genesis\tF7 B-unit ATSF Freight\t160
+nodef	psr.xtc	HO	Athearn Genesis\tF7 B-unit ATSF Pass\t1600
+nodef	psr.xtc	HO	Athearn\t50' Express Refrigerator Car\t1234-5678
+nodef	psr.xtc	HO	Athearn\tATSF Caboose\t1250
+nodef	psr.xtc	HO	Athearn\tFlat 40' ATSF w John Deere Model B\t8153
+nodef	psr.xtc	HO	Athearn\tJohn Deere Tractor 60 Series\t7706
+nodef	psr.xtc	HO	Atlas\tThrough Truss Bridge\t150-593
+nodef	psr.xtc	HO	Blair Line\tATSF Section House\t184-194
+nodef	psr.xtc	HO	CAMPBELLS\tCREAMERY / CO-OP\t200-418
+nodef	psr.xtc	HO	CAMPBELLS\tQUINCY OIL WAREHOUSE\t200-406
+nodef	psr.xtc	HO	CAMPBELLS\tSEEBOLD & SONS MFG\t200-377
+nodef	psr.xtc	HO	CITY CLASSICS\tRR STREET COMPANY HOUSE\t195-112
+nodef	psr.xtc	HO	CMW Mini Metals\t32' Aero-Van Trailer\t31117
+nodef	psr.xtc	HO	CMW Mini Metals\tGMC Greyhound Bus\t32102
+nodef	psr.xtc	HO	CMW Mini Metals\tSanta Fe Express Tractor\t31119
+nodef	psr.xtc	HO	Campbell\tOil Derrick\t354
+nodef	psr.xtc	HO	Campbell\tProduce Shed\t200-379
+nodef	psr.xtc	HO	Campbells\tAyres Chairs\t391
+nodef	psr.xtc	HO	Campbells\tCampbells Supply Co\t200-363
+nodef	psr.xtc	HO	Campbells\tSkull Valley Depot\t367
+nodef	psr.xtc	HO	Central Valley\tTruss Bridge\t210-1902
+nodef	psr.xtc	HO	City Classics\tDiner\t110
+nodef	psr.xtc	HO	City Classics\tWest End Market\t195-114
+nodef	psr.xtc	HO	Classic Mini Metals\tWhite 3000 1953 Fuel Delivery Truck\t30112
+nodef	psr.xtc	HO	Classic Miniatures\tWells Fargo\t38905
+nodef	psr.xtc	HO	Custom\tOrange Growers Ass\tPSR-01
+nodef	psr.xtc	HO	DPM\tCarr's Parts\t116
+nodef	psr.xtc	HO	DPM\tGoodfellow's Hall\t108
+nodef	psr.xtc	HO	DPM\tJC Nickels\t11700
+nodef	psr.xtc	HO	DPM\tMT Arms Hotel\t119
+nodef	psr.xtc	HO	DPM\tPam's Pet Shop\t200
+nodef	psr.xtc	HO	DPM\tWalker Building\t20400
+nodef	psr.xtc	HO	Duarngo Press\tPalms Depot\tDP-19
+nodef	psr.xtc	HO	Ertl\tFarmall Tractor\t7
+nodef	psr.xtc	HO	Faller\tUS-style House\tB-266
+nodef	psr.xtc	HO	Generic\tBox Car 40'\t003
+nodef	psr.xtc	HO	Generic\tBox Car 50'\t008
+nodef	psr.xtc	HO	Generic\tFlat 50'\t005
+nodef	psr.xtc	HO	Generic\tReefer Silver 40'\t002
+nodef	psr.xtc	HO	Generic\tStock Car 40'\t001
+nodef	psr.xtc	HO	Generic\tTank Car Silver\t007
+nodef	psr.xtc	HO	Grandt Line\t2nd Class Saloon\t300-5900
+nodef	psr.xtc	HO	Grandt Line\tValley Feed & Seed\t5911
+nodef	psr.xtc	HO	Grandt Line\tWarehouse\t300-5908
+nodef	psr.xtc	HO	Harley-Davidson Collectables\tHarley-Davidson Warehouse\t97923
+nodef	psr.xtc	HO	Heljan\t2 Stores - 2\t902 / 2
+nodef	psr.xtc	HO	Heljan\tFire Station\tB905
+nodef	psr.xtc	HO	Heljan\tTwo Brothers Restaurant\tB901
+nodef	psr.xtc	HO	Heljan\tTwo Stores - 1\t902 / 1
+nodef	psr.xtc	HO	JL Innovative Design\tD.C.C Cochrane Confectionery\t361-471
+nodef	psr.xtc	HO	JL Innovative Design\tO'Lary's Garage\t361-481
+nodef	psr.xtc	HO	JL Innovative Design\tSCHMIEGE'S LITTLE DUTCH STORE\t361-481
+nodef	psr.xtc	HO	JL Innovative Design\tSCHMIEGE'S LITTLE DUTCH STORE\t481
+nodef	psr.xtc	HO	JL Innovative Design\tSUD'S BUCKET\t361
+nodef	psr.xtc	HO	JL Innovative Design\tStorm Lake Mobil\t361-431
+nodef	psr.xtc	HO	JP Innovative Design\tBertani's Billiards\t361-351
+nodef	psr.xtc	HO	Kibri\tWarehouse / Timber Dealer\tB-9790
+nodef	psr.xtc	HO	Laser Kit\tSanta Fe Depot #3\t152-801
+nodef	psr.xtc	HO	Life-Like\tClipper Mill Plumbing Supply - Cut-back\t1357KB
+nodef	psr.xtc	HO	Life-Like\tClipper Mill Plumbing Supply\t1357
+nodef	psr.xtc	HO	Life-Like\tFire Station\t1390
+nodef	psr.xtc	HO	Life-Like\tGeneral Store\t1351
+nodef	psr.xtc	HO	Model Power\tBurlington Mills\t455
+nodef	psr.xtc	HO	NMRA\tNMRA No 4 RH\t4
+nodef	psr.xtc	HO	NMRA\tNMRA No 6 LH\t6
+nodef	psr.xtc	HO	NMRA\tNMRA No 6 RH\t6
+nodef	psr.xtc	HO	NMRA\tNMRA No 6 Y\t6
+nodef	psr.xtc	HO	NMRA\tShinohara C LH\t7
+nodef	psr.xtc	HO	NPP customised\tHand Laid Turnout, Angle=7.3\tLH-C1
+nodef	psr.xtc	HO	NPP\tNPP No 7 LH\t7
+nodef	psr.xtc	HO	NPP\tNPP No 7 RH\t7
+nodef	psr.xtc	HO	Peco\tCurved Left\tSL-87/187
+nodef	psr.xtc	HO	Peco\tCurved Right\tSL-86/186
+nodef	psr.xtc	HO	Peco\tLong Crossing SL-94/194
+nodef	psr.xtc	HO	Pola\tGas Station\t159
+nodef	psr.xtc	HO	Pola\tMacine Shop\t813
+nodef	psr.xtc	HO	Polar Lights\tBates Mansion\tPOL834
+nodef	psr.xtc	HO	Praline\t1953 Ford Pick-up Truck Cream\t234C
+nodef	psr.xtc	HO	Praline\t1953 Ford Pick-up Truck Green\t234G
+nodef	psr.xtc	HO	Praline\tCadillac 1953 Fleetwood Maroon\t123M
+nodef	psr.xtc	HO	Praline\tCadillac 1954 Fleetwood Cream\t123C
+nodef	psr.xtc	HO	Praline\tCadillac 1954 Fleetwood Fawn\t123F
+nodef	psr.xtc	HO	Praline\tCadillac 1954 Fleetwood Grey\t123G
+nodef	psr.xtc	HO	Praline\tCadillac 1954 Fleetwood Maroon\t123M
+nodef	psr.xtc	HO	Praline\tCadillac 1954 Fleetwood Pink Continental Tire\t123P1
+nodef	psr.xtc	HO	Praline\tCadillac 1954 Fleetwood Pink\t123P
+nodef	psr.xtc	HO	Praline\tFord 1953 Pick Up Truck Grey\t234GY
+nodef	psr.xtc	HO	RIX\tQuonset Hut\t628-0410
+nodef	psr.xtc	HO	Revell/Con-Cor\tBarn\tx-2
+nodef	psr.xtc	HO	Revell/Con-Cor\tFarm House Garage\tx1
+nodef	psr.xtc	HO	Revell/Con-Cor\tFarm House\tx
+nodef	psr.xtc	HO	Revell\tYardmaster ex-caboose\tT-9032
+nodef	psr.xtc	HO	Rix\tHouse w Front Porch\t628-202
+nodef	psr.xtc	HO	Rix\tHouse w Side Porch\t628-203
+nodef	psr.xtc	HO	Rovex\tOil Derrick - kit bash Tx Pylon\tRML 61 KB
+nodef	psr.xtc	HO	Scartch\tCavion's Security Fence\tCSF
+nodef	psr.xtc	HO	Scratch\tBates Motel - Floor Plan\t123456M-FP
+nodef	psr.xtc	HO	Scratch\tBates Motel Floor Plan V2\t123456M-FP-2
+nodef	psr.xtc	HO	Scratch\tBates Motel Roof Line V2\t123456M-RF-2
+nodef	psr.xtc	HO	Scratch\tBates Motel roof\t123456M-R
+nodef	psr.xtc	HO	Scratch\tBates Stairs\t123456M-ST
+nodef	psr.xtc	HO	Scratch\tCarport\t123456
+nodef	psr.xtc	HO	Scratch\tEnd Loading Ramp 2\tscr-109
+nodef	psr.xtc	HO	Scratch\tFoothill Lemon Modified\t123456M
+nodef	psr.xtc	HO	Scratch\tOffice / Site Shed\t123LS
+nodef	psr.xtc	HO	Smalltown USA\tMike's Market\t699-6001
+nodef	psr.xtc	HO	Sracth Built\tBean Warehouse\t1234
+nodef	psr.xtc	HO	Sracth Built\tNehi Bottling Plant\t1235
+nodef	psr.xtc	HO	Sracth Built\tSunkist Fruit Packers\t1236
+nodef	psr.xtc	HO	Timber\tBenchwork Leg\t2 x 2
+nodef	psr.xtc	HO	Timber\tBenchwork Riser\t2 x 1
+nodef	psr.xtc	HO	Tyco\tBrewery\t7782
+nodef	psr.xtc	HO	Tyco\tFreight House\t7785
+nodef	psr.xtc	HO	Tyco\tGrusom Casket Co\t7784
+nodef	psr.xtc	HO	Tyco\tJoe's Fruit Store\t7797
+nodef	psr.xtc	HO	Tyco\tRailroad Hotel\t7787
+nodef	psr.xtc	HO	Vollmer\tTruss Bridge\t1235
+nodef	psr.xtc	HO	WOODLAND SCENICS\tBANK\t12200
+nodef	psr.xtc	HO	Walthers Cornerstone\tOpen Air trans Load Building (ATSF Ptpe)\t933-2918
+nodef	psr.xtc	HO	Walthers Cornerstone\tSilver Springs Bus Terminal\t933-2934
+nodef	psr.xtc	HO	Walthers _ Part\tSo Cal Farm Sply\t933-2911 Part
+nodef	psr.xtc	HO	Walthers\tATSF Interlocking Tower\t933-2983
+nodef	psr.xtc	HO	Walthers\tClayton Cty Lumber Office\t933-2911
+nodef	psr.xtc	HO	Walthers\tClaytons Cty Lumber - Cnr Shed\t933-2911
+nodef	psr.xtc	HO	Walthers\tClaytons Cty Lumber - Long Bldg\t933-2911
+nodef	psr.xtc	HO	Walthers\tClaytons Cty Lumber - Short Shed w Dock\t9332911D
+nodef	psr.xtc	HO	Walthers\tClaytons Cty Lumber - Short Shed\t9332911
+nodef	psr.xtc	HO	Walthers\tDiner\t933-2909
+nodef	psr.xtc	HO	Walthers\tGolden Valley Canning\t933-3018
+nodef	psr.xtc	HO	Walthers\tInterstate Fuel & Oil - Loading Rack\t933-3006/1
+nodef	psr.xtc	HO	Walthers\tInterstate Fuel & Oil - Office\t933-3006/2
+nodef	psr.xtc	HO	Walthers\tInterstate Fuel & Oil - Vert Tanks & Pump House\t933-3006/3
+nodef	psr.xtc	HO	Walthers\tMcGraw Oil Co\t933-2913
+nodef	psr.xtc	HO	Walthers\tMerchants Row 2\t933-3029
+nodef	psr.xtc	HO	Walthers\tMerchants Row V\t933-4041
+nodef	psr.xtc	HO	Walthers\tMission-Style Depot\t933-2920
+nodef	psr.xtc	HO	Walthers\tMission-Style Freight House\t933-2921
+nodef	psr.xtc	HO	Walthers\tOil Pump\t933-3170
+nodef	psr.xtc	HO	Walthers\tRJ Frost Ice & Storage Kit Bash\t933-3020 KB
+nodef	psr.xtc	HO	Walthers\tRPO - ATSF\t920-9000
+nodef	psr.xtc	HO	Walthers\tSleeper - ATSF\t920-9005
+nodef	psr.xtc	HO	Walthers\tSunrise Feed Mill\t933-3061
+nodef	psr.xtc	HO	Walthers\tTruss Bridge, Sgl Track\t933-3185
+nodef	psr.xtc	HO	Woodland Scenics\tChurch\tWOO-PF5191
+nodef	psr.xtc	HO	Woodland Scenics\tD's Diner\tPF5188
+nodef	psr.xtc	HO	Woodland Scenics\tGas Station\tD-223
+
+nodef	rack-rail-ski-train-t-trak-triple-double-wide.xtc	N	Minitrix\tBuffer Stop Wood-50,0mm\t14976
+nodef	rack-rail-ski-train-t-trak-triple-double-wide.xtc	N(JP)	GreenMax \tIsland platform  200mmx40mm\t16
+
+nodef	spagw1.xtc	N	Peco-80\tMedium Left\tSL-1705
+nodef	spagw1.xtc	N	Peco-80\tMedium Right\tSL-1704
+
+nodef	spagw2.xtc	N	Peco-80\tCurved Left\tSL-1735
+nodef	spagw2.xtc	N	Peco-80\tMedium Left\tSL-1705
+nodef	spagw2.xtc	N	Peco-80\tMedium Right\tSL-1704
+nodef	spagw2.xtc	N	Peco-80\tWye\tSL-1741
+
+nodef	spagw3.xtc	N	Peco-80\tMedium Left\tSL-1705
+nodef	spagw3.xtc	N	Peco-80\tMedium Right\tSL-1704
+nodef	spagw3.xtc	N	Peco-80\tWye\tSL-1741
+
+nodef	spagw4.xtc	N	Peco-80\tMedium Left\tSL-1705
+nodef	spagw4.xtc	N	Peco-80\tMedium Right\tSL-1704
+nodef	spagw4.xtc	N	Peco-80\tWye\tSL-1741
+
+nodef	spagw5.xtc	N	Peco-80\tMedium Left\tSL-1705
+nodef	spagw5.xtc	N	Peco-80\tMedium Right\tSL-1704
+nodef	spagw5.xtc	N	Peco-80\tWye\tSL-1741
+
+nodef	Station_2ladder_v1_2014_07_jruppert.xtc	HO	 Eigenbau Bahnsteig \t Gleis 1/2\t  
+nodef	Station_2ladder_v1_2014_07_jruppert.xtc	HO	 Eigenbau Bahnsteig \t Gleis 2 /3\t  
+nodef	Station_2ladder_v1_2014_07_jruppert.xtc	HO	 Eigenbau Bahnsteig \t Gleis 4/5\t  
+
+nodef	Station_and_Circles_mrklnhomde_2013_02_jruppert.xtc	HO	 Maerklin M \t FBlocksig Hp0 Hp1\t7039
+nodef	Station_and_Circles_mrklnhomde_2013_02_jruppert.xtc	HO	 Maerklin M \t FHauptsig Hp0 Hp1 Hp2\t7041
+nodef	Station_and_Circles_mrklnhomde_2013_02_jruppert.xtc	HO	 Maerklin M \t FHauptsig Hp0 Hp1 gekop \t7040
+nodef	Station_and_Circles_mrklnhomde_2013_02_jruppert.xtc	HO	 Maerklin M \t FSperrsig Sh0 Sh1 \t7042
+nodef	Station_and_Circles_mrklnhomde_2013_02_jruppert.xtc	HO	 Maerklin M \t FVorsig Vr0 Vr1 Vr2 \t7038
+nodef	Station_and_Circles_mrklnhomde_2013_02_jruppert.xtc	HO	 Maerklin M \t FVorsig Vr0 Vr1 \t7036
+nodef	Station_and_Circles_mrklnhomde_2013_02_jruppert.xtc	HO	 Maerklin \t Universalfernschalter \t7245
+nodef	Station_and_Circles_mrklnhomde_2013_02_jruppert.xtc	HO	Maerklin\t Kran \t7051
+
+geometry	stonega.xtc	HO	NMRA HO\t#6 Left\t6L
+geometry	stonega.xtc	HO	NMRA HO\t#6 Right\t6R
+nodef	stonega.xtc	HO	Pikestuff\tFre-Fab Metal Building\t541-4
+nodef	stonega.xtc	HO	Pikestuff\tMotor Freight Terminal\t541-5001
+nodef	stonega.xtc	HO	Pikestuff\tSmall Yard Office\t541-5
+nodef	stonega.xtc	HO	Smalltown\tDime Store & Office\t699-6005
+nodef	stonega.xtc	HO	Smalltown\tMadelene's Deli\t699-6004
+nodef	stonega.xtc	HO	Smalltown\tMike's Market\t699-6001
+nodef	stonega.xtc	HO	Smalltown\tTina's Tart Shop\t699-6000
+nodef	stonega.xtc	HO	\t2" Fir Tree\t
+nodef	stonega.xtc	HO	\t2" Shade Tree\t
+nodef	stonega.xtc	HO	\t3" Fir Tree\t
+nodef	stonega.xtc	HO	\t3" Shade Tree\t
+nodef	stonega.xtc	HO	\t4" Fir Tree\t
+nodef	stonega.xtc	HO	\t4" Shade Tree\t
+nodef	stonega.xtc	HO	\t5" Shade Tree\t
+nodef	stonega.xtc	HO	\t6" Shade Tree\t
+
+nodef	timesavr.xtc	HO	Atlas\t#6 Mark 3 Left\t283
+nodef	timesavr.xtc	HO	Atlas\t#6 Mark 3 Right\t284
+nodef	timesavr.xtc	HO	Atlas\tMark 3 Wye\t280
