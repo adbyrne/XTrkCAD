@@ -4,7 +4,9 @@ name: Spike - MacPorts on Intel macOS (Development Issues 128)
 # Answers: which MacPorts ports come prebuilt and which compile with the
 # +quartz -x11 variants, how long that takes on macos-26-intel, and whether
 # XTrkCAD builds and passes its unit tests against /opt/local with Homebrew
-# out of the way.
+# out of the way. Then: does gtk-mac-bundler make a self-contained
+# XTrkCAD.app from it (distribution/osx/macports-bundle), which runs with
+# /opt/local gone.
 
 on:
   push:
@@ -12,6 +14,7 @@ on:
       - ci/128-macos-intel-macports
     paths:
       - .github/workflows/spike-macports-intel.yml
+      - distribution/osx/macports-bundle/**
   workflow_dispatch:
 
 permissions:
@@ -119,6 +122,90 @@ jobs:
 
       - name: Unit tests
         run: ctest --test-dir build -LE regression --output-on-failure 2>&1 | tail -40
+
+      - name: Install gtk-mac-bundler
+        run: |
+          start=$(date +%s)
+          sudo port -N install gtk-mac-bundler 2>&1 | tail -5
+          echo "PORT gtk-mac-bundler $(( $(date +%s) - start ))s" | tee -a "$LOGDIR/port-times.txt"
+
+      - name: Stage the installed program
+        run: |
+          cmake --install build --prefix "$PWD/inst" > /dev/null
+          set -- inst/bin/xtrkcad*
+          [ $# -eq 1 ] || { echo "::error::expected one program in inst/bin: $*"; exit 1; }
+          PROG=$(basename "$1")
+          VERSION=$(./build/app/bin/"$PROG" -V 2>/dev/null | sed -n 's/^Version: //p' || true)
+          S=distribution/osx/macports-bundle/stage
+          mkdir -p "$S/bin" "$S/share"
+          cp "$1" "$S/bin/xtrkcad"
+          cp -R "inst/share/$PROG" "$S/share/data"
+          printf '%s\n' "$PROG" > "$S/program-name"
+          sed -e 's/<string>XtrkCAD<\/string>/<string>XTrkCAD<\/string>/' \
+              -e "s/@XTRKCAD_FILE_VERSION@/${VERSION:-0}/g" \
+              -e 's/<string>10.10<\/string>/<string>11.0<\/string>/' \
+              distribution/osx/gtk-bundle/info-xtrkcad.plist.in > "$S/Info.plist"
+          echo "PROG=$PROG" >> "$GITHUB_ENV"
+          echo "program $PROG, version ${VERSION:-unknown}" | tee "$LOGDIR/stage.txt"
+
+      - name: Bundle
+        working-directory: distribution/osx/macports-bundle
+        run: |
+          gtk-mac-bundler xtrkcad.bundle 2>&1 | tee "$LOGDIR/bundler.log" | tail -20
+          ls out
+          du -sh out/*.app | tee -a "$LOGDIR/bundle.txt"
+          find out/*.app -maxdepth 3 | head -40 | tee -a "$LOGDIR/bundle.txt"
+
+      - name: Nothing in the bundle links outside it
+        working-directory: distribution/osx/macports-bundle
+        run: |
+          find out/*.app -type f | while read -r f; do
+            file "$f" | grep -q Mach-O || continue
+            otool -L "$f" | tail -n +2 | awk '{print $1}' \
+              | grep -E '^/(opt|usr/local)/' | sed "s|^|$f: |" || true
+          done | tee "$LOGDIR/outside-links.txt"
+          if [ -s "$LOGDIR/outside-links.txt" ]; then
+            echo "::error::$(wc -l < "$LOGDIR/outside-links.txt") links point outside the bundle"; exit 1
+          fi
+
+      - name: Run the bundle with MacPorts gone
+        run: |
+          APPS="$HOME/Apps with space"
+          mkdir -p "$APPS"
+          cp -R distribution/osx/macports-bundle/out/*.app "$APPS/"
+          APP=$(ls -d "$APPS"/*.app)
+          EXE="$APP/Contents/MacOS/XTrkCAD"
+          sudo mv /opt/local /opt/local.off
+          trap 'sudo mv /opt/local.off /opt/local' EXIT
+          run_timeout() { secs=$1; shift; perl -e 'alarm shift; exec @ARGV or die "exec: $!"' "$secs" "$@"; }
+          cd "$HOME"
+          echo "=== -V"
+          run_timeout 60 "$EXE" -V 2>&1 | tee "$LOGDIR/run-V.txt"
+          grep -q '^Version: ' "$LOGDIR/run-V.txt" || { echo "::error::-V printed no version"; exit 1; }
+          echo "=== demos"
+          TESTHOME=$(mktemp -d)
+          RC=0
+          HOME=$TESTHOME run_timeout 600 "$EXE" -Tdmintro,dmstrtrk > "$LOGDIR/run-demos.txt" 2>&1 || RC=$?
+          tail -20 "$LOGDIR/run-demos.txt"
+          [ $RC -eq 0 ] || { echo "::error::demo run exited $RC"; exit 1; }
+          grep -q 'Regression Tests Pass' "$LOGDIR/run-demos.txt" \
+            || { echo "::error::demo run did not report 'Regression Tests Pass'"; exit 1; }
+
+      - name: Make the DMG
+        run: |
+          mkdir dmg
+          cp -R distribution/osx/macports-bundle/out/*.app dmg/
+          ln -s /Applications dmg/Applications
+          hdiutil create -volname XTrkCAD -srcfolder dmg -ov -format UDZO \
+            "xtrkcad-$PROG-macos-x86_64.dmg"
+          ls -l *.dmg | tee -a "$LOGDIR/bundle.txt"
+
+      - name: Upload DMG
+        uses: actions/upload-artifact@v7
+        with:
+          name: spike-macports-intel-dmg
+          path: "*.dmg"
+          retention-days: 14
 
       - name: Upload logs
         if: ${{ always() }}
