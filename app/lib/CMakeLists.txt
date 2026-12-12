@@ -27,11 +27,12 @@ install(DIRECTORY demos
 		FILES_MATCHING
 		PATTERN "*.xtr")
 
-# install example layouts
+# install example layouts, and README.txt, which describes them
 install(DIRECTORY examples
 		DESTINATION ${XTRKCAD_SHARE_INSTALL_DIR}
 		FILES_MATCHING
-		PATTERN "*.xtc")
+		PATTERN "*.xtc"
+		PATTERN "README.txt")
 
 # install release documentation Readme and CHANGELOG
 # depends on pandoc
