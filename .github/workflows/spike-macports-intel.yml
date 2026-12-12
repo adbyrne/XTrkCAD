@@ -20,6 +20,12 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run:
+    # Explicit, so it stays bash -eo pipefail once /opt/local/bin comes
+    # first in PATH.
+    shell: bash
+
 jobs:
   macports-intel:
     runs-on: macos-26-intel
@@ -123,11 +129,19 @@ jobs:
       - name: Unit tests
         run: ctest --test-dir build -LE regression --output-on-failure 2>&1 | tail -40
 
-      - name: Install gtk-mac-bundler
+      - name: Get gtk-mac-bundler
+        # MacPorts' port is 0.7.4 from 2021, which still copies
+        # lib/charset.alias and stops when it's missing; upstream's master
+        # doesn't. Pinned to a commit.
+        env:
+          GMB_COMMIT: fbc6ffd1590cec6fef6e17ec19b6aa00ce01ca6d
         run: |
-          start=$(date +%s)
-          sudo port -N install gtk-mac-bundler 2>&1 | tail -5
-          echo "PORT gtk-mac-bundler $(( $(date +%s) - start ))s" | tee -a "$LOGDIR/port-times.txt"
+          curl -fsSL -o gmb.tar.gz \
+            "https://gitlab.gnome.org/GNOME/gtk-mac-bundler/-/archive/$GMB_COMMIT/gtk-mac-bundler-$GMB_COMMIT.tar.gz"
+          shasum -a 256 gmb.tar.gz | tee -a "$LOGDIR/stage.txt"
+          mkdir gmb && tar -xzf gmb.tar.gz -C gmb --strip-components 1
+          echo "GMB=$PWD/gmb" >> "$GITHUB_ENV"
+          which python3; python3 --version
 
       - name: Stage the installed program
         run: |
@@ -151,7 +165,8 @@ jobs:
       - name: Bundle
         working-directory: distribution/osx/macports-bundle
         run: |
-          gtk-mac-bundler xtrkcad.bundle 2>&1 | tee "$LOGDIR/bundler.log" | tail -20
+          python3 -c 'import sys; sys.path.insert(0, sys.argv[1]); import bundler.main; bundler.main.main(sys.argv[2:])' \
+            "$GMB" xtrkcad.bundle 2>&1 | tee "$LOGDIR/bundler.log" | tail -40
           ls out
           du -sh out/*.app | tee -a "$LOGDIR/bundle.txt"
           find out/*.app -maxdepth 3 | head -40 | tee -a "$LOGDIR/bundle.txt"
