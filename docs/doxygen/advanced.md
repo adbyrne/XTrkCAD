@@ -634,7 +634,7 @@ checks that:
 - Help opens: on CI, Safari starts and shows the last help topic's page (see
   \ref help-testing).
 
-The x86_64 job may fail without failing the run, and stops after 90 minutes: Homebrew no
+The x86_64 job may fail without failing the run, and its test step stops after 90 minutes: Homebrew no
 longer has Intel bottles, so its `brew install` compiles from source, and its package may be
 missing (\ref macos-package).
 

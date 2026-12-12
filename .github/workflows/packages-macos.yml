@@ -42,12 +42,14 @@ jobs:
             timeout: 90
     runs-on: ${{ matrix.runner }}
     continue-on-error: ${{ matrix.allow_failure }}
-    timeout-minutes: ${{ matrix.timeout }}
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/select-xcode
 
       - name: Install dependencies
+        # A step past its limit fails (continue-on-error covers it); a job
+        # past its limit is cancelled, which fails the run.
+        timeout-minutes: ${{ matrix.timeout }}
         run: brew install ninja gtk+3 cmocka libzip librsvg doxygen libmxml
 
       - name: Configure (Release)
