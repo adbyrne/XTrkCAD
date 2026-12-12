@@ -16,7 +16,11 @@
 
   <plist>${project}/stage/Info.plist</plist>
 
-  <main-binary>${project}/stage/bin/xtrkcad</main-binary>
+  <!-- gtk-mac-bundler installs it as Contents/MacOS/<name>-bin whatever
+       dest says, but a source outside ${prefix} needs one. -->
+  <main-binary dest="${bundle}/Contents/MacOS/XTrkCAD-bin">
+    ${project}/stage/bin/xtrkcad
+  </main-binary>
 
   <!-- GTK's modules, and gdk-pixbuf's loaders (PNG, SVG from librsvg) -->
   <binary>
