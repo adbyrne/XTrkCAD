@@ -22,6 +22,10 @@ jobs:
   # Intel Macs stay in use (macOS 26 is their last release, but they keep
   # running it; Oct 2026 user poll: 6 Intel vs 10 Apple Silicon), so both
   # architectures get a package. Same macOS and Xcode on both runners.
+  # Homebrew stopped building bottles for Intel in September 2026, so the
+  # x86_64 job compiles its dependencies (LLVM among them) and can outrun
+  # GitHub's 6-hour limit. Until it moves off Homebrew it may fail without
+  # failing the run (allow_failure), and gives up after timeout minutes.
   package-macos:
     name: package-macos (${{ matrix.arch }})
     strategy:
@@ -30,9 +34,15 @@ jobs:
         include:
           - arch: arm64
             runner: macos-26
+            allow_failure: false
+            timeout: 360
           - arch: x86_64
             runner: macos-26-intel
+            allow_failure: true
+            timeout: 90
     runs-on: ${{ matrix.runner }}
+    continue-on-error: ${{ matrix.allow_failure }}
+    timeout-minutes: ${{ matrix.timeout }}
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/select-xcode

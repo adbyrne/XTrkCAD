@@ -201,7 +201,9 @@ jobs:
   # Follows README-INSTALL.txt on a fresh runner of each architecture
   # (brew install the prerequisites, unpack, run by full path from $HOME)
   # with tools/package-install-test-macos.sh. Like install-test-linux, it
-  # gates github-release but not latest-main.
+  # gates github-release but not latest-main. The x86_64 test may fail
+  # without failing the run, as its package may be missing (see
+  # packages-macos.yml); its brew install builds from source too.
   install-test-macos:
     name: install-test-macos (${{ matrix.arch }})
     if: ${{ inputs.macos }}
@@ -214,9 +216,15 @@ jobs:
         include:
           - arch: arm64
             runner: macos-26
+            allow_failure: false
+            timeout: 360
           - arch: x86_64
             runner: macos-26-intel
+            allow_failure: true
+            timeout: 90
     runs-on: ${{ matrix.runner }}
+    continue-on-error: ${{ matrix.allow_failure }}
+    timeout-minutes: ${{ matrix.timeout }}
     steps:
       - uses: actions/checkout@v7
 

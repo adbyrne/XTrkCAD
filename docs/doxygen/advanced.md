@@ -634,6 +634,10 @@ checks that:
 - Help opens: on CI, Safari starts and shows the last help topic's page (see
   \ref help-testing).
 
+The x86_64 job may fail without failing the run, and stops after 90 minutes: Homebrew no
+longer has Intel bottles, so its `brew install` compiles from source, and its package may be
+missing (\ref macos-package).
+
 Starting from `$HOME` matters: the program has to find its data from its own location. Before
 \devissue{43}, macOS looked for it relative to the current directory. macOS has no
 `timeout(1)`, so the script bounds each run with a `perl` alarm. Like the Linux tests, the
