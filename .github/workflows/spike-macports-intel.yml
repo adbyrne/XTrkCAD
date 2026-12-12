@@ -15,6 +15,7 @@ on:
     paths:
       - .github/workflows/spike-macports-intel.yml
       - distribution/osx/macports-bundle/**
+      - tools/macos-macports-bundle.sh
   workflow_dispatch:
 
 permissions:
@@ -103,91 +104,19 @@ jobs:
           port installed > "$LOGDIR/port-installed.txt" 2>&1 || true
           du -sh /opt/local | tee -a "$LOGDIR/summary.md"
 
-      - name: Configure (Release, MacPorts)
+      - name: Build, test and bundle (tools/macos-macports-bundle.sh)
         run: |
-          export PATH=/opt/local/bin:/opt/local/sbin:/usr/bin:/bin:/usr/sbin:/sbin
-          export PKG_CONFIG_PATH=/opt/local/lib/pkgconfig
-          GTK_LDFLAGS=$(pkg-config --libs-only-L gtk+-3.0)
-          cmake -B build -G Ninja \
-            -DCMAKE_BUILD_TYPE=Release \
-            -DXTRKCAD_TESTING=ON \
-            -DCMAKE_PREFIX_PATH=/opt/local \
-            -DCMAKE_EXE_LINKER_FLAGS="$GTK_LDFLAGS" \
-            -DXTRKCAD_USE_APPLEHELP=OFF -DXTRKCAD_USE_BROWSER=ON -DXTRKCAD_REQUIRE_SVG=ON \
-            2>&1 | tee "$LOGDIR/configure.log"
-
-      - name: Build
-        run: cmake --build build 2>&1 | tail -40
-
-      - name: Libraries the program links
-        run: |
-          otool -L build/app/bin/xtrkcad* | tee "$LOGDIR/otool.txt"
-          if grep -q '/usr/local' "$LOGDIR/otool.txt"; then
-            echo "::error::the program links something from /usr/local"; exit 1
-          fi
-
-      - name: Unit tests
-        run: ctest --test-dir build -LE regression --output-on-failure 2>&1 | tail -40
-
-      - name: Get gtk-mac-bundler
-        # MacPorts' port is 0.7.4 from 2021, which still copies
-        # lib/charset.alias and stops when it's missing; upstream's master
-        # doesn't. Pinned to a commit.
-        env:
-          GMB_COMMIT: fbc6ffd1590cec6fef6e17ec19b6aa00ce01ca6d
-        run: |
-          curl -fsSL -o gmb.tar.gz \
-            "https://gitlab.gnome.org/GNOME/gtk-mac-bundler/-/archive/$GMB_COMMIT/gtk-mac-bundler-$GMB_COMMIT.tar.gz"
-          shasum -a 256 gmb.tar.gz | tee -a "$LOGDIR/stage.txt"
-          mkdir gmb && tar -xzf gmb.tar.gz -C gmb --strip-components 1
-          echo "GMB=$PWD/gmb" >> "$GITHUB_ENV"
-          which python3; python3 --version
-
-      - name: Stage the installed program
-        run: |
-          cmake --install build --prefix "$PWD/inst" > /dev/null
-          set -- inst/bin/xtrkcad*
-          [ $# -eq 1 ] || { echo "::error::expected one program in inst/bin: $*"; exit 1; }
-          PROG=$(basename "$1")
-          VERSION=$(./build/app/bin/"$PROG" -V 2>/dev/null | sed -n 's/^Version: //p' || true)
-          S=distribution/osx/macports-bundle/stage
-          mkdir -p "$S/bin" "$S/share"
-          cp "$1" "$S/bin/xtrkcad"
-          cp -R "inst/share/$PROG" "$S/share/data"
-          printf '%s\n' "$PROG" > "$S/program-name"
-          sed -e 's/<string>XtrkCAD<\/string>/<string>XTrkCAD<\/string>/' \
-              -e "s/@XTRKCAD_FILE_VERSION@/${VERSION:-0}/g" \
-              -e 's/<string>10.10<\/string>/<string>11.0<\/string>/' \
-              distribution/osx/gtk-bundle/info-xtrkcad.plist.in > "$S/Info.plist"
-          echo "PROG=$PROG" >> "$GITHUB_ENV"
-          echo "program $PROG, version ${VERSION:-unknown}" | tee "$LOGDIR/stage.txt"
-
-      - name: Bundle
-        working-directory: distribution/osx/macports-bundle
-        run: |
-          python3 -c 'import sys; sys.path.insert(0, sys.argv[1]); import bundler.main; bundler.main.main(sys.argv[2:])' \
-            "$GMB" xtrkcad.bundle 2>&1 | tee "$LOGDIR/bundler.log" | tail -40
-          ls out
-          du -sh out/*.app | tee -a "$LOGDIR/bundle.txt"
-          find out/*.app -maxdepth 3 | head -40 | tee -a "$LOGDIR/bundle.txt"
-
-      - name: Nothing in the bundle links outside it
-        working-directory: distribution/osx/macports-bundle
-        run: |
-          find out/*.app -type f | while read -r f; do
-            file "$f" | grep -q Mach-O || continue
-            otool -L "$f" | tail -n +2 | awk '{print $1}' \
-              | grep -E '^/(opt|usr/local)/' | sed "s|^|$f: |" || true
-          done | tee "$LOGDIR/outside-links.txt"
-          if [ -s "$LOGDIR/outside-links.txt" ]; then
-            echo "::error::$(wc -l < "$LOGDIR/outside-links.txt") links point outside the bundle"; exit 1
-          fi
+          chmod +x tools/macos-macports-bundle.sh
+          tools/macos-macports-bundle.sh "$PWD/build-macports" 2>&1 | tee "$LOGDIR/bundle-script.log"
+          cp build-macports/outside-links.txt "$LOGDIR/" || true
+          set -- build-macports/build/app/bin/xtrkcad*
+          echo "PROG=$(basename "$1")" >> "$GITHUB_ENV"
 
       - name: Run the bundle with MacPorts gone
         run: |
           APPS="$HOME/Apps with space"
           mkdir -p "$APPS"
-          cp -R distribution/osx/macports-bundle/out/*.app "$APPS/"
+          cp -R build-macports/XTrkCAD.app "$APPS/"
           APP=$(ls -d "$APPS"/*.app)
           EXE="$APP/Contents/MacOS/XTrkCAD"
           sudo mv /opt/local /opt/local.off
@@ -214,20 +143,11 @@ jobs:
           grep -q 'Regression Tests Pass' "$LOGDIR/run-demos.txt" \
             || { echo "::error::demo run did not report 'Regression Tests Pass'"; exit 1; }
 
-      - name: Make the DMG
-        run: |
-          mkdir dmg
-          cp -R distribution/osx/macports-bundle/out/*.app dmg/
-          ln -s /Applications dmg/Applications
-          hdiutil create -volname XTrkCAD -srcfolder dmg -ov -format UDZO \
-            "xtrkcad-$PROG-macos-x86_64.dmg"
-          ls -l *.dmg | tee -a "$LOGDIR/bundle.txt"
-
       - name: Upload DMG
         uses: actions/upload-artifact@v7
         with:
           name: spike-macports-intel-dmg
-          path: "*.dmg"
+          path: build-macports/*.dmg
           retention-days: 14
 
       - name: Upload logs
