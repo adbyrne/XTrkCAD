@@ -1,0 +1,126 @@
+name: Spike - MacPorts on Intel macOS (Development Issues 128)
+
+# Trial only, on branch ci/128-macos-intel-macports; never merged.
+# Answers: which MacPorts ports come prebuilt and which compile with the
+# +quartz -x11 variants, how long that takes on macos-26-intel, and whether
+# XTrkCAD builds and passes its unit tests against /opt/local with Homebrew
+# out of the way.
+
+on:
+  push:
+    branches:
+      - ci/128-macos-intel-macports
+    paths:
+      - .github/workflows/spike-macports-intel.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  macports-intel:
+    runs-on: macos-26-intel
+    timeout-minutes: 355
+    env:
+      PORTS: pkgconfig ninja cmake gtk3 cmocka libzip librsvg mxml doxygen
+      LOGDIR: ${{ github.workspace }}/spike-logs
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/select-xcode
+
+      - name: Download MacPorts installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$LOGDIR"
+          sw_vers | tee "$LOGDIR/sw_vers.txt"
+          TAG=$(gh api repos/macports/macports-base/releases/latest --jq .tag_name)
+          ASSET=$(gh api repos/macports/macports-base/releases/latest \
+            --jq '.assets[].name | select(test("-26-.*\\.pkg$"))' | head -1)
+          [ -n "$ASSET" ] || { echo "::error::no macOS 26 pkg in MacPorts $TAG"; exit 1; }
+          curl -fsSL -o macports.pkg \
+            "https://github.com/macports/macports-base/releases/download/$TAG/$ASSET"
+          echo "$TAG $ASSET" | tee "$LOGDIR/macports-version.txt"
+          shasum -a 256 macports.pkg | tee -a "$LOGDIR/macports-version.txt"
+          pkgutil --check-signature macports.pkg | tee -a "$LOGDIR/macports-version.txt"
+
+      - name: Move Homebrew out of the way
+        # Apple clang searches /usr/local/include and /usr/local/lib by
+        # default, where the Intel runner's Homebrew lives; MacPorts builds
+        # must not pick those up.
+        run: |
+          ls /usr/local | tee "$LOGDIR/usr-local.txt"
+          sudo mv /usr/local /usr/local.off
+          sudo mkdir /usr/local
+
+      - name: Install MacPorts
+        run: |
+          export PATH=/opt/local/bin:/opt/local/sbin:/usr/bin:/bin:/usr/sbin:/sbin
+          sudo installer -pkg macports.pkg -target /
+          echo "-x11 +quartz" | sudo tee -a /opt/local/etc/macports/variants.conf
+          sudo port -N selfupdate 2>&1 | tail -3
+          echo "/opt/local/bin" >> "$GITHUB_PATH"
+          echo "/opt/local/sbin" >> "$GITHUB_PATH"
+
+      - name: Install ports (timed)
+        timeout-minutes: 300
+        run: |
+          export PATH=/opt/local/bin:/opt/local/sbin:/usr/bin:/bin:/usr/sbin:/sbin
+          for p in $PORTS; do
+            start=$(date +%s)
+            sudo port -N install "$p" 2>&1 \
+              | while IFS= read -r l; do printf '%s %s\n' "$(date +%T)" "$l"; done \
+              | tee -a "$LOGDIR/port-install.log"
+            echo "PORT $p $(( $(date +%s) - start ))s" | tee -a "$LOGDIR/port-times.txt"
+          done
+
+      - name: Summarize prebuilt vs compiled
+        if: ${{ always() }}
+        run: |
+          export PATH=/opt/local/bin:/opt/local/sbin:/usr/bin:/bin:/usr/sbin:/sbin
+          L="$LOGDIR/port-install.log"
+          {
+            echo "## Prebuilt (archive) ports"
+            grep -o -- '--->  Installing [^ ]*' "$L" | awk '{print $3}' | sort -u > /tmp/installed.txt || true
+            grep -o -- '--->  Fetching archive for [^ ]*' "$L" | awk '{print $5}' | sort -u > /tmp/archive.txt || true
+            grep -o -- '--->  Building [^ ]*' "$L" | awk '{print $3}' | sort -u > /tmp/built.txt || true
+            echo "prebuilt: $(wc -l < /tmp/archive.txt)  compiled: $(wc -l < /tmp/built.txt)  installed: $(wc -l < /tmp/installed.txt)"
+            echo; echo "### Compiled from source"; sed 's/^/- /' /tmp/built.txt
+            echo; echo "### Time per requested port"; sed 's/^/- /' "$LOGDIR/port-times.txt" 2>/dev/null
+          } | tee "$LOGDIR/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          port installed > "$LOGDIR/port-installed.txt" 2>&1 || true
+          du -sh /opt/local | tee -a "$LOGDIR/summary.md"
+
+      - name: Configure (Release, MacPorts)
+        run: |
+          export PATH=/opt/local/bin:/opt/local/sbin:/usr/bin:/bin:/usr/sbin:/sbin
+          export PKG_CONFIG_PATH=/opt/local/lib/pkgconfig
+          GTK_LDFLAGS=$(pkg-config --libs-only-L gtk+-3.0)
+          cmake -B build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DXTRKCAD_TESTING=ON \
+            -DCMAKE_PREFIX_PATH=/opt/local \
+            -DCMAKE_EXE_LINKER_FLAGS="$GTK_LDFLAGS" \
+            -DXTRKCAD_USE_APPLEHELP=OFF -DXTRKCAD_USE_BROWSER=ON -DXTRKCAD_REQUIRE_SVG=ON \
+            2>&1 | tee "$LOGDIR/configure.log"
+
+      - name: Build
+        run: cmake --build build 2>&1 | tail -40
+
+      - name: Libraries the program links
+        run: |
+          otool -L build/app/bin/xtrkcad* | tee "$LOGDIR/otool.txt"
+          if grep -q '/usr/local' "$LOGDIR/otool.txt"; then
+            echo "::error::the program links something from /usr/local"; exit 1
+          fi
+
+      - name: Unit tests
+        run: ctest --test-dir build -LE regression --output-on-failure 2>&1 | tail -40
+
+      - name: Upload logs
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: spike-macports-intel-logs
+          path: spike-logs
+          retention-days: 14
