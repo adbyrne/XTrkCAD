@@ -49,9 +49,12 @@ jobs:
         # default, where the Intel runner's Homebrew lives; MacPorts builds
         # must not pick those up.
         run: |
+          # /usr/local is a mount point on the read-only system volume, so
+          # move its contents, not the directory.
           ls /usr/local | tee "$LOGDIR/usr-local.txt"
-          sudo mv /usr/local /usr/local.off
-          sudo mkdir /usr/local
+          sudo mkdir /usr/local/.homebrew-off
+          for e in /usr/local/*; do sudo mv "$e" /usr/local/.homebrew-off/; done
+          ls -A /usr/local
 
       - name: Install MacPorts
         run: |
