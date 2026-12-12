@@ -197,6 +197,14 @@ jobs:
           echo "=== -V"
           run_timeout 60 "$EXE" -V 2>&1 | tee "$LOGDIR/run-V.txt"
           grep -q '^Version: ' "$LOGDIR/run-V.txt" || { echo "::error::-V printed no version"; exit 1; }
+          echo "=== screenshot of the main window"
+          SHOTHOME=$(mktemp -d)
+          HOME=$SHOTHOME "$EXE" > "$LOGDIR/run-window.txt" 2>&1 &
+          PID=$!
+          sleep 30
+          screencapture -x "$LOGDIR/window.png" || true
+          kill $PID 2>/dev/null || true
+          wait $PID 2>/dev/null || true
           echo "=== demos"
           TESTHOME=$(mktemp -d)
           RC=0

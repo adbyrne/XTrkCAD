@@ -22,20 +22,20 @@
     ${project}/stage/bin/xtrkcad
   </main-binary>
 
-  <!-- GTK's modules, and gdk-pixbuf's loaders (PNG, SVG from librsvg) -->
+  <!-- GTK's modules. No gdk-pixbuf loaders for now: PNG and JPEG are
+       built into gdk-pixbuf, and MacPorts' prebuilt librsvg (the SVG
+       loader) has no header room for the bundle's longer library paths
+       (install_name_tool: "larger updated load commands do not fit"). -->
   <binary>
     ${prefix}/lib/${gtkdir}/${pkg:${gtk}:gtk_binary_version}/immodules/*.so
   </binary>
   <binary>
     ${prefix}/lib/${gtkdir}/${pkg:${gtk}:gtk_binary_version}/printbackends/*.so
   </binary>
-  <binary>
-    ${prefix}/lib/gdk-pixbuf-2.0/${pkg:gdk-pixbuf-2.0:gdk_pixbuf_binary_version}/loaders/*.so
-  </binary>
 
-  <!-- GSettings schemas (the file chooser needs them), icon themes -->
+  <!-- GSettings schemas (the file chooser needs them), icon theme.
+       MacPorts' gtk3 doesn't install Adwaita. -->
   <data>${prefix}/share/glib-2.0/schemas</data>
-  <data>${prefix}/share/icons/Adwaita</data>
   <data>${prefix}/share/icons/hicolor</data>
   <data>${prefix}/etc/xdg</data>
 
