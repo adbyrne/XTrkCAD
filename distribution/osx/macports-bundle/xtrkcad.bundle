@@ -50,6 +50,6 @@
   </data>
 
   <data dest="${bundle}/Contents/Resources/xtrkcad-logo.icns">
-    ${project}/../gtk-bundle/xtrkcad-logo.icns
+    ${project}/xtrkcad-logo.icns
   </data>
 </app-bundle>
