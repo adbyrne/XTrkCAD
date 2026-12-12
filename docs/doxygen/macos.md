@@ -31,6 +31,15 @@ The library paths are Homebrew's default prefix for the architecture the archive
 them. An archive works only with Homebrew in that default place. The binary name carries the
 version (`XTRKCAD_BIN`), and the README's commands are generated from it.
 
+**Intel builds without Homebrew bottles:** since September 2026 Homebrew no longer builds bottles
+for Intel macOS, so the x86_64 job compiles every dependency from source (LLVM, for `librsvg`'s
+Rust, among them) and ran past GitHub's 6-hour job limit. Until the Intel package moves to another
+source of libraries, the x86_64 `package-macos` and `install-test-macos` jobs are
+`continue-on-error`, and their Homebrew step stops after 90 minutes (the matrix's `allow_failure`
+and `timeout`). The limit is on the step, not the job: a step past its limit fails, which
+`continue-on-error` covers, but a job past its limit is cancelled, and that fails the run. A run,
+`latest-main` and a tagged release then go ahead without the Intel archive.
+
 The archive isn't signed or notarized. `README-INSTALL.txt` explains how to get past the
 Gatekeeper warning on first start.
 
