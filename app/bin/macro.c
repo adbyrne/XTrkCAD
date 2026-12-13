@@ -432,7 +432,7 @@ static void MacroDrawBitMap(DrawBitMap_e dbm, wDrawBitMap_p bm, coOrd pos,
 
 	LOG(log_playbackCursor, 2,
 	    ("%s %d DrawBitMap( %p %p [%0.3f %0.3f] %d )\n", DrawBitMapToString(dbm),
-	     DBMCount++, playbackD->d, bm, pos, color));
+	     DBMCount++, playbackD->d, bm, pos.x, pos.y, color));
 }
 
 static void Flash(wDrawColor color)

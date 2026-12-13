@@ -7532,26 +7532,22 @@ msgstr ""
 #: ../../build/app/help/messages.h:53
 #, c-format
 msgid ""
-"MSG_UPGRADE_VERSION1\tFile version %ld is greater than supported...\tFile "
-"version %ld is greater than supported\n"
+"MSG_UPGRADE_VERSION1\tFile version is greater than supported...\tFile version %ld is greater than supported\n"
 "version %d. You need to upgrade %s\n"
 "to at least version %s."
 msgstr ""
-"MSG_UPGRADE_VERSION1\tDateiversion %ld ist größer als unterstützte Version..."
-"\tDateiversion %ld ist größer als unterstützte\n"
+"MSG_UPGRADE_VERSION1\tDateiversion ist größer als unterstützte Version...\tDateiversion %ld ist größer als unterstützte\n"
 "Version %d. Sie sollten %s mindestens auf Version %s\n"
 "aktualisieren."
 
 #: ../../build/app/help/messages.h:54
 #, c-format
 msgid ""
-"MSG_UPGRADE_VERSION2\tFile version %ld is greater than supported...\tFile "
-"version %ld is greater than supported\n"
+"MSG_UPGRADE_VERSION2\tFile version is greater than supported...\tFile version %ld is greater than supported\n"
 "version %d. You need to upgrade your\n"
 "version of %s"
 msgstr ""
-"MSG_UPGRADE_VERSION2\tDateiversion %ld ist größer als unterstützte Version..."
-"\tDateiversion %ld ist größer als unterstützte\n"
+"MSG_UPGRADE_VERSION2\tDateiversion ist größer als unterstützte Version...\tDateiversion %ld ist größer als unterstützte\n"
 "Version %d. Sie sollten %s aktualisieren"
 
 #: ../../build/app/help/messages.h:55
@@ -7585,35 +7581,29 @@ msgstr ""
 #: ../../build/app/help/messages.h:59
 #, c-format
 msgid ""
-"MSG_DXF_LINE_LEN\tWhile processing DXF file %s, a line that is too long was "
-"generated....\tWhile processing DXF file %s, a line that is too long was "
-"generated.\n"
+"MSG_DXF_LINE_LEN\tWhile processing a DXF file, a line that is too long was generated...\tWhile processing DXF file %s, a line that is too long was generated.\n"
 "The line was %d, the maximum is %d."
 msgstr ""
 
 #: ../../build/app/help/messages.h:60
 #, c-format
 msgid ""
-"MSG_PARAM_UPGRADE_VERSION1\tFile version %ld is greater than supported..."
-"\tFile version %ld is greater than supported\n"
+"MSG_PARAM_UPGRADE_VERSION1\tFile version is greater than supported...\tFile version %ld is greater than supported\n"
 "version %d. You need to upgrade %s\n"
 "to at least version %s."
 msgstr ""
-"MSG_UPGRADE_VERSION1\tDateiversion %ld ist größer als unterstützte Version..."
-"\tDateiversion %ld ist größer als unterstützte\n"
+"MSG_UPGRADE_VERSION1\tDateiversion ist größer als unterstützte Version...\tDateiversion %ld ist größer als unterstützte\n"
 "Version %d. Sie sollten %s mindestens auf Version %s\n"
 "aktualisieren."
 
 #: ../../build/app/help/messages.h:61
 #, c-format
 msgid ""
-"MSG_PARAM_UPGRADE_VERSION2\tFile version %ld is greater than supported..."
-"\tFile version %ld is greater than supported\n"
+"MSG_PARAM_UPGRADE_VERSION2\tFile version is greater than supported...\tFile version %ld is greater than supported\n"
 "version %d. You need to upgrade your\n"
 "version of %s"
 msgstr ""
-"MSG_UPGRADE_VERSION2\tDateiversion %ld ist größer als unterstützte Version..."
-"\tDateiversion %ld ist größer als unterstützte\n"
+"MSG_UPGRADE_VERSION2\tDateiversion ist größer als unterstützte Version...\tDateiversion %ld ist größer als unterstützte\n"
 "Version %d. Sie sollten %s aktualisieren"
 
 #: ../../build/app/help/messages.h:62
@@ -7834,13 +7824,11 @@ msgstr ""
 #: ../../build/app/help/messages.h:90
 #, c-format
 msgid ""
-"MSG_PLAYBACK_VERSION_UPGRADE\tPlayback file version %ld is...\tPlayback file "
-"version %ld is\n"
+"MSG_PLAYBACK_VERSION_UPGRADE\tPlayback file version is...\tPlayback file version %ld is\n"
 "greater than supported version %d\n"
 "You need to upgrade your version of %s"
 msgstr ""
-"MSG_PLAYBACK_VERSION_UPGRADE\tVersion %ld der Wiedergabedatei ist..."
-"\tVersion %ld der Wiedergabedatei\n"
+"MSG_PLAYBACK_VERSION_UPGRADE\tVersion der Wiedergabedatei ist...\tVersion %ld der Wiedergabedatei\n"
 "ist neuer als die unterstützte Version %d\n"
 "Aktualisierung von %s ist notwendig"
 
@@ -8181,19 +8169,15 @@ msgstr ""
 #: ../../build/app/help/messages.h:133
 #, c-format
 msgid ""
-"MSG_UNDO_ASSERT\tUndo assertion failure %s:%d...\tUndo assertion failure %s:"
-"%d\n"
+"MSG_UNDO_ASSERT\tUndo assertion failure...\tUndo assertion failure %s:%d\n"
 "Val = %ld(%lx)\n"
 "%s\n"
-"Please report this error to the XTrackCAD project development team at "
-"SourceForge."
+"Please report this error to the XTrackCAD project development team at SourceForge."
 msgstr ""
-"MSG_UNDO_ASSERT\tUndo assertion failure %s:%d...\tUndo assertion failure %s:"
-"%d\n"
+"MSG_UNDO_ASSERT\tUndo assertion failure...\tUndo assertion failure %s:%d\n"
 "Val = %ld(%lx)\n"
 "%s\n"
-"Bitte diesen Fehler an das XTrackCAD Entwicklungsteam in Sourceforge "
-"berichten."
+"Bitte diesen Fehler an das XTrackCAD Entwicklungsteam in Sourceforge berichten."
 
 #: ../../build/app/help/messages.h:134
 #, c-format

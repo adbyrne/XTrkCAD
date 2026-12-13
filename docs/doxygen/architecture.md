@@ -116,6 +116,14 @@ END
   - $BINDIR/app/help/messages.but // Help file inputs for all messages 
   - $BINDIR/app/doc/html/MSG_*.html // Contents for ‘Help|Recent Messages’
 
+  The short text for `Help|Recent Messages` is the `ALT` line, or else, for a title of more than
+  one line, its first line plus "...". It is stored in the same string as the message, so for a
+  message with `HELP` it must have no printf conversion: give such a message an `ALT` line with
+  the conversions left out ("File version is greater than supported..."). `genmessages` stops
+  the build otherwise (\devissue{126}): a format check would count the conversions twice, and
+  the list would show them raw. A change to a title or `ALT` changes the message's msgid, so
+  update its entries in `app/i18n/*.po` too, or they show in English.
+
   As errors or notices are encountered they are added to the ‘Help|Recent Messages’ list which can direct the user to additional help.  If your error does not fit this model (user-centric description and resolution) then you should consider alternatives: InfoMessage(), Logic Error or LOG().
   
 - **Dialog Parameter Errors** — dialog items frequently have constraints on acceptable values.

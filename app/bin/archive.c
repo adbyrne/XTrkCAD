@@ -415,7 +415,8 @@ BOOL_T UnpackArchiveFor(
 			} else {
 				zf = zip_fopen_index(za, i, 0);
 				if (!zf) {
-					NoticeMessage(MSG_ZIP_INDEX_FAIL, _("Continue"), NULL);
+					NoticeMessage(MSG_ZIP_INDEX_FAIL, _("Continue"), NULL,
+					              pathName, zip_strerror(za));
 					fprintf(stderr, "xtrkcad zip archive open index error \n");
 					return FALSE;
 				}

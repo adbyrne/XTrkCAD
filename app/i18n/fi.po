@@ -7699,25 +7699,21 @@ msgstr ""
 #: ../../build/app/help/messages.h:53
 #, c-format
 msgid ""
-"MSG_UPGRADE_VERSION1\tFile version %ld is greater than supported...\tFile "
-"version %ld is greater than supported\n"
+"MSG_UPGRADE_VERSION1\tFile version is greater than supported...\tFile version %ld is greater than supported\n"
 "version %d. You need to upgrade %s\n"
 "to at least version %s."
 msgstr ""
-"MSG_UPGRADE_VERSION1\tTiedoston versio %ld on suurempi kuin tuettu..."
-"\tTiedoston versio %ld on suurempi kuin tuettu versio %d\n"
+"MSG_UPGRADE_VERSION1\tTiedoston versio on suurempi kuin tuettu...\tTiedoston versio %ld on suurempi kuin tuettu versio %d\n"
 "%s täytyy päivittää vähintään versioon %s."
 
 #: ../../build/app/help/messages.h:54
 #, c-format
 msgid ""
-"MSG_UPGRADE_VERSION2\tFile version %ld is greater than supported...\tFile "
-"version %ld is greater than supported\n"
+"MSG_UPGRADE_VERSION2\tFile version is greater than supported...\tFile version %ld is greater than supported\n"
 "version %d. You need to upgrade your\n"
 "version of %s"
 msgstr ""
-"MSG_UPGRADE_VERSION2\tTiedoston versio %ld on suurempi kuin...\tTiedoston "
-"versio %ld on suurempi kuin tuettu versio %d.\n"
+"MSG_UPGRADE_VERSION2\tTiedoston versio on suurempi kuin...\tTiedoston versio %ld on suurempi kuin tuettu versio %d.\n"
 "Versiosi %s:sta täytyy päivittää."
 
 #: ../../build/app/help/messages.h:55
@@ -7749,34 +7745,28 @@ msgstr ""
 #: ../../build/app/help/messages.h:59
 #, c-format
 msgid ""
-"MSG_DXF_LINE_LEN\tWhile processing DXF file %s, a line that is too long was "
-"generated....\tWhile processing DXF file %s, a line that is too long was "
-"generated.\n"
+"MSG_DXF_LINE_LEN\tWhile processing a DXF file, a line that is too long was generated...\tWhile processing DXF file %s, a line that is too long was generated.\n"
 "The line was %d, the maximum is %d."
 msgstr ""
 
 #: ../../build/app/help/messages.h:60
 #, fuzzy, c-format
 msgid ""
-"MSG_PARAM_UPGRADE_VERSION1\tFile version %ld is greater than supported..."
-"\tFile version %ld is greater than supported\n"
+"MSG_PARAM_UPGRADE_VERSION1\tFile version is greater than supported...\tFile version %ld is greater than supported\n"
 "version %d. You need to upgrade %s\n"
 "to at least version %s."
 msgstr ""
-"MSG_UPGRADE_VERSION1\tTiedoston versio %ld on suurempi kuin tuettu..."
-"\tTiedoston versio %ld on suurempi kuin tuettu versio %d\n"
+"MSG_UPGRADE_VERSION1\tTiedoston versio on suurempi kuin tuettu...\tTiedoston versio %ld on suurempi kuin tuettu versio %d\n"
 "%s täytyy päivittää vähintään versioon %s."
 
 #: ../../build/app/help/messages.h:61
 #, fuzzy, c-format
 msgid ""
-"MSG_PARAM_UPGRADE_VERSION2\tFile version %ld is greater than supported..."
-"\tFile version %ld is greater than supported\n"
+"MSG_PARAM_UPGRADE_VERSION2\tFile version is greater than supported...\tFile version %ld is greater than supported\n"
 "version %d. You need to upgrade your\n"
 "version of %s"
 msgstr ""
-"MSG_UPGRADE_VERSION2\tTiedoston versio %ld on suurempi kuin...\tTiedoston "
-"versio %ld on suurempi kuin tuettu versio %d.\n"
+"MSG_UPGRADE_VERSION2\tTiedoston versio on suurempi kuin...\tTiedoston versio %ld on suurempi kuin tuettu versio %d.\n"
 "Versiosi %s:sta täytyy päivittää."
 
 #: ../../build/app/help/messages.h:62
@@ -7988,13 +7978,11 @@ msgstr ""
 #: ../../build/app/help/messages.h:90
 #, c-format
 msgid ""
-"MSG_PLAYBACK_VERSION_UPGRADE\tPlayback file version %ld is...\tPlayback file "
-"version %ld is\n"
+"MSG_PLAYBACK_VERSION_UPGRADE\tPlayback file version is...\tPlayback file version %ld is\n"
 "greater than supported version %d\n"
 "You need to upgrade your version of %s"
 msgstr ""
-"MSG_PLAYBACK_VERSION_UPGRADE\tMakro tiedoston versio %ld on...\tMakro "
-"tiedoston versio %ld on suurempi kuin tuettu versio %d\n"
+"MSG_PLAYBACK_VERSION_UPGRADE\tMakro tiedoston versio on...\tMakro tiedoston versio %ld on suurempi kuin tuettu versio %d\n"
 "Versiosi %s:sta täytyy päivittää."
 
 #: ../../build/app/help/messages.h:91
@@ -8323,19 +8311,15 @@ msgstr ""
 #: ../../build/app/help/messages.h:133
 #, c-format
 msgid ""
-"MSG_UNDO_ASSERT\tUndo assertion failure %s:%d...\tUndo assertion failure %s:"
-"%d\n"
+"MSG_UNDO_ASSERT\tUndo assertion failure...\tUndo assertion failure %s:%d\n"
 "Val = %ld(%lx)\n"
 "%s\n"
-"Please report this error to the XTrackCAD project development team at "
-"SourceForge."
+"Please report this error to the XTrackCAD project development team at SourceForge."
 msgstr ""
-"MSG_UNDO_ASSERT\tVirhe kumottaessa edellinen toiminto (%s:%d)...\tVirhe "
-"kumottaessa edellinen toiminto (%s:%d)\n"
+"MSG_UNDO_ASSERT\tVirhe kumottaessa edellinen toiminto...\tVirhe kumottaessa edellinen toiminto (%s:%d)\n"
 "Arvo = %ld(%lx)\n"
 "%s\n"
-"Ole ystävällinen ja ilmoita tästä virheestä XTrackCAD projektin "
-"kehitysryhmälle SourceForge.net:ssä."
+"Ole ystävällinen ja ilmoita tästä virheestä XTrackCAD projektin kehitysryhmälle SourceForge.net:ssä."
 
 #: ../../build/app/help/messages.h:134
 #, fuzzy, c-format
