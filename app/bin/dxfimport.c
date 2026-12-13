@@ -64,7 +64,10 @@ static void ProcessDxfFile(char** filePath, char* fileName,
                            BOOL_T complain);
 
 static long importDxfTrack = 0;
-static long importDxfXti = 0;
+// Import XTI by default: with No Import, the first choice, File > Import >
+// DXF only writes the XTI file, and the layout stays as it was, which looks
+// like the import failed (Development Issues #127)
+static long importDxfXti = 1;
 
 static char* importDxfTrackLabels[] = { N_("Layer 0 Track"), NULL };
 static char* importDxfXtiLabels[] = { N_("No Import"), N_("Import XTI"), N_("Import Module"), NULL };
@@ -140,8 +143,11 @@ static int ImportDxf(
 	return TRUE;
 }
 
+// The group code, as "%3d" whatever the file has ("0", "  0", "  10"), and
+// the value. A longer value is cut to the buffer, and the rest of its line
+// skipped (Development Issues #127).
 char dxfCode[20];
-char dxfValue[50];
+char dxfValue[256];
 
 // Hex values (RGB) for all the 256 ACI Color indexes
 static long aci[256] = {
@@ -179,37 +185,72 @@ static long aci[256] = {
 	0x4F0013, 0x4F353B, 0x333333, 0x505050, 0x696969, 0x828282, 0xBEBEBE, 0xFFFFFF  //255
 };
 
-// Read the code/value pair that DXF uses
+/**
+ * Read one line, of any length, into buf. A longer line is cut to the buffer
+ * and the rest of it is skipped, so the next read starts on the next line.
+ * Reading a long line in parts used to put the code/value pairs out of step,
+ * and nothing after it was found (Development Issues #127).
+ *
+ * \param buf OUT the line, without its line ending
+ * \param size IN size of buf
+ * \param dxfFile IN the file
+ * \return false at the end of the file
+ */
+static bool ReadDxfLine(char* buf, size_t size, FILE* dxfFile)
+{
+	if (fgets(buf, (int)size, dxfFile) == NULL) {
+		return false;
+	}
+	size_t len = strlen(buf);
+	if (len > 0 && buf[len - 1] != '\n' && !feof(dxfFile)) {
+		int c;
+		do {
+			c = fgetc(dxfFile);
+		} while (c != '\n' && c != EOF);
+	}
+	Stripcr(buf);
+	return true;
+}
+
+// Read the code/value pair that DXF uses. The code is an integer, written
+// with or without leading spaces: it's stored as "%3d", the form the
+// comparisons below use.
 static bool ReadDxfPair(FILE* dxfFile)
 {
-	memset(dxfCode, 0, sizeof(dxfCode));
-	memset(dxfValue, 0, sizeof(dxfValue));
+	char code[sizeof dxfCode];
 
-	if (fgets(dxfCode, sizeof dxfCode, dxfFile) != NULL) {
-		if (fgets(dxfValue, sizeof dxfValue, dxfFile) != NULL) {
-			return true;
-		}
+	memset(dxfValue, 0, sizeof(dxfValue));
+	if (!ReadDxfLine(code, sizeof code, dxfFile) ||
+	    !ReadDxfLine(dxfValue, sizeof dxfValue, dxfFile)) {
+		return false;
 	}
-	return false;
+	snprintf(dxfCode, sizeof dxfCode, "%3ld", strtol(code, NULL, 10));
+	return true;
+}
+
+// Copy the current value into a field, always terminated
+static void dxfCopyValue(char* dest, size_t size)
+{
+	snprintf(dest, size, "%s", dxfValue);
 }
 
 // Get the line type code from the DXF text
-static wDrawLineType_e dxfLineType(const char dxfValue[50])
+static wDrawLineType_e dxfLineType(const char * value)
 {
 	wDrawLineType_e lineType = wDrawLineSolid;
 
-	if (strncmp(dxfValue, "continuous", 10) == 0) {
+	if (strncmp(value, "continuous", 10) == 0) {
 		lineType = wDrawLineSolid;
-	} else if (strncmp(dxfValue, "divide", 6) == 0) {
+	} else if (strncmp(value, "divide", 6) == 0) {
 		lineType = wDrawLineDashDotDot;
-	} else if (strncmp(dxfValue, "dashdot", 7) == 0) {
+	} else if (strncmp(value, "dashdot", 7) == 0) {
 		lineType = wDrawLineDashDot;
-	} else if (strncmp(dxfValue, "dot", 3) == 0) {
+	} else if (strncmp(value, "dot", 3) == 0) {
 		lineType = wDrawLineDot;
-	} else if (strncmp(dxfValue, "dashed", 6) == 0) {
+	} else if (strncmp(value, "dashed", 6) == 0) {
 		lineType = wDrawLineDash;
-	} else if ((strncmp(dxfValue, "border", 6) == 0) ||
-	           (strncmp(dxfValue, "center", 6) == 0)) {
+	} else if ((strncmp(value, "border", 6) == 0) ||
+	           (strncmp(value, "center", 6) == 0)) {
 		lineType = wDrawLineCenter;
 	}
 
@@ -308,6 +349,35 @@ EXPORT BOOL_T ImportDxfFromFile(char * pathName)
 	return ImportDxf(1, &pathName, NULL);
 }
 
+/**
+ * Regression test for -Tdxfimport:&lt;file&gt;: import a DXF file into the
+ * empty layout through the normal code, as File > Import > DXF with Import
+ * XTI does, and log how many objects it added. RegressionTests.cmake checks
+ * the count, and tools/check-dxfimport-test.sh the kinds of segment in the
+ * XTI file the import wrote (Development Issues #127).
+ *
+ * \param pathName IN the DXF file
+ * \return number of failed checks
+ */
+EXPORT int LayoutDxfImportTest(const char * pathName)
+{
+	char * path = MyStrdup(pathName);
+	track_p trk;
+	int count = 0;
+
+	if (!ImportDxfFromFile(path)) {
+		lprintf("  FAIL: DXF import of %s\n", pathName);
+		MyFree(path);
+		return 1;
+	}
+	TRK_ITERATE(trk) {
+		count++;
+	}
+	lprintf("dxfimport: %d objects\n", count);
+	MyFree(path);
+	return count > 0 ? 0 : 1;
+}
+
 // The main ReadDxfFile function
 static void ProcessDxfFile(
         char** pathName,
@@ -325,7 +395,7 @@ static void ProcessDxfFile(
 	int ok;
 
 	char dxfSection[20];
-	char dxfGroup[20];
+	char dxfGroup[50];		// a layer name, as long as dxfLayer
 	enum enumSection {
 		eNone,
 		eLine,
@@ -363,14 +433,18 @@ static void ProcessDxfFile(
 
 
 	int dxfLayerCount = 0;
+	bool dxfLayersFull = false;	// told the user there are too many
 	int entityCount = 0;
 
 	char dxfLayer[50];
 
-	int color = 0;
+	// -1 is ByLayer, DXF's default when the code is left out: the object takes
+	// its layer's value, or black, solid and thin if its layer has none
+	// (Development Issues #127)
+	int color = -1;
 	int colorRGB = -1;
-	int lineType;
-	double thick = 0.0;
+	int lineType = -1;
+	double thick = -1.0;
 	double radius = 0.0;
 	double startAngle = 0.0;
 	double endAngle = 0.0;
@@ -382,8 +456,11 @@ static void ProcessDxfFile(
 	int layerIdx;
 	int visibility = 2;
 
-	double vrt_x[20];
-	double vrt_y[20];
+	// A polyline's vertices; grown as they are read (they used to be 20,
+	// and the 21st was written past them: Development Issues #127)
+	double* vrt_x = NULL;
+	double* vrt_y = NULL;
+	int vrtAlloc = 0;
 	int vertices = 0;
 
 	bool dxfDirty = false;
@@ -393,7 +470,7 @@ static void ProcessDxfFile(
 	dxfFile = fopen(pathName[0], "r");
 	if (dxfFile == NULL) {
 		if (complain) {
-			NoticeMessage(MSG_OPEN_FAIL, _("Continue"), NULL, sProdName, pathName,
+			NoticeMessage(MSG_OPEN_FAIL, _("Continue"), NULL, sProdName, pathName[0],
 			              strerror(errno));
 		}
 		return;
@@ -422,8 +499,6 @@ static void ProcessDxfFile(
 			wFlush();
 		}
 
-		Stripcr(dxfCode);
-		Stripcr(dxfValue);
 
 		if (strncmp(dxfCode, "  0", 3) == 0) {
 			// Write previous entity
@@ -436,21 +511,28 @@ static void ProcessDxfFile(
 						size_t len = strlen(dxfGroup);
 						layer[dxfLayerCount].name = MyMalloc((len + 1) * sizeof(char));
 						strncpy(layer[dxfLayerCount].name, dxfGroup, len);
-						layer[dxfLayerCount].color = (colorRGB >= 0 ? colorRGB : (color == 7 ? 0 :
-						                              (color > 0 && color < 256 ? color : 0)));
-						layer[dxfLayerCount].lineType = lineType;
-						layer[dxfLayerCount].thick = thick;
+						// color is already RGB (code 62 converts it): it
+						// used to be kept only below 256, so every layer
+						// but a blue one lost its colour
+						layer[dxfLayerCount].color = (colorRGB >= 0 ? colorRGB : (color > 0 ? color : 0));
+						layer[dxfLayerCount].lineType = (lineType >= 0 ? lineType : 0);
+						layer[dxfLayerCount].thick = (thick >= 0 ? thick : 0.0);
 
 						dxfLayerCount++;
-					} else {
+					} else if (!dxfLayersFull) {
+						dxfLayersFull = true;
+						// Say so once, and go on: returning here left the
+						// file open and the C locale set. Objects on the
+						// other layers get the default colour and line.
 						NoticeMessage(MSG_TOO_MANY_LAYERS, _("Ok"), NULL, fileName, MAX_DXF_LAYER);
-						return;
 					}
 				}
 
 				// Write the Entity data into the list
 				else if (inEntities) {
-					BOOL_T isTrack = (strncmp(dxfLayer, layer[0].name, sizeof dxfLayer) == 0);
+					// layer[0] is only set when the file has a LAYER table
+					BOOL_T isTrack = (dxfLayerCount > 0 &&
+					                  strncmp(dxfLayer, layer[0].name, sizeof dxfLayer) == 0);
 
 					layerIdx = curLayer;
 
@@ -468,6 +550,16 @@ static void ProcessDxfFile(
 								}
 							}
 						}
+					}
+					// on a layer the file doesn't define
+					if (color < 0) {
+						color = 0;
+					}
+					if (lineType < 0) {
+						lineType = 0;
+					}
+					if (thick < 0) {
+						thick = 0.0;
 					}
 
 					// Create the entity. Start numbering with 1
@@ -544,8 +636,10 @@ static void ProcessDxfFile(
 						dxfAddOutput(tmp);
 						dxfDebugMessage(ok, fileName);
 
-						ok = snprintf(tmp, TMP_SIZE, "\t%s %d %.6f %.6f %.6f %.6f 0",
-						              "G3", useColor, thick, radius, x1, y1);
+						// A DXF circle is an outline: a full arc, not the
+						// filled circle G3 (Development Issues #127)
+						ok = snprintf(tmp, TMP_SIZE, "\t%s %d %.6f %.6f %.6f %.6f 0 %.6f %.6f",
+						              "A3", useColor, thick, radius, x1, y1, 0.0, 360.0);
 						dxfAddOutput(tmp);
 						dxfDebugMessage(ok, fileName);
 
@@ -649,12 +743,15 @@ static void ProcessDxfFile(
 								--vertices;
 							}
 
-							if (closed == 1)
-								ok = snprintf(tmp, TMP_SIZE, "\t%s %d %.6f %d 0",
-								              "F4", useColor, thick, vertices);
+							// A closed polyline is an outline: a freeform
+							// polygon, not the filled polygon F4
+							// (Development Issues #127)
+							if (closed & 1)
+								ok = snprintf(tmp, TMP_SIZE, "\t%s %d %.6f %d %d",
+								              "Y4", useColor, thick, vertices, FREEFORM);
 							else
-								ok = snprintf(tmp, TMP_SIZE, "\t%s %d %.6f %d 2",
-								              "Y4", useColor, thick, vertices);
+								ok = snprintf(tmp, TMP_SIZE, "\t%s %d %.6f %d %d",
+								              "Y4", useColor, thick, vertices, POLYLINE);
 							dxfAddOutput(tmp);
 							dxfDebugMessage(ok, fileName);
 
@@ -678,10 +775,10 @@ static void ProcessDxfFile(
 
 				// Make sure previous values are not used
 				vertices = 0;
-				color = 0;
+				color = -1;
 				colorRGB = -1;
-				lineType = 0;
-				thick = 0.0;
+				lineType = -1;
+				thick = -1.0;
 				radius = 0.0;
 				startAngle = 0.0;
 				endAngle = 0.0;
@@ -709,11 +806,11 @@ static void ProcessDxfFile(
 				}
 
 				if (eSection != eNone) {
-					strncpy(dxfSection, dxfValue, 20);
+					dxfCopyValue(dxfSection, sizeof dxfSection);
 					dxfDirty = true;
 				}
 			} else {
-				strncpy(dxfSection, dxfValue, sizeof dxfSection);
+				dxfCopyValue(dxfSection, sizeof dxfSection);
 				strncpy(dxfGroup, "X", 2);
 
 				//if (strncmp(dxfValue, "EOF", 3) == 0)
@@ -724,7 +821,7 @@ static void ProcessDxfFile(
 		if (strncmp(dxfCode, "  2", 3) == 0) {
 			if ((inLayers) &&
 			    (strncmp(dxfSection, "LAYER", 5) == 0)) {
-				strncpy(dxfGroup, dxfValue, sizeof dxfGroup);
+				dxfCopyValue(dxfGroup, sizeof dxfGroup);
 				dxfDirty = true;
 			}
 
@@ -737,7 +834,7 @@ static void ProcessDxfFile(
 			// This signals the start of the entity definitions
 			if ((strncmp(dxfSection, "SECTION", 7) == 0) &&
 			    (strncmp(dxfValue, "ENTITIES", 8) == 0)) {
-				strncpy(dxfGroup, dxfValue, sizeof dxfGroup);
+				dxfCopyValue(dxfGroup, sizeof dxfGroup);
 				inEntities = true;
 				inLayers = false;
 			}
@@ -754,9 +851,14 @@ static void ProcessDxfFile(
 				lineType = dxfLineType(dxfValue);
 			}
 		} else if (strncmp(dxfCode, "  8", 3) == 0) {
-			strncpy(dxfLayer, dxfValue, sizeof dxfLayer);
+			dxfCopyValue(dxfLayer, sizeof dxfLayer);
 		} else if (strncmp(dxfCode, " 10", 3) == 0) {
 			if (eSection == ePoly) {
+				if (vertices >= vrtAlloc) {
+					vrtAlloc += 32;
+					vrt_x = MyRealloc(vrt_x, vrtAlloc * sizeof *vrt_x);
+					vrt_y = MyRealloc(vrt_y, vrtAlloc * sizeof *vrt_y);
+				}
 				vrt_x[vertices] = strtod(dxfValue, NULL);
 			} else {
 				x1 = strtod(dxfValue, NULL);
@@ -764,7 +866,8 @@ static void ProcessDxfFile(
 		} else if (strncmp(dxfCode, " 11", 3) == 0) {
 			x2 = strtod(dxfValue, NULL);
 		} else if (strncmp(dxfCode, " 20", 3) == 0) {
-			if (eSection == ePoly) {
+			if (eSection == ePoly && vertices < vrtAlloc) {
+				// the x of this vertex came first
 				vrt_y[vertices] = strtod(dxfValue, NULL);
 				vertices++;
 			} else {
@@ -836,14 +939,19 @@ static void ProcessDxfFile(
 
 	fclose(dxfFile);
 	dxfFile = NULL;
+	MyFree(vrt_x);
+	MyFree(vrt_y);
 
-	// Change the extension to create the XTI file. (This used to be called
-	// twice, the first time with &pathName: that stored the new string over
-	// the local pathName, so the second call wrote a pointer into the first
-	// bytes of that string and leaked it. Development Issues #52.)
-	MakeFullpath(pathName, workingDir, nameOfFile, NULL);
+	// Change the extension to create the XTI file, in the working directory.
+	// (This used to be called twice, the first time with &pathName: that
+	// stored the new string over the local pathName, so the second call wrote
+	// a pointer into the first bytes of that string and leaked it.
+	// Development Issues #52. It then went into pathName[0], the caller's
+	// string, and leaked that: Development Issues #127.)
+	char* xtiPath = NULL;
+	MakeFullpath(&xtiPath, workingDir, nameOfFile, NULL);
 
-	char* p = strstr(pathName[0], ".dxf");
+	char* p = strstr(xtiPath, ".dxf");
 	if (p != NULL) {
 		// ".dxf" and ".xti" are both exactly 4 chars, so this in-place
 		// replacement preserves whatever followed ".dxf" (including its
@@ -852,21 +960,17 @@ static void ProcessDxfFile(
 		memcpy(p, ".xti", 4);
 	}
 
-	xtiFile = fopen(pathName[0], "w");
-	if (xtiFile == NULL) {
-		if (complain) {
-			NoticeMessage(MSG_OPEN_FAIL, _("Ok"), NULL, sProdName, pathName[0],
-			              strerror(errno));
+	xtiFile = fopen(xtiPath, "w");
+	int xtiErrno = errno;		// the clean up below may change errno
+	if (xtiFile != NULL) {
+		for (int i = 0; i < DxfOutputCount; i++) {
+			fprintf(xtiFile, "%s\n", DxfOutput[i]);
 		}
-		return;
+		fclose(xtiFile);
 	}
-	for (int i = 0; i < DxfOutputCount; i++) {
-		fprintf(xtiFile, "%s\n", DxfOutput[i]);
-	}
-	fclose(xtiFile);
 
-
-	// Clean up
+	// Clean up, also when the XTI file can't be written: returning before
+	// this left the C locale set
 	SetUserLocale();
 
 	for (int i = 0; i < DxfOutputCount; i++) {
@@ -879,6 +983,15 @@ static void ProcessDxfFile(
 	}
 
 
+	if (xtiFile == NULL) {
+		if (complain) {
+			NoticeMessage(MSG_OPEN_FAIL, _("Ok"), NULL, sProdName, xtiPath,
+			              strerror(xtiErrno));
+		}
+		free(xtiPath);
+		return;
+	}
+
 	// Import the XTI file
 	if (importDxfXti >= 1) {
 
@@ -889,6 +1002,7 @@ static void ProcessDxfFile(
 			xtiLayer = FindUnusedLayer(0);
 			if (xtiLayer == -1) {
 				NoticeMessage(MSG_NO_EMPTY_LAYER, _("Ok"), NULL, fileName, 0);
+				free(xtiPath);
 				return;
 			}
 			char LayerName[80];
@@ -899,7 +1013,7 @@ static void ProcessDxfFile(
 		}
 
 		ParamSetInReadTracks(TRUE);
-		BOOL_T ret = ReadTrackFile(pathName[0], fileName, FALSE, TRUE, TRUE);
+		BOOL_T ret = ReadTrackFile(xtiPath, fileName, FALSE, TRUE, TRUE);
 
 		if (ret) {
 			if (importDxfXti == 2) { SetLayerModule(xtiLayer, TRUE); }
@@ -908,6 +1022,12 @@ static void ProcessDxfFile(
 		SetCurrLayer(saveLayer, NULL, 0, NULL, NULL);
 	}
 
-	InfoMessage("%d", count);
+	if (importDxfXti == 0) {
+		// Nothing changes in the layout, so say where the file went
+		InfoMessage(_("DXF file converted to %s"), xtiPath);
+	} else {
+		InfoMessage("%d", count);
+	}
+	free(xtiPath);
 	return;
 }

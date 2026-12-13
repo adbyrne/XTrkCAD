@@ -426,6 +426,16 @@ bug:
   compares it with `export.png` (`tools/png-diff-fraction.py`, standard library only) and fails if
   the grid changes 10% of the pixels or more, as each grid dot used to fill a rectangle to the far
   side of the bitmap (\devissue{82}).
+- **DXF import (`RegressionDxfImport.*`)** — `-Tdxfimport:<file.dxf>` imports a DXF file into the
+  empty layout as File > Import > DXF with Import XTI does (`LayoutDxfImportTest()`, `dxfimport.c`),
+  and logs how many objects it added; the test matches the count. `tools/check-dxfimport-test.sh`
+  then counts the segments in the XTI file the import wrote: lines, arcs, polygons, their vertices
+  and the segments with a colour. `unpadded` writes its group codes without leading spaces, has no
+  LAYER table and a polyline of 25 vertices. `long` is CRLF, as AutoCAD writes it, with a line in
+  CLASSES longer than the reader's old 50-character buffer, which put every pair after it out of
+  step so the LAYER table was missed, a layer name over 20 characters, a closed polyline and an
+  MTEXT. A circle and a closed polyline have to be outlines, and objects without a colour of their
+  own take their layer's (\devissue{127}).
 - **Undo and Redo after each demo (`RegressionUndo.*`)** — `-Tundo:<demo>` runs a demo as usual,
   writing the layout to `undo-before-<slot>.expected` each time an Undo step opens
   (`UndoSetStartHook()`). When the demo ends, `UndoCheckRun()` (`macro.c`) undoes every step Undo

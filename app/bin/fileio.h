@@ -129,6 +129,7 @@ void DoExport( void * unused );
 void DoExportDxf( void * unused );
 BOOL_T ExportDxfToFile( char * pathName );
 BOOL_T ImportDxfFromFile( char * pathName );
+int LayoutDxfImportTest( const char * pathName );
 BOOL_T ExportBitmapToFile( char * pathName );
 #if XTRKCAD_CREATE_SVG
 void DoExportSVG( void * unused );

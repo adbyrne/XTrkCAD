@@ -1,0 +1,126 @@
+  0
+SECTION
+  2
+HEADER
+  9
+$ACADVER
+  1
+AC1032
+  9
+$PROJECTNAME
+  1
+A project name that is longer than fifty characters, as AutoCAD writes
+  0
+ENDSEC
+  0
+SECTION
+  2
+CLASSES
+  0
+CLASS
+  1
+ACDBPLACEHOLDER
+  2
+AcDbPlaceHolder
+  3
+ObjectDBX Classes, a class name over fifty characters
+ 90
+0
+280
+0
+281
+0
+  0
+ENDSEC
+  0
+SECTION
+  2
+TABLES
+  0
+TABLE
+  2
+LAYER
+  0
+LAYER
+  2
+0
+ 62
+7
+  6
+CONTINUOUS
+  0
+LAYER
+  2
+Benchwork outline, upper deck
+ 62
+1
+  6
+DASHED
+  0
+ENDTAB
+  0
+ENDSEC
+  0
+SECTION
+  2
+ENTITIES
+  0
+MTEXT
+  8
+0
+ 10
+0.0
+ 20
+0.0
+  1
+A note longer than the buffer: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+  0
+LINE
+  8
+Benchwork outline, upper deck
+ 10
+1.0
+ 20
+1.0
+ 11
+20.0
+ 21
+10.0
+  0
+CIRCLE
+  8
+0
+ 10
+10.0
+ 20
+5.0
+ 40
+3.0
+  0
+LWPOLYLINE
+  8
+Benchwork outline, upper deck
+ 90
+4
+ 70
+1
+ 10
+0.0
+ 20
+0.0
+ 10
+24.0
+ 20
+0.0
+ 10
+24.0
+ 20
+12.0
+ 10
+0.0
+ 20
+12.0
+  0
+ENDSEC
+  0
+EOF

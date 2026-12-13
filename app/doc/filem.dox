@@ -34,7 +34,7 @@ or used for publishing on the web.
 
 - ![](bimportmod.png) <b>Import Module</b> - Displays the file selection dialog which allows selection of an existing <i>XTrackCAD</i> Import (\ref cmdExport \*.xti) file. The imported parts are put into a empty layer, sets the layer name to the imported filename and sets the layer to be a module - see (\ref cmdLayer).
 
-- ![](bimportdxf.png) <b>Import DXF</b> - Displays a dialog which allows selection of options for (\subpage cmdImportDxf \*.dxf) file. The "Layer 0 Track" option will create track from lines (STRAIGHT) and arcs (CURVE) in DXF layer 0. The DXF file is converted to an XTI file in the same folder as the DXF file. If "Import XTI" is selected, the XTI will be imported into the layout. if "Import Module" is selected it will be imported into an empty layer as a module - see (\ref cmdLayer).
+- ![](bimportdxf.png) <b>Import DXF</b> - Displays a dialog which allows selection of options for (\subpage cmdImportDxf \*.dxf) file. The "Layer 0 Track" option will create track from lines (STRAIGHT) and arcs (CURVE) in DXF layer 0. The DXF file is converted to an XTI file in the <i>XTrackCAD</i> working folder. With "Import XTI", the default, the XTI file is imported into the layout. With "Import Module" it is imported into an empty layer as a module - see (\ref cmdLayer). "No Import" only writes the XTI file; the status bar says where.
 
 - <b>File List</b> - List of the five most recently used <i>XTrackCAD</i> files or archives.
 
@@ -219,7 +219,9 @@ After importing the objects from the file, the imported objects are in selected 
 
 Importing displays a file selection dialog to specify the DXF file to import.
 
-This menu item displays option for importing a DXF file. The command actually creates a XTI file that mirrors the contents of the DXF. It is in the same folderr and has the same filename as the DXF. The "Layer 0 Track" option outputs Lines and Arcs in DXF layer 0 as Straight and Curved tracks. The "Import XTI" option immediately imports the XTI file into the layout. "Import as Module" imports the XTI as a module. The Ok button opens a file selection dialog where a DXF file is selected. After importing the objects from the file, the imported objects are in selected state and therefore are drawn in red. This allows you to easily move and rotate the imported objects to their final position.
+This menu item displays option for importing a DXF file. The command actually creates a XTI file that mirrors the contents of the DXF. It has the same name as the DXF file and is written to the <i>XTrackCAD</i> working folder. The "Layer 0 Track" option outputs Lines and Arcs in DXF layer 0 as Straight and Curved tracks. The "Import XTI" option, the default, immediately imports the XTI file into the layout. "Import as Module" imports the XTI as a module. "No Import" only writes the XTI file, for <b>File&gt;Import</b> later; the status bar says where it is.
+
+Lines, arcs, circles and polylines are imported; text is not. Circles and closed polylines are drawn as outlines. An object without a colour or line type of its own takes its DXF layer's. The Ok button opens a file selection dialog where a DXF file is selected. After importing the objects from the file, the imported objects are in selected state and therefore are drawn in red. This allows you to easily move and rotate the imported objects to their final position.
 
 */
 

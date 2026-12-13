@@ -86,6 +86,16 @@ list(APPEND _xtrkcad_regression_home_dirs "${XTRKCAD_REGRESSION_HOME_ROOT}/archi
 list(APPEND _xtrkcad_regression_home_dirs "${XTRKCAD_REGRESSION_HOME_ROOT}/notice-frozen")
 list(APPEND _xtrkcad_regression_home_dirs "${XTRKCAD_REGRESSION_HOME_ROOT}/notice-nonewfile")
 list(APPEND _xtrkcad_regression_home_dirs "${XTRKCAD_REGRESSION_HOME_ROOT}/save-objects")
+# The DXF import cases (RegressionDxfImport.<case>, below), with what each
+# file holds: the objects the import adds, and the segments in its XTI file.
+set(_xtrkcad_dxfimport_cases unpadded long)
+set(_xtrkcad_dxfimport_unpadded_objects 4)
+set(_xtrkcad_dxfimport_unpadded_segs "L3=1 A3=2 G3=0 Y4=1 F4=0 vertices=25 colored=0")
+set(_xtrkcad_dxfimport_long_objects 3)
+set(_xtrkcad_dxfimport_long_segs "L3=1 A3=1 G3=0 Y4=1 F4=0 vertices=4 colored=2")
+foreach(_xtrkcad_dxfimport_case IN LISTS _xtrkcad_dxfimport_cases)
+    list(APPEND _xtrkcad_regression_home_dirs "${XTRKCAD_REGRESSION_HOME_ROOT}/dxfimport-${_xtrkcad_dxfimport_case}")
+endforeach()
 foreach(_xtrkcad_checkpoint_case objects timesavr)
     list(APPEND _xtrkcad_regression_home_dirs "${XTRKCAD_REGRESSION_HOME_ROOT}/checkpoint-${_xtrkcad_checkpoint_case}")
 endforeach()
@@ -1025,6 +1035,40 @@ set_tests_properties(RegressionSave.objects PROPERTIES
     ENVIRONMENT "HOME=${_xtrkcad_save_home}"
     RUN_SERIAL TRUE
 )
+
+# File > Import > DXF with Import XTI (LayoutDxfImportTest(), dxfimport.c;
+# Development Issues #127). dxfimport-unpadded.dxf writes its group codes
+# without leading spaces, has no LAYER table and a polyline of 25 vertices;
+# dxfimport-long.dxf is CRLF, as AutoCAD writes it, with lines longer than the
+# old 50-character buffer (one in CLASSES, as in the file the ticket came with,
+# made the LAYER table be missed), a layer name over 20 characters, a closed
+# polyline and an MTEXT, which the import leaves out. The first used to import
+# nothing, the second lost its layers' colours. The check counts the segments
+# in the XTI file: a circle or a closed polyline is an outline, not filled.
+foreach(_xtrkcad_dxfimport_case IN LISTS _xtrkcad_dxfimport_cases)
+    set(_xtrkcad_dxfimport_home "${XTRKCAD_REGRESSION_HOME_ROOT}/dxfimport-${_xtrkcad_dxfimport_case}")
+    xtrkcad_add_regression_test("RegressionDxfImport.${_xtrkcad_dxfimport_case}" "${_xtrkcad_dxfimport_home}"
+        "${_xtrkcad_test_option}dxfimport:${CMAKE_CURRENT_LIST_DIR}/unittest/testfiles/dxfimport-${_xtrkcad_dxfimport_case}.dxf")
+    set_tests_properties("RegressionDxfImport.${_xtrkcad_dxfimport_case}" PROPERTIES
+        FIXTURES_REQUIRED "regression_install;regression_clean_homes"
+        FIXTURES_SETUP "regression_dxfimport_${_xtrkcad_dxfimport_case}"
+        LABELS "regression;regression-ci"
+        TIMEOUT 120
+        ENVIRONMENT "HOME=${_xtrkcad_dxfimport_home}"
+        RUN_SERIAL TRUE
+        PASS_REGULAR_EXPRESSION "dxfimport: ${_xtrkcad_dxfimport_${_xtrkcad_dxfimport_case}_objects} objects\n(.*\n)?Regression Tests Pass"
+        FAIL_REGULAR_EXPRESSION "NOTICE:|Regression Tests Fail"
+    )
+    add_test(NAME "RegressionDxfImport.${_xtrkcad_dxfimport_case}_check"
+        COMMAND sh "${CMAKE_SOURCE_DIR}/tools/check-dxfimport-test.sh"
+            "${_xtrkcad_dxfimport_home}/.${XTRKCAD_BIN}/dxfimport-${_xtrkcad_dxfimport_case}.xti"
+            "${_xtrkcad_dxfimport_${_xtrkcad_dxfimport_case}_segs}"
+    )
+    set_tests_properties("RegressionDxfImport.${_xtrkcad_dxfimport_case}_check" PROPERTIES
+        FIXTURES_REQUIRED "regression_dxfimport_${_xtrkcad_dxfimport_case}"
+        LABELS "regression;regression-ci"
+    )
+endforeach()
 
 # Copy, Cut, Paste and Clone of a whole layout, with Undo and Redo
 # (LayoutClipboardTest(), fileio.c): every step has to give back the layout it
