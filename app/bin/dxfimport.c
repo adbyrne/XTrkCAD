@@ -514,7 +514,8 @@ static void ProcessDxfFile(
 						// color is already RGB (code 62 converts it): it
 						// used to be kept only below 256, so every layer
 						// but a blue one lost its colour
-						layer[dxfLayerCount].color = (colorRGB >= 0 ? colorRGB : (color > 0 ? color : 0));
+						layer[dxfLayerCount].color = (colorRGB >= 0 ? colorRGB :
+						                              (color > 0 ? color : 0));
 						layer[dxfLayerCount].lineType = (lineType >= 0 ? lineType : 0);
 						layer[dxfLayerCount].thick = (thick >= 0 ? thick : 0.0);
 
@@ -960,7 +961,7 @@ static void ProcessDxfFile(
 		memcpy(p, ".xti", 4);
 	}
 
-	xtiFile = fopen(xtiPath, "w");
+	xtiFile = FOpenWriteRestricted(xtiPath);
 	int xtiErrno = errno;		// the clean up below may change errno
 	if (xtiFile != NULL) {
 		for (int i = 0; i < DxfOutputCount; i++) {

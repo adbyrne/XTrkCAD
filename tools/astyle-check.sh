@@ -53,6 +53,19 @@ OUTPUT=$("$ASTYLE" --options=app/lib/astylerc --dry-run -Q --recursive --ignore-
 
 if [ -n "$OUTPUT" ]; then
 	echo "$OUTPUT"
+	# Show what astyle would change: a local astyle of another version may
+	# not see it, and the log is then the only place it shows
+	# (Development Issues #127). astyle prints the bare file name.
+	TMPDIR_ASTYLE=$(mktemp -d)
+	echo "$OUTPUT" | sed 's/^Formatted *//' | while read -r name; do
+		find app/bin app/wlib app/help app/tools -name "$(basename "$name")" \
+			-not -path '*/unittest/*' | while read -r f; do
+			cp "$f" "$TMPDIR_ASTYLE/file"
+			"$ASTYLE" --options=app/lib/astylerc -Q "$TMPDIR_ASTYLE/file" >/dev/null 2>&1
+			diff -u "$f" "$TMPDIR_ASTYLE/file" | sed "s|$TMPDIR_ASTYLE/file|$f (astyle)|"
+		done
+	done
+	rm -rf "$TMPDIR_ASTYLE"
 	if [ -n "$WARN_PLATFORM" ]; then
 		echo "::warning::$WARN_PLATFORM astyle disagrees with the pinned Linux astyle-check gate on the files above."
 		exit 0
