@@ -606,7 +606,7 @@ To check your printer's margin:
 
 Margins values are stored for each printer.
 
-You can also load <b>PrinterMarginTest-A4.xtc</b> or <b>PrinterMarginTest-Letter.xtc</b> from <b>Help|Examples</b>.  These files have registration lines in the corners to help determine your printer's margins.
+You can also load <b>PrinterMarginTest-A4.xtc</b> or <b>PrinterMarginTest-Letter.xtc</b> from the <b>Utilities</b> folder of <b>Help|Examples</b> (\ref exampleLayouts).  These files have registration lines in the corners to help determine your printer's margins.
 
 */
 

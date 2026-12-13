@@ -27,11 +27,29 @@ install(DIRECTORY demos
 		FILES_MATCHING
 		PATTERN "*.xtr")
 
-# install example layouts
+# install example layouts, and README.txt, which describes them
 install(DIRECTORY examples
 		DESTINATION ${XTRKCAD_SHARE_INSTALL_DIR}
 		FILES_MATCHING
-		PATTERN "*.xtc")
+		PATTERN "*.xtc"
+		PATTERN "README.txt")
+
+# README.txt and the User Guide's "Example layouts" page (app/doc/examples.dox)
+# both have to list every example layout, and no example that is gone
+# (Development Issues #129)
+if(XTRKCAD_TESTING)
+	find_package(Python3 QUIET COMPONENTS Interpreter)
+	if(Python3_FOUND)
+		add_test(NAME ExamplesListedSelfTest
+			COMMAND ${Python3_EXECUTABLE}
+				${CMAKE_SOURCE_DIR}/tools/check-examples-listed.py --self-test)
+		add_test(NAME ExamplesListed
+			COMMAND ${Python3_EXECUTABLE}
+				${CMAKE_SOURCE_DIR}/tools/check-examples-listed.py ${CMAKE_SOURCE_DIR})
+	else()
+		message(STATUS "Python3 not found -- ExamplesListed ctest will not be registered")
+	endif()
+endif()
 
 # install release documentation Readme and CHANGELOG
 # depends on pandoc

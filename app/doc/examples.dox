@@ -1,0 +1,70 @@
+/**
+\page exampleLayouts Example layouts
+
+\anchor idx_Example_layouts
+
+<b>Help&gt;Examples</b> (\ref helpM) opens the example layouts that come with <i>XTrackCAD</i>. An example opens read-only: <b>Save</b> asks for a new name, so the example itself is never changed.
+
+The examples come from many people over many years. This page says, for each one, what it is, its scale, where it comes from as far as we know, and what kind of parts it uses. <b>README.txt</b> in the examples folder has the same list.
+
+Each example is in one of four groups. Stock and Dated examples are in the examples folder itself, Custom ones in its <b>Custom parts</b> folder and Utility ones in its <b>Utilities</b> folder.
+
+- <b>Stock</b>: every turnout and structure is a part from the parameter files that come with <i>XTrackCAD</i>, under the same name, and <b>Manage&gt;Update Turnouts and Structures</b> accepts it.
+- <b>Dated</b>: stock track and kits, but some parts have been redrawn since the layout was made, or were never added to the parameter files. The layout works; those few objects keep their own copy of the part.
+- <b>Custom</b>: showcase layouts whose authors defined many parts of their own: scratch-built and kitbashed structures, kits and vehicles that were never in the parameter files, trees and scenery. Kept as they were made.
+- <b>Utility</b>: not a layout, but a test sheet or a set of drawings.
+
+"Source not stated" means the file doesn't say who made it. Scales are as saved in the file.
+
+\section examplesStock Stock (examples folder)
+
+- <b>2_train_round_mrklnhomde_v1_2014_01.xtc</b>: 2 train round. HO, Maerklin M-Track. Source not stated.
+- <b>2oval8_mrklnhomde_v1_2013_03.xtc</b>: Doppelovalacht. HO, Maerklin M-Track. Source not stated.
+- <b>2way2loop_mrklnhomde_v1_2013_04.xtc</b>: Central Station, 2-way track for 4 trains. HO, Maerklin. Source not stated.
+- <b>3oval1circle_mrklnhomde_v1_2013_03.xtc</b>: Drei Ovale, ein Kreis. HO, Maerklin. Source not stated.
+- <b>3oval2loops_mrklnhomde_v1_2013_04.xtc</b>: Central Station, 2-way track for 4 trains. HO, Maerklin. Source not stated.
+- <b>3way_track_and_looping_mrklnhomde_2013_02_jruppert.xtc</b>: 3-way track for 4 trains. HO, Maerklin. J. Ruppert.
+- <b>4_Triangles_mrklnhomde_2012_11_jruppert.xtc</b>: 4 Triangles, 15 turnouts for 3 trains. HO, Maerklin. J. Ruppert.
+- <b>bridge_and_loops_mrklnhomde_v1_2013_03.xtc</b>: Bridge and loops. HO, Maerklin. Source not stated.
+- <b>Central_Station_mrklnhomde_2013_04_jruppert.xtc</b>: Central Station, 2-way track for 4 trains. HO, Maerklin. J. Ruppert.
+- <b>MaerklinLayout_ReverseLoop4.xtc</b>: Josephsdorf. HO, Maerklin C track on a 4x8 sheet. Shared on the users' group by Adam Richards as his own layout.
+- <b>ntrak4.xtc</b>, <b>ntrak6.xtc</b>, <b>ntrak8.xtc</b>: NTRAK module layouts. N. Source not stated.
+- <b>Station_and_Circles_mrklnhomde_2013_02_jruppert.xtc</b>: Station and Circles, for 3 trains. HO, Maerklin. J. Ruppert.
+- <b>timesavr.xtc</b>: The Timesaver switching contest. HO, Atlas. Used by the regression tests.
+
+\section examplesDated Dated (examples folder)
+
+- <b>2x8+L+layout+01c.xtc</b>: L Shelf Layout, above a desk. N, Peco Code 80 (older drawings). Source not stated.
+- <b>3_circles_loops_mrklnhomde_2013_06_jruppert.xtc</b>: 3 circles and loops, 3 trains. HO, Maerklin. J. Ruppert.
+- <b>3oval8_mrklnhomde_v1_2013_03.xtc</b>: Drei Ovale, Acht und Bahnhoefe. HO, Maerklin (one double slip redrawn since). J. Ruppert, with his Maerklin parameter files.
+- <b>Bridge_over_central_station.xtc</b>: Central Station, 1-way track, 2 loops for 4 trains. HO, Maerklin. Source not stated.
+- <b>cascade.xtc</b>: CPR in BC, Cascade Division: Vancouver to Connaught Tunnel. N, Peco Code 55. Source not stated.
+- <b>Central_Station_City_mrklnhomde_2013_06_jruppert.xtc</b>: Central Station, City. HO, Maerklin. J. Ruppert.
+- <b>iota.xtc</b>: Iota, based on Richard Francaviglia's layout. HO, NMRA turnouts.
+- <b>katoxing.xtc</b>: Kato N-Scale Plan 2, from the Kato 1995 catalog. N, Kato Unitrack (older drawings).
+- <b>laurel_hon3.xtc</b>: Laurel Highland RR, narrow gauge version. HOn3, NMRA turnouts. Drawn by Martin Fischer, after a plan in Model Railroader in the 1980s.
+- <b>Mianne Benchwork.xtc</b>: Mianne benchwork. HO. Benchwork parts like those in the Mianne-Bench parameter file.
+- <b>mr03.xtc</b>: From a Model Railroader layout contest. N, Peco Code 80.
+- <b>pmi.xtc</b>: Pittsburgh, Midvale &amp; Ironton RR. HO, NMRA turnouts. Source not stated.
+- <b>port_dinllean.xtc</b>: Double Garage. OO, Peco. Layout plan by Adam (tynewydd962).
+- <b>rack-rail-ski-train-t-trak-triple-double-wide.xtc</b>: 930x830 Ski Resort layout with rack rail, T-TRAK. N. Layout plan by Ian (ilox11).
+- <b>spagw1.xtc</b>, <b>spagw2.xtc</b>, <b>spagw3.xtc</b>, <b>spagw4.xtc</b>, <b>spagw5.xtc</b>: Spaghetti Western RR, takes 1 to 5. N, Peco Code 80. Source not stated.
+- <b>Station_2ladder_v1_2014_07_jruppert.xtc</b>: Station double ladder, 2-way track for 4 trains. HO, Maerklin. J. Ruppert.
+- <b>stonega.xtc</b>: Stonega Branch. HO, NMRA turnouts, Pikestuff and Smalltown kits. Drawn by Martin Fischer, from an article in Railroad Model Craftsman, March 2007.
+
+\section examplesCustom Custom (Custom parts folder)
+
+- <b>Custom parts/DVRR v3.0 E Stroudsburg - Pt Jervis.xtc</b>: DVRR, E Stroudsburg to Pt Jervis. HO. Plan by Richard Roth. Scratch-built structures, Walthers, Praline and Athearn parts.
+- <b>Custom parts/G Scale Folded Dogbone.xtc</b>: Folded Dogbone. A scale (1:29), USA Trains track, drawn by the author. By Russell Shilling. Trees.
+- <b>Custom parts/Garden RGS.xtc</b>: Rio Grande Southern, Ridgway to Rico. Fn3 (1:20.3), NMRA standard turnouts. By Russell Shilling. Custom parts, trees.
+- <b>Custom parts/Ondaville Franklin and Carolina RR.xtc</b>: Ondaville, Franklin and Carolina RR. N. By ScenicRme. DPM, Gloor Craft, Blair Line and other kits.
+- <b>Custom parts/psr.xtc</b>: PSR LA Sub-Division, 3rd District. HO. Layout plan by Lyndon Spence. Walthers, Praline, scratch-built.
+
+\section examplesUtility Utility (Utilities folder)
+
+- <b>Utilities/Control-Panels.xtc</b>: Control panel drawings. N. Source not stated.
+- <b>Utilities/Eishindo T Track Test Layout.xtc</b>: A test of the Eishindo T-Track parts. T.
+- <b>Utilities/mrklnhomde_v1_geometry.xtc</b>: Maerklin M-Track and Modeltrack geometry: every part of the mrklnhomde and mrklnholde parameter files. HO. J. Ruppert.
+- <b>Utilities/PrinterMarginTest-A4.xtc</b>, <b>Utilities/PrinterMarginTest-Letter.xtc</b>: Registration lines in the page corners, to measure a printer's margins (User Guide, Print).
+
+*/
