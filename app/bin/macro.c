@@ -2115,6 +2115,9 @@ EXPORT int RegressionTestAll(const char *target)
 	if (target != NULL && strncmp(target, "export:", 7) == 0) {
 		return LayoutExportTest(target + 7);
 	}
+	if (target != NULL && strncmp(target, "dxfimport:", 10) == 0) {
+		return LayoutDxfImportTest(target + 10);
+	}
 	if (target != NULL && strncmp(target, "describe:", 9) == 0) {
 		return LayoutDescribeTest(target + 9);
 	}
