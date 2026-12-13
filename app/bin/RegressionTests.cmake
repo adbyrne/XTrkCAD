@@ -63,8 +63,11 @@ set(_xtrkcad_undo_demos ${_xtrkcad_demo_names})
 
 set(_xtrkcad_regression_home_dirs "${XTRKCAD_REGRESSION_HOME_ROOT}/RegressionSuite")
 list(APPEND _xtrkcad_regression_home_dirs "${XTRKCAD_REGRESSION_HOME_ROOT}/export")
-# One round-trip test per example layout (Development Issues #67)
-file(GLOB _xtrkcad_example_layouts "${CMAKE_SOURCE_DIR}/app/lib/examples/*.xtc")
+# One round-trip test per example layout (Development Issues #67), in the
+# examples folder and its sub-folders ("Custom parts", "Utilities";
+# Development Issues #129). Test names are the file names, so they have to
+# stay unique across the folders.
+file(GLOB_RECURSE _xtrkcad_example_layouts "${CMAKE_SOURCE_DIR}/app/lib/examples/*.xtc")
 foreach(_xtrkcad_example ${_xtrkcad_example_layouts})
     get_filename_component(_xtrkcad_example_name "${_xtrkcad_example}" NAME_WE)
     string(MAKE_C_IDENTIFIER "${_xtrkcad_example_name}" _xtrkcad_example_id)

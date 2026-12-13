@@ -138,7 +138,9 @@ def find_problems(root):
             if fields:
                 parts.setdefault((kind, fields[0], title), param_ends(body))
     problems = collections.Counter()
-    for path in sorted(glob.glob(os.path.join(root, EXAMPLES, "*.xtc"))):
+    # the examples folder and its sub-folders (Development Issues #129)
+    for path in sorted(glob.glob(os.path.join(root, EXAMPLES, "**", "*.xtc"),
+                                 recursive=True)):
         name = os.path.basename(path)
         for kind, fields, title, body in blocks(path):
             # index layer options position linetype scale visible x y [elev] angle
