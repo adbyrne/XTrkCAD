@@ -140,7 +140,6 @@ static struct {
 	trkSeg_t ep2Segs[11];
 	int ep2Segs_da_cnt;
 	dynArr_t crvSegs_da;
-	int crvSegs_da_cnt;
 	trkSeg_t trk1Seg;
 	trkSeg_t trk2Seg;
 	track_p selectTrack;
@@ -563,14 +562,32 @@ EXPORT void SetKnots(spiro_cp knots[], coOrd posk[], const char type[],
 	}
 }
 
+/**
+ * Free a segment array that only the Cornu command owns, with the arcs each
+ * of its Bezier segments owns. Every slot up to max is freed: a slot past
+ * cnt still owns the arcs of the curve it held before a DYNARR_RESET.
+ * new_bezctx_xtrkcad() starts the array over without freeing it, so without
+ * this each mouse move leaked the last curve (Development Issues #103).
+ *
+ * \param array_p IN OUT the array, empty afterwards
+ */
+static void FreeCornuSegs( dynArr_t * array_p )
+{
+	for (int i = 0; i < array_p->max; i++) {
+		DYNARR_FREE( trkSeg_t, DYNARR_N( trkSeg_t, *array_p, i ).bezSegs );
+	}
+	DYNARR_FREE( trkSeg_t, *array_p );
+}
+
 // Take in extra points within Cornu
 // G2 (position only k1'' = k2'' = 0); Also Cornu <-> Cornu
 // G4 (position only - splitable for Cornu - a G4 point) k1''= k2''
+// Returns FALSE, with *array_p empty, if no curve could be found.
 
 BOOL_T CallCornuM(dynArr_t extra_points, BOOL_T end[2], coOrd pos[2],
                   const cornuParm_t * cp, dynArr_t * array_p, BOOL_T spots)
 {
-	DYNARR_RESET( trkSeg_t, *array_p );
+	FreeCornuSegs( array_p );
 	//Create LH knots
 	//Find remote end point of track, create start knot
 	int ends[2];
@@ -644,6 +661,8 @@ BOOL_T CallCornuM(dynArr_t extra_points, BOOL_T end[2], coOrd pos[2],
 	MyFree(knots);
 	MyFree(type);
 	if (!bezctx_xtrkcad_close(Da.bezc)) {
+		// Not a curve: nothing should draw or measure the segments made
+		DYNARR_RESET( trkSeg_t, *array_p );
 		return FALSE;
 	}
 	return TRUE;
@@ -820,7 +839,7 @@ void DrawTempCornu()
 
 	DrawCornuCurve(&Da.trk1Seg,
 	               &Da.ep1Segs[0],Da.ep1Segs_da_cnt,
-	               (trkSeg_p)Da.crvSegs_da.ptr,Da.crvSegs_da_cnt,
+	               (trkSeg_p)Da.crvSegs_da.ptr,Da.crvSegs_da.cnt,
 	               &Da.ep2Segs[0],Da.ep2Segs_da_cnt,
 	               &Da.trk2Seg,
 	               Da.extend[0]?&Da.extendSeg[0]:NULL,
@@ -1114,11 +1133,9 @@ EXPORT STATUS_T AdjustCornuCurve(
 		Da.extend[1] = FALSE;
 		CreateBothEnds(Da.selectEndPoint, Da.selectMidPoint,Da.selectEndHandle,
 		               Da.prevSelected);
-		DYNARR_RESET( trkSeg_t, Da.crvSegs_da );
 		cornuParm_t cp;
 		SetUpCornuParms(&cp);
-		if (CallCornuM(Da.mid_points,Da.ends,Da.pos,&cp,&Da.crvSegs_da,TRUE)) { Da.crvSegs_da_cnt = Da.crvSegs_da.cnt; }
-		else { Da.crvSegs_da_cnt = 0; }
+		CallCornuM(Da.mid_points,Da.ends,Da.pos,&cp,&Da.crvSegs_da,TRUE);
 		Da.minRadius = CornuMinRadius(Da.pos,Da.crvSegs_da);
 		InfoMessage( _("Select Point, or Add Point") );
 		TempRedraw(); // AdjustCornuCurve C_START
@@ -1138,8 +1155,7 @@ EXPORT STATUS_T AdjustCornuCurve(
 		CreateBothEnds(Da.prevSelected,-1,-1,Da.prevSelected);
 		cornuParm_t cp;
 		SetUpCornuParms(&cp);
-		if (CallCornuM(Da.mid_points,Da.ends,Da.pos,&cp,&Da.crvSegs_da,TRUE)) { Da.crvSegs_da_cnt = Da.crvSegs_da.cnt; }
-		else { Da.crvSegs_da_cnt = 0; }
+		CallCornuM(Da.mid_points,Da.ends,Da.pos,&cp,&Da.crvSegs_da,TRUE);
 		Da.minRadius = CornuMinRadius(Da.pos,Da.crvSegs_da);
 		return C_CONTINUE;
 	}
@@ -1338,8 +1354,7 @@ EXPORT STATUS_T AdjustCornuCurve(
 		               Da.prevSelected);
 		cornuParm_t cp;
 		SetUpCornuParms(&cp);
-		if (CallCornuM(Da.mid_points,Da.ends,Da.pos,&cp,&Da.crvSegs_da,TRUE)) { Da.crvSegs_da_cnt = Da.crvSegs_da.cnt; }
-		else { Da.crvSegs_da_cnt = 0; }
+		CallCornuM(Da.mid_points,Da.ends,Da.pos,&cp,&Da.crvSegs_da,TRUE);
 		Da.minRadius = CornuMinRadius(Da.pos, Da.crvSegs_da);
 		return C_CONTINUE;
 	}
@@ -1373,8 +1388,7 @@ EXPORT STATUS_T AdjustCornuCurve(
 								Da.angle[sel] = NormalizeAngle(a+180);
 								cornuParm_t cp;
 								SetUpCornuParms(&cp);
-								if (CallCornuM(Da.mid_points,Da.ends,Da.pos,&cp,&Da.crvSegs_da,TRUE)) { Da.crvSegs_da_cnt = Da.crvSegs_da.cnt; }
-								else { Da.crvSegs_da_cnt = 0; }
+								CallCornuM(Da.mid_points,Da.ends,Da.pos,&cp,&Da.crvSegs_da,TRUE);
 							} else { return C_CONTINUE; }
 						}
 					}
@@ -1414,8 +1428,7 @@ EXPORT STATUS_T AdjustCornuCurve(
 							Da.extend[sel] = TRUE;
 							cornuParm_t cp;
 							SetUpCornuParms(&cp);
-							if (CallCornuM(Da.mid_points,Da.ends,Da.pos,&cp,&Da.crvSegs_da,TRUE)) { Da.crvSegs_da_cnt = Da.crvSegs_da.cnt; }
-							else { Da.crvSegs_da_cnt = 0; }
+							CallCornuM(Da.mid_points,Da.ends,Da.pos,&cp,&Da.crvSegs_da,TRUE);
 							return C_CONTINUE;        //Stop moving end point
 						} else { return C_CONTINUE; }
 					}
@@ -1664,12 +1677,11 @@ EXPORT STATUS_T AdjustCornuCurve(
 		cornuParm_t cp;
 		SetUpCornuParms(
 		        &cp);    //In case we want to use these because the ends are not on the track
-		if (CallCornuM(Da.mid_points,Da.ends,Da.pos,&cp,&Da.crvSegs_da,TRUE)) { Da.crvSegs_da_cnt = Da.crvSegs_da.cnt; }
-		else { Da.crvSegs_da_cnt = 0; }
+		CallCornuM(Da.mid_points,Da.ends,Da.pos,&cp,&Da.crvSegs_da,TRUE);
 		for (int i=0; i<2; i++) {
 			if (Da.trk[i] || Da.ends[i]) { continue; }
 			coOrd p = Da.pos[i];
-			Da.angle[i] = NormalizeAngle((i?0:180)+GetAngleSegs( Da.crvSegs_da_cnt,
+			Da.angle[i] = NormalizeAngle((i?0:180)+GetAngleSegs( Da.crvSegs_da.cnt,
 			                             (trkSeg_p)Da.crvSegs_da.ptr, &p, NULL, NULL, NULL, NULL, NULL));
 			Da.radius[i] = 0.0;
 		}
@@ -1772,8 +1784,7 @@ EXPORT STATUS_T AdjustCornuCurve(
 		               Da.prevSelected);
 		cornuParm_t cp;
 		SetUpCornuParms(&cp);
-		if (CallCornuM(Da.mid_points,Da.ends,Da.pos,&cp,&Da.crvSegs_da,TRUE)) { Da.crvSegs_da_cnt = Da.crvSegs_da.cnt; }
-		else { Da.crvSegs_da_cnt = 0; }
+		CallCornuM(Da.mid_points,Da.ends,Da.pos,&cp,&Da.crvSegs_da,TRUE);
 		Da.minRadius = CornuMinRadius(Da.pos,Da.crvSegs_da);
 		//InfoMessage(
 		//        _("Pick on point to adjust it along track - Delete to remove, Enter to confirm, ESC to abort"));
@@ -1796,8 +1807,7 @@ EXPORT STATUS_T AdjustCornuCurve(
 			               Da.prevSelected);
 			cornuParm_t cp;
 			SetUpCornuParms(&cp);
-			if (CallCornuM(Da.mid_points,Da.ends,Da.pos,&cp,&Da.crvSegs_da,TRUE)) { Da.crvSegs_da_cnt = Da.crvSegs_da.cnt; }
-			else { Da.crvSegs_da_cnt = 0; }
+			CallCornuM(Da.mid_points,Da.ends,Da.pos,&cp,&Da.crvSegs_da,TRUE);
 			return C_CONTINUE;
 		}
 		return C_CONTINUE;
@@ -1947,7 +1957,6 @@ STATUS_T CmdCornuModify (track_p trk, wAction_t action, coOrd pos,
 		DYNARR_RESET(trkSeg_t,Da.crvSegs_da);
 		Da.ep1Segs_da_cnt = 0;
 		Da.ep2Segs_da_cnt = 0;
-		Da.crvSegs_da_cnt = 0;
 		DYNARR_RESET( trkSeg_t*, Da.midSegs );
 		Da.extend[0] = FALSE;
 		Da.extend[1] = FALSE;
@@ -2384,7 +2393,6 @@ STATUS_T CmdCornu( wAction_t action, coOrd pos )
 		DYNARR_RESET(trkSeg_t,Da.crvSegs_da);
 		Da.ep1Segs_da_cnt = 0;
 		Da.ep2Segs_da_cnt = 0;
-		Da.crvSegs_da_cnt = 0;
 		DYNARR_RESET( trkSeg_t*, Da.midSegs );
 		DYNARR_RESET(coOrd,Da.mid_points);
 		DYNARR_RESET(track_p,Da.tracks);
@@ -2476,9 +2484,7 @@ STATUS_T CmdCornu( wAction_t action, coOrd pos )
 					Da.radius[1] = 0.0;
 					CreateBothEnds(1,-1,-1,-1);
 					SetUpCornuParms(&cp);
-					if (CallCornuM(Da.mid_points,Da.ends,Da.pos,&cp,&Da.crvSegs_da,TRUE)) {
-						Da.crvSegs_da_cnt = Da.crvSegs_da.cnt;
-					}
+					CallCornuM(Da.mid_points,Da.ends,Da.pos,&cp,&Da.crvSegs_da,TRUE);
 					InfoMessage( _("Drag arm in the direction of track") );
 					return C_CONTINUE;
 				}
@@ -2536,9 +2542,7 @@ STATUS_T CmdCornu( wAction_t action, coOrd pos )
 			}
 			CreateBothEnds(1,-1,-1,-1);
 			SetUpCornuParms(&cp);
-			if (CallCornuM(Da.mid_points,Da.ends,Da.pos,&cp,&Da.crvSegs_da,TRUE)) {
-				Da.crvSegs_da_cnt = Da.crvSegs_da.cnt;
-			}
+			CallCornuM(Da.mid_points,Da.ends,Da.pos,&cp,&Da.crvSegs_da,TRUE);
 			return C_CONTINUE;
 		} else  {					//This is after both ends exist
 			return AdjustCornuCurve( action&0xFF, pos, InfoMessage );
@@ -2652,8 +2656,7 @@ STATUS_T CmdCornu( wAction_t action, coOrd pos )
 			Da.ep1Segs_da_cnt = createEndPoint(Da.ep2Segs,Da.pos[1],TRUE,TRUE,TRUE,FALSE,
 			                                   Da.angle[1],0.0,zero,&Da.endHandle[1]);
 			SetUpCornuParms(&cp);
-			if (CallCornuM(Da.mid_points,Da.ends,Da.pos,&cp,&Da.crvSegs_da,TRUE)) { Da.crvSegs_da_cnt = Da.crvSegs_da.cnt; }
-			else { Da.crvSegs_da_cnt = 0; }
+			CallCornuM(Da.mid_points,Da.ends,Da.pos,&cp,&Da.crvSegs_da,TRUE);
 			CreateBothEnds(-1,-1,-1,-1);
 			Da.minRadius = CornuMinRadius(Da.pos,Da.crvSegs_da);
 			return C_CONTINUE;
@@ -2696,8 +2699,7 @@ STATUS_T CmdCornu( wAction_t action, coOrd pos )
 			Da.prevEndPoint = 1;
 			Da.prevSelected = -1;
 			SetUpCornuParms(&cp);
-			if (CallCornuM(Da.mid_points,Da.ends,Da.pos,&cp,&Da.crvSegs_da,TRUE)) { Da.crvSegs_da_cnt = Da.crvSegs_da.cnt; }
-			else { Da.crvSegs_da_cnt = 0; }
+			CallCornuM(Da.mid_points,Da.ends,Da.pos,&cp,&Da.crvSegs_da,TRUE);
 			CreateBothEnds(-1,-1,-1,-1);
 			Da.minRadius = CornuMinRadius(Da.pos,Da.crvSegs_da);
 			return C_CONTINUE;
@@ -2722,7 +2724,7 @@ STATUS_T CmdCornu( wAction_t action, coOrd pos )
 			Da.state = NONE;
 			Da.ep1Segs_da_cnt = 0;
 			Da.ep2Segs_da_cnt = 0;
-			Da.crvSegs_da_cnt = 0;
+			DYNARR_RESET( trkSeg_t, Da.crvSegs_da );
 			for (int i=0; i<2; i++) {
 				Da.radius[i] = 0.0;
 				Da.angle[i] = 0.0;
@@ -2742,7 +2744,7 @@ STATUS_T CmdCornu( wAction_t action, coOrd pos )
 		HighlightSelectedTracks(NULL, TRUE, TRUE);
 		if ( Da.state != NONE ) {
 			DrawCornuCurve(NULL,Da.ep1Segs,Da.ep1Segs_da_cnt,Da.ep2Segs,Da.ep2Segs_da_cnt,
-			               (trkSeg_p)Da.crvSegs_da.ptr,Da.crvSegs_da_cnt, NULL,
+			               (trkSeg_p)Da.crvSegs_da.ptr,Da.crvSegs_da.cnt, NULL,
 			               Da.extend[0]?&Da.extendSeg[0]:NULL,Da.extend[1]?&Da.extendSeg[1]:NULL,
 			               (trkSeg_p)Da.midSegs.ptr,Da.midSegs.cnt,wDrawColorBlack);
 		}
@@ -2758,7 +2760,7 @@ STATUS_T CmdCornu( wAction_t action, coOrd pos )
 		if (Da.state != NONE) {
 			Da.ep1Segs_da_cnt = 0;
 			Da.ep2Segs_da_cnt = 0;
-			Da.crvSegs_da_cnt = 0;
+			DYNARR_RESET( trkSeg_t, Da.crvSegs_da );
 			for (int i=0; i<2; i++) {
 				Da.radius[i] = 0.0;
 				Da.angle[i] = 0.0;
@@ -3049,8 +3051,7 @@ static STATUS_T CmdConvertTo(
 				                       FALSE);
 			}
 			SetUpCornuParms(&cp);
-			if (CallCornuM(Da.mid_points,Da.ends,Da.pos,&cp,&Da.crvSegs_da,TRUE)) { Da.crvSegs_da_cnt = Da.crvSegs_da.cnt; }
-			else { continue; }   //Checks that a solution can be found
+			if (!CallCornuM(Da.mid_points,Da.ends,Da.pos,&cp,&Da.crvSegs_da,TRUE)) { continue; }   //Checks that a solution can be found
 
 			// Do the deed - Create a replacement Cornu
 

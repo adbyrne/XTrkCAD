@@ -137,6 +137,25 @@ static void TopWhileVisibleScrollsToTop(void **state)
 }
 
 /**
+ * Text appended while the control is hidden is shown from its end once the
+ * control appears: the scroll waits for the "map" signal, as the line heights
+ * are only known then (Development Issues #65)
+ */
+static void AppendWhileHiddenShowsEnd(void **state)
+{
+	fixture_t * f = *state;
+
+	Fill(f);
+	// the scroll is tried while hidden, and put off until the map
+	RunPendingEvents();
+	gtk_widget_show_all(f->window);
+	RunPendingEvents();
+
+	assert_true(ScrollBottom(f) > 1.0);
+	assert_true(ScrollOffset(f) >= ScrollBottom(f) - 1.0);
+}
+
+/**
  * A position past the end of the text goes to the end of the text
  */
 static void PositionPastEndGoesToEnd(void **state)
@@ -176,6 +195,7 @@ wControl_p wMain(int argc, char **argv)
 	const struct CMUnitTest tests[] = {
 		cmocka_unit_test_setup_teardown(TopBeforeShowOpensAtTop, Setup, Teardown),
 		cmocka_unit_test_setup_teardown(TopWhileVisibleScrollsToTop, Setup, Teardown),
+		cmocka_unit_test_setup_teardown(AppendWhileHiddenShowsEnd, Setup, Teardown),
 		cmocka_unit_test_setup_teardown(PositionPastEndGoesToEnd, Setup, Teardown),
 		cmocka_unit_test_setup_teardown(PositionDoesNotMarkModified, Setup, Teardown),
 	};

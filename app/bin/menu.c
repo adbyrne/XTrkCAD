@@ -681,6 +681,8 @@ wControl_p AddToolbarButton(const char* helpStr, wIcon_p icon, long options,
 
 	HandleCmdGroupChange(cmdGroup);
 
+	// caller keeps ownership of icon
+
 	if (options & IC_TOGGLE) {
 		LOG( log_menu, 2, ( "Toggle toolbar button: %s\n", helpStr ) );
 		bb = wToggleCreateForToolbar(mainW, 0, 0, helpStr, icon,

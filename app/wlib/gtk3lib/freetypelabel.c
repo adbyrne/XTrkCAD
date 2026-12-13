@@ -239,6 +239,9 @@ wFTLabelCreate(const char* text, wDrawColor color)
 void
 wlibFTLabelChangeColor(wIcon_p icon, wDrawColor color)
 {
+	if(icon->bits) {
+		g_object_unref(icon->bits);
+	}
 	icon->bits = CreatePixbufFromFTLabel(icon->text, color);
 	icon->color = color;
 }

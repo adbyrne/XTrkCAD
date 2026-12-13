@@ -565,6 +565,22 @@ jobs:
       - name: Check for code that is never compiled
         run: python3 tools/check-preprocessor-switches.py
 
+  example-titles-check:
+    # Gating: every turnout and structure in the example layouts must still
+    # find its part in the parameter files by title, and a turnout's end
+    # points must still match the part's, as Manage > Update Turnouts and
+    # Structures checks them (Development Issues #84: renamed parts left the
+    # examples behind). Known exceptions are listed, with the reason, in
+    # tools/check-example-titles-exceptions.txt; a stale one fails too.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Self-test the check
+        run: python3 tools/check-example-titles.py --self-test
+      - name: Check the example layouts' parts
+        run: python3 tools/check-example-titles.py
+
   astyle-check:
     # Gating: fails if any tracked app/bin, app/wlib, app/help, or app/tools file is not
     # conformant with app/lib/astylerc (the last two added SF #701/#729-730 follow-up,

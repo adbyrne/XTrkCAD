@@ -362,3 +362,27 @@ HO-XYZ.xtp
 
 If you are just updating the Contents Label, you only need to do step 1
 If you are just changing the file name, you only need to do step 2.
+
+## Renaming or reshaping a part {#parameter-part-rename}
+
+A layout finds a turnout's or structure's part again by its title, exactly: Flip of a turnout,
+Manage > Update Turnouts and Structures and the parts list all look it up that way. Update also
+refuses a part whose end points are not where the placed turnout has them. So renaming a part,
+even changing its spacing or a `°` to `d`, or moving one of its end points, leaves every layout
+that uses it behind. Users' layouts can't be helped, but the examples in `app/lib/examples` can
+(\devissue{84}).
+
+CI's `example-titles-check` (`tools/check-example-titles.py`) fails when an example has a part
+that no parameter file of its scale has, or whose end points no longer match. When it fails on
+your change, either give the examples the new title, after checking the part is the same, or, if
+the part is really gone or changed shape, add the objects to
+`tools/check-example-titles-exceptions.txt`, whose header says why each kind is there. Run it
+locally before you push:
+
+```sh
+python3 tools/check-example-titles.py
+```
+
+An exception that matches nothing any more fails the check too, so remove its line when an
+example is fixed. `--write-exceptions` rewrites the list from what it finds, keeping the header;
+read the diff before committing it.
