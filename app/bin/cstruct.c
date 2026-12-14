@@ -60,6 +60,10 @@ static drawCmd_t structureD = {
 static wIndex_t structureCmdInx = -1;
 static wIndex_t structureHotBarCmdInx = -1;
 static void CancelPlacementFromFile(int fileIndex);
+static void StructurePlacementChange( long changes );
+static void StructureChangeList( long changes );
+/** TRUE while StructureChange() rebuilds the list */
+static BOOL_T listFromCode = FALSE;
 static wIndex_t structureInx;
 static long hideStructureWindow;
 static void RedrawStructure( wControl_p d, void * context, wWinPix_t x,
@@ -334,6 +338,22 @@ static BOOL_T ReadStructureParam(
 }
 
 
+/**
+ * Whether a structure definition can be offered for a scale: its parameter
+ * file is loaded, it wasn't deleted (Custom Management leaves no segments),
+ * and it fits the scale. The Structure list shows just these.
+ *
+ * \param to IN the definition
+ * \param scale IN the scale
+ * \return TRUE if it can be used
+ */
+static BOOL_T StructureUsable( turnoutInfo_t * to, SCALEINX_T scale )
+{
+	return IsParamValid(to->paramFileIndex) &&
+	       to->segCnt > 0 &&
+	       FIT_NONE != CompatibleScale( FIT_STRUCTURE, to->scaleInx, scale );
+}
+
 EXPORT turnoutInfo_t * StructAdd( long mode, SCALEINX_T scale, wControl_p list,
                                   coOrd * maxDim )
 {
@@ -342,9 +362,7 @@ EXPORT turnoutInfo_t * StructAdd( long mode, SCALEINX_T scale, wControl_p list,
 	structureInx = 0;
 	for ( inx = 0; inx < structureInfo_da.cnt; inx++ ) {
 		to = structureInfo(inx);
-		if ( IsParamValid(to->paramFileIndex) &&
-		     to->segCnt > 0 &&
-		     (FIT_NONE != CompatibleScale( FIT_STRUCTURE, to->scaleInx, scale )) ) {
+		if ( StructureUsable( to, scale ) ) {
 			if (to1 == NULL) {
 				to1 = to;
 			}
@@ -585,7 +603,7 @@ static void RescaleStructure( void )
 }
 
 
-static void structureChange( long changes )
+static void StructureChangeList( long changes )
 {
 	static const char * lastScaleName = NULL;
 	if (structureW == NULL) {
@@ -618,6 +636,22 @@ static void structureChange( long changes )
 	/*RescaleStructure();*/
 	RedrawStructure( structureD.d, NULL, 0, 0 );
 	return;
+}
+
+/**
+ * Update the Structure list after a change of scale or parameter files
+ * (StructureChangeList()). Selecting a list entry from code, and clearing
+ * the list, which makes GTK select the next row, call StructureDlgUpdate()
+ * as a click would: listFromCode keeps it from placing the floating part or
+ * putting another part in its place.
+ *
+ * \param changes IN what changed, CHANGE_*
+ */
+static void StructureChange( long changes )
+{
+	listFromCode = TRUE;
+	StructureChangeList( changes );
+	listFromCode = FALSE;
 }
 
 
@@ -662,8 +696,13 @@ static wBool_t StructureDlgUpdate(
 	if ( inx != I_LIST ) { return(0); }
 	to = (turnoutInfo_t*)wListGetItemContext( pg->paramPtr[inx].control,
 	        (wIndex_t)*(long*)valueP );
-	NewStructure();
-	curStructure = to;
+	// A part picked in the list places the floating one first and takes its
+	// place. A selection made while StructureChange() rebuilds the list does
+	// neither: StructureChange() keeps the current part where it can.
+	if ( !listFromCode ) {
+		NewStructure();
+		curStructure = to;
+	}
 	ShowPierL();
 	RedrawStructure( structureD.d, NULL, 0, 0 );
 
@@ -854,6 +893,41 @@ static void CancelPlacementFromFile(int fileIndex)
 	    curStructure->paramFileIndex == fileIndex &&
 	    (cmdInx == structureCmdInx || cmdInx == structureHotBarCmdInx)) {
 		Reset();
+		InfoMessage(_("The part being placed is no longer available"));
+	}
+}
+
+/**
+ * End the placement of a structure that can't be used any more: after a
+ * scale change it may not fit the new scale, and Custom Management may have
+ * deleted it. Otherwise StructureChange() would put the first part of the
+ * new list in its place, and that part, or the old one when the dialog is
+ * hidden, would float at the old position, ready to be placed. Ends the
+ * command, as the unloading of the part's file does
+ * (CancelPlacementFromFile()).
+ *
+ * A change notification of its own, registered at startup, before
+ * StructureChange() (registered with the dialog), so it sees the part before
+ * the list is rebuilt, and also when the part is placed from the hot bar or
+ * with the dialog hidden, which StructureChange() ignores.
+ *
+ * \param changes IN what changed, CHANGE_*
+ */
+static void StructurePlacementChange( long changes )
+{
+	wIndex_t cmdInx = GetCurrentCommand();
+
+	if ( (changes & (CHANGE_SCALE | CHANGE_PARAMS)) == 0 ||
+	     Dst.state == 0 || curStructure == NULL ||
+	     (cmdInx != structureCmdInx && cmdInx != structureHotBarCmdInx) ||
+	     StructureUsable( curStructure, GetLayoutCurScale() ) ) {
+		return;
+	}
+	Reset();
+	if ( IsParamValid(curStructure->paramFileIndex) &&
+	     curStructure->segCnt > 0 ) {
+		InfoMessage(_("The part being placed doesn't fit the layout scale"));
+	} else {
 		InfoMessage(_("The part being placed is no longer available"));
 	}
 }
@@ -1074,13 +1148,13 @@ static STATUS_T CmdStructure(
 			                               TRUE,
 			                               0l,
 			                               StructureDlgUpdate );
-			RegisterChangeNotification( structureChange );
+			RegisterChangeNotification( StructureChange );
 		}
 		FormDialogOkActive( &structurePG, TRUE );
 		structureIndex = wListGetIndex( structureListL );
 		structurePtr = curStructure;
 		wShow( structureW );
-		structureChange( CHANGE_PARAMS );
+		StructureChange( CHANGE_PARAMS );
 		if (curStructure == NULL) {
 			NoticeMessage( MSG_STRUCT_NO_STRUCTS, _("Ok"), NULL );
 			return C_TERMINATE;
@@ -1140,7 +1214,10 @@ static STATUS_T CmdStructure(
 		return C_CONTINUE;
 
 	case C_CANCEL:
-		//wHide( structureW );
+		// The dialog only works while the command runs, as Fixed-Track's
+		if ( structureW ) {
+			wHide( structureW );
+		}
 		Dst.state = 0;
 		return C_TERMINATE;
 
@@ -1218,7 +1295,7 @@ static STATUS_T CmdStructureHotBar(
 	switch (action & 0xFF) {
 
 	case C_START:
-		//structureChange( CHANGE_PARAMS );
+		//StructureChange( CHANGE_PARAMS );
 		if (curStructure == NULL) {
 			NoticeMessage( MSG_STRUCT_NO_STRUCTS, _("Ok"), NULL );
 			return C_TERMINATE;
@@ -1292,6 +1369,7 @@ EXPORT void InitCmdStruct( wMenu_p menu )
 	                                       "cmdStructureHotBar", "", NULL, LEVEL0_50,
 	                                       IC_WANT_MOVE|IC_STICKY|IC_CMDMENU|IC_POPUP2, 0, NULL );
 	FormRegister( &structurePG );
+	RegisterChangeNotification( StructurePlacementChange );
 	if ( structPopupM == NULL ) {
 		structPopupM = MenuRegister( "Structure Rotate" );
 		AddRotateMenu( structPopupM, StructRotate );

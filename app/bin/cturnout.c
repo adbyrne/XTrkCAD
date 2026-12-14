@@ -76,6 +76,10 @@ static drawCmd_t turnoutD = {
 static wIndex_t turnoutCmdInx = -1;
 static wIndex_t turnoutHotBarCmdInx = -1;
 static void CancelPlacementFromFile(int fileIndex);
+static void TurnoutPlacementChange(long changes);
+static void TurnoutChangeList(long changes);
+/** TRUE while TurnoutChange() rebuilds the list */
+static BOOL_T listFromCode = FALSE;
 static wIndex_t turnoutInx;
 static long hideTurnoutWindow;
 static void RedrawTurnout( wControl_p d, void * context, wWinPix_t x,
@@ -471,6 +475,22 @@ static BOOL_T ReadTurnoutParam(
 }
 
 
+/**
+ * Whether a turnout definition can be offered for a scale: its parameter
+ * file is loaded, it wasn't deleted (Custom Management leaves no segments),
+ * and it fits the scale. The Add Fixed-Track list shows just these.
+ *
+ * \param to IN the definition
+ * \param scale IN the scale
+ * \return TRUE if it can be used
+ */
+static BOOL_T TurnoutUsable(turnoutInfo_t* to, SCALEINX_T scale)
+{
+	return IsParamValid(to->paramFileIndex) &&
+	       to->segCnt > 0 &&
+	       FIT_NONE != CompatibleScale(FIT_TURNOUT, to->scaleInx, scale);
+}
+
 EXPORT turnoutInfo_t* TurnoutAdd(long mode, SCALEINX_T scale, wControl_p list,
                                  coOrd* maxDim, EPINX_T epCnt)
 {
@@ -479,10 +499,7 @@ EXPORT turnoutInfo_t* TurnoutAdd(long mode, SCALEINX_T scale, wControl_p list,
 	turnoutInx = 0;
 	for (inx = 0; inx < turnoutInfo_da.cnt; inx++) {
 		to = turnoutInfo(inx);
-		if (IsParamValid(to->paramFileIndex) &&
-		    to->segCnt > 0 &&
-		    (FIT_NONE != CompatibleScale(FIT_TURNOUT, to->scaleInx, scale)) &&
-		    /*strcasecmp( to->scale, scaleName ) == 0 && */
+		if (TurnoutUsable(to, scale) &&
 		    (epCnt <= 0 || epCnt == to->endCnt)) {
 			if (to1 == NULL) {
 				to1 = to;
@@ -2115,7 +2132,7 @@ static void RescaleTurnout(void)
 }
 
 
-static void TurnoutChange(long changes)
+static void TurnoutChangeList(long changes)
 {
 	static const char* lastScaleName = NULL;
 	if (turnoutW == NULL) {
@@ -2151,6 +2168,22 @@ static void TurnoutChange(long changes)
 	/*RescaleTurnout();*/
 	RedrawTurnout( turnoutD.d, NULL, 0, 0 );
 	return;
+}
+
+/**
+ * Update the Add Fixed-Track list after a change of scale or parameter
+ * files (TurnoutChangeList()). Selecting a list entry from code, and
+ * clearing the list, which makes GTK select the next row, call
+ * TurnoutDlgUpdate() as a click would: listFromCode keeps it from placing
+ * the floating part or putting another part in its place.
+ *
+ * \param changes IN what changed, CHANGE_*
+ */
+static void TurnoutChange(long changes)
+{
+	listFromCode = TRUE;
+	TurnoutChangeList(changes);
+	listFromCode = FALSE;
 }
 
 static void RedrawTurnout( wControl_p d, void * context, wWinPix_t x,
@@ -2190,8 +2223,13 @@ static wBool_t TurnoutDlgUpdate(
 	if (inx != I_LIST) { return(FALSE); }
 	to = (turnoutInfo_t*)wListGetItemContext(pg->paramPtr[inx].control,
 	        (wIndex_t) * (long*)valueP);
-	AddTurnout();
-	curTurnout = to;
+	// A part picked in the list places the floating one first and takes its
+	// place. A selection made while TurnoutChange() rebuilds the list does
+	// neither: TurnoutChange() keeps the current part where it can.
+	if (!listFromCode) {
+		AddTurnout();
+		curTurnout = to;
+	}
 	RedrawTurnout( turnoutD.d, NULL, 0, 0 );
 
 	return(FALSE);
@@ -2854,6 +2892,40 @@ static void CancelPlacementFromFile(int fileIndex)
 }
 
 /**
+ * End the placement of a turnout that can't be used any more: after a scale
+ * change it may not fit the new scale, and Custom Management may have
+ * deleted it. Otherwise TurnoutChange() would put the first part of the new
+ * list in its place, and that part, or the old one when the dialog is
+ * hidden, would float at the old position, ready to be placed. Ends the
+ * command, as the unloading of the part's file does
+ * (CancelPlacementFromFile()).
+ *
+ * A change notification of its own, registered before TurnoutChange(), so
+ * it sees the part before the list is rebuilt, and also when the part is
+ * placed from the hot bar or with the dialog hidden, which TurnoutChange()
+ * ignores.
+ *
+ * \param changes IN what changed, CHANGE_*
+ */
+static void TurnoutPlacementChange(long changes)
+{
+	wIndex_t cmdInx = GetCurrentCommand();
+
+	if ((changes & (CHANGE_SCALE | CHANGE_PARAMS)) == 0 ||
+	    Dto.state == 0 || curTurnout == NULL ||
+	    (cmdInx != turnoutCmdInx && cmdInx != turnoutHotBarCmdInx) ||
+	    TurnoutUsable(curTurnout, GetLayoutCurScale())) {
+		return;
+	}
+	Reset();
+	if (IsParamValid(curTurnout->paramFileIndex) && curTurnout->segCnt > 0) {
+		InfoMessage(_("The part being placed doesn't fit the layout scale"));
+	} else {
+		InfoMessage(_("The part being placed is no longer available"));
+	}
+}
+
+/**
  * Process the mouse events for laying track.
  *
  * \param action IN event type
@@ -3283,6 +3355,7 @@ EXPORT void InitCmdTurnout(wMenu_p menu)
 	turnoutHotBarCmdInx = AddMenuButton(menu, CmdTurnoutHotBar, "cmdTurnoutHotBar",
 	                                    "", NULL, LEVEL0_50, IC_WANT_MOVE | IC_STICKY | IC_LCLICK | IC_CMDMENU |
 	                                    IC_POPUP2, 0, NULL);
+	RegisterChangeNotification(TurnoutPlacementChange);
 	RegisterChangeNotification(TurnoutChange);
 	FormRegister(&turnoutPG);
 	log_turnout = LogFindIndex("turnout");

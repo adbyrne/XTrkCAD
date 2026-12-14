@@ -1227,7 +1227,7 @@ EXPORT void DoLoad( void )
 EXPORT void DoExamples( void )
 {
 	if (examplesFile_fs == NULL) {
-		examplesFile_fs = wFilSelCreate( mainW, FS_LOAD, FSO_SETFOLDERALWAYS,
+		examplesFile_fs = wFilSelCreate( mainW, FS_LOAD, 0,
 		                                 _("Example Tracks"),
 		                                 sSourceFilePattern, LoadExample, NULL );
 	}
@@ -1676,7 +1676,7 @@ static int DoExportTracks(
 	CHECK( fileName != NULL );
 	CHECK( cnt == 1 );
 
-	SetCurrentPath( IMPORTPATHKEY, fileName[ 0 ] );
+	SetCurrentPath( LAYOUTPATHKEY, fileName[ 0 ] );
 	f = fopen( fileName[ 0 ], "w" );
 	if (f==NULL) {
 		NoticeMessage( MSG_OPEN_FAIL, _("Continue"), NULL, _("Export"), fileName[0],

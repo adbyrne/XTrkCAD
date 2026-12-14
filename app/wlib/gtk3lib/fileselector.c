@@ -337,8 +337,7 @@ FreeFileNames(char **names)
  * \param mode      IN  FS_LOAD, FS_SAVE or FS_UPDATE (save into an existing
  *                      file, no overwrite confirmation)
  * \param opt       IN  FSO_ flags: FSO_PICTURES (filters from image formats),
- *                      FSO_MULTIPLEFILES (multi selection),
- *                      FSO_SETFOLDERALWAYS (set start folder on every call)
+ *                      FSO_MULTIPLEFILES (multi selection)
  * \param title     IN  dialog title
  * \param pattList  IN  list of filter patterns, see CreateFilters(), may be
  *                      NULL if FSO_PICTURES is set or no filter is wanted
@@ -376,6 +375,34 @@ struct wFilSel_t * wFilSelCreate(
 }
 
 /**
+ * The folder a file selector starts in. A stored folder may be gone, e.g. on
+ * a USB or network drive that isn't there now: then the nearest folder above
+ * it that exists, or the home folder. The stored folder itself is left alone,
+ * so it is used again once it is back.
+ *
+ * \param dirName IN the folder to start in
+ * \return a folder that exists, free with g_free()
+ */
+static char *ExistingFolder(const char *dirName)
+{
+	char *folder = g_strdup(dirName);
+
+	while (!g_file_test(folder, G_FILE_TEST_IS_DIR)) {
+		char *parent = g_path_get_dirname(folder);
+
+		// "." for a relative name, or the root of a drive that is gone
+		if (strcmp(parent, folder) == 0 || strcmp(parent, ".") == 0) {
+			g_free(parent);
+			g_free(folder);
+			return g_strdup(g_get_home_dir());
+		}
+		g_free(folder);
+		folder = parent;
+	}
+	return folder;
+}
+
+/**
  * Show and handle the file selection dialog.
  *
  * When saving (FS_SAVE or FS_UPDATE) and the selected filter has a default
@@ -394,7 +421,8 @@ struct wFilSel_t * wFilSelCreate(
  *   still change before the caller writes it.
  *
  * \param fs        IN  file selection
- * \param dirName   IN  starting directory, may be NULL
+ * \param dirName   IN  starting directory, applied on every call, may be NULL
+ *                      or empty; if it is gone, see ExistingFolder()
  * If wFilSelSetPlayback() gave a file name, the action is called with that
  * name and no dialog is shown.
  *
@@ -436,15 +464,6 @@ int wFilSelect( struct wFilSel_t * fs, const char * dirName )
 			        GTK_FILE_CHOOSER(fs->window), TRUE);
 		}
 
-		// NOTE: this is not the recommended way to set the folder
-		// See https://docs.gtk.org/gtk3/method.FileChooser.set_current_folder.html
-		// However this works for now
-		// TODO: revisit how to set the current folder
-		if (dirName) {
-			gtk_file_chooser_set_current_folder(
-			        GTK_FILE_CHOOSER(fs->window), dirName );
-		}
-
 		if (fs->opt & FSO_MULTIPLEFILES) {
 			gtk_file_chooser_set_select_multiple(
 			        GTK_FILE_CHOOSER(fs->window), TRUE);
@@ -453,12 +472,20 @@ int wFilSelect( struct wFilSel_t * fs, const char * dirName )
 		if (fs->filters) {
 			AddFilters(fs);
 		}
-	} else if ((fs->opt & FSO_SETFOLDERALWAYS) && dirName) {
-		gtk_file_chooser_set_current_folder(
-		        GTK_FILE_CHOOSER(fs->window), dirName );
 	}
 
 	GtkFileChooser *chooser = GTK_FILE_CHOOSER(fs->window);
+
+	// On every call: the native dialogs of Windows, macOS and the portal
+	// start in the folder last set here, not in the one the user last
+	// chose, and the caller's folder may have changed since (another
+	// dialog sharing it, Recent Files, ...).
+	if (dirName && dirName[0]) {
+		char *folder = ExistingFolder(dirName);
+
+		gtk_file_chooser_set_current_folder(chooser, folder);
+		g_free(folder);
+	}
 
 	for (;;) {
 		int resp = gtk_native_dialog_run(GTK_NATIVE_DIALOG(fs->window));
