@@ -482,11 +482,9 @@ static void ProcessDxfFile(
 
 	// Header
 	time(&clock);
-	snprintf(tmp, sizeof tmp, "#%s Version: %s, Date: %s", sProdName, sVersion,
-	         ctime(&clock));
+	sprintf(tmp, "#%s Version: %s, Date: %s", sProdName, sVersion, ctime(&clock));
 	dxfAddOutput(tmp);
-	snprintf(tmp, sizeof tmp, "VERSION %d %s\n", iParamVersion,
-	         PARAMVERSIONVERSION);
+	sprintf(tmp, "VERSION %d %s\n", iParamVersion, PARAMVERSIONVERSION);
 	dxfAddOutput(tmp);
 
 	eSection = eNone;
