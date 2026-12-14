@@ -1059,9 +1059,15 @@ foreach(_xtrkcad_dxfimport_case IN LISTS _xtrkcad_dxfimport_cases)
         TIMEOUT 120
         ENVIRONMENT "HOME=${_xtrkcad_dxfimport_home}"
         RUN_SERIAL TRUE
-        PASS_REGULAR_EXPRESSION "dxfimport: ${_xtrkcad_dxfimport_${_xtrkcad_dxfimport_case}_objects} objects\n(.*\n)?Regression Tests Pass"
-        FAIL_REGULAR_EXPRESSION "NOTICE:|Regression Tests Fail"
     )
+    # The count and the notices only reach the output outside Windows; there
+    # the exit code and the _check below, on the XTI file, are the result.
+    if(NOT WIN32)
+        set_tests_properties("RegressionDxfImport.${_xtrkcad_dxfimport_case}" PROPERTIES
+            PASS_REGULAR_EXPRESSION "dxfimport: ${_xtrkcad_dxfimport_${_xtrkcad_dxfimport_case}_objects} objects\n(.*\n)?Regression Tests Pass"
+            FAIL_REGULAR_EXPRESSION "NOTICE:|Regression Tests Fail"
+        )
+    endif()
     add_test(NAME "RegressionDxfImport.${_xtrkcad_dxfimport_case}_check"
         COMMAND sh "${CMAKE_SOURCE_DIR}/tools/check-dxfimport-test.sh"
             "${_xtrkcad_dxfimport_home}/.${XTRKCAD_BIN}/dxfimport-${_xtrkcad_dxfimport_case}.xti"
