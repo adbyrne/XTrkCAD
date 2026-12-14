@@ -70,14 +70,18 @@ wBool_t IsParamValid(
 
 /**
  * Get the folder parameter files were last loaded from. Until there is one,
- * it is the layout folder.
+ * it is the layout folder. Loading from an installation's parameter folder
+ * doesn't store it (LoadParamFile()), so a stored one that is inside an
+ * installation, e.g. one an older version wrote to the preferences, is
+ * ignored as well.
  *
  * \return the folder
  */
 
 char *GetParamFileDir(void)
 {
-	if (!HasCurrentPath(PARAMETERPATHKEY)) {
+	if (!HasCurrentPath(PARAMETERPATHKEY)
+	    || IsSystemParamDir(GetCurrentPath(PARAMETERPATHKEY))) {
 		return (GetCurrentPath(LAYOUTPATHKEY));
 	}
 	return (GetCurrentPath(PARAMETERPATHKEY));

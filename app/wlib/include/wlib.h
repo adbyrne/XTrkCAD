@@ -320,7 +320,6 @@ wControl_p wDrawCreate(wControl_p parent, wWinPix_t x, wWinPix_t y,
 
 #define FSO_MULTIPLEFILES 1
 #define FSO_PICTURES 2
-#define FSO_SETFOLDERALWAYS 8
 
 struct wFilSel_t;
 typedef enum { FS_SAVE, FS_LOAD, FS_UPDATE } wFilSelMode_e;

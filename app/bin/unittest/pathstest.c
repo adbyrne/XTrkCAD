@@ -196,6 +196,29 @@ static void FindSystemParamNameTest(void **state)
 	assert_null(FindSystemParamName(SEP "share" SEP "xtrkcad" SEP "a.xtp"));
 	assert_null(FindSystemParamName(SEP "share" SEP "xtrkcad"));
 	assert_null(FindSystemParamName(""));
+#ifdef WINDOWS
+	// Case doesn't matter on Windows
+	assert_string_equal(FindSystemParamName(SEP "Program Files" SEP "XTrkCad"
+	                                        SEP "Share" SEP "XTrkCad" SEP
+	                                        "Params" SEP "A.xtp"), "A.xtp");
+#else
+	assert_null(FindSystemParamName(SEP "opt" SEP "Share" SEP "XTrkCad" SEP
+	                                "params" SEP "a.xtp"));
+#endif
+}
+
+#define SYSDIR(app) SEP "opt" SEP "share" SEP app SEP "params"
+
+static void IsSystemParamDirTest(void **state)
+{
+	(void)state;
+	assert_true(IsSystemParamDir(SYSDIR("xtrkcad")));
+	assert_true(IsSystemParamDir(SYSDIR("xtrkcad-5.3.0") SEP));
+	assert_true(IsSystemParamDir(SYSDIR("xtrkcad") SEP "sub"));
+	assert_false(IsSystemParamDir(SYSDIR("xtrkcad-backup")));
+	assert_false(IsSystemParamDir(SEP "home" SEP "me" SEP "params"));
+	assert_false(IsSystemParamDir(SEP "opt" SEP "share" SEP "xtrkcad"));
+	assert_false(IsSystemParamDir(""));
 }
 
 int main(void)
@@ -208,6 +231,7 @@ int main(void)
 		cmocka_unit_test(FindExtensionTest),
 		cmocka_unit_test(AddExtensionTest),
 		cmocka_unit_test(FindSystemParamNameTest),
+		cmocka_unit_test(IsSystemParamDirTest),
 	};
 	return cmocka_run_group_tests(tests, NULL, NULL);
 }

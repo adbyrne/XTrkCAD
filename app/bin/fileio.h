@@ -61,7 +61,6 @@ extern wBool_t executableOk;
 #define PARTLISTPATHKEY "parts"
 #define CARSPATHKEY "cars"
 #define PARAMETERPATHKEY "params"
-#define IMPORTPATHKEY "import"
 #define MACROPATHKEY "macro"
 #define CUSTOMPATHKEY "custom"
 #define ARCHIVEPATHKEY "archive"

@@ -178,7 +178,8 @@ int HasCurrentPath(const char *pathType)
  * installed XTrackCAD, of this or another version:
  * .../share/\<app name\>/params/\<name\>. \<app name\> is xtrkcad, optionally
  * followed by a version (xtrkcad-5.4.0, flatpak: xtrkcad5_4_0), -beta or -gtk.
- * Other directories, such as a user's xtrkcad-backup, don't match.
+ * Other directories, such as a user's xtrkcad-backup, don't match. On Windows
+ * the case of the names doesn't matter, as it doesn't for the file system.
  *
  * \param path IN full path of the parameter file
  * \return the part of path after params/, NULL if not in such a directory
@@ -188,8 +189,17 @@ const char *FindSystemParamName(const char *path)
 {
 	static const char prefix[] = FILE_SEP_CHAR "share" FILE_SEP_CHAR "xtrkcad";
 	static const char params[] = FILE_SEP_CHAR "params" FILE_SEP_CHAR;
-	const char *found = path;
+	const char *result = NULL;
+	// The names are searched for in a copy: in lower case on Windows
+	char *copy = strdup(path);
+	const char *found = copy;
 
+	CHECK(copy != NULL);
+#ifdef WINDOWS
+	for (char *p = copy; *p; p++) {
+		*p = (char)tolower((unsigned char)*p);
+	}
+#endif
 	while ((found = strstr(found, prefix)) != NULL) {
 		const char *suffix = found + strlen(prefix);
 		const char *end = strchr(suffix, FILE_SEP_CHAR[0]);
@@ -205,10 +215,39 @@ const char *FindSystemParamName(const char *path)
 		    || (suffix[0] == '-' && isdigit((unsigned char)suffix[1]))
 		    || (len == 5 && strncmp(suffix, "-beta", len) == 0)
 		    || (len == 4 && strncmp(suffix, "-gtk", len) == 0)) {
-			return end + strlen(params);
+			result = path + (end - copy) + strlen(params);
+			break;
 		}
 	}
-	return NULL;
+	free(copy);
+	return result;
+}
+
+/**
+ * Check whether a folder is, or is inside, the parameter directory of an
+ * installed XTrackCAD, of this or another version (see
+ * FindSystemParamName()).
+ *
+ * \param dir IN full path of the folder
+ * \return TRUE if it is
+ */
+
+int IsSystemParamDir(const char *dir)
+{
+	size_t len = strlen(dir);
+	char *file = malloc(len + 2);
+	int isSystem;
+
+	CHECK(file != NULL);
+	// FindSystemParamName() wants params/ followed by a name, the name may
+	// be empty
+	strcpy(file, dir);
+	if (len == 0 || file[len - 1] != FILE_SEP_CHAR[0]) {
+		strcat(file, FILE_SEP_CHAR);
+	}
+	isSystem = FindSystemParamName(file) != NULL;
+	free(file);
+	return isSystem;
 }
 
 /**

@@ -367,7 +367,13 @@ static BOOL_T IsSystemParamFile(const char * path)
 		return TRUE;
 	}
 	MakeFullpath(&systemDir, wGetAppLibDir(), "params" FILE_SEP_CHAR, NULL);
+#ifdef WINDOWS
+	// The file system doesn't care about case, and neither do paths the user
+	// types or old preferences
+	isSystem = (_strnicmp(path, systemDir, strlen(systemDir)) == 0);
+#else
 	isSystem = (strncmp(path, systemDir, strlen(systemDir)) == 0);
+#endif
 	free(systemDir);
 	return isSystem;
 }

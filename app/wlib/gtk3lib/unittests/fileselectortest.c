@@ -15,6 +15,7 @@
 #include <cmocka.h>
 
 #include "../fileselector.c"
+#include <glib/gstdio.h>
 
 /**
  * Create a filter with the given default extension, NULL for none.
@@ -255,6 +256,49 @@ static void PlaybackCleared(void **state)
 	assert_null(playbackFileName);
 }
 
+/* A folder that exists is used as it is. */
+static void ExistingFolderKept(void **state)
+{
+	(void)state;
+	char *tmp = g_dir_make_tmp("xtrkcad-fs-XXXXXX", NULL);
+	char *folder;
+
+	assert_non_null(tmp);
+	folder = ExistingFolder(tmp);
+	assert_string_equal(folder, tmp);
+	g_free(folder);
+	g_rmdir(tmp);
+	g_free(tmp);
+}
+
+/* A folder that is gone: the nearest folder above it that exists. */
+static void MissingFolderGivesParent(void **state)
+{
+	(void)state;
+	char *tmp = g_dir_make_tmp("xtrkcad-fs-XXXXXX", NULL);
+	char *missing = g_build_filename(tmp, "gone", "deeper", NULL);
+	char *folder;
+
+	assert_non_null(tmp);
+	folder = ExistingFolder(missing);
+	assert_string_equal(folder, tmp);
+	g_free(folder);
+	g_free(missing);
+	g_rmdir(tmp);
+	g_free(tmp);
+}
+
+/* Nothing of it exists, e.g. a relative name: the home folder. */
+static void NothingLeftGivesHome(void **state)
+{
+	(void)state;
+	char *folder = ExistingFolder("xtrkcad-no-such-folder" G_DIR_SEPARATOR_S
+	                              "layouts");
+
+	assert_string_equal(folder, g_get_home_dir());
+	g_free(folder);
+}
+
 int main(void)
 {
 	const struct CMUnitTest tests[] = {
@@ -270,6 +314,9 @@ int main(void)
 		cmocka_unit_test(NoPatternNoFilters),
 		cmocka_unit_test(PlaybackSelectsOnce),
 		cmocka_unit_test(PlaybackCleared),
+		cmocka_unit_test(ExistingFolderKept),
+		cmocka_unit_test(MissingFolderGivesParent),
+		cmocka_unit_test(NothingLeftGivesHome),
 	};
 
 	return cmocka_run_group_tests(tests, NULL, NULL);

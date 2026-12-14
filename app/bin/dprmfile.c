@@ -447,7 +447,7 @@ void DoParamFiles(void * junk)
 		                              NULL, NULL,
 		                              TRUE, F_RESIZE | F_RECALLSIZE, ParamFileDlgUpdate);
 		paramFile_fs = wFilSelCreate(mainW, FS_LOAD,
-		                             FSO_MULTIPLEFILES | FSO_SETFOLDERALWAYS,
+		                             FSO_MULTIPLEFILES,
 		                             _("Load Parameters"), _("Parameter files (*.xtp)|*.xtp"), LoadParamFile, NULL);
 	}
 	FormLoadControls(&paramFilePG);

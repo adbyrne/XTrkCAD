@@ -122,6 +122,8 @@ int LoadDocumentFile(
 	FormDialogOkActive(&fileNotePG, TRUE);
 	strscpy(fileNoteData.path, *fileName, PATHMAXIMUMLENGTH );
 	FormLoadSingleControl(&fileNotePG, I_PATH);
+	// The next Browse starts in this file's folder
+	SetCurrentPath(DOCUMENTPATHKEY, *fileName);
 
 	return(0);
 }
@@ -133,8 +135,11 @@ int LoadDocumentFile(
  */
 static void NoteFileBrowse(void * junk)
 {
-	documentFile_fs = wFilSelCreate(mainW, FS_LOAD, 0, _("Add Document"),
-	                                DOCUMENTFILEPATTERN, LoadDocumentFile, NULL);
+	// A file selector can't be destroyed: create it once
+	if (documentFile_fs == NULL) {
+		documentFile_fs = wFilSelCreate(mainW, FS_LOAD, 0, _("Add Document"),
+		                                DOCUMENTFILEPATTERN, LoadDocumentFile, NULL);
+	}
 
 	wFilSelect(documentFile_fs, GetCurrentPath(DOCUMENTPATHKEY));
 
