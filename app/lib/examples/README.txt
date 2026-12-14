@@ -14,7 +14,8 @@ Kinds of parts
 --------------
 
 Each example is in one of four groups. Stock and Dated examples are in
-this folder, Custom ones in "Custom parts", Utility ones in "Utilities":
+this folder, Showcase ones in "Showcase layouts", Utility ones in
+"Utilities":
 
   Stock     Every turnout and structure is a part from the parameter
             files that come with XTrackCAD, under the same name, and
@@ -26,10 +27,12 @@ this folder, Custom ones in "Custom parts", Utility ones in "Utilities":
             files. The layout works; those few objects keep their own
             copy of the part.
 
-  Custom    Showcase layouts whose authors defined many parts of their
-            own: scratch-built and kitbashed structures, kits and
-            vehicles that were never in the parameter files, trees and
-            scenery. Kept as they were made.
+  Showcase  Large, detailed layouts whose authors drew most of their
+            parts themselves: track, scratch-built and kitbashed
+            structures, kits and vehicles that the parameter files
+            don't have, trees and scenery. Kept as they were made; you
+            can look at them and borrow ideas, but their parts aren't
+            in the parameter files to build with.
 
   Utility   Not a layout: a test sheet or a set of drawings.
 
@@ -64,12 +67,12 @@ MaerklinLayout_ReverseLoop4.xtc
     Josephsdorf. HO, Maerklin C track on a 4x8 sheet. Shared on the
     users' group by Adam Richards as his own layout.
 ntrak4.xtc, ntrak6.xtc, ntrak8.xtc
-    NTRAK module layouts. N. Source not stated.
+    NTRAK modules of different lengths. N. Dave Bullis.
 Station_and_Circles_mrklnhomde_2013_02_jruppert.xtc
     Station and Circles, for 3 trains. HO, Maerklin. J. Ruppert.
 timesavr.xtc
-    The Timesaver switching contest. HO, Atlas. Used by the regression
-    tests.
+    The Timesaver switching contest. HO, Atlas. Dave Bullis. Used by
+    the regression tests.
 
 Dated (this folder)
 -------------------
@@ -87,14 +90,15 @@ Bridge_over_central_station.xtc
     Source not stated.
 cascade.xtc
     CPR in BC, Cascade Division: Vancouver to Connaught Tunnel. N, Peco
-    Code 55. Source not stated.
+    Code 55. Dave Bullis's own layout; Utilities/Control-Panels.xtc has
+    its control panels.
 Central_Station_City_mrklnhomde_2013_06_jruppert.xtc
     Central Station, City. HO, Maerklin. J. Ruppert.
 iota.xtc
     Iota, based on Richard Francaviglia's layout. HO, NMRA turnouts.
 katoxing.xtc
     Kato N-Scale Plan 2, from the Kato 1995 catalog. N, Kato Unitrack
-    (older drawings).
+    (older drawings). Dave Bullis.
 laurel_hon3.xtc
     Laurel Highland RR, narrow gauge version. HOn3, NMRA turnouts.
     Drawn by Martin Fischer, after a plan in Model Railroader in the
@@ -103,18 +107,21 @@ Mianne Benchwork.xtc
     Mianne benchwork. HO. Benchwork parts like those in the
     Mianne-Bench parameter file.
 mr03.xtc
-    From a Model Railroader layout contest. N, Peco Code 80.
+    Dave Bullis's winning entry in a Model Railroader contest for
+    computer-designed layouts; drawing it was the start of XTrkCad. N,
+    Peco Code 80.
 pmi.xtc
-    Pittsburgh, Midvale & Ironton RR. HO, NMRA turnouts. Source not
-    stated.
+    Pittsburgh, Midvale & Ironton RR. HO, NMRA turnouts. Drawn by
+    Martin Fischer, from a plan published in 101 Track Plans by Linn H.
+    Westcott.
 port_dinllean.xtc
     Double Garage. OO, Peco. Layout plan by Adam (tynewydd962).
 rack-rail-ski-train-t-trak-triple-double-wide.xtc
     930x830 Ski Resort layout with rack rail, T-TRAK. N. Layout plan by
     Ian (ilox11).
 spagw1.xtc, spagw2.xtc, spagw3.xtc, spagw4.xtc, spagw5.xtc
-    Spaghetti Western RR, takes 1 to 5. N, Peco Code 80. Source not
-    stated.
+    Spaghetti Western RR: five stages of one track plan as it evolved.
+    N, Peco Code 80. Dave Bullis.
 Station_2ladder_v1_2014_07_jruppert.xtc
     Station double ladder, 2-way track for 4 trains. HO, Maerklin.
     J. Ruppert.
@@ -123,22 +130,22 @@ stonega.xtc
     Drawn by Martin Fischer, from an article in Railroad Model
     Craftsman, March 2007.
 
-Custom ("Custom parts" folder)
-------------------------------
+Showcase ("Showcase layouts" folder)
+------------------------------------
 
-Custom parts/DVRR v3.0 E Stroudsburg - Pt Jervis.xtc
+Showcase layouts/DVRR v3.0 E Stroudsburg - Pt Jervis.xtc
     DVRR, E Stroudsburg to Pt Jervis. HO. Plan by Richard Roth.
     Scratch-built structures, Walthers, Praline and Athearn parts.
-Custom parts/G Scale Folded Dogbone.xtc
+Showcase layouts/G Scale Folded Dogbone.xtc
     Folded Dogbone. A scale (1:29), USA Trains track, drawn by the
     author. By Russell Shilling. Trees.
-Custom parts/Garden RGS.xtc
+Showcase layouts/Garden RGS.xtc
     Rio Grande Southern, Ridgway to Rico. Fn3 (1:20.3), NMRA standard
-    turnouts. By Russell Shilling. Custom parts, trees.
-Custom parts/Ondaville Franklin and Carolina RR.xtc
+    turnouts. By Russell Shilling. Parts drawn by the author, trees.
+Showcase layouts/Ondaville Franklin and Carolina RR.xtc
     Ondaville, Franklin and Carolina RR. N. By ScenicRme. DPM, Gloor
     Craft, Blair Line and other kits.
-Custom parts/psr.xtc
+Showcase layouts/psr.xtc
     PSR LA Sub-Division, 3rd District. HO. Layout plan by Lyndon
     Spence. Walthers, Praline, scratch-built.
 
@@ -146,7 +153,7 @@ Utility ("Utilities" folder)
 ----------------------------
 
 Utilities/Control-Panels.xtc
-    Control panel drawings. N. Source not stated.
+    The control panels of cascade.xtc. N. Dave Bullis.
 Utilities/Eishindo T Track Test Layout.xtc
     A test of the Eishindo T-Track parts. T.
 Utilities/mrklnhomde_v1_geometry.xtc
@@ -155,4 +162,7 @@ Utilities/mrklnhomde_v1_geometry.xtc
 Utilities/PrinterMarginTest-A4.xtc,
 Utilities/PrinterMarginTest-Letter.xtc
     Registration lines in the page corners, to measure a printer's
-    margins (User Guide, Print).
+    margins: print one, measure the lines from the paper's edges and
+    enter the margins with Margins on the Print dialog, so a 1:1
+    printout comes out to scale. Nothing needs trimming (User Guide,
+    Printer Margin).

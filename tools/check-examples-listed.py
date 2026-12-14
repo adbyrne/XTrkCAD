@@ -46,7 +46,7 @@ def mentioned(text, files):
     names = set()
     for m in MENTION.finditer(text):
         name = m.group(1).strip()
-        # "Custom parts/psr.xtc" is psr.xtc in the folder, not a gone file
+        # "Showcase layouts/psr.xtc" is psr.xtc in the folder, not a gone file
         if any(f == name or f.endswith("/" + name) or name.endswith(f)
                for f in found):
             continue

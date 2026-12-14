@@ -390,7 +390,7 @@ read the diff before committing it.
 Each example is described twice, for different readers: `README.txt` in `app/lib/examples`, for
 anyone looking at the installed folder, and the User Guide's "Example layouts" page
 (`app/doc/examples.dox`), shown with Help > Examples (\devissue{129}). Showcase layouts whose
-authors drew many parts of their own go in the `Custom parts` folder, test sheets and drawings
+authors drew most of their parts themselves go in the `Showcase layouts` folder, test sheets and drawings
 that aren't layouts in `Utilities`, the rest at the top. When you add, move or remove an example,
 change both lists: the `ExamplesListed` test (`tools/check-examples-listed.py`) fails when either
 leaves out an example or names one that isn't there. Its file name is its test name in

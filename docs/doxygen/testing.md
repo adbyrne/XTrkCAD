@@ -157,7 +157,7 @@ bug:
   them and would otherwise record them in the current Undo step. When a block fails after a
   change, work out which side is right before regenerating it (`-d regression=3` writes new blocks
   to `xtrkcad.regress`).
-- **Layout round trip (`RegressionRoundTrip.*`)** — one test per layout in `app/lib/examples` and its sub-folders (`Custom parts`, `Utilities`), named after the file: `-T<layout>.xtc`
+- **Layout round trip (`RegressionRoundTrip.*`)** — one test per layout in `app/lib/examples` and its sub-folders (`Showcase layouts`, `Utilities`), named after the file: `-T<layout>.xtc`
   loads it, saves it, reloads the save and saves again, and the saves have to match, leaving out the
   date and `MAPSCALE` (it follows from the window size). The same goes for `.xtce`, saved both
   elsewhere and in the working directory (`LayoutRoundTripTest()`, `fileio.c`). The tests have the
