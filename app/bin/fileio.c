@@ -1612,7 +1612,7 @@ static int ImportTracks(
 		if (layer==-1) { return FALSE; }
 		char LayerName[80];
 		LayerName[0] = '\0';
-		sprintf(LayerName,_("Module - %s"),nameOfFile);
+		snprintf(LayerName, sizeof LayerName, _("Module - %s"), nameOfFile);
 		if (layer>=0) { SetCurrLayer(layer, NULL, 0, NULL, NULL); }
 		SetLayerName(layer,LayerName);
 	}
@@ -3457,7 +3457,12 @@ EXPORT int LayoutXtiTest( const char * pathName )
 	SafeCreateDir( dir );
 	MakeFullpath( &reference, dir, "reference.xtc", NULL );
 	MakeFullpath( &work, dir, "work.xtc", NULL );
-	MakeFullpath( &export1, dir, "export1.xti", NULL );
+	// The name is longer than a layer name, which the module's layer is
+	// named after: "Module - <file>" was written into an 80-byte buffer
+	// with sprintf() (Development Issues #127)
+	MakeFullpath( &export1, dir,
+	              "export1-a-module-file-whose-name-is-longer-than-a-layer-name"
+	              "-can-hold.xti", NULL );
 	MakeFullpath( &export2, dir, "export2.xti", NULL );
 	if ( !SaveTracks( 1, &reference, NULL ) ) {
 		lprintf( "  FAIL: can't save %s\n", reference );
@@ -3559,7 +3564,10 @@ EXPORT int LayoutXtiTest( const char * pathName )
 		unsigned int layer = GetTrkLayer( GetNextTrack( last ) );
 		char expected[STR_SIZE];
 		int elsewhere = 0;
-		sprintf( expected, _( "Module - %s" ), FindFilename( export1 ) );
+		snprintf( expected, sizeof expected, _( "Module - %s" ),
+		          FindFilename( export1 ) );
+		// cut as a layer name is
+		expected[STR_SHORT_SIZE - 1] = '\0';
 		for ( trk = GetNextTrack( last ); trk; trk = GetNextTrack( trk ) ) {
 			if ( !IsTrackDeleted( trk ) && GetTrkLayer( trk ) != layer ) {
 				elsewhere++;

@@ -930,7 +930,8 @@ static void ProcessDxfFile(
 					size_t len = strlen(DxfOutput[li]);
 					strncpy(substr, DxfOutput[li], len);
 					substr[len] = '\0';
-					sprintf(tmp, "\tT4 %d %s", DxfEndPt[j].entity, substr + 4);
+					snprintf(tmp, sizeof tmp, "\tT4 %d %s", DxfEndPt[j].entity,
+					         substr + 4);
 					len = strlen(tmp) + 1;
 					DxfOutput[li] = MyRealloc(DxfOutput[li], len);
 					strncpy(DxfOutput[li], tmp, len);
@@ -1008,7 +1009,7 @@ static void ProcessDxfFile(
 			}
 			char LayerName[80];
 			LayerName[0] = '\0';
-			sprintf(LayerName, _("Module - %s"), fileName);
+			snprintf(LayerName, sizeof LayerName, _("Module - %s"), fileName);
 			SetCurrLayer(xtiLayer, NULL, 0, NULL, NULL);
 			SetLayerName(xtiLayer, LayerName);
 		}
