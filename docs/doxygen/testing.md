@@ -483,7 +483,9 @@ bug:
   empty layout, exporting the result again has to give the same file: an export holds positions
   relative to the selection. Into the layout itself, the copies connect among themselves as the
   originals do and to none of them, and Undo gives back the saved layout. As a module, they go on
-  one new layer, "Module - <file>", marked as a module. Same two layouts and labels as above.
+  one new layer, "Module - <file>", marked as a module. The export's file name is longer than a
+  layer name can hold, so the layer name is cut: it used to be written past its buffer
+  (\devissue{127}). Same two layouts and labels as above.
 - **Background image in an archive (`RegressionBackground.objects`)** — `-Tbackground:<layout>`
   loads the layout and takes an image as its background, as the Layout dialog does
   (`LoadImageFile()`), saves a `.xtce`, clears the background and loads the archive again
