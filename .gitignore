@@ -30,3 +30,7 @@ __pycache__/
 *.pyo
 .venv/
 *.egg-info/
+
+# Backups that astyle (without --suffix=none) and patch leave next to a file
+*.orig
+*.rej
