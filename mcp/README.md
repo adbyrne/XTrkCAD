@@ -135,6 +135,7 @@ or later.
 | `rename_layers` | Rename layers by name, e.g. to standard names op-density recognizes |
 | `write_json_note` | Write a convention note (JSON Note) on a track, on the track's layer; refuses a note that breaks its own rules, lists what the check finds new |
 | `apply_conventions` | Upgrade text-prefix notes (`STATION:`, `INDUSTRY:`, ...) and old fields to v1 JSON Notes in place; switchback notes on their tails; dry run first |
+| `suggest_categories` | Main, passing, connecting, staging, storage or service for each track of a layout whose layers aren't by category, from the track; moves the tracks onto the `L<n>-` category layers on request |
 | `suggest_notes` | Candidate notes from the track (stations at sidings, industries on spurs, yard tracks, staging), numbered; writes the chosen ones, renamed |
 | `update_json_note` | Change a convention note's fields (null removes one) or move it |
 | `remove_json_note` | Remove a convention note |
@@ -325,6 +326,7 @@ src/xtrkcad_mcp/
   conventions.py — check_conventions: Operating Data Conventions rules
   note_writer.py — write/update/remove_json_note: JSON Notes as XTrkCAD writes them
   conventions_map.py — write_conventions_map: notes and findings on the track
+  categories.py  — suggest_categories: track categories from the topology
   suggest.py     — suggest_notes: candidate notes from the topology
   apply_conventions.py — apply_conventions: v0 text notes and old fields to v1
   export_v2.py   — export_layout_data v2 (layout_data.json schema 2)

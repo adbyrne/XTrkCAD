@@ -385,6 +385,14 @@ at import.
 
 - `check_conventions(path)`: every rule, as issues: severity, rule id, object (note, layer, group,
   track), position, fix hint.
+- `suggest_categories(path, write, overrides)`: a category for each track, for a layout whose
+  layers aren't by category: the main is the longest way through the track without reversing
+  (a turnout's diverging route costs extra), passing and connecting track leave it and come back,
+  dead ends are storage, a turntable and its tracks service. Staging (the rest of the world)
+  is only the user's choice: track on a layer named for staging, or an override.
+  Lists what the track can't tell and track not joined to the rest. With `write`, moves each
+  track onto its `L<n>-` category layer, adding the layers and groups first (3.2); a note moves
+  with its track.
 - `suggest_notes(path, write, edits)`: candidate notes from the track: a station at each passing
   siding, an industry on each spur, a yard track on each dead end of storage tracks side by side,
   staging and its tracks; service track listed for a facility note by hand. Nothing is written

@@ -50,7 +50,7 @@ Who does what:
 | Step | In XTrkCAD | Ask the MCP |
 |---|---|---|
 | Track | draw it, or open what Part 1 generated; check it with the **Reports** menu | `generate_layout`, `generate_track_plan` (Part 1) |
-| Categories | **Manage > Layer Groups**; move tracks with **Edit > Move To Current Layer** | `get_layer_groups` lists them; the check checks them |
+| Categories | **Manage > Layer Groups**; move tracks with **Edit > Move To Current Layer** | `suggest_categories` sorts your own layout's track (appendix); `get_layer_groups` lists them; the check checks them |
 | Notes | **Draw > Notes > JSON Note**, then **File > Save** | `write_json_note`, `update_json_note`, `remove_json_note`; `check_conventions` |
 | Results | | `export_layout_data`, `make_timetable`, the reports |
 
@@ -793,8 +793,9 @@ The file is backed up first. Then on with the check: a converted yard track stil
 
 Hillside was built for this tutorial, so its layers already sort the track by kind. A layout
 you drew yourself usually doesn't: its layers are by area, by deck or by what's on them. The
-steps are the same as chapters 3 to 13, with one job before them, and the MCP can't do that job
-for you yet, so it happens in XTrkCAD.
+steps are the same as chapters 3 to 13, with one job before them: sorting the track into
+categories. The MCP proposes the categories from the track and moves the tracks; you look the
+result over in XTrkCAD.
 
 An example that ships with XTrkCAD shows it: **DVRR v3.0 E Stroudsburg - Pt Jervis.xtc**, in
 the `examples` folder of your XTrkCAD install (Linux: `share/xtrkcad…/examples`). It is HO,
@@ -812,31 +813,50 @@ layers are named by line section:
    check_conventions("dvrr.xtc")
    ```
 
-3. **Make the category layers**, so the main, the sidings and the spurs can be told apart:
+3. **Ask for the categories.** Close the layout in XTrkCAD first:
 
-   > *Add the standard track layers to dvrr.xtc for one level.*
+   > *Suggest the track categories for dvrr.xtc.*
 
    ```
-   add_track_layers("dvrr.xtc", levels=1)
+   suggest_categories("dvrr.xtc")
    ```
 
-   That adds `L1-Main`, `L1-Passing`, `L1-Storage`, `L1-Staging`, `L1-Connecting` and
-   `L1-Service`, and the category Layer Groups holding them (`Mainline`, `Passing`, ...; a
-   group you already have is left alone). The file is backed up first; close it in XTrkCAD
-   before, or reload it after.
+   That changes nothing yet. It reads the track: the **main** is the longest way through it a
+   train can run without reversing, leaving a turnout by its diverging route only where the
+   line really goes that way. Track leaving the main and coming back to it close by is
+   **passing**; coming back far along it (DVRR's continuous-run connection), **connecting**.
+   Dead-end track is **storage** (spurs, yard tracks). **Staging** stands for the rest of the
+   world, not a yard, so the tool never guesses it: staging is only where you say so, by a
+   layer whose name says staging (as DVRR's do; the tool names the layers it used) or by an
+   override. A turntable and the tracks ending at it are **service**. For each category
+   you get the number of tracks, their length, why, and their ids.
 
-4. **Move the track onto them, in XTrkCAD.** Make `L1-Main` the current layer, select the main
-   line's tracks section by section, and use **Edit > Move To Current Layer**. Then the same
-   with `L1-Passing` for the passing sidings, `L1-Storage` for spurs and yard tracks,
-   `L1-Staging` for both staging yards, `L1-Service` for the engine terminal. The old layers
-   keep the scenery and structures. This is the long part on a big layout; the MCP can't move
-   tracks between layers (yet).
+   Two lists are for you. `questions`: what the track can't tell, such as tracks side by side at
+   an end of the main: a yard at the end of the line (proposed as storage), or staging? Some
+   layouts park cars on staging tracks between sessions, but for operations staging is the
+   rest of the world; give its tracks `"staging"` in `overrides`. `by_hand`: track not joined to the rest: on DVRR, short pieces left unjoined at a
+   joint, or track inside a structure. Join them in XTrkCAD, or give each a category.
 
-5. **Look at the category Layer Groups** (**Manage > Layer Groups**): step 3 made them,
-   `Mainline` holding `L1-Main` and so on, as in chapter 3. If you keep some track on other
-   layers (a staging layer of your own, say), add those layers to the right group. Save, and
-   ask for the check again: once no track is left on a layer outside the groups, the
-   category warnings are gone.
+4. **Move the tracks onto the category layers:**
+
+   > *Move them onto the category layers; the loose pieces are storage.*
+
+   ```
+   suggest_categories("dvrr.xtc", write=True, overrides={"574": "storage", ...})
+   ```
+
+   `overrides` sets a track's category by its id (`"keep"` leaves it where it is). Each track goes
+   onto `L1-Main`, `L1-Passing`, `L1-Storage`, `L1-Staging`, `L1-Connecting` or `L1-Service`.
+   Those layers and the category Layer Groups holding them (`Mainline`, `Passing`, ...) are
+   added first if the layout lacks them, as `add_track_layers` adds them. The file is backed up
+   once. A note moves with the track it sits on. Scenery and structures stay on the old layers.
+
+5. **Look it over in XTrkCAD.** Open the layout and show one category layer at a time
+   (**Manage > Layers**). A track on the wrong one: make the right layer current, select the
+   track, and **Edit > Move To Current Layer**. Then ask for the check again: once no track is
+   left on a layer outside the category groups, the category warnings are gone. If you keep
+   some track on layers of your own (a staging layer, say), add those layers to the right group
+   in **Manage > Layer Groups**.
 
 6. **Then chapters 4 to 13 as written**: MP zero (a line from staging to staging has no zero
    on the layout: give it a start and an end anchor instead [5.1]), the stations (DVRR's layer

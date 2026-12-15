@@ -250,17 +250,28 @@ DVRR = Path(__file__).parents[2] / "app" / "lib" / "examples" / \
 
 @pytest.mark.skipif(not DVRR.exists(), reason="XTrkCAD's example layouts aren't here")
 def test_appendix_your_own_layout(tmp_path):
-    """The appendix's DVRR steps 2 and 3: what the check finds on a layout
-    with no conventions, and the layers add_track_layers makes."""
-    from xtrkcad_mcp.server import add_track_layers
+    """The appendix's DVRR steps 2 to 4: what the check finds on a layout
+    with no conventions, the categories suggest_categories proposes, and the
+    layers it moves the tracks onto."""
+    from xtrkcad_mcp.server import suggest_categories
     dvrr = tmp_path / "dvrr.xtc"
     dvrr.write_bytes(DVRR.read_bytes())
     issues = check_conventions(parse_file(dvrr))
     assert {(i.severity, i.rule) for i in issues} == {
         ("error", "MP_NO_ANCHOR"), ("warning", "CATEGORY_LAYER_NONE")}
-    added = add_track_layers(str(dvrr), levels=1)["added"]
-    assert added == ["L1-Main", "L1-Passing", "L1-Storage", "L1-Staging",
-                     "L1-Connecting", "L1-Service"]
+    proposal = suggest_categories(str(dvrr))
+    assert set(proposal["categories"]) == {
+        "main", "passing", "connecting", "staging", "storage", "service"}
+    assert proposal["questions"] == []
+    loose = [t for group in proposal["by_hand"] for t in group["track_ids"]]
+    assert 574 in loose                               # the step 4 example
+    result = suggest_categories(str(dvrr), write=True,
+                                overrides={str(t): "storage" for t in loose})
+    assert result["layers_added"] == ["L1-Main", "L1-Passing", "L1-Storage", "L1-Staging",
+                                      "L1-Connecting", "L1-Service"]
+    layout = parse_file(dvrr)
+    assert result["moved"] == len(layout.tracks)
+    assert {layout.layers[t.layer].name[:3] for t in layout.tracks} == {"L1-"}
 
 
 @pytest.mark.parametrize("chapter", CHAPTERS)

@@ -1,6 +1,7 @@
 """Parser for XTrkCAD .xtc / .xtce layout files."""
 
 import io
+import re
 from collections.abc import Iterable
 from pathlib import Path
 
@@ -16,6 +17,10 @@ from xtrkcad_mcp.models import (
 TRACK_KINDS = frozenset(
     {"STRAIGHT", "CURVE", "JOINT", "TURNOUT", "TURNTABLE", "CORNU", "BEZIER", "HANDLAID"}
 )
+# A turnout's segment lines, numbered from 1 in the order they come; a P
+# line's route names them by number. Not T/E (endpoints), D (offset), P, X.
+# trkseg.c ReadSegs(): a letter, then an optional format version digit.
+_TURNOUT_SEGMENT_TAGS = frozenset(["S", "C", "W", "L", "A", "H", "J", "G", "Y", "F", "Z", "B", "M", "Q"])
 
 # paramVersion >= this value means NOTE content is inline (not multiline until END).
 _VERSION_INLINENOTE = 12
@@ -188,6 +193,7 @@ def parse_lines(lines: Iterable[str]) -> Layout:
     """Parse a layout file's lines (each may end with a newline)."""
     layout = Layout()
     current_track: TrackObject | None = None
+    in_subsegs = False   # inside a turnout's SUBSEGS ... SUBSEND block
     current_note: NoteObject | None = None
     note_text_lines: list[str] = []
 
@@ -226,6 +232,31 @@ def parse_lines(lines: Iterable[str]) -> Layout:
                     )
                 except (ValueError, IndexError):
                     pass
+            elif current_track.kind == "TURNOUT" and tag == "P":
+                # P "name" seg seg 0 seg ...: a route through the turnout's
+                # segments (1-based; 0 separates its parts).
+                m = re.match(r'P\s+"([^"]*)"\s*(.*)', line.strip())
+                if m:
+                    try:
+                        segs = [int(v) for v in m.group(2).split()]
+                    except ValueError:
+                        segs = []
+                    current_track.extra.setdefault("paths", []).append((m.group(1), segs))
+                continue
+            elif current_track.kind == "TURNOUT" and tag in ("SUBSEGS", "SUBSEND"):
+                in_subsegs = tag == "SUBSEGS"
+                continue
+            elif (current_track.kind == "TURNOUT" and tag[0] in _TURNOUT_SEGMENT_TAGS
+                  and (len(tag) == 1 or tag[1:].isdigit())):
+                if in_subsegs:
+                    continue
+                try:
+                    values = [float(v) for v in parts[1:]]
+                except ValueError:
+                    values = []
+                version = int(tag[1:]) if len(tag) > 1 else 0
+                current_track.extra.setdefault("segments", []).append((tag[0], version, values))
+                continue
             elif tag in ("E", "E4") and len(parts) >= 4:
                 try:
                     x, y, angle = float(parts[1]), float(parts[2]), float(parts[3])
@@ -330,9 +361,16 @@ def parse_lines(lines: Iterable[str]) -> Layout:
                 q = line.find('"')
                 if q >= 0:
                     extra["name"] = line[q:].strip('"')
+                # TURNOUT id layer options 0 0 scale bits ox oy 0 angle "name"
+                try:
+                    extra["origin"] = (float(parts[8]), float(parts[9]))
+                    extra["angle"] = float(parts[11])
+                except (ValueError, IndexError):
+                    pass
             current_track = TrackObject(
                 id=track_id, kind=keyword, layer=layer, extra=extra
             )
+            in_subsegs = False
             layout.tracks.append(current_track)
 
     return layout
