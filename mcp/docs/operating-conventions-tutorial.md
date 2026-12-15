@@ -146,6 +146,19 @@ hint, and the note, layer and track it's about [1, 9]:
 - **warning**: reported, results still produced;
 - **info**: a default was used, or something is worth a look.
 
+**Seeing it on the layout.** The findings are easier to fix when you can see where they are:
+
+> *Draw the conventions map.*
+
+```
+write_conventions_map("hillside_division.xtc")
+```
+
+It writes `hillside_division_conventions_map.svg` beside the layout: the track coloured by
+category, every note as a labelled marker, and every finding as a numbered circle in its
+severity's colour, with the numbered list below the map. `groups=["Mainline"]` draws one
+category only; the check still covers the whole layout.
+
 ## 3. Categories: telling the main from the rest
 
 Every track layer has a **category**: main line, passing track, storage, staging, connecting

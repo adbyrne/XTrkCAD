@@ -143,6 +143,7 @@ or later.
 |---|---|
 | `write_plan_view` | Top-down SVG of the benchwork, one deck or all, optionally with track from an `.xtc` |
 | `write_elevation_view` | Wall-profile SVG of benchwork heights |
+| `write_conventions_map` | SVG of the `.xtc`: track coloured by category, convention notes labelled, `check_conventions` findings circled and numbered, with the list below |
 | `write_benchwork_report` | Table of every benchwork section with area and bounding box |
 
 ### Read / analyse
@@ -321,6 +322,7 @@ src/xtrkcad_mcp/
   stations.py    — note annotations (JSON and text), station routing, capacities, export
   conventions.py — check_conventions: Operating Data Conventions rules
   note_writer.py — write/update/remove_json_note: JSON Notes as XTrkCAD writes them
+  conventions_map.py — write_conventions_map: notes and findings on the track
   export_v2.py   — export_layout_data v2 (layout_data.json schema 2)
   timetable.py   — make_timetable: the tutorial's simple timetable
   od_views.py    — Op Density views from the notes: industries and yards, service

@@ -3411,6 +3411,45 @@ def check_conventions(path: str) -> dict:
 
 
 @mcp.tool()
+def write_conventions_map(
+    path: str,
+    output_path: str = "",
+    layers: list[str] | None = None,
+    groups: list[str] | None = None,
+) -> dict:
+    """Draw the layout's conventions as an SVG map: the track coloured by
+    category (Mainline, Passing, Storage, ... from the Layer Groups), each
+    convention note marked and labelled with its kind and id, and each
+    check_conventions finding circled in its severity's colour and
+    numbered. Below the map, every finding by number, including those
+    without a position (Layer Group rules).
+
+    Use it to see where notes sit and what to fix; it doesn't change the
+    layout. The check always runs on the whole layout; layers and groups
+    only choose what is drawn (handy for one deck of a multi-level layout).
+
+    Args:
+        path: Path to the .xtc layout file.
+        output_path: Where to write the SVG; default <layout>_conventions_map.svg
+                     beside the layout.
+        layers: Layer names or indexes to draw.
+        groups: Layer Group names to draw.
+
+    Returns:
+        {"output_path", "notes" (drawn), "counts": {"error", "warning",
+        "info"} (of the findings drawn), "findings_marked", "categories"}
+    """
+    from xtrkcad_mcp.conventions_map import write_map
+
+    p = _resolve_plan(path)
+    layout = parse_file(p)
+    scope = _scope_layer_set(layout, layers, groups)
+    out = (_resolve_plan(output_path) if output_path
+           else p.with_name(f"{p.stem}_conventions_map.svg"))
+    return write_map(layout, layout.title1 or p.stem, out, scope)
+
+
+@mcp.tool()
 def validate_layout(path: str, stations_yaml: str = "") -> dict:
     """Check layout NOTE annotations for completeness (the older check).
 
