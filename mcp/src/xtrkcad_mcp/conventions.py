@@ -19,6 +19,7 @@ from collections import deque
 from dataclasses import asdict, dataclass, field
 
 from .models import (
+    SCALE_RATIOS,
     Layout,
     NoteObject,
     TrackObject,
@@ -202,6 +203,9 @@ def _field_type_problems(fields: dict) -> list[str]:
             value = fields[key]
             if not isinstance(value, list) or not all(isinstance(v, str) for v in value):
                 bad.append(f"{key} must be a list of strings")
+    if "car_length" in fields and not (_is_number(fields["car_length"])
+                                       and fields["car_length"] > 0):
+        bad.append("car_length must be a number above 0 (scale feet)")
     if "mp" in fields and not _is_number(fields["mp"]):
         bad.append("mp must be a number")
     if "mp_scale" in fields and not (_is_number(fields["mp_scale"]) and fields["mp_scale"] > 0):
@@ -937,11 +941,96 @@ def note_usable_length(layout: Layout, note: ConventionNote,
     return track.id, clear_usable_length(layout, track.id)
 
 
-def track_cars(layout: Layout, inches: float) -> int:
-    """Whole cars on a length of track, as the capacity reports count. A
+@dataclass
+class CarBasis:
+    """The car length capacities are counted in (spec 4.1 ``car_length``):
+    scale feet over the couplers, set on a railroad note and overridden by
+    a subdivision's. Where none is set, the scale's default car (Fugate: HO
+    2 per model foot, about 43.5 ft)."""
+    scale: str
+    by_owner: dict[tuple[str | None, str | None], float] = field(default_factory=dict)
+    by_layer: dict[int, float] = field(default_factory=dict)
+    layout_ft: float | None = None   # one length for the whole layout, if there is one
+    mixed: bool = False              # track layers with different car lengths
+
+    def default_ft(self) -> float:
+        """The scale's default car, in scale feet."""
+        return SCALE_RATIOS.get(self.scale, 87.1) / cars_per_real_ft(self.scale)
+
+    def per_model_ft(self, length_ft: float | None) -> float:
+        """Cars per foot of layout track."""
+        if length_ft is None:
+            return cars_per_real_ft(self.scale)
+        return SCALE_RATIOS.get(self.scale, 87.1) / length_ft
+
+    def for_owner(self, railroad: str | None, subdivision: str | None) -> float | None:
+        """The car length (scale ft) for a railroad and subdivision; None
+        for the scale default."""
+        for key in ((railroad, subdivision), (railroad, None)):
+            if key in self.by_owner:
+                return self.by_owner[key]
+        return None
+
+    def for_note(self, note: ConventionNote) -> float | None:
+        return self.for_owner(note.railroad, note.subdivision)
+
+    def for_layer(self, layer: int | None) -> float | None:
+        """The car length for a track layer; with no layer, the layout's
+        one car length (None when the railroads differ or set none)."""
+        if layer is None:
+            return self.layout_ft
+        return self.by_layer.get(layer)
+
+
+def _car_length(note: ConventionNote) -> float | None:
+    value = note.fields.get("car_length")
+    return float(value) if _is_number(value) and value > 0 else None
+
+
+def car_basis(layout: Layout, notes: list[ConventionNote] | None = None) -> CarBasis:
+    """Each railroad's and subdivision's car length, and each track
+    layer's, by the ownership rules of resolve_ownership()."""
+    if notes is None:
+        notes, _ = read_convention_notes(layout)
+    basis = CarBasis(layout.scale or "HO")
+    railroads = {n.id: n for n in notes if n.kind == "railroad"}
+    for rr in railroads.values():
+        if _car_length(rr) is not None:
+            basis.by_owner[(rr.id, None)] = _car_length(rr)
+    for sub in (n for n in notes if n.kind == "subdivision"):
+        length = _car_length(sub)
+        if length is None and sub.railroad in railroads:
+            length = _car_length(railroads[sub.railroad])
+        if length is not None:
+            basis.by_owner[(sub.railroad, sub.id)] = length
+    if not basis.by_owner:
+        return basis
+    # Each track layer as if a note sat on it, owned by the same rules.
+    owners = [ConventionNote(n.note_id, n.layer, n.x, n.y, n.kind, n.id, n.fields)
+              for n in notes if n.kind in ("railroad", "subdivision")]
+    probes = [ConventionNote(-1 - idx, idx, 0.0, 0.0, "storage", f"layer{idx}")
+              for idx in sorted(track_layers(layout))]
+    resolve_ownership(layout, owners + probes)
+    lengths = set()
+    for probe in probes:
+        length = basis.for_note(probe)
+        if length is not None:
+            basis.by_layer[probe.layer] = length
+        lengths.add(length)
+    if len(lengths) == 1:
+        basis.layout_ft = lengths.pop()
+    else:
+        basis.mixed = True
+    return basis
+
+
+def track_cars(layout: Layout, inches: float, length_ft: float | None = None) -> int:
+    """Whole cars on a length of track, as the capacity reports count, for
+    cars of length_ft scale feet (None: the scale's default car). A
     thousandth of a car is allowed for rounding, so a track measured at
     29.9999 in for a planned 30 still holds its 5 HO cars."""
-    return int(inches / 12.0 * cars_per_real_ft(layout.scale or "HO") + 1e-3)
+    per_ft = CarBasis(layout.scale or "HO").per_model_ft(length_ft)
+    return int(inches / 12.0 * per_ft + 1e-3)
 
 
 def _check_car_spots(layout: Layout, notes: list[ConventionNote],
@@ -949,6 +1038,7 @@ def _check_car_spots(layout: Layout, notes: list[ConventionNote],
     """v1.1: more car spots than the track holds. Industries and team
     tracks are checked with their default spots too; facilities and
     storage tracks only when the note gives car_spots."""
+    basis = car_basis(layout, notes)
     for note in notes:
         if note.kind not in _DESTINATION_KINDS + ("facility", "storage"):
             continue
@@ -963,7 +1053,7 @@ def _check_car_spots(layout: Layout, notes: list[ConventionNote],
         track_id, length = note_usable_length(layout, note, track)
         if length is None:
             continue
-        cars = track_cars(layout, length)
+        cars = track_cars(layout, length, basis.for_note(note))
         if spots > cars:
             given = "car_spots" in note.fields
             issue = _note_issue(
@@ -994,6 +1084,6 @@ def check_conventions(layout: Layout) -> list[Issue]:
     _check_passing_joins(layout, issues)
     snapped = _check_placement(layout, notes, issues)
     _check_car_spots(layout, notes, snapped, issues)
-    from .mileposts import check_mileposts   # mileposts imports this module
+    from .mileposts import check_mileposts  # mileposts imports this module
     issues += check_mileposts(layout, notes, snapped)
     return sort_issues(issues)

@@ -32,7 +32,7 @@ from pathlib import Path
 
 import yaml
 
-from xtrkcad_mcp.models import LayerInfo, Layout, NoteObject, SCALE_RATIOS, cars_per_real_ft
+from xtrkcad_mcp.models import SCALE_RATIOS, LayerInfo, Layout, NoteObject
 
 STATION_PREFIX = "STATION:"
 STORAGE_PREFIX = "STORAGE:"
@@ -618,6 +618,14 @@ def _snap_to_segment(
     return all_result
 
 
+def _car_basis(layout: Layout):
+    """The layout's car lengths (railroad/subdivision ``car_length``)."""
+    from .conventions import (
+        car_basis,  # conventions -> mileposts -> ... imports stations
+    )
+    return car_basis(layout)
+
+
 def compute_capacities(layout: Layout) -> list[CapacityResult]:
     """Compute usable track length and car capacity.
 
@@ -634,7 +642,7 @@ def compute_capacities(layout: Layout) -> list[CapacityResult]:
         return []
 
     scale = layout.scale or "HO"
-    cpf = cars_per_real_ft(scale)
+    basis = _car_basis(layout)
     results: list[CapacityResult] = []
 
     for note in layout.notes:
@@ -655,7 +663,8 @@ def compute_capacities(layout: Layout) -> list[CapacityResult]:
         length_in = _bfs_usable_length(layout, nearest_id)
         model_ft = length_in / 12.0        # layout/model feet — input to Fugate formula
         proto_ft = model_in_to_proto_ft(length_in, scale)  # prototype feet for display
-        max_cars = int(model_ft * cpf)     # Fugate: cars per model foot, no partial cars
+        note_cpf = basis.per_model_ft(basis.for_layer(note.layer))
+        max_cars = int(model_ft * note_cpf)     # Fugate: cars per model foot, no partial cars
 
         results.append(CapacityResult(
             name=name,
@@ -700,7 +709,7 @@ def compute_yard_tracks(layout: Layout) -> list[YardTrackResult]:
         return []
 
     scale = layout.scale or "HO"
-    cpf = cars_per_real_ft(scale)
+    basis = _car_basis(layout)
     results: list[YardTrackResult] = []
 
     for note in layout.notes:
@@ -724,7 +733,7 @@ def compute_yard_tracks(layout: Layout) -> list[YardTrackResult]:
         length_in = _bfs_usable_length(layout, nearest_id)
         model_ft = length_in / 12.0
         proto_ft = model_in_to_proto_ft(length_in, scale)
-        capacity = int(model_ft * cpf)
+        capacity = int(model_ft * basis.per_model_ft(basis.for_layer(note.layer)))
 
         results.append(YardTrackResult(
             yard_id=yard_id,
@@ -953,7 +962,8 @@ def _infer_main_lengths(layout: Layout) -> list[CapacityResult]:
         return []
 
     scale = layout.scale or "HO"
-    cpf = cars_per_real_ft(scale)
+    basis = _car_basis(layout)
+    cpf = basis.per_model_ft(basis.for_layer(None))
     results: list[CapacityResult] = []
 
     for station in stations:
@@ -1017,7 +1027,8 @@ def _infer_main_lengths_with_bounded(layout: Layout) -> tuple[list[CapacityResul
     passing_comps = [c for c in siding_comps if c.kind == "passing"]
 
     scale = layout.scale or "HO"
-    cpf = cars_per_real_ft(scale)
+    basis = _car_basis(layout)
+    cpf = basis.per_model_ft(basis.for_layer(None))
     results: list[CapacityResult] = []
     bounded_map: dict[str, bool] = {}
 
@@ -1103,7 +1114,8 @@ def _infer_layer_capacities(
     fallback_comps = components  # storage + staging + passing, used when no passing exists
 
     scale = layout.scale or "HO"
-    cpf = cars_per_real_ft(scale)
+    basis = _car_basis(layout)
+    cpf = basis.per_model_ft(basis.for_layer(None))
     results: list[CapacityResult] = []
 
     eligible = [s for s in stations if s.name not in existing_names]

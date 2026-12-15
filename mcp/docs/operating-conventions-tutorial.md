@@ -581,6 +581,18 @@ Everything so far belongs to the layout's one railroad, which has no name yet: t
 Place it on `L1-Main` near MP zero (x 12, y 74). The export then has the railroad, its MP scale
 and its anchor, and each station and yard-limit zone has `"railroad": "HD"`.
 
+Capacities so far count the scale's default car (HO: about 43.5 ft over the couplers). A
+railroad running longer cars says so with `car_length`, in scale feet; every capacity, in the
+check, the export and the reports, then counts in it, and the export gives each one's
+`car_length_ft`:
+
+```json
+{"kind": "railroad", "id": "HD", "name": "Hillside Division", "reporting_marks": "HD",
+ "car_length": 50}
+```
+
+A subdivision's own `car_length` overrides its railroad's.
+
 A layout with **more than one railroad**, or one railroad with several MP lines, needs more:
 
 - Each railroad and **subdivision** (one MP line) gets a note, and a Layer Group holding its

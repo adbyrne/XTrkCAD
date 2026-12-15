@@ -48,7 +48,7 @@ rules. It belongs to the operations system (an operations program), which refers
 | Entry switch | a station's main-track switch closest to MP zero (lowest MP) |
 | Tail track | the reversing track of a switchback (4.9) |
 | Clearance point | where a car on one leg of a turnout stops fouling the other: where the two tracks are 13 ft apart, between centres (prototype, scaled to the layout) |
-| Capacity | what a track holds: its length between the clearance points at its ends, in whole cars of the scale's cars per model foot (HO: 2). Track past a turnout's points, shared by both routes, isn't reduced; switch throats don't count ([schema](layout_data_v2.md), units) |
+| Capacity | what a track holds: its length between the clearance points at its ends, in whole cars of the railroad's `car_length` (4.1), else the scale's cars per model foot (HO: 2). Track past a turnout's points, shared by both routes, isn't reduced; switch throats don't count ([schema](layout_data_v2.md), units) |
 
 ## 3. Layer Groups
 
@@ -97,6 +97,11 @@ The `L<n>-` layer-name prefix, as today.
 - Position not used.
 - Both optional for a layout with one railroad with one subdivision.
 - `group` is optional on a subdivision: one railroad's subdivisions may share layers.
+- `car_length` (optional, a number): the railroad's car, in scale feet over the couplers
+  (`50` for a 50 ft car). Every capacity counts in it: the check's car spots, the export and the
+  reports. A subdivision's `car_length` overrides its railroad's. Without one, the scale's
+  default car (Fugate: HO 2 cars per model foot, about 43.5 ft). The export gives each
+  capacity's `car_length_ft`.
 - `group` names one Layer Group. Other groups may hold the same layers for other purposes
   (per-level groups like `Level 1`/`Level 2`, for printing), so a railroad spread over levels
   gets one group of its own (`HD`) beside them.
@@ -349,7 +354,8 @@ are measured between clearance points (2), so a siding or spur counts less than 
 
 ```text
 schema_version: 2, conventions_version: 1, generated, layout, scale, layout_units
-railroads[]       id, name, reporting_marks, subdivisions[]: id, name, mp_scale, mp_unit, anchors[]
+railroads[]       id, name, reporting_marks, car_length_ft, subdivisions[]: id, name, car_length_ft,
+                  mp_scale, mp_unit, anchors[]
 stations[]        id, name, railroad, subdivision, mp, mp_entry, mp_exit, terminus, switchback,
                   siding_ft, siding_cars, main_ft, main_cars,
                   house_tracks[]: label, track_id, length_ft, capacity_cars

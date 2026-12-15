@@ -18,7 +18,6 @@ from xtrkcad_mcp.models import (
     SCALE_RATIOS,
     Layout,
     arc_polyline,
-    cars_per_real_ft,
     category_from_layer_name,
     level_from_layer_name,
     max_to_main_label,
@@ -93,6 +92,13 @@ def _scope_layer_set(
             raise ValueError(f"No Layer Group {item!r} in this layout. Groups: {available}")
         selected.update(group.layers)
     return selected
+
+
+def _car_basis(path: str | Path):
+    """The car lengths (railroad/subdivision ``car_length``) of the whole
+    layout file: a layers/groups filter may leave the railroad note out."""
+    from xtrkcad_mcp.conventions import car_basis
+    return car_basis(parse_file(_resolve_plan(str(path))))
 
 
 def _load_layout(
@@ -795,7 +801,8 @@ def get_track_lengths(
     """
     layout = _load_layout(path, layers, groups)
     total_ft = layout.total_length_real_feet()
-    cpf = cars_per_real_ft(layout.scale)
+    basis = _car_basis(path)
+    cpf = basis.per_model_ft(basis.for_layer(None))
     car_len_in = 12.0 / cpf
 
     by_layer = layout.length_by_layer()
@@ -953,7 +960,8 @@ def get_operation_density(
             Uncategorized layers default to "mainline".
             Example: {"0": "mainline", "1": "staging", "4": "storage"}.
         car_length_model_in: Override car length in model inches. Defaults to
-            Fugate's published factor for the layout's scale (HO=6in, N=3in, etc.)
+            the railroad's car_length note field (spec 4.1) when the layout has one,
+            else Fugate's published factor for the layout's scale (HO=6in, N=3in, etc.)
         train_length_cars: Assumed train length in cars for estimating train count
             (default 6). Does not affect max_cars or cars_moved formulas.
         layers: Optional layer names or index numbers. With layers and/or
@@ -981,7 +989,8 @@ def get_operation_density(
     layout = _load_layout(path, layers, groups)
     scale = layout.scale
 
-    cpf = cars_per_real_ft(scale)
+    basis = _car_basis(path)
+    cpf = basis.per_model_ft(basis.for_layer(None))
     if car_length_model_in is not None:
         cpf = 12.0 / car_length_model_in
     else:
@@ -1938,7 +1947,8 @@ def write_layout_report(
     _val_config = load_stations_config(_resolve_plan(stations_yaml)) if stations_yaml else None
     validation_issues = validate_layout_annotations(layout, _val_config)
     scale = layout.scale
-    cpf = cars_per_real_ft(scale)
+    basis = _car_basis(path)
+    cpf = basis.per_model_ft(basis.for_layer(None))
     total_ft = layout.total_length_real_feet()
     room_w = layout.room_width / 12.0
     room_h = layout.room_height / 12.0
@@ -2062,7 +2072,6 @@ def write_layout_report(
     if format == "txt":
         out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     else:
-        cpf = cars_per_real_ft(scale)
         count_rows = [[k, str(v)] for k, v in sorted(layout.track_counts().items())]
         count_rows.append(["**TOTAL**", f"**{len(layout.tracks)}**"])
         layer_data = []
