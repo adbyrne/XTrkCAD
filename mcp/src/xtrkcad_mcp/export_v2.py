@@ -20,7 +20,8 @@ from .conventions import (CONVENTIONS_VERSION, LOCATION_KINDS, ConventionNote,
                           Issue, _main_layers, check_conventions, layer_categories,
                           CAR_SPOTS_DEFAULT, main_turnouts_from,
                           note_usable_length, read_convention_notes,
-                          resolve_ownership, snap_note, track_cars)
+                          resolve_ownership, snap_note, track_cars,
+                          car_basis)
 from .mileposts import Line, MilepostModel, _lines, _Measurer, _setup_line
 from .clearance import default_clearance_in, fouled_length
 from .models import Layout, TrackObject
@@ -55,13 +56,24 @@ class _Context:
         self.scale = layout.scale or "HO"
         self.location_kind = {n.id: n.kind for n in self.notes if n.kind in LOCATION_KINDS}
         self.clearance = default_clearance_in(self.scale)
+        self.basis = car_basis(layout, self.notes)
 
     def feet(self, inches: float) -> float:
         return round(model_in_to_proto_ft(inches, self.scale), 3)
 
-    def cars(self, inches: float) -> int:
-        """Fugate: whole cars per model foot, as the capacity reports count."""
-        return track_cars(self.layout, inches)
+    def car_ft(self, railroad: str | None, subdivision: str | None) -> float:
+        """The car length capacities are counted in, scale feet: the
+        railroad's or subdivision's car_length, else the scale's default."""
+        length = self.basis.for_owner(railroad, subdivision)
+        return round(length if length is not None else self.basis.default_ft(), 2)
+
+    def cars(self, inches: float, railroad: str | None = None,
+             subdivision: str | None = None) -> int:
+        """Whole cars, as the capacity reports count, in the owner's car length."""
+        return track_cars(self.layout, inches, self.basis.for_owner(railroad, subdivision))
+
+    def note_cars(self, inches: float, note: ConventionNote) -> int:
+        return self.cars(inches, note.railroad, note.subdivision)
 
     def usable_in(self, note: ConventionNote) -> tuple[int | None, float | None]:
         """The track a note marks and its usable length: the connected
@@ -79,12 +91,13 @@ def _round(value: float | None, places: int = 3) -> float | None:
     return round(value, places) if value is not None else None
 
 
-def _subdivision(line: Line, note: ConventionNote | None) -> dict:
+def _subdivision(ctx: _Context, line: Line, note: ConventionNote | None) -> dict:
     """One subdivisions[] entry: the MP line's scale and anchors."""
     scale_note = next((a.note for a in line.anchors if "mp_scale" in a.note.fields), None)
     return {
         "id": note.id if note is not None else None,
         "name": note.str_field("name") if note is not None else None,
+        "car_length_ft": ctx.car_ft(line.railroad, line.subdivision),
         "mp_scale": scale_note.fields["mp_scale"] if scale_note is not None else None,
         "mp_unit": scale_note.fields.get("mp_unit", "in") if scale_note is not None else None,
         "anchors": [{"id": a.note.id, "mp": float(a.mp), "track_id": a.track.id}
@@ -101,7 +114,8 @@ def _railroads(ctx: _Context) -> list[dict]:
             "id": rr.id,
             "name": rr.str_field("name"),
             "reporting_marks": rr.str_field("reporting_marks"),
-            "subdivisions": [_subdivision(ln, subs.get(ln.subdivision)) for ln in lines],
+            "car_length_ft": ctx.car_ft(rr.id, None),
+            "subdivisions": [_subdivision(ctx, ln, subs.get(ln.subdivision)) for ln in lines],
         })
     return out
 
@@ -205,7 +219,8 @@ def _house_tracks(ctx: _Context, station_id: str, railroad: str | None,
         out.append({
             "label": n.str_field("label"), "track_id": track_id,
             "length_ft": ctx.feet(length) if length is not None else None,
-            "capacity_cars": ctx.cars(length) if length is not None else None,
+            "capacity_cars": ctx.note_cars(length, n) if length is not None else None,
+            "car_length_ft": ctx.car_ft(n.railroad, n.subdivision),
         })
     return sorted(out, key=lambda h: (h["label"] or "", h["track_id"] or -1))
 
@@ -220,6 +235,7 @@ def _station_entry(ctx: _Context, kind: str, ident: str, name: str | None,
         "mp": _round(mp), "mp_entry": _round(mp_entry), "mp_exit": _round(mp_exit),
         "terminus": terminus, "switchback": switchback,
         "siding_ft": None, "siding_cars": None, "main_ft": None, "main_cars": None,
+        "car_length_ft": ctx.car_ft(railroad, subdivision),
         "house_tracks": [],
     }
 
@@ -242,10 +258,12 @@ def _stations(ctx: _Context) -> list[dict]:
         siding = _siding(ctx, st.switch_ids) if m is not None else None
         if siding is not None:
             siding_in, ends = siding
-            entry["siding_ft"], entry["siding_cars"] = ctx.feet(siding_in), ctx.cars(siding_in)
+            entry["siding_ft"] = ctx.feet(siding_in)
+            entry["siding_cars"] = ctx.cars(siding_in, st.railroad, st.subdivision)
             main_in = _main_between(ctx, m.line.layers, *ends)
             if main_in is not None:
-                entry["main_ft"], entry["main_cars"] = ctx.feet(main_in), ctx.cars(main_in)
+                entry["main_ft"] = ctx.feet(main_in)
+                entry["main_cars"] = ctx.cars(main_in, st.railroad, st.subdivision)
         entry["house_tracks"] = _house_tracks(ctx, st.id, st.railroad, per_id[st.id] > 1)
         out.append(entry)
     for tt in ctx.of_kind("team_track"):
@@ -280,7 +298,8 @@ def _industries(ctx: _Context, kind: str) -> list[dict]:
             "switchback": n.id in switchbacks,
             "car_spots": spots if isinstance(spots, int) and not isinstance(spots, bool)
             else CAR_SPOTS_DEFAULT,
-            "spur_capacity_cars": ctx.cars(length) if length is not None else None,
+            "spur_capacity_cars": ctx.note_cars(length, n) if length is not None else None,
+            "car_length_ft": ctx.car_ft(n.railroad, n.subdivision),
             "car_types": n.str_list_field("car_types"),
             "loads_in": n.str_list_field("loads_in"),
             "loads_out": n.str_list_field("loads_out"),
@@ -297,7 +316,8 @@ def _yards(ctx: _Context) -> list[dict]:
             "label": n.str_field("label"), "function": n.str_field("function"),
             "railroads": n.str_list_field("railroads"), "track_id": track_id,
             "length_ft": ctx.feet(length) if length is not None else None,
-            "capacity_cars": ctx.cars(length) if length is not None else None,
+            "capacity_cars": ctx.note_cars(length, n) if length is not None else None,
+            "car_length_ft": ctx.car_ft(n.railroad, n.subdivision),
         })
     return [{"id": ident, "kind": ctx.location_kind.get(ident),
              "tracks": sorted(tracks, key=lambda t: t["label"] or "")}
@@ -342,7 +362,8 @@ def _parked(ctx: _Context, note: ConventionNote) -> dict:
     return {
         "track_id": track_id,
         "length_ft": ctx.feet(length) if length is not None else None,
-        "capacity_cars": ctx.cars(length) if length is not None else None,
+        "capacity_cars": ctx.note_cars(length, note) if length is not None else None,
+        "car_length_ft": ctx.car_ft(note.railroad, note.subdivision),
         "car_spots": _given_car_spots(note),
     }
 

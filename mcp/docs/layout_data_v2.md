@@ -22,8 +22,10 @@ Tool result: `{written, output, counts: {error, warning, info}, errors, notices}
 
 - Lengths are prototype feet (`_ft`), from layout inches by the layout's scale ratio.
 - Mileposts are in MP units; `mp_scale` and `mp_unit` give layout length per MP unit.
-- Car counts (`_cars`, `capacity_cars`, `spur_capacity_cars`) are whole cars by the scale's
-  cars per model foot (HO: 2), as the capacity reports count them.
+- Car counts (`_cars`, `capacity_cars`, `spur_capacity_cars`) are whole cars of the owning
+  railroad's or subdivision's `car_length` (spec 4.1), else of the scale's default car (HO: 2
+  per model foot, 43.55 ft), as the capacity reports count them. Each entry with a car count
+  has `car_length_ft`: the car it counted in, in scale feet.
 - Usable length is what a track holds: the connected non-turnout track a note marks, between
   its **clearance points**. Near a turnout a car fouls the turnout's other leg until the two
   tracks are 13 ft apart (prototype, between centres; scaled), so that part doesn't count. The
@@ -61,10 +63,10 @@ Tool result: `{written, output, counts: {error, warning, info}, errors, notices}
 
 ## railroads[]
 
-`id`, `name`, `reporting_marks`, and `subdivisions[]`. A railroad without `subdivision` notes has
+`id`, `name`, `reporting_marks`, `car_length_ft`, and `subdivisions[]`. A railroad without `subdivision` notes has
 one subdivision with `id` and `name` `null`.
 
-subdivisions[]: `id`, `name`, `mp_scale`, `mp_unit` (`in`, `ft`, `cm`, `m`), and `anchors[]`:
+subdivisions[]: `id`, `name`, `car_length_ft`, `mp_scale`, `mp_unit` (`in`, `ft`, `cm`, `m`), and `anchors[]`:
 `id` (the reference note's id), `mp`, `track_id`. Anchors are sorted by MP.
 
 ## stations[]
@@ -84,7 +86,8 @@ listed here, with `kind` `team_track` and its switch's MP.
 | `switchback` | A `switchback` note serves this station |
 | `siding_ft`, `siding_cars` | The passing track joining two main switches, at least one of them the station's (a terminus's runaround starts at its terminus switch) |
 | `main_ft`, `main_cars` | The main track on the shortest path between that siding's switches |
-| `house_tracks[]` | `label`, `track_id`, `length_ft`, `capacity_cars` |
+| `car_length_ft` | The car `siding_cars` and `main_cars` count in |
+| `house_tracks[]` | `label`, `track_id`, `length_ft`, `capacity_cars`, `car_length_ft` |
 
 ## yard_limits[]
 
@@ -96,14 +99,14 @@ ends out to them (`source` `board`). Boards whose id is no station make a zone o
 
 `id`, `name`, `station` (`null` for an on-line one), `branch_mp` (MP of the switch its track
 leaves the main by), `switchback` (a switchback serves it), `car_spots` (from the note; default
-2), `spur_capacity_cars` (what its track holds), `car_types`, `loads_in`, `loads_out` (lists,
+2), `spur_capacity_cars` (what its track holds), `car_length_ft`, `car_types`, `loads_in`, `loads_out` (lists,
 empty when not given).
 
 ## yards[]
 
 `id` (the location), `kind` (the location's kind: `station`, `industry`, `staging`,
 `team_track`), and `tracks[]`: `label`, `function`, `railroads`, `track_id`, `length_ft`,
-`capacity_cars`.
+`capacity_cars`, `car_length_ft`.
 
 ## switchbacks[]
 
@@ -112,13 +115,13 @@ switches its tail track leaves), `track_id` (the tail track the note sits on), `
 
 ## storage[]
 
-`id`, `name`, `track_id`, `length_ft`, `capacity_cars`, and `car_spots`: the cars parked
+`id`, `name`, `track_id`, `length_ft`, `capacity_cars`, `car_length_ft`, and `car_spots`: the cars parked
 there on purpose, as the note gives it, or `null` (no default; conventions v1.1).
 
 ## facilities[]
 
-`id`, `name`, `type`, `location`, `track_id`, `length_ft`, `capacity_cars`, and
-`car_spots` as for `storage[]` (v1.1). A coal trestle or repair track with `car_spots`
+`id`, `name`, `type`, `location`, `track_id`, `length_ft`, `capacity_cars`, `car_length_ft`,
+and `car_spots` as for `storage[]` (v1.1). A coal trestle or repair track with `car_spots`
 holds parked cars; a turntable or water tank usually has none.
 
 ## segments[]

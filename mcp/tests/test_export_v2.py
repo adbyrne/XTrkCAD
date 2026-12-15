@@ -48,8 +48,9 @@ def test_header(clean):
 def test_railroads_and_subdivisions(clean):
     assert clean["railroads"] == [{
         "id": "NYE", "name": "New York & Eastern", "reporting_marks": "NYE",
+        "car_length_ft": HO_CAR_FT,
         "subdivisions": [{
-            "id": "NLS", "name": "Northern Lights Subdivision",
+            "id": "NLS", "name": "Northern Lights Subdivision", "car_length_ft": HO_CAR_FT,
             "mp_scale": 12, "mp_unit": "in",
             "anchors": [{"id": "MP_ZERO", "mp": 0.0, "track_id": 1}],
         }],
@@ -128,7 +129,8 @@ def test_tool_rejects_unknown_format(tmp_path):
 
 _STATION_KEYS = {"id", "kind", "name", "railroad", "subdivision", "mp", "mp_entry", "mp_exit",
                  "terminus", "switchback", "siding_ft", "siding_cars", "main_ft",
-                 "main_cars", "house_tracks"}
+                 "main_cars", "car_length_ft", "house_tracks"}
+HO_CAR_FT = 43.55   # the HO default car: 87.1 / 2 cars per model foot
 
 
 def _stations(data):
@@ -222,7 +224,8 @@ def _cars(inches):
 def test_house_tracks(clean):
     xp = _stations(clean)["XP"]
     assert xp["house_tracks"] == [
-        {"label": None, "track_id": 3, "length_ft": _ft(240), "capacity_cars": _cars(240)}]
+        {"label": None, "track_id": 3, "length_ft": _ft(240), "capacity_cars": _cars(240),
+         "car_length_ft": HO_CAR_FT}]
     assert _stations(clean)["WP"]["house_tracks"] == []
 
 
@@ -230,6 +233,7 @@ def test_industries(clean):
     assert clean["industries"] == [{
         "id": "QM1", "name": "Quilly Mine #1", "station": "XP", "branch_mp": None,
         "switchback": False, "car_spots": 2, "spur_capacity_cars": _cars(240),
+        "car_length_ft": HO_CAR_FT,
         "car_types": ["HM"], "loads_in": ["empties"], "loads_out": ["coal"],
     }]
 
@@ -259,7 +263,7 @@ def test_yards(clean):
         "EAST": "staging", "QM1": "industry", "WP": "station"}
     assert yards["EAST"]["tracks"] == [{
         "label": "S1", "function": "staging", "railroads": [], "track_id": 4,
-        "length_ft": _ft(240), "capacity_cars": _cars(240)}]
+        "length_ft": _ft(240), "capacity_cars": _cars(240), "car_length_ft": HO_CAR_FT}]
     assert [t["label"] for t in yards["WP"]["tracks"]] == ["Track 2"]
     assert yards["QM1"]["tracks"][0]["function"] == "loading"
 
@@ -333,7 +337,8 @@ def test_facilities(clean):
     # WP_COAL sits on service track 3, (0,30)-(240,30); no car_spots given.
     assert clean["facilities"] == [{
         "id": "WP_COAL", "name": "Coal trestle", "type": "coal", "location": "WP",
-        "track_id": 3, "length_ft": _ft(240), "capacity_cars": 40, "car_spots": None}]
+        "track_id": 3, "length_ft": _ft(240), "capacity_cars": 40, "car_length_ft": HO_CAR_FT,
+        "car_spots": None}]
 
 
 def _replaced(tmp_path, old, new):
@@ -356,7 +361,8 @@ def test_storage(clean):
     # CAR_BARN sits on service track 3 as well.
     assert clean["storage"] == [{
         "id": "CAR_BARN", "name": "Car barn", "track_id": 3,
-        "length_ft": _ft(240), "capacity_cars": 40, "car_spots": None}]
+        "length_ft": _ft(240), "capacity_cars": 40, "car_length_ft": HO_CAR_FT,
+        "car_spots": None}]
 
 
 def test_storage_car_spots(tmp_path):
