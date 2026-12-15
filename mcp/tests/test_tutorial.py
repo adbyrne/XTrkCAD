@@ -306,3 +306,67 @@ def test_plan_and_export_agree_on_the_yard(tmp_path):
                 for y in export["yards"] if y["id"] == "HY" for t in y["tracks"]]
     assert planned == measured
     assert min(c for _, c in planned) >= 6          # the plan asks for 6-car tracks
+
+
+# -- "Or ask the MCP": the calls each chapter quotes ---------------------------
+
+def _chapters() -> dict[int, str]:
+    """The tutorial's numbered chapters, by number."""
+    text = TUTORIAL.read_text(encoding="utf-8")
+    parts = re.split(r"^## (\d+)\. ", text, flags=re.MULTILINE)
+    return {int(parts[i]): parts[i + 1] for i in range(1, len(parts) - 1, 2)}
+
+
+def _quoted_note_calls() -> list[tuple[int, dict, int, list]]:
+    """Every write_json_note call on Hillside the chapters quote, in order:
+    (chapter, note, track_id, at). The calls are tool arguments, so JSON."""
+    import ast
+    out = []
+    for chapter, body in sorted(_chapters().items()):
+        blocks = re.findall(r"^ *```(\w*)\n(.*?)^ *```", body, flags=re.DOTALL | re.MULTILINE)
+        for lang, block in blocks:
+            if lang:
+                continue
+            for call in re.split(r"\n(?=write_json_note\()", block.strip()):
+                if not call.startswith('write_json_note("hillside_division.xtc"'):
+                    continue
+                py = re.sub(r"\btrue\b", "True", re.sub(r"\bfalse\b", "False", call))
+                node = ast.parse(py, mode="eval").body
+                kwargs = {k.arg: ast.literal_eval(k.value) for k in node.keywords}
+                out.append((chapter, ast.literal_eval(node.args[1]),
+                            kwargs["track_id"], kwargs["at"]))
+    return out
+
+
+def test_every_chapter_has_an_ask_line():
+    """Each chapter from 2 on shows what to ask the MCP for its step."""
+    missing = [n for n, body in _chapters().items() if n >= 2 and "\n> *" not in body]
+    assert missing == []
+
+
+def test_quoted_note_calls_are_the_plans_notes(base):
+    """Each quoted call writes a note of the plan, on the track the plan's
+    position is on, at that position."""
+    from xtrkcad_mcp.conventions import track_distance
+    layout = parse_file(base)
+    by_name = {info.name: idx for idx, info in layout.layers.items()}
+    planned = [item for c in CHAPTERS for item in PLAN["chapters"][c]["notes"]]
+    calls = _quoted_note_calls()
+    assert len(calls) >= 10
+    for chapter, note, track_id, at in calls:
+        item = next((i for i in planned if i["note"] == note and list(i["at"]) == at), None)
+        assert item is not None, (chapter, note, at)
+        layer = by_name[item["layer"]]
+        nearest = min((t for t in layout.tracks if t.layer == layer),
+                      key=lambda t: track_distance(t, *item["at"]))
+        assert track_id == nearest.id, (chapter, note["id"], track_id, nearest.id)
+
+
+def test_quoted_note_calls_write(base, tmp_path):
+    """Asked for in the tutorial's order, every quoted note is written."""
+    from xtrkcad_mcp.server import write_json_note
+    path = tmp_path / "hillside_division.xtc"
+    path.write_bytes(base.read_bytes())
+    for chapter, note, track_id, at in _quoted_note_calls():
+        result = write_json_note(str(path), note, track_id=track_id, at=at)
+        assert result["written"] is True, (chapter, note["id"], result)
