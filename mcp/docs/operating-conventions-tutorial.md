@@ -55,7 +55,8 @@ Who does what:
 | Results | | `export_layout_data`, `make_timetable`, the reports |
 
 Once Part 1 has generated it, you edit the layout in XTrkCAD; the MCP reads the saved file
-and writes its results beside it. It can also write the notes into the file for you (chapter 2).
+and writes its results beside it. It can also write the notes into the file for you: each
+chapter shows what to ask for its step (chapter 2 explains how).
 
 Three rules of thumb run through all of it:
 
@@ -182,6 +183,14 @@ layer on each level (**Manage > Layer Groups…** shows them):
 (The `Level 1` and `Level 2` groups are for showing and printing one deck; they aren't
 categories.)
 
+> *Which Layer Groups does my layout have?*
+
+```
+get_layer_groups("hillside_division.xtc")
+```
+
+lists each group with its layers; the categories are the groups with the reserved names.
+
 Main track is what everything else is measured along, so the category matters. Two mistakes
 the check catches:
 
@@ -229,6 +238,17 @@ throat, the first switch the main meets, and counts one MP per foot:
 
 Place it on `L1-Main` at the yard throat switch, at its points (x 12, y 67.9).
 
+> *Put MP zero on the yard throat switch, one MP per foot.*
+
+```
+write_json_note("hillside_division.xtc",
+                {"kind": "reference", "id": "MP_ZERO", "mp": 0, "mp_scale": 12, "mp_unit": "in"},
+                track_id=13, at=[12, 67.9])
+```
+
+Track 13 is the yard throat turnout. The assistant looks it up with `get_track_objects`, as in
+chapter 2; you can name the track by what it is.
+
 ![The MP_ZERO note on the yard throat switch](images/tutorial/mp-zero.png)
 
 - `mp_scale` and `mp_unit` (`in`, `ft`, `cm` or `m`) say how long one MP is: 12 in here. Pick
@@ -272,6 +292,18 @@ off the main, so it says where it joins the main with `ref_tag`: the named point
 ```
 
 Place it on `L1-Storage`, on yard track 1 (x 12, y 30).
+
+> *Put Hillside's station note on yard track 1, joined to the main at MP_ZERO.*
+
+```
+write_json_note("hillside_division.xtc",
+                {"kind": "station", "id": "HY", "name": "Hillside", "terminus": true,
+                 "ref_tag": "MP_ZERO"},
+                track_id=16, at=[12, 30])
+```
+
+The note goes onto the track's own layer, `L1-Storage`, so it can't end up on the main by
+mistake.
 
 **Cedar** is the other end of the line. A terminus needs to know where it starts: a `terminus`
 note on the main-track switch where the terminus begins [4.10]. For Cedar that's the first
@@ -345,6 +377,13 @@ the train:
 
 Place it on `L1-Main` on the way into Cedar, between the curve and the runaround's north switch
 (x 132, y 152).
+
+> *Put Cedar's yard limit board on the main between the curve and the runaround.*
+
+```
+write_json_note("hillside_division.xtc", {"kind": "yard_limit", "id": "CE"}, track_id=68, at=[132, 152])
+```
+
 The export's `yard_limits` then has Cedar's zone from the board to the end of the line:
 
 | Zone | From MP | To MP | Source |
@@ -387,6 +426,20 @@ switches it, how many cars it takes and what it ships and receives [4.5]:
 
 Place the feed mill's on `L1-Storage` on the spur west of Alder's main (x 10, y 115), and the
 lumber yard's on the spur north of Birch's main (x 64, y 182).
+
+> *Put the Alder Feed Mill on the spur west of Alder's main: 2 car spots, boxcars and covered
+> hoppers, grain in, feed out.*
+
+```
+write_json_note("hillside_division.xtc",
+                {"kind": "industry", "id": "AL_FEED", "name": "Alder Feed Mill", "station": "AL",
+                 "car_spots": 2, "car_types": ["XM", "LO"], "loads_in": ["grain"],
+                 "loads_out": ["feed"]},
+                track_id=32, at=[10, 115])
+```
+
+Had the spur been too short for its car spots, the answer would say so straight away
+(`CAR_SPOTS_EXCEED_TRACK`), before you save or check anything.
 
 - `station`: where the switcher comes from. Leave it out for an industry out on the line with no
   station of its own.
@@ -465,6 +518,25 @@ Place them on `L1-Storage`, one on each yard track toward its south end (x 12, 1
 y 20). Track 1, straight off the main, is where trains arrive and leave; the other two are for
 sorting cars.
 
+> *Label Hillside's yard tracks 1 to 3: track 1 arrival and departure, 2 and 3 classification.*
+
+```
+write_json_note("hillside_division.xtc",
+                {"kind": "yard_track", "id": "HY", "label": "Track 1",
+                 "function": "arrival_departure"},
+                track_id=16, at=[12, 20])
+write_json_note("hillside_division.xtc",
+                {"kind": "yard_track", "id": "HY", "label": "Track 2",
+                 "function": "classification"},
+                track_id=20, at=[14, 20])
+write_json_note("hillside_division.xtc",
+                {"kind": "yard_track", "id": "HY", "label": "Track 3",
+                 "function": "classification"},
+                track_id=21, at=[16, 20])
+```
+
+One request, three notes: the assistant writes them one after another.
+
 ![Hillside yard: a note on each yard track, and the station note on Track 1](images/tutorial/hy-yard-tracks.png)
 
 The export's `yards` gives each track's capacity:
@@ -522,6 +594,16 @@ are spotted:
 Place it on `L1-Service` (x 134, y 106). Its track holds 3 cars, and the export has
 `capacity_cars: 3`, `car_spots: 3`.
 
+> *Put Cedar's coal trestle on the spur east of its main, 3 car spots.*
+
+```
+write_json_note("hillside_division.xtc",
+                {"kind": "facility", "id": "CE_COAL", "name": "Cedar coal trestle",
+                 "type": "coal", "location": "CE", "car_spots": 3},
+                track_id=58, at=[134, 106])
+```
+
+
 ![Cedar: the coal trestle note on its spur east of the main](images/tutorial/ce-coal.png)
 
 `car_spots` on a facility or storage track has **no default**. Only spots a note gives count as
@@ -568,6 +650,14 @@ Hillside has none, so these two are examples: a mine reached by a switchback, an
 The export lists each switchback with the switches and the tail's length, and marks the
 stations and industries it serves with `switchback: true`.
 
+On your own layout, ask for it like any other note, naming the tail:
+
+> *Put a switchback note for the mine on its tail track.*
+
+The assistant finds the tail track and writes the note there with `write_json_note`. For a
+layout whose old text notes mark a station as a switchback, `apply_conventions` finds the tail
+itself (chapter 14).
+
 ## 11. More than one railroad
 
 Everything so far belongs to the layout's one railroad, which has no name yet: the export's
@@ -580,6 +670,16 @@ Everything so far belongs to the layout's one railroad, which has no name yet: t
 
 Place it on `L1-Main` near MP zero (x 12, y 74). The export then has the railroad, its MP scale
 and its anchor, and each station and yard-limit zone has `"railroad": "HD"`.
+
+> *Name the railroad: Hillside Division, reporting marks HD.*
+
+```
+write_json_note("hillside_division.xtc",
+                {"kind": "railroad", "id": "HD", "name": "Hillside Division",
+                 "reporting_marks": "HD"},
+                track_id=59, at=[12, 74])
+```
+
 
 Capacities so far count the scale's default car (HO: about 43.5 ft over the couplers). A
 railroad running longer cars says so with `car_length`, in scale feet; every capacity, in the
