@@ -379,6 +379,12 @@ at import.
 
 - `check_conventions(path)`: every rule, as issues: severity, rule id, object (note, layer, group,
   track), position, fix hint.
+- `write_json_note(path, note, track_id, at)`: writes a note on its track, at the point nearest
+  `at`, on the track's layer, as XTrkCAD writes it. Refuses a note that breaks a rule of its own
+  (reading rules, duplicate ids, placement errors); references to notes not written yet are
+  reported, not refused. `update_json_note(path, note_id, changes)` (a field set to null is
+  removed; can move the note) and `remove_json_note(path, note_id)` edit and remove one. Backup
+  first, like the other edit tools.
 - `apply_conventions(path, dry_run=True)` (planned, not built yet): upgrade notes in place:
   - text prefixes -> JSON, including `Yard_TRACK:` spellings;
   - `!SWB` / `switchback: true` -> a `switchback` note on the tail: the off-main track leaving a

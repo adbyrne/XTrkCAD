@@ -1583,6 +1583,140 @@ def rename_layers(path: str, mapping: dict) -> dict:
     }
 
 
+def _save_note_edit(p: Path, edit, dry_run: bool, extra: dict | None = None) -> dict:
+    """Save a note edit (unless refused or a dry run) and say what happened."""
+    from xtrkcad_mcp.generator import _version_backup
+
+    backup = None
+    written = False
+    if not edit.errors and not dry_run:
+        backup = _version_backup(p)
+        p.write_text("\n".join(edit.lines) + "\n", encoding="utf-8")
+        written = True
+    result = {
+        "written": written,
+        "path": str(p),
+        "backup_path": str(backup) if backup else None,
+        "note_id": edit.note_id,
+        "line": edit.line,
+        "errors": edit.errors,
+        "findings": [] if edit.errors else edit.findings,
+    }
+    result.update(extra or {})
+    return result
+
+
+@mcp.tool()
+def write_json_note(
+    path: str,
+    note: dict | str,
+    track_id: int | None = None,
+    at: list[float] | None = None,
+    layer: str | int | None = None,
+    dry_run: bool = False,
+) -> dict:
+    """Write a convention note (a JSON Note) into a layout file.
+
+    The note goes on its track: on the track given by track_id, at the point
+    of the track nearest ``at`` (or the track's middle), and on the track's
+    own layer, so it can't land beside its track or on another layer.
+    Railroad and subdivision notes have no position: give ``layer`` (name or
+    index) and ``at`` instead, or leave both out (layer 0 at 0, 0).
+
+    Checked first with the convention check: a note that breaks a rule of
+    its own (unknown kind, no id, a field of the wrong type, an id already
+    used, a station off the main, ...) is refused and the file is left
+    alone. Rules that need other notes (a station not written yet, the
+    mileposts) don't stop the write; whatever the check finds new is listed
+    in findings. Backs up the file (name_vN.xtc) before saving.
+
+    Close the layout in XTrkCAD before editing it with a tool, or reload it after: XTrkCAD doesn't lock files, so whichever saves last wins.
+
+    Args:
+        path: Path to the .xtc layout file (absolute or relative to
+              XTRKCAD_PLANS_DIR). A .xtce archive is refused: save it as
+              .xtc first.
+        note: The note, as an object or JSON text, e.g.
+              {"kind": "station", "id": "AL", "name": "Alder"}.
+        track_id: The track the note goes on (get_track_objects lists
+              them). Needed for every kind but railroad and subdivision.
+        at: [x, y] in layout inches: where along the track.
+        layer: Only for a note without a track.
+        dry_run: Check and show the record without writing it.
+
+    Returns:
+        {"written", "path", "backup_path", "note_id", "line" (the NOTE
+        record), "errors" (why it was refused), "findings" (new check
+        issues, as check_conventions gives them)}
+    """
+    from xtrkcad_mcp.note_writer import write_note
+
+    p = _resolve_plan(path)
+    return _save_note_edit(p, write_note(p, note, track_id, at, layer), dry_run)
+
+
+@mcp.tool()
+def update_json_note(
+    path: str,
+    note_id: int,
+    changes: dict,
+    track_id: int | None = None,
+    at: list[float] | None = None,
+    layer: str | int | None = None,
+    dry_run: bool = False,
+) -> dict:
+    """Change a convention note's fields, or move it.
+
+    ``changes`` sets fields; a field set to null is removed. With track_id
+    the note moves onto that track (and its layer); with only ``at`` it
+    moves along the track it is on now. Checked like write_json_note: a
+    change that breaks the note's own rules is refused. Notes that aren't
+    convention notes (no known kind) are left alone. Backs up the file.
+
+    Close the layout in XTrkCAD before editing it with a tool, or reload it after: XTrkCAD doesn't lock files, so whichever saves last wins.
+
+    Args:
+        path: Path to the .xtc layout file.
+        note_id: The note's object id (check_conventions gives it as
+                 note_id).
+        changes: {field: value}, e.g. {"name": "Alder Creek", "ref_tag": null}.
+        track_id, at, layer: Where to move it, as in write_json_note.
+        dry_run: Check and show the record without writing it.
+
+    Returns:
+        As write_json_note.
+    """
+    from xtrkcad_mcp.note_writer import update_note
+
+    p = _resolve_plan(path)
+    return _save_note_edit(p, update_note(p, note_id, changes, track_id, at, layer), dry_run)
+
+
+@mcp.tool()
+def remove_json_note(path: str, note_id: int, dry_run: bool = False) -> dict:
+    """Remove a convention note from a layout file.
+
+    Only a JSON Note with a known kind is removed; any other note is left
+    alone. Backs up the file first. findings lists what the check finds
+    new without the note (an industry whose station was removed, ...).
+
+    Close the layout in XTrkCAD before editing it with a tool, or reload it after: XTrkCAD doesn't lock files, so whichever saves last wins.
+
+    Args:
+        path: Path to the .xtc layout file.
+        note_id: The note's object id.
+        dry_run: Check without writing.
+
+    Returns:
+        As write_json_note, plus "removed": the note's JSON.
+    """
+    from xtrkcad_mcp.note_writer import remove_note
+
+    p = _resolve_plan(path)
+    edit, removed = remove_note(p, note_id)
+    return _save_note_edit(p, edit, dry_run, {"removed": removed})
+
+
 # ---------------------------------------------------------------------------
 # Report format helpers
 # ---------------------------------------------------------------------------
