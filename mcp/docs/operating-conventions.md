@@ -379,6 +379,8 @@ at import.
 
 - `check_conventions(path)`: every rule, as issues: severity, rule id, object (note, layer, group,
   track), position, fix hint.
+- `write_conventions_map(path)`: an SVG of the track by category, each note labelled, each
+  finding circled and numbered at its position, and the numbered list of findings below.
 - `write_json_note(path, note, track_id, at)`: writes a note on its track, at the point nearest
   `at`, on the track's layer, as XTrkCAD writes it. Refuses a note that breaks a rule of its own
   (reading rules, duplicate ids, placement errors); references to notes not written yet are
