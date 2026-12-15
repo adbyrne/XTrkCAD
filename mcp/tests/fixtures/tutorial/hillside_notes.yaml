@@ -5,7 +5,8 @@
 # stands after each chapter and checks what the tutorial says the tools report.
 #
 # Each note: the layer it goes on, where (x, y in layout inches, on its track),
-# and its JSON. "expect" is the convention check's result after the chapter:
+# and its JSON (or, in an example, "text": a conventions v0 text note). "expect" is the
+# convention check's result after the chapter:
 # counts by severity and the rule ids, in the check's order.
 
 chapters:
@@ -143,3 +144,6 @@ examples:
   - {chapter: 6, name: one board at a pass-through station,
      add: {layer: L1-Main, at: [12.0, 155.0], note: {kind: yard_limit, id: AL}},
      expect: [YARD_LIMIT_ONE_BOARD]}
+  - {chapter: 11, name: a text note from conventions v0 (chapter 14),
+     add: {layer: L1-Main, at: [12.0, 109.5], text: "STATION: AL"},
+     expect: [NOTE_TEXT_PREFIX]}

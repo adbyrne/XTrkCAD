@@ -391,14 +391,17 @@ at import.
   reported, not refused. `update_json_note(path, note_id, changes)` (a field set to null is
   removed; can move the note) and `remove_json_note(path, note_id)` edit and remove one. Backup
   first, like the other edit tools.
-- `apply_conventions(path, dry_run=True)` (planned, not built yet): upgrade notes in place:
-  - text prefixes -> JSON, including `Yard_TRACK:` spellings;
+- `apply_conventions(path, dry_run=True, tails)`: upgrade notes in place (same note, layer and
+  position):
+  - text prefixes -> JSON, in any case (`Yard_TRACK:`); `REFERENCE: MP_ZERO` -> the MP 0 anchor
+    (`mp_scale` 12 when the note has none, the v0 default);
   - `!SWB` / `switchback: true` -> a `switchback` note on the tail: the off-main track leaving a
-    main turnout through its points nearest the station. One candidate is placed (info in the
-    result); several are listed for the user;
-  - `STORAGE:` entries that are facilities are listed for the user, not changed.
+    main turnout through its points, within 48 in of the station. One candidate is placed;
+    several, or none, are listed for the user, who names the tail with `tails` ({station: track});
+  - `STORAGE:` entries that look like facilities (on service track, or named like one: coal,
+    water, turntable, ...) are listed for the user, not changed.
 
-  Dry run first; backup and versioned output like the other edit tools.
+  Dry run first, with the check's findings after the change; then a backup and the write.
 - `export_layout_data`: v2; refuses on errors unless `force`; includes `issues`. Option `v1` keeps
   the current format until IOTtrains imports v2.
 - Reports (Op Density, station distances, capacities) run the rules they depend on and report

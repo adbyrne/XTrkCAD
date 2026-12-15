@@ -44,6 +44,11 @@ def _note_line(nid, layer, at, note):
     return f'NOTE {nid} {layer} 0 0 {at[0]:.6f} {at[1]:.6f} 0 3 "{body}"'
 
 
+def _text_note_line(nid, layer, at, text):
+    """A conventions v0 text note (chapter 14)."""
+    return f'NOTE {nid} {layer} 0 0 {at[0]:.6f} {at[1]:.6f} 0 0 "{text}"'
+
+
 def _notes_until(chapter):
     return [n for ch in CHAPTERS if ch <= chapter for n in PLAN["chapters"][ch]["notes"]]
 
@@ -62,7 +67,8 @@ def _state(base, tmp_path, chapter, add=None, drop=None, groups=None):
             ids = ";".join(str(layers[m] + 1) for m in members)       # 1-based
             text = re.sub(rf'^LAYERGROUP MEMBERS {gidx.group(1)} ".*"$',
                           f'LAYERGROUP MEMBERS {gidx.group(1)} "{ids}"', text, flags=re.M)
-    lines = [_note_line(900 + i, layers[n["layer"]], n["at"], n["note"])
+    lines = [_note_line(900 + i, layers[n["layer"]], n["at"], n["note"]) if "note" in n
+             else _text_note_line(900 + i, layers[n["layer"]], n["at"], n["text"])
              for i, n in enumerate(notes)]
     path = tmp_path / f"ch{chapter}.xtc"
     path.write_text(text + "\n".join(lines) + "\n", encoding="utf-8")
