@@ -3533,6 +3533,68 @@ def write_conventions_map(
 
 
 @mcp.tool()
+def apply_conventions(path: str, dry_run: bool = True, tails: dict | None = None) -> dict:
+    """Upgrade a layout's notes to the Operating Data Conventions v1.
+
+    Text-prefix notes (STATION:, INDUSTRY:, STORAGE:, REFERENCE:,
+    YARD_TRACK:, HOUSE_TRACK:, any case) become JSON Notes in place: same
+    note, layer and position. REFERENCE: MP_ZERO becomes the MP 0 anchor. A
+    switchback flag (!SWB, or "switchback": true on a JSON station) becomes
+    a switchback note on the tail track: the off-main track leaving a main
+    turnout through its points, near the station. One candidate is placed;
+    with several, they are listed: name the right one with ``tails``. A
+    STORAGE: note that looks like a facility (on service track, or named
+    like one) is left for you: a facility needs its type.
+
+    Dry run by default: shows every change and what the check would find
+    after. Run again with dry_run=False to write it, after a backup.
+
+    Close the layout in XTrkCAD before editing it with a tool, or reload it after: XTrkCAD doesn't lock files, so whichever saves last wins.
+
+    Args:
+        path: Path to the .xtc layout file (version 13 or newer: save an
+              older one in XTrkCAD 5.4 first).
+        dry_run: True (default) shows the changes without writing.
+        tails: {station id: tail track id} for a switchback with several
+               possible tails, e.g. {"MC": 158}.
+
+    Returns:
+        {"written", "backup_path", "changes": [{"note_id", "from", "to",
+        "remarks"}], "added": [{"note_id", "note", "track_id",
+        "remarks"}], "for_user": [{"note_id", "text", "why"}], "findings"
+        (check_conventions' issues after the change), "errors"}
+    """
+    from xtrkcad_mcp.apply_conventions import apply_plan, plan
+    from xtrkcad_mcp.generator import _version_backup
+    from xtrkcad_mcp.note_writer import next_object_id, read_layout_lines
+    from xtrkcad_mcp.parser import parse_text
+
+    p = _resolve_plan(path)
+    lines, layout, err = read_layout_lines(p)
+    if err:
+        return {"written": False, "errors": [err]}
+    first = next_object_id(lines)
+    result = plan(layout, first, tails)
+    after = apply_plan(lines, result, first)
+    issues = _check_conventions(parse_text("\n".join(after) + "\n"))
+    backup = None
+    written = False
+    if not dry_run and (result.changes or result.added):
+        backup = _version_backup(p)
+        p.write_text("\n".join(after) + "\n", encoding="utf-8")
+        written = True
+    return {
+        "written": written,
+        "backup_path": str(backup) if backup else None,
+        "changes": result.changes,
+        "added": result.added,
+        "for_user": result.for_user,
+        "findings": [i.as_dict() for i in issues],
+        "errors": [],
+    }
+
+
+@mcp.tool()
 def validate_layout(path: str, stations_yaml: str = "") -> dict:
     """Check layout NOTE annotations for completeness (the older check).
 

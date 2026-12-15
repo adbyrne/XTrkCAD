@@ -725,9 +725,57 @@ crews run at a speed that looks right, and the switching and the station work ta
 time. The timetable is the railroad's time, not the model's.
 
 That's the Hillside Division, operable: every place on it has an id and an MP, every track that
-holds cars says what for, and an operations program can read it all from one file. Upgrading
-an existing layout's older text notes to these conventions is the job of `apply_conventions`,
-still to come.
+holds cars says what for, and an operations program can read it all from one file.
+
+## 14. Older layouts: text notes
+
+Before JSON Notes, layouts carried the same facts as plain text notes with a prefix:
+`STATION: AL`, `INDUSTRY: AL_FEED Alder Feed Mill @AL`, `YARD_TRACK: HY Track 1`,
+`REFERENCE: MP_ZERO mp_scale=12` (conventions v0). The check still sees them, as info:
+
+```
+info NOTE_TEXT_PREFIX
+  Text-prefix note 'STATION: AL' (conventions v0)
+  hint: Upgrade it to a JSON Note with apply_conventions.
+```
+
+`apply_conventions` does that, for every note at once. A file older than version 13 has to be
+saved in XTrkCAD 5.4 first. Close the layout in XTrkCAD, then:
+
+> *Upgrade the notes in my layout to the conventions.*
+
+```
+apply_conventions("my_layout.xtc")
+```
+
+That's a dry run: it lists each change, the notes it leaves for you and why, and what the check
+will find afterwards. Each note keeps its place, layer and position; only the text becomes JSON:
+
+| v0 text note | v1 JSON Note |
+|---|---|
+| `STATION: HY !TERM @MP_ZERO` | `{"kind": "station", "id": "HY", "terminus": true, "ref_tag": "MP_ZERO"}` |
+| `INDUSTRY: AL_FEED Alder Feed Mill @AL` | `{"kind": "industry", "id": "AL_FEED", "name": "Alder Feed Mill", "station": "AL"}` |
+| `Yard_TRACK: HY Track 1` | `{"kind": "yard_track", "id": "HY", "label": "Track 1"}` |
+| `REFERENCE: MP_ZERO mp_scale=12` | `{"kind": "reference", "id": "MP_ZERO", "mp_scale": 12, "mp": 0, "mp_unit": "in"}` |
+
+Two things need you:
+
+- **A switchback** (`STATION: SUMMIT !SWB`) is a note of its own now, on the tail track (chapter 10).
+  The tool finds the tail, the off-main track that leaves a main switch through its points
+  near the station, and places the note. When it finds more than one, it lists them: name the
+  right one by its track id, `tails={"SUMMIT": 415}`.
+- **A `STORAGE:` note that looks like a facility** (on service track, or named like one: coal,
+  water, a turntable) stays as it is: a `facility` note needs its type (chapter 9), which only
+  you know.
+
+When the list looks right, write it:
+
+```
+apply_conventions("my_layout.xtc", dry_run=False)
+```
+
+The file is backed up first. Then on with the check: a converted yard track still needs its
+`function` (chapter 8), and anything the old notes never said, the chapters cover.
 
 ## Appendix: your own layout
 
