@@ -1665,6 +1665,139 @@ def write_json_note(
 
 
 @mcp.tool()
+def suggest_categories(
+    path: str,
+    write: bool = False,
+    overrides: dict | None = None,
+) -> dict:
+    """Suggest a track category for every track, from the track alone, and
+    move the tracks onto the category layers.
+
+    For a layout whose layers are by area, deck or line section, main,
+    sidings and spurs together. The main is the longest way through the
+    track a train can run without reversing, leaving a turnout by its
+    diverging route only where the line goes that way; passing track joins
+    the main at both ends close together; connecting track joins it far
+    apart, or loops back; dead-end track is storage (spurs, yard tracks),
+    or staging on a layer whose name says staging; a turntable and the
+    tracks ending at it are service. Track not connected to the main is
+    listed under by_hand. Questions lists what the track can't tell: a yard
+    at an end of the main may be staging.
+
+    Without ``write`` nothing changes: show the proposal to the user first.
+    With ``write``, every track goes onto L<n>-<Category> (L1 unless its
+    layer is already an L<n>- layer); the layers and the category Layer
+    Groups are added first if missing (add_track_layers). The file is
+    backed up once. A note moves with the track it sits on; other objects
+    (structures, scenery) stay where they are.
+
+    Close the layout in XTrkCAD before editing it with a tool, or reload it after: XTrkCAD doesn't lock files, so whichever saves last wins.
+
+    Args:
+        path: Path to the .xtc layout file.
+        write: Move the tracks onto the category layers.
+        overrides: Category by track id, applied before the write, e.g.
+                   {"412": "staging", "88": "keep"}; "keep" leaves a track
+                   on its layer. Categories: main, passing, connecting,
+                   staging, storage, service. Tracks in by_hand move only
+                   with an override.
+
+    Returns:
+        {"categories": {category: {"count", "length_ft", "why",
+        "track_ids"}}, "main_ends" (the main's first and last track),
+        "questions", "by_hand", and with write: "moved", "notes_moved",
+        "layers_added", "backup_path", "notice"}
+    """
+    from xtrkcad_mcp.categories import (CATEGORIES, move_notes, move_tracks, propose,
+                                        reasons, target_layer_name, track_level)
+    from xtrkcad_mcp.conventions import SNAP_ERROR, track_distance
+    from xtrkcad_mcp.generator import _version_backup
+
+    p = _resolve_plan(path)
+    if p.suffix.lower() == ".xtce":
+        return {"error": f"{p.name}: a .xtce archive can't be edited by the tools; "
+                         "save it as .xtc in XTrkCAD first."}
+    if not p.exists():
+        return {"error": f"No file {p}"}
+    layout = parse_file(p)
+    proposal = propose(layout)
+    chosen = dict(proposal.category)
+    bad = []
+    for key, value in (overrides or {}).items():
+        try:
+            tid = int(key)
+        except (TypeError, ValueError):
+            bad.append(f"{key}: not a track id")
+            continue
+        if not any(t.id == tid for t in layout.tracks):
+            bad.append(f"{key}: no such track")
+        elif value == "keep":
+            chosen.pop(tid, None)
+        elif value in CATEGORIES:
+            chosen[tid] = value
+        else:
+            bad.append(f"{key}: {value!r} is not a category")
+    if bad:
+        return {"error": "Overrides not understood: " + "; ".join(bad)}
+
+    by_id = {t.id: t for t in layout.tracks}
+    why = reasons()
+    result: dict = {
+        "categories": {},
+        "main_ends": [proposal.main[0], proposal.main[-1]] if proposal.main else [],
+        "questions": proposal.questions,
+        "by_hand": proposal.by_hand,
+    }
+    for category in CATEGORIES:
+        ids = sorted(t for t, c in chosen.items() if c == category)
+        if not ids:
+            continue
+        inches = sum(by_id[t].length_model_inches() for t in ids)
+        result["categories"][category] = {
+            "count": len(ids),
+            "length_ft": round(inches / 12.0, 1),
+            "why": why[category],
+            "track_ids": ids,
+        }
+    if not write:
+        return result
+
+    levels = max((track_level(layout, by_id[t]) for t in chosen), default=1)
+    names = {info.name for info in layout.layers.values()}
+    wanted = {target_layer_name(layout, by_id[t], c) for t, c in chosen.items()}
+    backup = None
+    added: list[str] = []
+    notice = ""
+    if wanted - names:
+        added_result = add_track_layers(str(p), levels=levels)
+        added = added_result["added"]
+        backup = added_result["backup_path"]
+        notice = added_result.get("notice", "")
+        layout = parse_file(p)
+        by_id = {t.id: t for t in layout.tracks}
+    index = {info.name: idx for idx, info in layout.layers.items()}
+    moves = {t: index[target_layer_name(layout, by_id[t], c)] for t, c in chosen.items()}
+    # A note goes with the track it sits on, so it stays on its track's layer.
+    note_moves = {}
+    for note in layout.notes:
+        near = min((t for t in layout.tracks if t.layer == note.layer),
+                   key=lambda t: track_distance(t, note.x, note.y), default=None)
+        if (near is not None and near.id in moves
+                and track_distance(near, note.x, note.y) <= SNAP_ERROR):
+            note_moves[note.id] = moves[near.id]
+    lines, moved = move_tracks(p.read_text(encoding="utf-8", errors="replace").splitlines(), moves)
+    lines, notes_moved = move_notes(lines, note_moves)
+    if moved or notes_moved:
+        if backup is None:
+            backup = _version_backup(p)
+            backup = str(backup) if backup else None
+        p.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    result.update({"moved": moved, "notes_moved": notes_moved, "layers_added": added,
+                   "backup_path": backup, "notice": notice})
+    return result
+
+
+@mcp.tool()
 def suggest_notes(
     path: str,
     write: list[int] | None = None,
