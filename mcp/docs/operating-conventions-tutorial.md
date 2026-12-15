@@ -51,11 +51,11 @@ Who does what:
 |---|---|---|
 | Track | draw it, or open what Part 1 generated; check it with the **Reports** menu | `generate_layout`, `generate_track_plan` (Part 1) |
 | Categories | **Manage > Layer Groups**; move tracks with **Edit > Move To Current Layer** | `get_layer_groups` lists them; the check checks them |
-| Notes | **Draw > Notes > JSON Note**, then **File > Save** | `check_conventions` |
+| Notes | **Draw > Notes > JSON Note**, then **File > Save** | `write_json_note`, `update_json_note`, `remove_json_note`; `check_conventions` |
 | Results | | `export_layout_data`, `make_timetable`, the reports |
 
 Once Part 1 has generated it, you edit the layout in XTrkCAD; the MCP reads the saved file
-and writes its results beside it.
+and writes its results beside it. It can also write the notes into the file for you (chapter 2).
 
 Three rules of thumb run through all of it:
 
@@ -101,6 +101,27 @@ XTrkCAD's status bar shows the pointer's X and Y as you move it, so click near t
 the dialog's **Pos. X** and **Pos. Y** can be typed exactly. Its **Layer** list (it starts at
 the current layer) is the note's layer, and that decides which track it belongs to: pick the
 one the step names. **Done** places the note.
+
+**Or ask the MCP to place it.** Every note in this tutorial can also be written by the MCP,
+straight into the saved file. Close the layout in XTrkCAD first (or reopen it after), since
+whichever program saves last wins:
+
+> *Put Alder's station note on the main between its switches.*
+
+```
+write_json_note("hillside_division.xtc", {"kind": "station", "id": "AL", "name": "Alder"},
+                track_id=60, at=[12, 109.5])
+```
+
+The assistant finds the track first (`get_track_objects`; track 60 is Alder's main). The tool
+puts the note on that track, at the point nearest `at` (or the track's middle without it), and
+on the track's own layer, so it can't land beside its track or on the wrong layer. It checks the
+note before writing: one that breaks a rule of its own (an unknown kind, an id already used, an
+MP anchor off the main) is refused, and the file is left as it was. A reference to a note not
+written yet (an industry's station, say) doesn't stop it: notes can go in in any order. Its
+answer lists what the check now finds new, and it backs the file up first
+(`hillside_division_v1.xtc`, ...). `update_json_note` changes a note's fields or moves it, and
+`remove_json_note` removes one; both take the `note_id` the check reports.
 
 **Save, then check.** The tools read the layout file on disk, not what XTrkCAD has open, so
 **File > Save** before you ask for a check. The rhythm of every chapter is the same: place the
