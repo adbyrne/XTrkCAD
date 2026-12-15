@@ -13,9 +13,10 @@ Everything comes from the track itself:
   ends close together along the main.
 - **Connecting**: off-main track that runs from the main back to it far
   along the main, or loops back to one point (a reversing loop).
-- **Staging**: dead-end tracks side by side at an end of the main, and the
-  main's own last tracks there; or dead-end tracks on a layer whose name
-  says staging.
+- **Staging** stands for the rest of the world, and only the user says
+  where it is: dead-end tracks on a layer whose name says staging, and the
+  main's own last tracks into them. Dead-end tracks side by side at an end
+  of the main are a yard (storage) with a question: staging, or a yard?
 - **Service**: a turntable and the tracks that end at it.
 - **Storage**: every other dead-end track (spurs, yard tracks).
 
@@ -47,8 +48,10 @@ _REASONS = {
     "main": "the longest way through the track a train can run without reversing",
     "passing": "joins the main at both ends, close together along it",
     "connecting": "joins the main at points far apart along it, or loops back to one",
-    "staging": "dead-end tracks side by side at an end of the main, or on a staging layer",
-    "storage": "dead-end track off the main: spurs and yard tracks",
+    "staging": "dead-end track on a layer whose name says staging (the user's choice), "
+               "and the main's tracks into it",
+    "storage": "dead-end track off the main: spurs and yard tracks (a yard is storage; "
+               "staging, the rest of the world, is only ever the user's choice)",
     "service": "a turntable and the tracks ending at it",
 }
 
@@ -253,6 +256,7 @@ class Proposal:
     main: list[int] = field(default_factory=list)
     by_hand: list[dict] = field(default_factory=list)
     questions: list[dict] = field(default_factory=list)
+    staging_layers: set[str] = field(default_factory=set)   # the layers that made staging
 
 
 def _groups(net: _Net, ids: set[int]) -> list[set[int]]:
@@ -453,10 +457,12 @@ def propose(layout: Layout) -> Proposal:
         category.update({tid: "passing" if tid in siding else "storage" for tid in group})
 
     dead = _groups(net, off - through)
-    names = {idx: info.name.lower() for idx, info in layout.layers.items()}
+    staging_layers = {idx: info.name for idx, info in layout.layers.items()
+                      if "staging" in info.name.lower()}
     for group in dead:
-        on_staging_layer = any("staging" in names.get(net.by_id[t].layer, "") for t in group)
-        category.update({tid: "staging" if on_staging_layer else "storage" for tid in group})
+        layers = {net.by_id[t].layer for t in group} & staging_layers.keys()
+        category.update({tid: "staging" if layers else "storage" for tid in group})
+        proposal.staging_layers.update(staging_layers[i] for i in layers)
     for main_end, yard in _end_yards(net, main, dead):
         if all(category[t] == "staging" for t in yard):
             category.update({tid: "staging" for tid in main_end})
@@ -468,9 +474,9 @@ def propose(layout: Layout) -> Proposal:
         proposal.questions.append({
             "track_ids": sorted(set(main_end) | yard),
             "main_end": main_end,
-            "why": "tracks side by side at an end of the main: staging, or a yard at the "
-                   "end of the line? Proposed as main and storage; give overrides "
-                   "with \"staging\" for staging.",
+            "why": "tracks side by side at an end of the main: a yard at the end of the "
+                   "line (proposed as storage), or staging, the rest of the world? "
+                   "For staging, give these tracks overrides with \"staging\".",
         })
     proposal.category = category
 

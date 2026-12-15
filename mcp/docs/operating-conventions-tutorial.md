@@ -825,13 +825,16 @@ layers are named by line section:
    train can run without reversing, leaving a turnout by its diverging route only where the
    line really goes that way. Track leaving the main and coming back to it close by is
    **passing**; coming back far along it (DVRR's continuous-run connection), **connecting**.
-   Dead-end track is **storage** (spurs, yard tracks), or **staging** on a layer whose name says
-   so, as DVRR's do. A turntable and the tracks ending at it are **service**. For each category
+   Dead-end track is **storage** (spurs, yard tracks). **Staging** stands for the rest of the
+   world, not a yard, so the tool never guesses it: staging is only where you say so, by a
+   layer whose name says staging (as DVRR's do; the tool names the layers it used) or by an
+   override. A turntable and the tracks ending at it are **service**. For each category
    you get the number of tracks, their length, why, and their ids.
 
    Two lists are for you. `questions`: what the track can't tell, such as tracks side by side at
-   an end of the main, which may be staging or a yard at the end of the line (proposed as
-   storage). `by_hand`: track not joined to the rest: on DVRR, short pieces left unjoined at a
+   an end of the main: a yard at the end of the line (proposed as storage), or staging? Some
+   layouts park cars on staging tracks between sessions, but for operations staging is the
+   rest of the world; give its tracks `"staging"` in `overrides`. `by_hand`: track not joined to the rest: on DVRR, short pieces left unjoined at a
    joint, or track inside a structure. Join them in XTrkCAD, or give each a category.
 
 4. **Move the tracks onto the category layers:**

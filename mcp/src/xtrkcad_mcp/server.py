@@ -1678,11 +1678,12 @@ def suggest_categories(
     track a train can run without reversing, leaving a turnout by its
     diverging route only where the line goes that way; passing track joins
     the main at both ends close together; connecting track joins it far
-    apart, or loops back; dead-end track is storage (spurs, yard tracks),
-    or staging on a layer whose name says staging; a turntable and the
-    tracks ending at it are service. Track not connected to the main is
-    listed under by_hand. Questions lists what the track can't tell: a yard
-    at an end of the main may be staging.
+    apart, or loops back; dead-end track is storage (spurs, yard tracks);
+    a turntable and the tracks ending at it are service. Staging stands for
+    the rest of the world, so it is only ever the user's choice: dead-end
+    track on a layer whose name says staging, or an override. Track not
+    connected to the main is listed under by_hand. Questions lists what the
+    track can't tell: a yard at an end of the main may be staging.
 
     Without ``write`` nothing changes: show the proposal to the user first.
     With ``write``, every track goes onto L<n>-<Category> (L1 unless its
@@ -1753,10 +1754,13 @@ def suggest_categories(
         if not ids:
             continue
         inches = sum(by_id[t].length_model_inches() for t in ids)
+        reason = why[category]
+        if category == "staging" and proposal.staging_layers:
+            reason += "; on " + ", ".join(f"'{n}'" for n in sorted(proposal.staging_layers))
         result["categories"][category] = {
             "count": len(ids),
             "length_ft": round(inches / 12.0, 1),
-            "why": why[category],
+            "why": reason,
             "track_ids": ids,
         }
     if not write:

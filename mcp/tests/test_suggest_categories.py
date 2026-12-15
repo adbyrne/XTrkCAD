@@ -90,6 +90,9 @@ def test_dry_run_changes_nothing(hillside, tmp_path):
     assert set(cats) == {"main", "passing", "storage"}
     assert sum(c["count"] for c in cats.values()) == len(parse_file(flat).tracks)
     assert 56 in cats["storage"]["track_ids"] and cats["main"]["why"]
+    # No layer says staging, so nothing is: HY, at the main's end, is a question.
+    assert "staging" not in cats and result["questions"]
+    assert "rest of the world" in result["questions"][0]["why"]
 
 
 def test_write_puts_every_track_back_on_its_layer(hillside, tmp_path):
@@ -158,5 +161,8 @@ def test_dvrr():
     counts = {c: sum(1 for v in proposal.category.values() if v == c)
               for c in set(proposal.category.values())}
     assert counts["staging"] > 150 and counts["service"] > 20 and counts["passing"] > 30
+    # Staging only where the user named it: DVRR's two staging layers.
+    assert proposal.staging_layers == {
+        layout.layers[i].name for i in layout.layers if "Staging" in layout.layers[i].name}
     turntable = next(t for t in layout.tracks if len(t.endpoints) > 4)
     assert proposal.category[turntable.id] == "service"
