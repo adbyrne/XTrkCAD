@@ -1656,6 +1656,89 @@ def write_json_note(
 
 
 @mcp.tool()
+def suggest_notes(
+    path: str,
+    write: list[int] | None = None,
+    edits: dict | None = None,
+) -> dict:
+    """Suggest convention notes from the track, and write the ones chosen.
+
+    Reads the layout's topology: a passing siding is a station (a station
+    note on the main between its switches); an off-main storage spur with
+    one dead end an industry (for the nearest station); storage tracks
+    side by side a yard (a yard_track note on each); staging tracks a
+    staging location and its tracks. Service track is listed under by_hand:
+    its facility type only you know. Track that already has a note, and a
+    siding with a station note, are left out.
+
+    Ids are placeholders (STATION_1, INDUSTRY_1, YARD_1, ...): rename them
+    with ``edits``. Without ``write`` nothing changes: show the candidates
+    to the user first. With ``write``, the chosen candidates are written as
+    write_json_note writes them, with its checks, in one save with one
+    backup; a refused one is reported and the rest still written.
+
+    Close the layout in XTrkCAD before editing it with a tool, or reload it after: XTrkCAD doesn't lock files, so whichever saves last wins.
+
+    Args:
+        path: Path to the .xtc layout file.
+        write: Candidate numbers to write, e.g. [1, 2, 4].
+        edits: Changes by candidate number, e.g. {"1": {"id": "AL",
+               "name": "Alder"}, "4": {"function": "arrival_departure"}};
+               null removes a field. A station renamed here is renamed in
+               the candidates that refer to it.
+
+    Returns:
+        {"candidates": [{"number", "kind", "reason", "track_id", "at",
+        "note"}], "by_hand", "skipped", and with write: "written" (numbers),
+        "refused" ({number: errors}), "findings" (check_conventions'
+        issues after the write), "backup_path"}
+    """
+    from xtrkcad_mcp.generator import _version_backup
+    from xtrkcad_mcp.note_writer import read_layout_lines, write_note
+    from xtrkcad_mcp.suggest import apply_edits, suggest
+
+    p = _resolve_plan(path)
+    lines, layout, err = read_layout_lines(p)
+    if err:
+        return {"candidates": [], "by_hand": [], "skipped": [], "errors": [err]}
+    found = suggest(layout)
+    notes = apply_edits(found.candidates, edits or {})
+    result = {
+        "candidates": [dict(c.as_dict(i), note=notes[i - 1])
+                       for i, c in enumerate(found.candidates, 1)],
+        "by_hand": found.by_hand,
+        "skipped": found.skipped,
+    }
+    if not write:
+        return result
+    written, refused = [], {}
+    for number in write:
+        if not 1 <= int(number) <= len(notes):
+            refused[str(number)] = [f"No candidate {number}"]
+            continue
+        cand = found.candidates[int(number) - 1]
+        edit = write_note(p, notes[int(number) - 1], cand.track_id, list(cand.at), lines=lines)
+        if edit.errors:
+            refused[str(number)] = edit.errors
+            continue
+        lines = edit.lines
+        written.append(int(number))
+    backup = None
+    if written:
+        backup = _version_backup(p)
+        p.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    from xtrkcad_mcp.conventions import check_conventions as _check
+    issues = _check(parse_file(p)) if written else []
+    result.update({
+        "written": written,
+        "refused": refused,
+        "backup_path": str(backup) if backup else None,
+        "findings": [i.as_dict() for i in issues],
+    })
+    return result
+
+
+@mcp.tool()
 def update_json_note(
     path: str,
     note_id: int,

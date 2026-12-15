@@ -379,6 +379,10 @@ at import.
 
 - `check_conventions(path)`: every rule, as issues: severity, rule id, object (note, layer, group,
   track), position, fix hint.
+- `suggest_notes(path, write, edits)`: candidate notes from the track: a station at each passing
+  siding, an industry on each spur, a yard track on each dead end of storage tracks side by side,
+  staging and its tracks; service track listed for a facility note by hand. Nothing is written
+  until chosen (`write`), with ids renamed (`edits`), through `write_json_note`'s checks.
 - `write_conventions_map(path)`: an SVG of the track by category, each note labelled, each
   finding circled and numbered at its position, and the numbered list of findings below.
 - `write_json_note(path, note, track_id, at)`: writes a note on its track, at the point nearest

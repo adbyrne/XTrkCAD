@@ -783,5 +783,32 @@ layers are named by line section:
    names give them: Matamoras, Milford, Dingmans Ferry, Bushkill, Gravel Place), industries,
    yards, the railroad, the export, and a timetable with an operations file of your own.
 
-Every note is placed by hand in XTrkCAD for now, as in the chapters. Tools that suggest the
-categories and the notes from the track, and write them for you, are planned.
+**Let the MCP suggest the notes.** Once the track is on the category layers, the track itself
+says a good deal: a passing siding is a station, a spur with one dead end an industry, storage
+tracks side by side a yard. Close the layout in XTrkCAD, then:
+
+> *Suggest the convention notes for dvrr.xtc.*
+
+```
+suggest_notes("dvrr.xtc")
+```
+
+That changes nothing yet: it lists numbered candidates, each with its kind, why, its track and
+the note it would write, with placeholder ids (`STATION_1`, `INDUSTRY_1`, `YARD_1`, ...).
+Service track is listed apart: a facility's type (coal, water, turntable, ...) is yours to say.
+Track that already has a note is left out. Pick the ones you want, give them their names, and
+ask for them to be written, for example:
+
+> *Write candidates 1, 2 and 5. 1 is Matamoras, MA; 5 is its feed mill, 3 car spots.*
+
+```
+suggest_notes("dvrr.xtc", write=[1, 2, 5],
+              edits={"1": {"id": "MA", "name": "Matamoras"},
+                     "5": {"id": "MA_FEED", "name": "Matamoras Feed", "car_spots": 3}})
+```
+
+A renamed station is renamed in the candidates that refer to it, so the feed mill's `station`
+becomes `MA`. The notes are written as `write_json_note` writes them (chapter 2), with its
+checks, in one save with one backup. Then on with the chapters for what the track can't say:
+MP zero, which industries are team tracks, the yard tracks' functions, the railroad. Sorting
+the track into categories (step 4) is still yours; a tool that suggests them is planned.

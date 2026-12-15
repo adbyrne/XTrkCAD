@@ -134,6 +134,7 @@ or later.
 | `add_track_layers` | Add the standard `L{n}-*` track-type layers to an existing `.xtc` |
 | `rename_layers` | Rename layers by name, e.g. to standard names op-density recognizes |
 | `write_json_note` | Write a convention note (JSON Note) on a track, on the track's layer; refuses a note that breaks its own rules, lists what the check finds new |
+| `suggest_notes` | Candidate notes from the track (stations at sidings, industries on spurs, yard tracks, staging), numbered; writes the chosen ones, renamed |
 | `update_json_note` | Change a convention note's fields (null removes one) or move it |
 | `remove_json_note` | Remove a convention note |
 
@@ -323,6 +324,7 @@ src/xtrkcad_mcp/
   conventions.py — check_conventions: Operating Data Conventions rules
   note_writer.py — write/update/remove_json_note: JSON Notes as XTrkCAD writes them
   conventions_map.py — write_conventions_map: notes and findings on the track
+  suggest.py     — suggest_notes: candidate notes from the topology
   export_v2.py   — export_layout_data v2 (layout_data.json schema 2)
   timetable.py   — make_timetable: the tutorial's simple timetable
   od_views.py    — Op Density views from the notes: industries and yards, service

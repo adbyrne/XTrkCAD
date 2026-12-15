@@ -258,12 +258,18 @@ def place(layout: Layout, kind: str, track_id, at, layer
     return (idx, x, y), ""
 
 
-def write_note(path: Path, note, track_id=None, at=None, layer=None) -> NoteEdit:
-    """Add a JSON Note; returns the edit, not yet saved."""
+def write_note(path: Path, note, track_id=None, at=None, layer=None,
+               lines: list[str] | None = None) -> NoteEdit:
+    """Add a JSON Note; returns the edit, not yet saved. With ``lines``,
+    the note is added to those (an earlier edit's result) instead of the
+    file's."""
     result = NoteEdit()
-    lines, layout, err = read_layout_lines(path)
-    if err:
-        return result.refused(err)
+    if lines is None:
+        lines, layout, err = read_layout_lines(path)
+        if err:
+            return result.refused(err)
+    else:
+        layout = parse_text("\n".join(lines) + "\n")
     note, err = parse_note(note)
     if err:
         return result.refused(err)
