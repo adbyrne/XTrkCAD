@@ -200,7 +200,7 @@
 		{"line": "parameter", "contents": "Manage Parameter Files" },
 		{"line": "print", "contents": "Print layout" },
 		{"line": "quit", "contents": "Exit the program" },
-		{"line": "revert", "contents": "Revert to last saved state of layout plan" },
+		{"line": "revert", "contents": "Load the layout file again, as it is on disk now" },
 		{"line": "setup", "contents": "Printer Setup" },
 		{"line": "editM", "contents": "Edit menu" },
 		{"line": "menuEdit-redraw", "contents": "Redraw layout" },

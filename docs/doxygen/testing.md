@@ -112,7 +112,11 @@ bug:
   exactly like a hung regression. The wipe must recreate every directory it just removed, not just
   the root: `wGetAppWorkDir()` creates only `$HOME/.<binary-name>` via a non-recursive `g_mkdir()`,
   which fails with `ENOENT` (and pops that same kind of unclickable modal) if `$HOME` itself is
-  missing (see \devissue{24}). On a
+  missing (see \devissue{24}). So a new test's `$HOME` goes on `_xtrkcad_regression_home_dirs`
+  (`RegressionTests.cmake`), the list the wipe recreates; `xtrkcad_add_regression_test()` stops
+  the configure if it isn't. A missing home can pass on a desktop, where GTK's input method and
+  image loaders create `$HOME/.config` and `$HOME/.cache` at startup, and still fail on a CI
+  runner ("Cannot create .../.xtrkcad-..."; \devissue{130}'s test did). On a
   `REGRESSION FAIL`, each test's `COMMAND` also cats `$HOME/.<binary-name>/xtrkcad.regress` — the
   full actual-vs-expected track dump `CheckRegressionResult()` (`track.c`) writes there — to stdout
   before exiting, so that detail is visible in `ctest --output-on-failure`/`-VV` output instead of
@@ -472,6 +476,11 @@ bug:
   touched. `regression-critical`. The file replacing itself (`savefile.c`) is unit-tested by
   `SaveFileTest`, whose Windows cases are the only test of `ReplaceFile()` and `MoveFileEx()`: a
   read-only file, a file another program holds open, a name in the system code page.
+- **Revert (`RegressionRevert.objects`)** — `-Trevert:<layout>` checks that File > Revert
+  (`DoRevert()`, `fileio.c`, \devissue{130}) loads the layout file as it is on disk. With no
+  unsaved changes it reloads at once, so a file another program changed is shown as it is now;
+  with unsaved changes it asks first, and Cancel keeps them; a layout never saved loads nothing.
+  The test tells the versions of the file apart by their layout titles. `regression-critical`.
 - **Clipboard (`RegressionClipboard.*`)** — `-Tclipboard:<layout>` selects every object but the
   cars, which the clipboard leaves out (`ExportTracks()`), and checks Copy and Paste, Cut with Undo
   and Redo, and Clone (`LayoutClipboardTest()`, `fileio.c`). Each Undo has to give back the layout

@@ -1236,6 +1236,32 @@ EXPORT void DoExamples( void )
 	SaveState();
 }
 
+/**
+ * File > Revert: load the layout file again, as it is on disk now
+ * (Development Issues #130). With unsaved changes it asks first; without,
+ * nothing is lost, so it reloads at once: the file may have been changed by
+ * another program since it was loaded. A layout never saved has no file to
+ * go back to.
+ *
+ * \param unused IN not used (a menu callback)
+ */
+EXPORT void DoRevert( void * unused )
+{
+	if ( GetLayoutFullPath()[0] == '\0' ) {
+		InfoMessage( _("The layout has not been saved yet: nothing to revert to") );
+		return;
+	}
+	if ( changed
+	     && !wNoticeWithIcon( NT_WARNING,
+	                          _("Do you want to return to the last saved state?\n\n"
+	                            "Revert will cause all changes done since last save to be lost."),
+	                          _("_Revert"), _("_Cancel") ) ) {
+		return;
+	}
+	/* load the file, an example again as an example; keep the background */
+	LoadLayout( GetLayoutFullPath(), TRUE, GetLayoutExample() );
+}
+
 static char sCheckPointBF[STR_LONG_SIZE];
 
 
@@ -2928,6 +2954,120 @@ nextExt:
 
 	SetLayoutTitle( savedTitle );
 	MyFree( savedTitle );
+	free( dir );
+	MyFree( source );
+	return nFail;
+}
+
+/**
+ * Check that the layout in memory has the title \a expected.
+ *
+ * \param expected IN the title of the version that has to be loaded
+ * \param what IN what was done, for the log
+ * \return number of failed checks
+ */
+static int RevertTestTitle( const char * expected, const char * what )
+{
+	if ( strcmp( GetLayoutTitle(), expected ) != 0 ) {
+		lprintf( "  FAIL: %s: the layout is '%s', not '%s'\n", what,
+		         GetLayoutTitle(), expected );
+		return 1;
+	}
+	return 0;
+}
+
+/**
+ * Regression test for -Trevert:&lt;layout&gt; (Development Issues #130):
+ * File > Revert (DoRevert()) always goes back to the layout file as it is
+ * on disk:
+ * - with no unsaved changes it reloads at once, so a file another program
+ *   changed (the MCP server, a backup copied over it) is shown as it is now;
+ * - with unsaved changes it asks first: Revert reloads, Cancel keeps them;
+ * - a layout that was never saved has no file: Revert loads nothing.
+ * Each version of the file is told apart by its layout title.
+ *
+ * \param pathName IN the layout
+ * \return number of failed checks
+ */
+EXPORT int LayoutRevertTest( const char * pathName )
+{
+	char * source = MyStrdup( pathName );
+	char * dir = NULL, * layout = NULL, * other = NULL, * copyA = NULL;
+	char * savedTitle = MyStrdup( GetLayoutTitle() );
+	int nFail = 0;
+	int count = RoundTripLoad( source );
+	track_p trk;
+
+	if ( count <= 0 ) {
+		MyFree( savedTitle );
+		MyFree( source );
+		return 1;
+	}
+	lprintf( "%s: %d tracks\n", source, count );
+	MakeFullpath( &dir, workingDir, "reverttest", NULL );
+	SafeCreateDir( dir );
+	MakeFullpath( &layout, dir, "layout.xtc", NULL );
+	MakeFullpath( &other, dir, "other.xtc", NULL );
+	MakeFullpath( &copyA, dir, "a.xtc", NULL );
+
+	// Version B, then version A as the open layout
+	if ( !SaveTestSave( other, "revert test B", NULL )
+	     || !SaveTestSave( layout, "revert test A", copyA ) ) {
+		lprintf( "  FAIL: can't save the versions in %s\n", dir );
+		nFail++;
+		goto done;
+	}
+	nFail += RevertTestTitle( "revert test A", "saved" );
+
+	// Another program changes the file; nothing is unsaved here
+	Copyfile( other, layout );
+	if ( GetLayoutChanged() ) {
+		lprintf( "  FAIL: the layout has unsaved changes after its save\n" );
+		nFail++;
+	}
+	DoRevert( NULL );
+	nFail += RevertTestTitle( "revert test B",
+	                          "Revert, file changed on disk" );
+
+	// Unsaved changes: the question, answered Cancel, keeps them
+	Copyfile( copyA, layout );
+	SetFileChanged();
+	SetTestNoticeAnswer( 0 );
+	DoRevert( NULL );
+	SetTestNoticeAnswer( 1 );
+	nFail += RevertTestTitle( "revert test B", "Revert cancelled" );
+	if ( !GetLayoutChanged() ) {
+		lprintf( "  FAIL: Revert cancelled: the unsaved changes are gone\n" );
+		nFail++;
+	}
+
+	// ... answered Revert, reloads
+	DoRevert( NULL );
+	nFail += RevertTestTitle( "revert test A", "Revert, unsaved changes" );
+	if ( GetLayoutChanged() ) {
+		lprintf( "  FAIL: Revert: the layout still has unsaved changes\n" );
+		nFail++;
+	}
+
+	// A layout that was never saved: nothing to go back to
+	CheckpointTestClear();
+	DoRevert( NULL );
+	count = 0;
+	TRK_ITERATE( trk ) {
+		count++;
+	}
+	if ( count != 0 || GetLayoutFullPath()[0] != '\0' ) {
+		lprintf( "  FAIL: Revert of a new layout loaded %d tracks from '%s'\n",
+		         count, GetLayoutFullPath() );
+		nFail++;
+	}
+
+done:
+	SetLayoutTitle( savedTitle );
+	MyFree( savedTitle );
+	free( copyA );
+	free( other );
+	free( layout );
 	free( dir );
 	MyFree( source );
 	return nFail;
