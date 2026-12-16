@@ -135,7 +135,7 @@ or later.
 | `rename_layers` | Rename layers by name, e.g. to standard names op-density recognizes |
 | `write_json_note` | Write a convention note (JSON Note) on a track, on the track's layer; refuses a note that breaks its own rules, lists what the check finds new |
 | `apply_conventions` | Upgrade text-prefix notes (`STATION:`, `INDUSTRY:`, ...) and old fields to v1 JSON Notes in place; switchback notes on their tails; dry run first |
-| `suggest_categories` | Main, passing, connecting, staging, storage or service for each track of a layout whose layers aren't by category, from the track; moves the tracks onto the `L<n>-` category layers on request |
+| `suggest_categories` | Main, passing, connecting, staging, storage or service for each track of a layout whose layers aren't by category, from the track; moves the tracks onto the `L<n>-` category layers on request; `detail=True` lists each category's track ids |
 | `suggest_notes` | Candidate notes from the track (stations at sidings, industries on spurs, yard tracks, staging), numbered; writes the chosen ones, renamed |
 | `update_json_note` | Change a convention note's fields (null removes one) or move it |
 | `remove_json_note` | Remove a convention note |

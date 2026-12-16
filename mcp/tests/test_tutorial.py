@@ -244,11 +244,11 @@ def test_tutorial_quotes_real_findings(base, tmp_path):
             assert any(a[3] == hint for a in hits), f"{rule}: hint {hint!r} differs"
 
 
-DVRR = Path(__file__).parents[2] / "app" / "lib" / "examples" / \
+DVRR = Path(__file__).parents[2] / "app" / "lib" / "examples" / "Showcase layouts" / \
     "DVRR v3.0 E Stroudsburg - Pt Jervis.xtc"
 
 
-@pytest.mark.skipif(not DVRR.exists(), reason="XTrkCAD's example layouts aren't here")
+@pytest.mark.skipif(not DVRR.parents[1].is_dir(), reason="XTrkCAD's example layouts aren't here")
 def test_appendix_your_own_layout(tmp_path):
     """The appendix's DVRR steps 2 to 4: what the check finds on a layout
     with no conventions, the categories suggest_categories proposes, and the

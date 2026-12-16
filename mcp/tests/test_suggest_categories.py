@@ -89,10 +89,32 @@ def test_dry_run_changes_nothing(hillside, tmp_path):
     cats = result["categories"]
     assert set(cats) == {"main", "passing", "storage"}
     assert sum(c["count"] for c in cats.values()) == len(parse_file(flat).tracks)
-    assert 56 in cats["storage"]["track_ids"] and cats["main"]["why"]
+    assert cats["main"]["why"] and cats["storage"]["length_ft"] > 0
     # No layer says staging, so nothing is: HY, at the main's end, is a question.
     assert "staging" not in cats and result["questions"]
     assert "rest of the world" in result["questions"][0]["why"]
+
+
+def test_track_ids_only_with_detail(hillside, tmp_path):
+    """A big layout has hundreds of tracks per category: the ids are left
+    out unless asked for. Counts, lengths and reasons always come; the
+    questions and by_hand keep their ids, as the user acts on them."""
+    flat = _flattened(hillside, tmp_path)
+    short = suggest_categories(str(flat))
+    full = suggest_categories(str(flat), detail=True)
+    assert all("track_ids" not in c for c in short["categories"].values())
+    assert all(c["track_ids"] for c in full["categories"].values())
+    assert 56 in full["categories"]["storage"]["track_ids"]
+    for cat, info in full["categories"].items():
+        assert len(info["track_ids"]) == info["count"]
+        info = dict(info)
+        del info["track_ids"]
+        assert short["categories"][cat] == info
+    assert short["questions"] == full["questions"] and short["questions"][0]["track_ids"]
+    assert short["by_hand"] == full["by_hand"]
+    written = suggest_categories(str(flat), write=True)
+    assert written["moved"] == len(parse_file(flat).tracks)
+    assert all("track_ids" not in c for c in written["categories"].values())
 
 
 def test_write_puts_every_track_back_on_its_layer(hillside, tmp_path):
@@ -139,7 +161,7 @@ def test_write_adds_missing_layers(hillside, tmp_path):
 
 def test_overrides_keep_and_errors(hillside, tmp_path):
     flat = _flattened(hillside, tmp_path)
-    result = suggest_categories(str(flat), write=True, overrides={"56": "keep"})
+    result = suggest_categories(str(flat), write=True, overrides={"56": "keep"}, detail=True)
     assert _layer_names(flat)[56] == "Floor"
     assert 56 not in result["categories"]["storage"]["track_ids"]
     assert "error" in suggest_categories(str(flat), overrides={"56": "yard"})
@@ -147,7 +169,7 @@ def test_overrides_keep_and_errors(hillside, tmp_path):
     assert "error" in suggest_categories(str(tmp_path / "x.xtce"))
 
 
-@pytest.mark.skipif(not DVRR.exists(), reason="XTrkCAD's example layouts aren't here")
+@pytest.mark.skipif(not DVRR.parents[1].is_dir(), reason="XTrkCAD's example layouts aren't here")
 def test_dvrr():
     """The tutorial appendix's example: point to point, staging at both ends,
     a sectional turntable, and turnouts whose diverging route is the main."""

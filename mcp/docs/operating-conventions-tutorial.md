@@ -898,7 +898,8 @@ categories. The MCP proposes the categories from the track and moves the tracks;
 result over in XTrkCAD.
 
 An example that ships with XTrkCAD shows it: **DVRR v3.0 E Stroudsburg - Pt Jervis.xtc**, in
-the `examples` folder of your XTrkCAD install (Linux: `share/xtrkcad…/examples`). It is HO,
+the `Showcase layouts` folder of your XTrkCAD install's `examples` folder (Linux:
+`share/xtrkcad…/examples/Showcase layouts`). It is HO,
 point to point with staging at both ends (and a connection for continuous running), and its
 layers are named by line section:
 `Matamoras - Milford`, `Milford - Dingmans Ferry`, and so on, main, sidings and spurs together.
@@ -929,7 +930,8 @@ layers are named by line section:
    world, not a yard, so the tool never guesses it: staging is only where you say so, by a
    layer whose name says staging (as DVRR's do; the tool names the layers it used) or by an
    override. A turntable and the tracks ending at it are **service**. For each category
-   you get the number of tracks, their length, why, and their ids.
+   you get the number of tracks, their length and why. To see which tracks, ask for the ids
+   too (`detail=True`); on a layout the size of DVRR that's hundreds of numbers.
 
    Two lists are for you. `questions`: what the track can't tell, such as tracks side by side at
    an end of the main: a yard at the end of the line (proposed as storage), or staging? Some
@@ -990,5 +992,4 @@ suggest_notes("dvrr.xtc", write=[1, 2, 5],
 A renamed station is renamed in the candidates that refer to it, so the feed mill's `station`
 becomes `MA`. The notes are written as `write_json_note` writes them (chapter 2), with its
 checks, in one save with one backup. Then on with the chapters for what the track can't say:
-MP zero, which industries are team tracks, the yard tracks' functions, the railroad. Sorting
-the track into categories (step 4) is still yours; a tool that suggests them is planned.
+MP zero, which industries are team tracks, the yard tracks' functions, the railroad.
