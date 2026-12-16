@@ -89,6 +89,7 @@ list(APPEND _xtrkcad_regression_home_dirs "${XTRKCAD_REGRESSION_HOME_ROOT}/archi
 list(APPEND _xtrkcad_regression_home_dirs "${XTRKCAD_REGRESSION_HOME_ROOT}/notice-frozen")
 list(APPEND _xtrkcad_regression_home_dirs "${XTRKCAD_REGRESSION_HOME_ROOT}/notice-nonewfile")
 list(APPEND _xtrkcad_regression_home_dirs "${XTRKCAD_REGRESSION_HOME_ROOT}/save-objects")
+list(APPEND _xtrkcad_regression_home_dirs "${XTRKCAD_REGRESSION_HOME_ROOT}/revert-objects")
 # The DXF import cases (RegressionDxfImport.<case>, below), with what each
 # file holds: the objects the import adds, and the segments in its XTI file.
 set(_xtrkcad_dxfimport_cases unpadded long)
@@ -259,6 +260,14 @@ endif()
 # they all run serially, and gets the same directory as elsewhere. The log goes
 # to a file in that directory too, so a failure shows it as well.
 function(xtrkcad_add_regression_test _name _home)
+    # RegressionCleanHomes creates only the homes on its list. A home missing
+    # from it can pass on a desktop, where GTK's input method and image
+    # loaders create $HOME/.config and $HOME/.cache at startup, and fail on a
+    # CI runner, where nothing does ("Cannot create .../.xtrkcad-...").
+    if(NOT "${_home}" IN_LIST _xtrkcad_regression_home_dirs)
+        message(FATAL_ERROR "${_name}: its home ${_home} isn't in "
+            "_xtrkcad_regression_home_dirs, which RegressionCleanHomes creates")
+    endif()
     set(_work_dir "${_home}/.${XTRKCAD_BIN}")
     set(_regress_file "${_work_dir}/xtrkcad.regress")
     set(_work_dir_setup "")
