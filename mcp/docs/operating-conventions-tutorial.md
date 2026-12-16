@@ -14,8 +14,13 @@ checks those results (`mcp/tests/test_tutorial.py`), so this page can't drift fr
 **Who this is for:** you've drawn a layout in XTrkCAD and know layers and notes. You don't need
 to know JSON Notes, Layer Groups or the MCP tools yet.
 
-**How to read the examples.** Each step shows what you'd ask your assistant (Claude, with the
-XTrkCAD MCP server connected), the tool call that answers it, and what comes back:
+**What the MCP is.** The XTrkCAD MCP server is a set of tools your AI assistant (Claude) can
+use on your layout files: read them, check them, write notes into them, export them. MCP, the
+Model Context Protocol, is how an assistant connects to tools like these. You ask in plain
+words; the assistant picks the tool and runs it.
+
+**How to read the examples.** Each step shows what you'd ask, in italics, and the tool call the
+assistant makes for it:
 
 > *Check my layout's operating data.*
 
@@ -23,7 +28,11 @@ XTrkCAD MCP server connected), the tool call that answers it, and what comes bac
 check_conventions("hillside_division.xtc")
 ```
 
-You can also call the tools yourself; the prompt is just the plain-language version.
+You type only the request, in your own words: the ones here are examples, not commands to
+learn. The call is shown so you know which tool does the job; the assistant shows each call it
+makes too, and what came back. Results are quoted here as the tool gives them
+(`error MP_NO_ANCHOR` ...). The assistant usually puts them in its own words, but the rule ids
+are the same, and it shows you the tool's own output if you ask.
 
 ---
 
@@ -88,7 +97,52 @@ generate_track_plan("hillside_division.yaml", "hillside_division.xtc")
 **Layer names.** Hillside's layers are named `L1-Main`, `L1-Passing`, `L1-Storage` and so on:
 the `L1-` prefix is the level (deck), the rest says what kind of track the layer holds [3.3].
 
-**JSON Notes.** A JSON Note is an XTrkCAD note whose text is one JSON object, like
+### A first round trip
+
+Before any notes, try the loop every chapter uses. Open `hillside_division.xtc` in XTrkCAD,
+then ask:
+
+> *Check my layout's operating data.*
+
+```
+check_conventions("hillside_division.xtc")
+```
+
+The answer is one finding, an error:
+
+```
+error MP_NO_ANCHOR
+  The layout has main track but no MP anchor
+  hint: Add a reference note with "mp" (0 at MP zero) on its main track.
+```
+
+Each finding has a severity, a rule id (stable: match it, not the wording), a message, often a
+hint, and the note, layer and track it's about [1, 9]:
+
+- **error**: something the export can't work around; it refuses until it's fixed (or forced);
+- **warning**: reported, results still produced;
+- **info**: a default was used, or something is worth a look.
+
+Now ask to see it on the layout:
+
+> *Draw the conventions map.*
+
+```
+write_conventions_map("hillside_division.xtc")
+```
+
+It writes `hillside_division_conventions_map.svg` beside the layout; open it in a web browser.
+It shows the track coloured by category, every note as a labelled marker, and every finding as
+a numbered circle in its severity's colour, with the numbered list below the map. This one
+has no circle: a missing anchor has no place on the layout, so it is only in the list, as
+"(no position)". `groups=["Mainline"]` draws one category only; the check still covers the
+whole layout.
+
+That's the loop: change the layout, save, check, look. Chapter 4 fixes this error.
+
+### Two ways to add a note
+
+**In XTrkCAD.** A JSON Note is an XTrkCAD note whose text is one JSON object, like
 `{"kind": "station", "id": "AL"}`. Place one with **Draw > Notes > JSON Note**: click where it goes, then
 type the object into the box at the top of the dialog (it starts with a template) and press
 **Validate**. Every note the conventions read has a `kind` (what it is) and an `id` (its short name);
@@ -96,16 +150,15 @@ the other fields depend on the kind [4.0].
 
 ![The JSON Note dialog with Alder's station note, validated](images/tutorial/json-note-dialog.png)
 
-**Placing a note where this tutorial says.** Each note in the chapters below comes with its
-place, like "on `L1-Main` (x 12, y 109.5)": layout inches, from the room's south-west corner.
-XTrkCAD's status bar shows the pointer's X and Y as you move it, so click near the spot; then
-the dialog's **Pos. X** and **Pos. Y** can be typed exactly. Its **Layer** list (it starts at
-the current layer) is the note's layer, and that decides which track it belongs to: pick the
-one the step names. **Done** places the note.
+Each note in the chapters below comes with its place, like "on `L1-Main` (x 12, y 109.5)":
+layout inches, from the room's south-west corner. XTrkCAD's status bar shows the pointer's X
+and Y as you move it, so click near the spot; then the dialog's **Pos. X** and **Pos. Y** can
+be typed exactly. Its **Layer** list (it starts at the current layer) is the note's layer, and
+that decides which track it belongs to: pick the one the step names. **Done** places the note,
+and **File > Save** puts it where the tools can read it.
 
-**Or ask the MCP to place it.** Every note in this tutorial can also be written by the MCP,
-straight into the saved file. Close the layout in XTrkCAD first (or reopen it after), since
-whichever program saves last wins:
+**Or ask the MCP.** Every note in this tutorial can also be written by the MCP, straight into
+the saved file (close the layout in XTrkCAD first; see below):
 
 > *Put Alder's station note on the main between its switches.*
 
@@ -120,16 +173,45 @@ on the track's own layer, so it can't land beside its track or on the wrong laye
 note before writing: one that breaks a rule of its own (an unknown kind, an id already used, an
 MP anchor off the main) is refused, and the file is left as it was. A reference to a note not
 written yet (an industry's station, say) doesn't stop it: notes can go in in any order. Its
-answer lists what the check now finds new, and it backs the file up first
-(`hillside_division_v1.xtc`, ...). `update_json_note` changes a note's fields or moves it, and
-`remove_json_note` removes one; both take the `note_id` the check reports.
+answer lists what the check now finds new. `update_json_note` changes a note's fields or moves
+it, and `remove_json_note` removes one; both take the `note_id` the check reports.
 
-**Save, then check.** The tools read the layout file on disk, not what XTrkCAD has open, so
-**File > Save** before you ask for a check. The rhythm of every chapter is the same: place the
-notes in XTrkCAD, save, ask for the check, fix what it reports, save again.
+Use either, or both: the notes are the same, and each chapter shows the request for its step.
 
-**Position is data.** A note belongs to the nearest track **on its own layer**: put a station's
-note on an `L1-Main` layer, on the main. A note that lands beside its track is reported:
+### XTrkCAD open or closed?
+
+XTrkCAD and the tools share the layout **file**, not a live connection.
+
+- **Tools that only read** (the check, the map, the export, the reports, the timetable) read
+  what is saved on disk. Keep XTrkCAD open, but **File > Save** before you ask, or the tool sees
+  the layout as it was at the last save.
+- **Tools that write** the layout (`write_json_note`, `update_json_note`, `remove_json_note`,
+  and `suggest_notes`, `suggest_categories` and `apply_conventions` when told to write)
+  change the file on disk. XTrkCAD doesn't lock
+  files, so whichever program saves last wins: save and close the layout in XTrkCAD first, and
+  open it again with **File > Open** when the tool is done.
+
+### Finding a track
+
+Some answers name a track by its number: `track 65`, `its tail track (69)`. To find it in
+XTrkCAD, **Edit > Select By Index**, type the number, and XTrkCAD selects that track. The other
+way round, click a track with the Select tool and the status bar starts with its type and
+number: `Straight Track(65): Layer=…`. You rarely need either: ask the assistant about "Birch's
+siding" or "the spur west of Alder's main" and it finds the number itself.
+
+### Undoing a tool's change
+
+XTrkCAD's **Undo** can't take back what a tool wrote: the change was made to the file, not in
+XTrkCAD. Instead, every tool that changes a layout first copies it: `hillside_division_v1.xtc`,
+then `_v2`, and so on, in the same folder, and its answer names the copy. To go back, open
+the copy in XTrkCAD (**File > Open**) and save it under the layout's name (**File > Save
+As**). The copies stay until you delete them; once a change is checked and you're happy with
+it, its older copies can go.
+
+### Position is data
+
+A note belongs to the nearest track **on its own layer**: put a station's note on an `L1-Main`
+layer, on the main. A note that lands beside its track is reported:
 
 ```
 warning NOTE_FAR_FROM_TRACK
@@ -138,27 +220,6 @@ warning NOTE_FAR_FROM_TRACK
 ```
 
 That note was put at y=175 instead of on the main at y=180, near Birch's siding.
-
-**Reading the check.** `check_conventions` lists every rule the layout breaks, errors first.
-Each finding has a severity, a rule id (stable: match it, not the wording), a message, often a
-hint, and the note, layer and track it's about [1, 9]:
-
-- **error**: something the export can't work around; it refuses until it's fixed (or forced);
-- **warning**: reported, results still produced;
-- **info**: a default was used, or something is worth a look.
-
-**Seeing it on the layout.** The findings are easier to fix when you can see where they are:
-
-> *Draw the conventions map.*
-
-```
-write_conventions_map("hillside_division.xtc")
-```
-
-It writes `hillside_division_conventions_map.svg` beside the layout: the track coloured by
-category, every note as a labelled marker, and every finding as a numbered circle in its
-severity's colour, with the numbered list below the map. `groups=["Mainline"]` draws one
-category only; the check still covers the whole layout.
 
 ## 3. Categories: telling the main from the rest
 
@@ -211,15 +272,8 @@ the check catches:
     hint: Add it to one of: Mainline, Passing, Staging, Storage, Service, Connecting, Scenery, Ignore
   ```
 
-Run the check on Hillside now and it finds one thing, the subject of the next chapter:
-
-> *Check my layout's operating data.*
-
-```
-error MP_NO_ANCHOR
-  The layout has main track but no MP anchor
-  hint: Add a reference note with "mp" (0 at MP zero) on its main track.
-```
+Hillside's categories are all in place, so the check finds only what chapter 2's round trip
+found, `MP_NO_ANCHOR`: the subject of the next chapter.
 
 ## 4. Mileposts
 
@@ -759,6 +813,7 @@ While the check finds an **error**, nothing is written; the result says why:
 ```
 
 Fix the errors, or pass `force=True` to write the file anyway, with the errors in its `issues`.
+That's rarely what you want: an operations program reading the file gets the mistakes too.
 Warnings and info never stop the export; they're in `issues` too.
 
 `format="v1"` writes the previous format, for operations programs that don't read v2 yet
@@ -897,15 +952,14 @@ steps are the same as chapters 3 to 13, with one job before them: sorting the tr
 categories. The MCP proposes the categories from the track and moves the tracks; you look the
 result over in XTrkCAD.
 
-An example that ships with XTrkCAD shows it: **DVRR v3.0 E Stroudsburg - Pt Jervis.xtc**, in
-the `Showcase layouts` folder of your XTrkCAD install's `examples` folder (Linux:
-`share/xtrkcad…/examples/Showcase layouts`). It is HO,
+An example that ships with XTrkCAD shows it: **DVRR v3.0 E Stroudsburg - Pt Jervis.xtc**. It
+is HO,
 point to point with staging at both ends (and a connection for continuous running), and its
 layers are named by line section:
 `Matamoras - Milford`, `Milford - Dingmans Ferry`, and so on, main, sidings and spurs together.
 
-1. **Copy it** into your layouts folder as `dvrr.xtc`, open it in XTrkCAD and **File > Save**
-   (an older file is saved in the current format). Check the track with the **Reports** menu, as in Part 1.
+1. **Open it** with **Help > Examples...**, in the `Showcase layouts` folder, and save it
+   into your layouts folder with **File > Save As** as `dvrr.xtc` (in the current format). Check the track with the **Reports** menu, as in Part 1.
 
 2. **Ask for the check.** It finds what you'd expect: no MP anchor (an error), and every
    track layer in no category group, so all of it counts as main line for now (warnings):

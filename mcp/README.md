@@ -239,7 +239,7 @@ layout step by step.
 
 ### Edit
 
-Close the layout in XTrkCAD before editing it with a tool, or reload it after: XTrkCAD doesn't lock
+Save and close the layout in XTrkCAD before a tool edits it, and open it again after (File > Open): XTrkCAD doesn't lock
 files, so whichever saves last wins. Every editing tool copies the layout to `<name>_vN.xtc` first.
 
 | Tool | Description |

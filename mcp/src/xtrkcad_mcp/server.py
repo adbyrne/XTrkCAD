@@ -45,8 +45,9 @@ _PLANS_DIR = Path(os.environ.get("XTRKCAD_PLANS_DIR", ".")).expanduser()
 
 
 # Every tool that rewrites a layout says this (MCP review 2026-11-20, finding 2).
-CLOSE_IN_XTRKCAD = ("Close the layout in XTrkCAD before editing it with a tool, or reload "
-                    "it after: XTrkCAD doesn't lock files, so whichever saves last wins.")
+CLOSE_IN_XTRKCAD = ("Save and close the layout in XTrkCAD before a tool edits it, and open it "
+                    "again after (File > Open): XTrkCAD doesn't lock files, so whichever "
+                    "saves last wins.")
 
 
 def _resolve_plans_dir(directory: str | None) -> Path:
@@ -217,7 +218,7 @@ def generate_layout(config_path: str, output_path: str = "") -> dict:
     Any existing .xtc at output_path is versioned (copied to _v1.xtc, _v2.xtc,
     etc.) before overwriting.
 
-    Close the layout in XTrkCAD before editing it with a tool, or reload it after: XTrkCAD doesn't lock files, so whichever saves last wins.
+    Save and close the layout in XTrkCAD before a tool edits it, and open it again after (File > Open): XTrkCAD doesn't lock files, so whichever saves last wins.
 
     Args:
         config_path: Path to the YAML layout config file.
@@ -290,7 +291,7 @@ def generate_track_plan(config_path: str, layout_path: str, output_path: str = "
     by how much. A layout that already has track on the plan's level is
     refused: generate the layout again to start over.
 
-    Close the layout in XTrkCAD before editing it with a tool, or reload it after: XTrkCAD doesn't lock files, so whichever saves last wins.
+    Save and close the layout in XTrkCAD before a tool edits it, and open it again after (File > Open): XTrkCAD doesn't lock files, so whichever saves last wins.
 
     Args:
         config_path: The layout config YAML (with track_plan_file).
@@ -388,7 +389,7 @@ def merge_benchwork(
     before overwriting. If output_path is omitted the existing file is
     replaced in-place (also versioned).
 
-    Close the layout in XTrkCAD before editing it with a tool, or reload it after: XTrkCAD doesn't lock files, so whichever saves last wins.
+    Save and close the layout in XTrkCAD before a tool edits it, and open it again after (File > Open): XTrkCAD doesn't lock files, so whichever saves last wins.
 
     Args:
         layout_path: Path to the existing .xtc file with track objects.
@@ -1370,7 +1371,7 @@ def add_track_layers(path: str, levels: int | None = None) -> dict:
     (XTrkCAD writes them from 5.x on): save it in XTrkCAD first. The result
     lists groups_added, and a notice when none could be added.
 
-    Close the layout in XTrkCAD before editing it with a tool, or reload it after: XTrkCAD doesn't lock files, so whichever saves last wins.
+    Save and close the layout in XTrkCAD before a tool edits it, and open it again after (File > Open): XTrkCAD doesn't lock files, so whichever saves last wins.
 
     Args:
         path: Path to the .xtc layout file (absolute or relative to
@@ -1512,7 +1513,7 @@ def rename_layers(path: str, mapping: dict) -> dict:
     get_operation_density will auto-categorize them without needing an
     explicit layer_categories argument.
 
-    Close the layout in XTrkCAD before editing it with a tool, or reload it after: XTrkCAD doesn't lock files, so whichever saves last wins.
+    Save and close the layout in XTrkCAD before a tool edits it, and open it again after (File > Open): XTrkCAD doesn't lock files, so whichever saves last wins.
 
     Args:
         path: Path to the .xtc layout file (absolute or relative to
@@ -1639,7 +1640,7 @@ def write_json_note(
     mileposts) don't stop the write; whatever the check finds new is listed
     in findings. Backs up the file (name_vN.xtc) before saving.
 
-    Close the layout in XTrkCAD before editing it with a tool, or reload it after: XTrkCAD doesn't lock files, so whichever saves last wins.
+    Save and close the layout in XTrkCAD before a tool edits it, and open it again after (File > Open): XTrkCAD doesn't lock files, so whichever saves last wins.
 
     Args:
         path: Path to the .xtc layout file (absolute or relative to
@@ -1693,7 +1694,7 @@ def suggest_categories(
     backed up once. A note moves with the track it sits on; other objects
     (structures, scenery) stay where they are.
 
-    Close the layout in XTrkCAD before editing it with a tool, or reload it after: XTrkCAD doesn't lock files, so whichever saves last wins.
+    Save and close the layout in XTrkCAD before a tool edits it, and open it again after (File > Open): XTrkCAD doesn't lock files, so whichever saves last wins.
 
     Args:
         path: Path to the .xtc layout file.
@@ -1827,7 +1828,7 @@ def suggest_notes(
     write_json_note writes them, with its checks, in one save with one
     backup; a refused one is reported and the rest still written.
 
-    Close the layout in XTrkCAD before editing it with a tool, or reload it after: XTrkCAD doesn't lock files, so whichever saves last wins.
+    Save and close the layout in XTrkCAD before a tool edits it, and open it again after (File > Open): XTrkCAD doesn't lock files, so whichever saves last wins.
 
     Args:
         path: Path to the .xtc layout file.
@@ -1906,7 +1907,7 @@ def update_json_note(
     change that breaks the note's own rules is refused. Notes that aren't
     convention notes (no known kind) are left alone. Backs up the file.
 
-    Close the layout in XTrkCAD before editing it with a tool, or reload it after: XTrkCAD doesn't lock files, so whichever saves last wins.
+    Save and close the layout in XTrkCAD before a tool edits it, and open it again after (File > Open): XTrkCAD doesn't lock files, so whichever saves last wins.
 
     Args:
         path: Path to the .xtc layout file.
@@ -1933,7 +1934,7 @@ def remove_json_note(path: str, note_id: int, dry_run: bool = False) -> dict:
     alone. Backs up the file first. findings lists what the check finds
     new without the note (an industry whose station was removed, ...).
 
-    Close the layout in XTrkCAD before editing it with a tool, or reload it after: XTrkCAD doesn't lock files, so whichever saves last wins.
+    Save and close the layout in XTrkCAD before a tool edits it, and open it again after (File > Open): XTrkCAD doesn't lock files, so whichever saves last wins.
 
     Args:
         path: Path to the .xtc layout file.
@@ -3029,7 +3030,7 @@ def delete_track(path: str, track_id: int) -> str:
 
     Use this to remove drawing errors or phantom tracks that should not
     exist. The layout is copied to <name>_vN.xtc first, then rewritten.
-    Close the layout in XTrkCAD before editing it with a tool, or reload it after: XTrkCAD doesn't lock files, so whichever saves last wins.
+    Save and close the layout in XTrkCAD before a tool edits it, and open it again after (File > Open): XTrkCAD doesn't lock files, so whichever saves last wins.
 
     Args:
         path: Path to the .xtc layout file (absolute or relative to XTRKCAD_PLANS_DIR).
@@ -3102,7 +3103,7 @@ def fix_dead_connections(path: str) -> str:
     record pointing to the now-missing ID. This tool finds those records and
     rewrites them as open E endpoints so the gaps show up correctly. The
     layout is copied to <name>_vN.xtc first.
-    Close the layout in XTrkCAD before editing it with a tool, or reload it after: XTrkCAD doesn't lock files, so whichever saves last wins.
+    Save and close the layout in XTrkCAD before a tool edits it, and open it again after (File > Open): XTrkCAD doesn't lock files, so whichever saves last wins.
 
     Args:
         path: Path to the .xtc layout file (absolute or relative to XTRKCAD_PLANS_DIR).
@@ -3699,7 +3700,7 @@ def apply_conventions(path: str, dry_run: bool = True, tails: dict | None = None
     Dry run by default: shows every change and what the check would find
     after. Run again with dry_run=False to write it, after a backup.
 
-    Close the layout in XTrkCAD before editing it with a tool, or reload it after: XTrkCAD doesn't lock files, so whichever saves last wins.
+    Save and close the layout in XTrkCAD before a tool edits it, and open it again after (File > Open): XTrkCAD doesn't lock files, so whichever saves last wins.
 
     Args:
         path: Path to the .xtc layout file (version 13 or newer: save an
