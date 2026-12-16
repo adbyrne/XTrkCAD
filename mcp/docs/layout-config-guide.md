@@ -84,8 +84,9 @@ Desktop), and [uv](https://docs.astral.sh/uv/), which installs the server.
 
 **XTrkCAD and the tools share the files, not a live connection.** The tools
 read what is saved on disk, so save in XTrkCAD before you ask for a check.
-When a tool changes a layout, close it in XTrkCAD first, or reload it after:
-XTrkCAD doesn't lock files, so whichever saves last wins.
+When a tool changes a layout, save and close it in XTrkCAD first, and open
+it again after (**File > Open**): XTrkCAD doesn't lock files, so whichever
+saves last wins.
 
 ---
 
