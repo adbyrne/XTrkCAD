@@ -1039,6 +1039,20 @@ set_tests_properties(RegressionSave.objects PROPERTIES
     RUN_SERIAL TRUE
 )
 
+# File > Revert always goes back to the file on disk (LayoutRevertTest(),
+# fileio.c, Development Issues #130): a file changed by another program with
+# no unsaved changes, unsaved changes kept or dropped, a layout never saved.
+set(_xtrkcad_revert_home "${XTRKCAD_REGRESSION_HOME_ROOT}/revert-objects")
+xtrkcad_add_regression_test(RegressionRevert.objects "${_xtrkcad_revert_home}"
+    "${_xtrkcad_test_option}revert:${CMAKE_CURRENT_LIST_DIR}/unittest/testfiles/roundtrip-objects.xtc")
+set_tests_properties(RegressionRevert.objects PROPERTIES
+    FIXTURES_REQUIRED "regression_install;regression_clean_homes"
+    LABELS "regression;regression-ci"
+    TIMEOUT 120
+    ENVIRONMENT "HOME=${_xtrkcad_revert_home}"
+    RUN_SERIAL TRUE
+)
+
 # File > Import > DXF with Import XTI (LayoutDxfImportTest(), dxfimport.c;
 # Development Issues #127). dxfimport-unpadded.dxf writes its group codes
 # without leading spaces, has no LAYER table and a polyline of 25 vertices;
@@ -1273,6 +1287,7 @@ set(_xtrkcad_critical_tests
     "^RegressionNotice\\."
     "^RegressionCompare\\."
     "^RegressionSave\\."
+    "^RegressionRevert\\."
     "^RegressionParams\\."
     "^RegressionHints\\."
     "^RegressionUtf8\\."

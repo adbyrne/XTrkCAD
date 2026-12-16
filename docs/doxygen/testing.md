@@ -472,6 +472,11 @@ bug:
   touched. `regression-critical`. The file replacing itself (`savefile.c`) is unit-tested by
   `SaveFileTest`, whose Windows cases are the only test of `ReplaceFile()` and `MoveFileEx()`: a
   read-only file, a file another program holds open, a name in the system code page.
+- **Revert (`RegressionRevert.objects`)** — `-Trevert:<layout>` checks that File > Revert
+  (`DoRevert()`, `fileio.c`, \devissue{130}) loads the layout file as it is on disk. With no
+  unsaved changes it reloads at once, so a file another program changed is shown as it is now;
+  with unsaved changes it asks first, and Cancel keeps them; a layout never saved loads nothing.
+  The test tells the versions of the file apart by their layout titles. `regression-critical`.
 - **Clipboard (`RegressionClipboard.*`)** — `-Tclipboard:<layout>` selects every object but the
   cars, which the clipboard leaves out (`ExportTracks()`), and checks Copy and Paste, Cut with Undo
   and Redo, and Clone (`LayoutClipboardTest()`, `fileio.c`). Each Undo has to give back the layout

@@ -114,6 +114,7 @@ void DoSave( void * doAfterSaveVP );
 void DoSaveAs( void * doAfterSaveVP );
 void DoLoad( void );
 void DoExamples( void );
+void DoRevert( void * unused );
 void DoFileList( int, const char *, void * );
 void TryCheckPoint( void );
 void ResetCheckPointCounts( void );

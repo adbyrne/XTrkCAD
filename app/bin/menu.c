@@ -325,22 +325,6 @@ static void ChkExamples( void * unused )
 	Confirm(_("examples"), DoExamples);
 }
 
-static void ChkRevert(void * unused)
-{
-	if (changed) {
-		int rc;
-		rc = wNoticeWithIcon(NT_WARNING,
-		                     _("Do you want to return to the last saved state?\n\n"
-		                       "Revert will cause all changes done since last save to be lost."),
-		                     _("_Revert"), _("_Cancel"));
-		if (rc) {
-			/* load the file, an example again as an example */
-			LoadLayout(GetLayoutFullPath(), TRUE,
-			           GetLayoutExample());   //Keep background
-		}
-	}
-}
-
 static char * fileListPathName;
 static void AfterFileList(void)
 {
@@ -1358,7 +1342,7 @@ EXPORT void CreateMenus(void)
 	wMenuPushCreate(fileM, "saveAs", _("Save _As ..."), ACCL_SAVEAS,
 	                DoSaveAs, NULL);
 	wMenuPushCreate(fileM, "revert", _("Revert"), ACCL_REVERT,
-	                ChkRevert, NULL);
+	                DoRevert, NULL);
 
 	cmdGroup = BG_FILE | BG_BIGGAP;
 	AddToolbarButton("clear", CreateToolbarIconFromResource("doc-new.png"),
