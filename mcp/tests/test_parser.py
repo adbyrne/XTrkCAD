@@ -63,12 +63,11 @@ def test_unconnected_endpoints_are_open():
 @pytest.mark.skipif(not examples_available(), reason="example layouts not found")
 @pytest.mark.parametrize(
     "filename",
-    ["cascade.xtc", "Control-Panels.xtc", "G Scale Folded Dogbone.xtc"],
+    ["cascade.xtc", "Utilities/Control-Panels.xtc", "Showcase layouts/G Scale Folded Dogbone.xtc"],
 )
 def test_parse_multiple_layouts(filename):
     path = EXAMPLES_DIR / filename
-    if not path.exists():
-        pytest.skip(f"{filename} not found")
+    assert path.exists(), f"{filename} moved: update this test"
     layout = parse_file(path)
     assert layout.scale != "" or layout.room_width > 0
     assert len(layout.tracks) >= 0  # at minimum parses without error

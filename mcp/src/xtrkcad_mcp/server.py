@@ -1669,6 +1669,7 @@ def suggest_categories(
     path: str,
     write: bool = False,
     overrides: dict | None = None,
+    detail: bool = False,
 ) -> dict:
     """Suggest a track category for every track, from the track alone, and
     move the tracks onto the category layers.
@@ -1702,10 +1703,12 @@ def suggest_categories(
                    on its layer. Categories: main, passing, connecting,
                    staging, storage, service. Tracks in by_hand move only
                    with an override.
+        detail: Also list each category's track ids. Left out by default:
+                on a big layout a category has hundreds of tracks.
 
     Returns:
-        {"categories": {category: {"count", "length_ft", "why",
-        "track_ids"}}, "main_ends" (the main's first and last track),
+        {"categories": {category: {"count", "length_ft", "why", and with
+        detail "track_ids"}}, "main_ends" (the main's first and last track),
         "questions", "by_hand", and with write: "moved", "notes_moved",
         "layers_added", "backup_path", "notice"}
     """
@@ -1761,8 +1764,9 @@ def suggest_categories(
             "count": len(ids),
             "length_ft": round(inches / 12.0, 1),
             "why": reason,
-            "track_ids": ids,
         }
+        if detail:
+            result["categories"][category]["track_ids"] = ids
     if not write:
         return result
 
