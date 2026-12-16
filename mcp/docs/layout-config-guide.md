@@ -68,6 +68,15 @@ Desktop), and [uv](https://docs.astral.sh/uv/), which installs the server.
    (macOS paths; on Windows the command is
    `C:\\Users\\you\\.local\\bin\\xtrkcad-mcp.exe`, with each backslash doubled in JSON.)
 
+   The server reads XTrkCAD's turnouts from its parameter files. It finds
+   them in the usual install folders: on Linux, macOS (the archive unpacked
+   into `~/Applications/XTrkCAD`, or MacPorts) and Windows
+   (`C:\Program Files\XTrkCAD`). If you installed XTrkCAD somewhere else,
+   add `XTRKCAD_PARAMS_DIR`, the `params` folder in its `share/xtrkcad…`
+   folder: `-e XTRKCAD_PARAMS_DIR=...` in the `claude mcp add` line, or a
+   second entry in `"env"`. Without them, `generate_track_plan` says where
+   it looked.
+
    Restart the assistant (or run `/mcp` in Claude Code) after a change.
 
 4. **Get the Hillside files.** The same release page has
