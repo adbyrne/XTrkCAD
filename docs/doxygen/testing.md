@@ -112,7 +112,11 @@ bug:
   exactly like a hung regression. The wipe must recreate every directory it just removed, not just
   the root: `wGetAppWorkDir()` creates only `$HOME/.<binary-name>` via a non-recursive `g_mkdir()`,
   which fails with `ENOENT` (and pops that same kind of unclickable modal) if `$HOME` itself is
-  missing (see \devissue{24}). On a
+  missing (see \devissue{24}). So a new test's `$HOME` goes on `_xtrkcad_regression_home_dirs`
+  (`RegressionTests.cmake`), the list the wipe recreates; `xtrkcad_add_regression_test()` stops
+  the configure if it isn't. A missing home can pass on a desktop, where GTK's input method and
+  image loaders create `$HOME/.config` and `$HOME/.cache` at startup, and still fail on a CI
+  runner ("Cannot create .../.xtrkcad-..."; \devissue{130}'s test did). On a
   `REGRESSION FAIL`, each test's `COMMAND` also cats `$HOME/.<binary-name>/xtrkcad.regress` — the
   full actual-vs-expected track dump `CheckRegressionResult()` (`track.c`) writes there — to stdout
   before exiting, so that detail is visible in `ctest --output-on-failure`/`-VV` output instead of
