@@ -992,5 +992,4 @@ suggest_notes("dvrr.xtc", write=[1, 2, 5],
 A renamed station is renamed in the candidates that refer to it, so the feed mill's `station`
 becomes `MA`. The notes are written as `write_json_note` writes them (chapter 2), with its
 checks, in one save with one backup. Then on with the chapters for what the track can't say:
-MP zero, which industries are team tracks, the yard tracks' functions, the railroad. Sorting
-the track into categories (step 4) is still yours; a tool that suggests them is planned.
+MP zero, which industries are team tracks, the yard tracks' functions, the railroad.
