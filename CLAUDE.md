@@ -294,9 +294,10 @@ Useful CMake options:
 Unit tests use [CMocka](https://cmocka.org/). Test sources: `app/bin/unittest/` and
 `app/dynstring/unittest/`. How to write one (stubs, test files, a teardown that frees everything
 for the leak check) is in the dev guide's `unit-tests.md`. A test linking code with `#ifdef UTFCONVERT`
-(Windows only) needs no-op `Convert2UTF8()`/`ConvertUTF8ToSystem()` stubs; check with `-DUTFCONVERT` (#112). Hg `default` has 307 tests at the `full` level, 29 of them outside the
-`regression` label and 68 labelled `regression-critical` (#83 Windows UTF-8 test, `ctest -N`, with `poppler-utils`
-installed; the 2 `RegressionExport.*` tests need it).
+(Windows only) needs no-op `Convert2UTF8()`/`ConvertUTF8ToSystem()` stubs; check with `-DUTFCONVERT` (#112). Count the tests in a `full`-level build
+dir, not from memory: `ctest -N | tail -1` (all), `ctest -N -LE regression | tail -1` (outside
+`regression`), `ctest -N -L regression-critical | tail -1` (with `poppler-utils` installed; the
+`RegressionExport.*` tests need it).
 Regression tests have levels (`-DXTRKCAD_REGRESSION_LEVEL=critical|ci|full`, `RegressionTests.cmake`):
 a local build defaults to `critical`, CI to `full`. Serial `ctest` here (reference only): critical ~7.5 min,
 ci ~17.5, full ~34 (run it in the background), a full LSan run ~58 min and 1.6 GB; ratios in `testing.md`. Configure scratch builds with `full` before claiming a full pass. Windows and macOS
@@ -401,6 +402,12 @@ astyle --options=xtrkcad-hg/app/lib/astylerc <file.c>
 ```
 
 The `.editorconfig` at repo root encodes the same rules for editor integration.
+
+No code that is never compiled (Development Issues #123): CI's `preprocessor-switches-check` runs
+`tools/check-preprocessor-switches.py`, which fails on `#if 0` and on a `#if`/`#ifdef` of a symbol
+nothing in the repo defines (`#define`, even commented out; `#cmakedefine`; a CMake compile
+definition). Debug output goes in a `-d` log category instead. A compiler/library macro goes in the
+script's `EXTERNAL` list with what defines it. Run it before pushing; `--list` shows each symbol.
 
 ## Architecture
 
