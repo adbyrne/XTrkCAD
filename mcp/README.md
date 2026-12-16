@@ -60,10 +60,12 @@ claude mcp add xtrkcad -s user -e XTRKCAD_PLANS_DIR=$HOME/Layouts -- \
 in a tool call is that folder's file (absolute paths work too). Without it, it's the
 server's working directory, which a desktop app doesn't make obvious, so set it.
 
-`generate_track_plan` reads turnouts from XTrkCAD's parameter files (`.xtp`). Run from the
-source tree it finds them in `app/lib/params`; an installed package looks in
-`$XTRKCAD_PARAMS_DIR`, then in an XTrkCAD install (`~/.local/share/xtrkcad*/params`,
-`/usr/local/share/xtrkcad*/params`, `/usr/share/xtrkcad*/params`).
+`generate_track_plan` reads turnouts from XTrkCAD's parameter files (`.xtp`). It looks in
+`$XTRKCAD_PARAMS_DIR` first, then in `app/lib/params` when run from the source tree, then in
+an XTrkCAD install: `share/xtrkcad*/params` under `~/.local`, `/usr/local`, `/usr`,
+`/opt/local` (MacPorts) and `/opt/homebrew`, and under each `XTrkCAD*` folder in
+`~/Applications`, `/Applications` (the macOS archive) and `%ProgramFiles%` (Windows). XTrkCAD
+installed anywhere else: set `XTRKCAD_PARAMS_DIR` to its `params` folder.
 
 ## Tests
 

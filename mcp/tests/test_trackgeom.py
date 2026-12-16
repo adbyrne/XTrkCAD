@@ -38,6 +38,59 @@ def _angle_close(a, b, tol=1e-3):
 
 # -- turnout definitions ------------------------------------------------------------
 
+def _fake_install(root: Path, share_name: str = "xtrkcad-5.4.0") -> Path:
+    params = root / "share" / share_name / "params"
+    params.mkdir(parents=True)
+    return params
+
+
+@pytest.fixture
+def no_installs(monkeypatch, tmp_path):
+    """A home and system folders with no XTrkCAD in them."""
+    from xtrkcad_mcp import trackgeom
+    home = tmp_path / "home"
+    home.mkdir()
+    monkeypatch.setattr(trackgeom.Path, "home", classmethod(lambda cls: home))
+    monkeypatch.setattr(trackgeom, "_SYSTEM_SHARES", ())
+    monkeypatch.setattr(trackgeom, "_SYSTEM_APP_FOLDERS", ())
+    for var in ("XTRKCAD_PARAMS_DIR", "ProgramFiles", "ProgramW6432", "ProgramFiles(x86)"):
+        monkeypatch.delenv(var, raising=False)
+    return home
+
+
+def test_params_dirs_find_a_macos_archive_install(no_installs):
+    """README-INSTALL (macOS) unpacks the archive into ~/Applications/XTrkCAD."""
+    params = _fake_install(no_installs / "Applications" / "XTrkCAD")
+    assert params in params_dirs()
+
+
+def test_params_dirs_find_a_windows_install(no_installs, monkeypatch, tmp_path):
+    """The Windows installer puts XTrkCAD in %ProgramFiles%\\XTrkCAD; a release
+    has share\\xtrkcad, a development build share\\xtrkcad-<version>."""
+    program_files = tmp_path / "Program Files"
+    monkeypatch.setenv("ProgramFiles", str(program_files))
+    release = _fake_install(program_files / "XTrkCAD", "xtrkcad")
+    dev = _fake_install(program_files / "XTrkCAD-5.4.0.abc", "xtrkcad-5.4.0.abc")
+    assert {release, dev} <= set(params_dirs())
+
+
+def test_params_dirs_put_the_variable_first(no_installs, monkeypatch, tmp_path):
+    mine = tmp_path / "my params"
+    mine.mkdir()
+    _fake_install(no_installs / "Applications" / "XTrkCAD")
+    monkeypatch.setenv("XTRKCAD_PARAMS_DIR", str(mine))
+    assert params_dirs()[0] == mine
+
+
+def test_no_params_names_the_variable(no_installs, monkeypatch):
+    """Without any parameter files the answer says how to point to them."""
+    from xtrkcad_mcp import trackgeom
+    monkeypatch.setattr(trackgeom, "_REPO_PARAMS", no_installs / "none")
+    trackgeom.find_turnouts.cache_clear()       # earlier tests found it
+    with pytest.raises(LookupError, match="XTRKCAD_PARAMS_DIR"):
+        trackgeom.find_turnouts(PECO, "HO")
+
+
 def test_params_dirs_include_the_repo_params():
     assert any((d / "HO-Peco-Code83.xtp").exists() for d in params_dirs())
 

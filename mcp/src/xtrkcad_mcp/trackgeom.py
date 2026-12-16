@@ -79,20 +79,35 @@ class TurnoutPair:
         return self.left if side == "left" else self.right
 
 
+_REPO_PARAMS = Path(__file__).resolve().parents[3] / "app" / "lib" / "params"
+# share folders holding xtrkcad*/params: Linux packages and builds, MacPorts, Homebrew.
+_SYSTEM_SHARES = (Path("/usr/local/share"), Path("/usr/share"), Path("/opt/local/share"),
+                  Path("/opt/homebrew/share"))
+# Folders holding an unpacked or installed XTrkCAD*/share/xtrkcad*/params: the macOS
+# archive (README-INSTALL: ~/Applications/XTrkCAD) and the Windows installer or ZIP
+# (%ProgramFiles%\XTrkCAD).
+_SYSTEM_APP_FOLDERS = (Path("/Applications"),)
+_PROGRAM_FILES_VARS = ("ProgramFiles", "ProgramW6432", "ProgramFiles(x86)")
+
+
 def params_dirs() -> list[Path]:
     """Where XTrkCAD parameter files are looked for, in order:
     $XTRKCAD_PARAMS_DIR, the source tree this package sits in, and the
-    usual install locations."""
+    usual install locations on Linux, macOS and Windows."""
     dirs: list[Path] = []
     env = os.environ.get("XTRKCAD_PARAMS_DIR")
     if env:
         dirs.append(Path(env))
-    repo = Path(__file__).resolve().parents[3] / "app" / "lib" / "params"
-    dirs.append(repo)
-    for base in (Path.home() / ".local" / "share", Path("/usr/local/share"),
-                 Path("/usr/share")):
-        dirs += sorted(base.glob("xtrkcad*/params"))
-    return [d for d in dirs if d.is_dir()]
+    dirs.append(_REPO_PARAMS)
+    shares = [Path.home() / ".local" / "share", *_SYSTEM_SHARES]
+    folders = [Path.home() / "Applications", *_SYSTEM_APP_FOLDERS]
+    folders += [Path(os.environ[v]) for v in _PROGRAM_FILES_VARS if os.environ.get(v)]
+    for folder in folders:
+        shares += sorted(folder.glob("XTrkCAD*/share"))
+    for share in shares:
+        dirs += sorted(share.glob("xtrkcad*/params"))
+    seen: set[Path] = set()
+    return [d for d in dirs if d.is_dir() and not (d in seen or seen.add(d))]
 
 
 def read_turnout_defs(path: Path) -> list[TurnoutDef]:
@@ -156,7 +171,8 @@ def find_turnouts(name: str, scale: str) -> TurnoutPair:
         if len(found) == 2:
             return TurnoutPair(found["left"], found["right"])
     raise LookupError(f"No left and right {name!r} turnout in {scale} parameter files "
-                      f"(looked in: {', '.join(str(d) for d in params_dirs()) or 'none'})")
+                      f"(looked in: {', '.join(str(d) for d in params_dirs()) or 'none'}). "
+                      "Set XTRKCAD_PARAMS_DIR to the params folder of your XTrkCAD install.")
 
 
 # -- pieces ----------------------------------------------------------------------
