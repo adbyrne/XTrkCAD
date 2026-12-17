@@ -86,6 +86,92 @@ EXPORT BOOL_T SaveTestFault( enum saveTestFault_e fault )
 }
 
 /**
+ * The layout file as XTrkCAD last loaded or saved it (Development Issues
+ * #130): its size and a hash of its contents. File > Revert compares it with
+ * the file on disk, so it can warn when another program (the MCP server,
+ * another XTrkCAD) has changed the file since: Revert can't go back to the
+ * state the user saved then. Not valid when nothing is known about the file,
+ * as after a checkpoint was restored.
+ */
+static struct {
+	BOOL_T valid;
+	long long size;
+	unsigned long long hash;
+} layoutFileStamp;
+
+/**
+ * Read a file's size and the FNV-1a hash of its contents. A hash, not the
+ * modification time: that may only count seconds, and a program that writes
+ * the file within the same second as XTrkCAD would go unnoticed.
+ *
+ * \param path IN the file
+ * \param size OUT its size in bytes
+ * \param hash OUT the hash of its contents
+ *
+eturn FALSE if the file can't be read
+ */
+static BOOL_T ReadLayoutFileStamp( const char * path, long long * size,
+                                   unsigned long long * hash )
+{
+	unsigned char buf[8192];
+	unsigned long long h = 14695981039346656037ULL;
+	long long len = 0;
+	size_t n;
+	BOOL_T ok;
+	FILE * f = fopen( path, "rb" );
+
+	if ( f == NULL ) {
+		return FALSE;
+	}
+	while ( ( n = fread( buf, 1, sizeof buf, f ) ) > 0 ) {
+		for ( size_t i = 0; i < n; i++ ) {
+			h ^= buf[i];
+			h *= 1099511628211ULL;
+		}
+		len += (long long)n;
+	}
+	ok = !ferror( f );
+	fclose( f );
+	*size = len;
+	*hash = h;
+	return ok;
+}
+
+/**
+ * Remember the layout file as it is now, after it was loaded or saved.
+ *
+ * \param path IN the layout file; NULL or "" forgets it
+ */
+static void RememberLayoutFile( const char * path )
+{
+	layoutFileStamp.valid = path && path[0]
+	                        && ReadLayoutFileStamp( path, &layoutFileStamp.size,
+	                                &layoutFileStamp.hash );
+}
+
+/**
+ * Whether the layout file was changed by another program since XTrkCAD
+ * last loaded or saved it.
+ *
+ * \param path IN the layout file
+ *
+eturn TRUE if it differs, or can't be read any more
+ */
+static BOOL_T LayoutFileChangedOnDisk( const char * path )
+{
+	long long size;
+	unsigned long long hash;
+
+	if ( !layoutFileStamp.valid ) {
+		return FALSE;
+	}
+	if ( !ReadLayoutFileStamp( path, &size, &hash ) ) {
+		return TRUE;
+	}
+	return size != layoutFileStamp.size || hash != layoutFileStamp.hash;
+}
+
+/**
  * Create or truncate a file for writing with an explicit mode, owner read
  * and write, instead of leaving it all to the umask as fopen() does
  * (CodeQL cpp/world-writable-file-creation). As FOpenRestricted() in
@@ -727,6 +813,7 @@ static int LoadTracksAs(
 			SetCurrentPath( LAYOUTPATHKEY, copyOfFileName );
 		}
 		SetLayoutFullPath( copyOfFileName, isExample );
+		RememberLayoutFile( copyOfFileName );
 		SetWindowTitle();
 
 		// Examples never go in the Recent Files list
@@ -752,6 +839,7 @@ static int LoadTracksAs(
 		NoteNameResetAll();
 		checkPtMark = changed = 0;
 		SetLayoutFullPath( "", FALSE );
+		RememberLayoutFile( NULL );
 		SetWindowTitle();
 		DoChangeNotification( CHANGE_MAIN|CHANGE_MAP );
 	}
@@ -1159,6 +1247,8 @@ static int SaveTracks(
 
 		// Saved under a name of the user's choosing: no longer an example
 		SetLayoutFullPath( fileName[0], FALSE );
+		// What Revert goes back to; another program may change it later
+		RememberLayoutFile( fileName[0] );
 		// Only now is the checkpoint obsolete. After a failed save it may
 		// be the only copy of the work left, as saving empties the old
 		// file first; after Cancel nothing was saved at all.
@@ -1238,28 +1328,41 @@ EXPORT void DoExamples( void )
 
 /**
  * File > Revert: load the layout file again, as it is on disk now
- * (Development Issues #130). With unsaved changes it asks first; without,
- * nothing is lost, so it reloads at once: the file may have been changed by
- * another program since it was loaded. A layout never saved has no file to
- * go back to.
+ * (Development Issues #130). Without unsaved changes nothing is lost, so it
+ * reloads at once; with them it asks first. If another program has changed
+ * the file since XTrkCAD last loaded or saved it, Revert can't go back to
+ * the state the user saved: it says so and asks first, unsaved changes or
+ * not (dev ML #4813). A layout never saved has no file to go back to.
  *
  * \param unused IN not used (a menu callback)
  */
 EXPORT void DoRevert( void * unused )
 {
-	if ( GetLayoutFullPath()[0] == '\0' ) {
+	const char * path = GetLayoutFullPath();
+
+	if ( path[0] == '\0' ) {
 		InfoMessage( _("The layout has not been saved yet: nothing to revert to") );
 		return;
 	}
-	if ( changed
-	     && !wNoticeWithIcon( NT_WARNING,
-	                          _("Do you want to return to the last saved state?\n\n"
-	                            "Revert will cause all changes done since last save to be lost."),
-	                          _("_Revert"), _("_Cancel") ) ) {
+	if ( access( path, F_OK ) != 0 ) {
+		// Loading would fail and leave an empty layout
+		NoticeMessage( MSG_REVERT_FILE_GONE, _("Ok"), NULL, path );
+		return;
+	}
+	if ( LayoutFileChangedOnDisk( path ) ) {
+		if ( !NoticeMessage( MSG_REVERT_FILE_CHANGED, _("_Load from disk"),
+		                     _("_Cancel"), path ) ) {
+			return;
+		}
+	} else if ( changed
+	            && !wNoticeWithIcon( NT_WARNING,
+	                                 _("Do you want to return to the last saved state?\n\n"
+	                                   "Revert will cause all changes done since last save to be lost."),
+	                                 _("_Revert"), _("_Cancel") ) ) {
 		return;
 	}
 	/* load the file, an example again as an example; keep the background */
-	LoadLayout( GetLayoutFullPath(), TRUE, GetLayoutExample() );
+	LoadLayout( path, TRUE, GetLayoutExample() );
 }
 
 static char sCheckPointBF[STR_LONG_SIZE];
@@ -1552,6 +1655,8 @@ EXPORT int LoadCheckpoint( BOOL_T sameName )
 	MakeFullpath(&search, workingDir, sCheckPointF, NULL);
 	UndoSuspend();
 
+	// Whether the layout file is still the one last saved is unknown
+	RememberLayoutFile( NULL );
 	if (ReadTrackFile( search, search + strlen(search) - strlen( sCheckPointF ),
 	                   TRUE, TRUE, TRUE )) {
 		ResolveIndex();
@@ -2977,14 +3082,19 @@ static int RevertTestTitle( const char * expected, const char * what )
 }
 
 /**
- * Regression test for -Trevert:&lt;layout&gt; (Development Issues #130):
- * File > Revert (DoRevert()) always goes back to the layout file as it is
- * on disk:
- * - with no unsaved changes it reloads at once, so a file another program
- *   changed (the MCP server, a backup copied over it) is shown as it is now;
+ * Regression test for -Trevert:&lt;layout&gt; (Development Issues #130,
+ * dev ML #4813): File > Revert (DoRevert()) goes back to the layout file as
+ * it is on disk:
+ * - with no unsaved changes and the file as XTrkCAD saved it, it reloads at
+ *   once;
  * - with unsaved changes it asks first: Revert reloads, Cancel keeps them;
+ * - if another program changed the file since the last save, it warns, with
+ *   or without unsaved changes: Load from disk loads the file, Cancel keeps
+ *   the layout;
+ * - a file that is gone loads nothing, and the layout stays;
  * - a layout that was never saved has no file: Revert loads nothing.
- * Each version of the file is told apart by its layout title.
+ * Each version of the file is told apart by its layout title; a title set
+ * in memory stands for changes that weren't saved.
  *
  * \param pathName IN the layout
  * \return number of failed checks
@@ -3018,34 +3128,93 @@ EXPORT int LayoutRevertTest( const char * pathName )
 		goto done;
 	}
 	nFail += RevertTestTitle( "revert test A", "saved" );
-
-	// Another program changes the file; nothing is unsaved here
-	Copyfile( other, layout );
-	if ( GetLayoutChanged() ) {
-		lprintf( "  FAIL: the layout has unsaved changes after its save\n" );
+	if ( LayoutFileChangedOnDisk( layout ) ) {
+		lprintf( "  FAIL: the file just saved counts as changed on disk\n" );
 		nFail++;
 	}
-	DoRevert( NULL );
-	nFail += RevertTestTitle( "revert test B",
-	                          "Revert, file changed on disk" );
 
-	// Unsaved changes: the question, answered Cancel, keeps them
-	Copyfile( copyA, layout );
+	// The file as saved, nothing unsaved: reloads without asking (Cancel
+	// would keep the title set in memory)
+	SetLayoutTitle( "revert test memory" );
+	SetTestNoticeAnswer( 0 );
+	DoRevert( NULL );
+	SetTestNoticeAnswer( 1 );
+	nFail += RevertTestTitle( "revert test A", "Revert, file as saved" );
+
+	// Unsaved changes, file as saved: the question, Cancel keeps them ...
+	SetLayoutTitle( "revert test memory" );
 	SetFileChanged();
 	SetTestNoticeAnswer( 0 );
 	DoRevert( NULL );
 	SetTestNoticeAnswer( 1 );
-	nFail += RevertTestTitle( "revert test B", "Revert cancelled" );
+	nFail += RevertTestTitle( "revert test memory", "Revert cancelled" );
 	if ( !GetLayoutChanged() ) {
 		lprintf( "  FAIL: Revert cancelled: the unsaved changes are gone\n" );
 		nFail++;
 	}
-
-	// ... answered Revert, reloads
+	// ... Revert reloads
 	DoRevert( NULL );
 	nFail += RevertTestTitle( "revert test A", "Revert, unsaved changes" );
 	if ( GetLayoutChanged() ) {
 		lprintf( "  FAIL: Revert: the layout still has unsaved changes\n" );
+		nFail++;
+	}
+
+	// Another program changes the file; nothing is unsaved here
+	Copyfile( other, layout );
+	if ( !LayoutFileChangedOnDisk( layout ) ) {
+		lprintf( "  FAIL: a file changed on disk isn't noticed\n" );
+		nFail++;
+	}
+	// The warning, Cancel keeps the layout ...
+	SetTestNoticeAnswer( 0 );
+	DoRevert( NULL );
+	SetTestNoticeAnswer( 1 );
+	nFail += RevertTestTitle( "revert test A",
+	                          "Revert cancelled, file changed on disk" );
+	// ... Load from disk loads the file as it is now
+	DoRevert( NULL );
+	nFail += RevertTestTitle( "revert test B",
+	                          "Revert, file changed on disk" );
+	if ( LayoutFileChangedOnDisk( layout ) ) {
+		lprintf( "  FAIL: the file just loaded counts as changed on disk\n" );
+		nFail++;
+	}
+
+	// Changed on disk with unsaved changes: the warning, Cancel keeps them ...
+	Copyfile( copyA, layout );
+	SetLayoutTitle( "revert test memory" );
+	SetFileChanged();
+	SetTestNoticeAnswer( 0 );
+	DoRevert( NULL );
+	SetTestNoticeAnswer( 1 );
+	nFail += RevertTestTitle( "revert test memory",
+	                          "Revert cancelled, changes and file changed" );
+	if ( !GetLayoutChanged() ) {
+		lprintf( "  FAIL: Revert cancelled: the unsaved changes are gone\n" );
+		nFail++;
+	}
+	// ... Load from disk loads it
+	DoRevert( NULL );
+	nFail += RevertTestTitle( "revert test A",
+	                          "Revert, changes and file changed" );
+	if ( GetLayoutChanged() ) {
+		lprintf( "  FAIL: Revert: the layout still has unsaved changes\n" );
+		nFail++;
+	}
+
+	// The file is gone: nothing is loaded, the layout stays
+	remove( layout );
+	SetLayoutTitle( "revert test memory" );
+	DoRevert( NULL );
+	nFail += RevertTestTitle( "revert test memory", "Revert, file gone" );
+	count = 0;
+	TRK_ITERATE( trk ) {
+		count++;
+	}
+	if ( count == 0 || strcmp( GetLayoutFullPath(), layout ) != 0 ) {
+		lprintf( "  FAIL: Revert of a file that is gone left %d tracks, "
+		         "file '%s'\n", count, GetLayoutFullPath() );
 		nFail++;
 	}
 

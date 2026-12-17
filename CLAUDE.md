@@ -322,7 +322,8 @@ process. Regression tests besides the demos:
   keeps the version before as `<file>.bak`; a failed one (`SaveTestFault()`) leaves file and backup as
   they were, `.xtc` and `.xtce`; not on Windows, permissions and a symlink are kept.
 - `RegressionRevert.objects`: `-Trevert:<layout>` File > Revert loads the file as it is on disk (#130):
-  at once without unsaved changes (a file another program changed), after asking with them; a new layout loads nothing.
+  at once without unsaved changes, after asking with them; a file another program changed since the last
+  load or save gets a warning first (size + content hash, dev ML #4813); a file gone or a new layout loads nothing.
 - `RegressionClipboard.*`: `-Tclipboard:<layout>` Copy/Paste, Cut with Undo/Redo, Clone of a whole
   layout; each Undo gives back the saved layout.
 - `RegressionBackground.objects`: `-Tbackground:<layout>` a background image saved into a

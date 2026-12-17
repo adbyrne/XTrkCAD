@@ -478,9 +478,14 @@ bug:
   read-only file, a file another program holds open, a name in the system code page.
 - **Revert (`RegressionRevert.objects`)** — `-Trevert:<layout>` checks that File > Revert
   (`DoRevert()`, `fileio.c`, \devissue{130}) loads the layout file as it is on disk. With no
-  unsaved changes it reloads at once, so a file another program changed is shown as it is now;
-  with unsaved changes it asks first, and Cancel keeps them; a layout never saved loads nothing.
-  The test tells the versions of the file apart by their layout titles. `regression-critical`.
+  unsaved changes and the file as XTrkCAD saved it, it reloads at once; with unsaved changes it
+  asks first, and Cancel keeps them. If another program changed the file since the last load or
+  save (\devml{4813}), it warns (`MSG_REVERT_FILE_CHANGED`) with or without unsaved changes, and
+  Cancel keeps the layout. XTrkCAD keeps the file's size and a hash of its contents after each
+  load and save to tell (`LayoutFileChangedOnDisk()`); the test checks that too. A file that is
+  gone (`MSG_REVERT_FILE_GONE`) and a layout never saved load nothing. The test tells the
+  versions of the file apart by their layout titles, and stands for unsaved changes with a
+  title set in memory. `regression-critical`.
 - **Clipboard (`RegressionClipboard.*`)** — `-Tclipboard:<layout>` selects every object but the
   cars, which the clipboard leaves out (`ExportTracks()`), and checks Copy and Paste, Cut with Undo
   and Redo, and Clone (`LayoutClipboardTest()`, `fileio.c`). Each Undo has to give back the layout
