@@ -211,6 +211,13 @@ Follows Martin Fischer's *Development Process Specification* (dev guide page
   tickets (see the SF API memory).
 - SF `bugs` tracker: **user-submitted bugs only**. Don't file our own tickets there.
 - SF `feature-requests` tracker: user-submitted ideas, not ours.
+- **Follow the ticket's discussion** (2026-12-17, after Martin's objection to #130 was missed
+  for a day). When we create a ticket or start work on one, make sure we're subscribed: the
+  envelope icon by the ticket title is `active` when subscribed (Chrome; the REST API has no
+  subscribe call), and `https://sourceforge.net/auth/subscriptions/` lists the tickets and the
+  tracker-wide "Development Issues / Everything" subscription. Before the Hg push to `default`
+  and before closing, read the ticket's thread (REST `discussion_thread_url`) and check the dev
+  ML for a topic on it; any objection goes to the user before pushing.
 - Problems found while developing a feature are fixed on its branch without a ticket. Review
   requests, and fixes we're unsure of, go to the **dev mailing list** (drafts in
   `.claude/devml-drafts/`).
