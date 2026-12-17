@@ -211,6 +211,13 @@ Follows Martin Fischer's *Development Process Specification* (dev guide page
   tickets (see the SF API memory).
 - SF `bugs` tracker: **user-submitted bugs only**. Don't file our own tickets there.
 - SF `feature-requests` tracker: user-submitted ideas, not ours.
+- **Follow the ticket's discussion** (2026-12-17, after Martin's objection to #130 was missed
+  for a day). When we create a ticket or start work on one, make sure we're subscribed: the
+  envelope icon by the ticket title is `active` when subscribed (Chrome; the REST API has no
+  subscribe call), and `https://sourceforge.net/auth/subscriptions/` lists the tickets and the
+  tracker-wide "Development Issues / Everything" subscription. Before the Hg push to `default`
+  and before closing, read the ticket's thread (REST `discussion_thread_url`) and check the dev
+  ML for a topic on it; any objection goes to the user before pushing.
 - Problems found while developing a feature are fixed on its branch without a ticket. Review
   requests, and fixes we're unsure of, go to the **dev mailing list** (drafts in
   `.claude/devml-drafts/`).
@@ -322,7 +329,8 @@ process. Regression tests besides the demos:
   keeps the version before as `<file>.bak`; a failed one (`SaveTestFault()`) leaves file and backup as
   they were, `.xtc` and `.xtce`; not on Windows, permissions and a symlink are kept.
 - `RegressionRevert.objects`: `-Trevert:<layout>` File > Revert loads the file as it is on disk (#130):
-  at once without unsaved changes (a file another program changed), after asking with them; a new layout loads nothing.
+  at once without unsaved changes, after asking with them; a file another program changed since the last
+  load or save gets a warning first (size + content hash, dev ML #4813); a file gone or a new layout loads nothing.
 - `RegressionClipboard.*`: `-Tclipboard:<layout>` Copy/Paste, Cut with Undo/Redo, Clone of a whole
   layout; each Undo gives back the saved layout.
 - `RegressionBackground.objects`: `-Tbackground:<layout>` a background image saved into a
