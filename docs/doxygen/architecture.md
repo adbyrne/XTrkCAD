@@ -68,17 +68,13 @@ macro pairs exist for the cases that do need one:
 other places a cast is legitimate — the narrowing should be deliberate and visible at the call
 site, not implicit.
 
-- Object abstraction for track objects.
-XTrkCAD is written in C but has adopted some C++ concepts.
-The track base object (`trackx.h` / `track_t`) holds the values common to all objects:
-object list, index, type, bounding box, etc.
-
-  It also holds `extraData` and `extraSize`, the object-specific data, which is read like this:
+- Object abstraction for track objects. Each object's type-specific data hangs off the common
+  `track_t` and is read with a cast macro that names the type:
 ```c
-	const struct extraDataCompound_t * xx =
-        GET_EXTRA_DATA(trk, T_STRAIGHT, extraDataStraight_t)
+	extraDataStraight_t * xx = GET_EXTRA_DATA( trk, T_STRAIGHT, extraDataStraight_t );
 ```
-  This returns a pointer to the object's track-specific data, after checking its type.
+  \ref track-objects "Track Objects and Their Polymorphism" explains this and the rest of the
+  object model.
 
 - `CAST_AWAY_CONST`: in a few places a const string is assigned to a non-const one. `CAST_AWAY_CONST`,
   which is just `(char*)`, marks each place as one that needs cleaning up.
@@ -614,6 +610,10 @@ from scratch, or worse, "fix" something that isn't broken.
   \devissue{122}).
 
 # Topic pages {#architecture-topics}
+
+\subpage track-objects "Track Objects and Their Polymorphism": how the track base object, the
+per-type function tables (`trackCmd_t`) and the type-specific data fit together, and how to add a
+new object type.
 
 \subpage dialogs-and-layout-loading "Dialogs and Layout Loading": what happens to open dialogs
 when a new layout is loaded, and what a new dialog has to declare.
