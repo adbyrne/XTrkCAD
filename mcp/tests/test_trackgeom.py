@@ -82,6 +82,26 @@ def test_params_dirs_put_the_variable_first(no_installs, monkeypatch, tmp_path):
     assert params_dirs()[0] == mine
 
 
+@pytest.mark.parametrize("level", ["install", "share", "params"])
+def test_params_variable_takes_the_install_folder(no_installs, monkeypatch, tmp_path, level):
+    """Ken's development install is C:\\xtrkcad-dev (dev ML #4830): the
+    variable may name it, its share\\xtrkcad-5.4.0 or the params folder."""
+    root = tmp_path / "xtrkcad-dev"
+    params = _fake_install(root)
+    (params / "HO-Peco-Code83.xtp").write_text("")
+    named = {"install": root, "share": params.parent.parent, "params": params}[level]
+    monkeypatch.setenv("XTRKCAD_PARAMS_DIR", f" {named} ")
+    assert params_dirs()[0] == params
+
+
+def test_params_variable_wrong_folder_says_so(no_installs, monkeypatch, tmp_path):
+    from xtrkcad_mcp import trackgeom
+    monkeypatch.setenv("XTRKCAD_PARAMS_DIR", str(tmp_path / "nowhere"))
+    assert "not a folder" in trackgeom.params_hint()
+    monkeypatch.setenv("XTRKCAD_PARAMS_DIR", str(tmp_path))
+    assert "no XTrkCAD parameter files" in trackgeom.params_hint()
+
+
 def test_no_params_names_the_variable(no_installs, monkeypatch):
     """Without any parameter files the answer says how to point to them."""
     from xtrkcad_mcp import trackgeom
@@ -205,3 +225,12 @@ def test_records_parse_back(tmp_path, peco):
     assert any(ep.connected_to == 10 for ep in by_id[11].endpoints)
     assert by_id[11].length_model_inches() == pytest.approx(30.0 - 9.192913, abs=1e-3)
     assert "PECO Code 83\t#6 Right Hand Turnout" in text
+
+
+def test_messages_show_a_windows_path_as_typed(no_installs, monkeypatch):
+    """Not repr()'d: C:\\\\xtrkcad-dev, not C:\\\\\\\\xtrkcad-dev (CI on Windows)."""
+    from xtrkcad_mcp import trackgeom
+    typed = "C:\\nowhere\\xtrkcad-dev"
+    monkeypatch.setenv("XTRKCAD_PARAMS_DIR", typed)
+    hint = trackgeom.params_hint()
+    assert f"'{typed}'" in hint and "\\\\" not in hint.split(" Set ")[0]

@@ -19,18 +19,20 @@ use on your layout files: read them, check them, write notes into them, export t
 Model Context Protocol, is how an assistant connects to tools like these. You ask in plain
 words; the assistant picks the tool and runs it.
 
-**How to read the examples.** Each step shows what you'd ask, in italics, and the tool call the
-assistant makes for it:
+**How to read the examples.** As in Part 1, each step shows a request you could type, and the
+tool the assistant runs for it:
 
-> *Check my layout's operating data.*
+> **You:** *Check my layout's operating data.*
+
+*The assistant runs:*
 
 ```
 check_conventions("hillside_division.xtc")
 ```
 
-You type only the request, in your own words: the ones here are examples, not commands to
-learn. The call is shown so you know which tool does the job; the assistant shows each call it
-makes too, and what came back. Results are quoted here as the tool gives them
+You type **only the request**, in your own words: the ones here are examples, not commands to
+learn. You never type the tool call. It is shown so you know which tool does the job and what
+it was given; the assistant shows each call it makes too, and what came back. Results are quoted here as the tool gives them
 (`error MP_NO_ANCHOR` ...). The assistant usually puts them in its own words, but the rule ids
 are the same, and it shows you the tool's own output if you ask.
 
@@ -85,7 +87,9 @@ files.
 
 **The layout.** Start from Part 1's result: the Hillside layout with its track.
 
-> *Generate the Hillside layout and lay its track plan.*
+> **You:** *Generate the Hillside layout and lay its track plan.*
+
+*The assistant runs:*
 
 ```
 generate_layout("hillside_division.yaml", "hillside_division.xtc")
@@ -102,13 +106,16 @@ the `L1-` prefix is the level (deck), the rest says what kind of track the layer
 Before any notes, try the loop every chapter uses. Open `hillside_division.xtc` in XTrkCAD,
 then ask:
 
-> *Check my layout's operating data.*
+> **You:** *Check the operating data in hillside_division.xtc.*
+
+*The assistant runs:*
 
 ```
 check_conventions("hillside_division.xtc")
 ```
 
-The answer is one finding, an error:
+Name the layout in your first request; after that the assistant keeps to it, so "my
+layout" is enough, as in the rest of this part. The answer is one finding, an error:
 
 ```
 error MP_NO_ANCHOR
@@ -125,7 +132,9 @@ hint, and the note, layer and track it's about [1, 9]:
 
 Now ask to see it on the layout:
 
-> *Draw the conventions map.*
+> **You:** *Draw the conventions map.*
+
+*The assistant runs:*
 
 ```
 write_conventions_map("hillside_division.xtc")
@@ -135,8 +144,8 @@ It writes `hillside_division_conventions_map.svg` beside the layout; open it in 
 It shows the track coloured by category, every note as a labelled marker, and every finding as
 a numbered circle in its severity's colour, with the numbered list below the map. This one
 has no circle: a missing anchor has no place on the layout, so it is only in the list, as
-"(no position)". `groups=["Mainline"]` draws one category only; the check still covers the
-whole layout.
+"(no position)". Ask for "the Mainline only" to draw one category (`groups=["Mainline"]`); the
+check still covers the whole layout.
 
 That's the loop: change the layout, save, check, look. Chapter 4 fixes this error.
 
@@ -160,7 +169,9 @@ and **File > Save** puts it where the tools can read it.
 **Or ask the MCP.** Every note in this tutorial can also be written by the MCP, straight into
 the saved file (close the layout in XTrkCAD first; see below):
 
-> *Put Alder's station note on the main between its switches.*
+> **You:** *Put Alder's station note on the main between its switches.*
+
+*The assistant runs:*
 
 ```
 write_json_note("hillside_division.xtc", {"kind": "station", "id": "AL", "name": "Alder"},
@@ -244,7 +255,9 @@ layer on each level (**Manage > Layer Groups…** shows them):
 (The `Level 1` and `Level 2` groups are for showing and printing one deck; they aren't
 categories.)
 
-> *Which Layer Groups does my layout have?*
+> **You:** *Which Layer Groups does my layout have?*
+
+*The assistant runs:*
 
 ```
 get_layer_groups("hillside_division.xtc")
@@ -292,7 +305,9 @@ throat, the first switch the main meets, and counts one MP per foot:
 
 Place it on `L1-Main` at the yard throat switch, at its points (x 12, y 67.9).
 
-> *Put MP zero on the yard throat switch, one MP per foot.*
+> **You:** *Put MP zero on the yard throat switch, one MP per foot.*
+
+*The assistant runs:*
 
 ```
 write_json_note("hillside_division.xtc",
@@ -347,7 +362,9 @@ off the main, so it says where it joins the main with `ref_tag`: the named point
 
 Place it on `L1-Storage`, on yard track 1 (x 12, y 30).
 
-> *Put Hillside's station note on yard track 1, joined to the main at MP_ZERO.*
+> **You:** *Put Hillside's station note on yard track 1, joined to the main at MP_ZERO.*
+
+*The assistant runs:*
 
 ```
 write_json_note("hillside_division.xtc",
@@ -394,7 +411,9 @@ warning STATION_NOT_ON_MAIN
 With the four notes in place the check is clean again, and the export now has the stations,
 their MPs and their sidings:
 
-> *Export my layout's operating data.*
+> **You:** *Export my layout's operating data.*
+
+*The assistant runs:*
 
 ```
 export_layout_data("hillside_division.xtc")
@@ -432,7 +451,9 @@ the train:
 Place it on `L1-Main` on the way into Cedar, between the curve and the runaround's north switch
 (x 132, y 152).
 
-> *Put Cedar's yard limit board on the main between the curve and the runaround.*
+> **You:** *Put Cedar's yard limit board on the main between the curve and the runaround.*
+
+*The assistant runs:*
 
 ```
 write_json_note("hillside_division.xtc", {"kind": "yard_limit", "id": "CE"}, track_id=68, at=[132, 152])
@@ -481,8 +502,10 @@ switches it, how many cars it takes and what it ships and receives [4.5]:
 Place the feed mill's on `L1-Storage` on the spur west of Alder's main (x 10, y 115), and the
 lumber yard's on the spur north of Birch's main (x 64, y 182).
 
-> *Put the Alder Feed Mill on the spur west of Alder's main: 2 car spots, boxcars and covered
+> **You:** *Put the Alder Feed Mill on the spur west of Alder's main: 2 car spots, boxcars and covered
 > hoppers, grain in, feed out.*
+
+*The assistant runs:*
 
 ```
 write_json_note("hillside_division.xtc",
@@ -572,7 +595,9 @@ Place them on `L1-Storage`, one on each yard track toward its south end (x 12, 1
 y 20). Track 1, straight off the main, is where trains arrive and leave; the other two are for
 sorting cars.
 
-> *Label Hillside's yard tracks 1 to 3: track 1 arrival and departure, 2 and 3 classification.*
+> **You:** *Label Hillside's yard tracks 1 to 3: track 1 arrival and departure, 2 and 3 classification.*
+
+*The assistant runs:*
 
 ```
 write_json_note("hillside_division.xtc",
@@ -648,7 +673,9 @@ are spotted:
 Place it on `L1-Service` (x 134, y 106). Its track holds 3 cars, and the export has
 `capacity_cars: 3`, `car_spots: 3`.
 
-> *Put Cedar's coal trestle on the spur east of its main, 3 car spots.*
+> **You:** *Put Cedar's coal trestle on the spur east of its main, 3 car spots.*
+
+*The assistant runs:*
 
 ```
 write_json_note("hillside_division.xtc",
@@ -706,7 +733,7 @@ stations and industries it serves with `switchback: true`.
 
 On your own layout, ask for it like any other note, naming the tail:
 
-> *Put a switchback note for the mine on its tail track.*
+> **You:** *Put a switchback note for the mine on its tail track.*
 
 The assistant finds the tail track and writes the note there with `write_json_note`. For a
 layout whose old text notes mark a station as a switchback, `apply_conventions` finds the tail
@@ -725,7 +752,9 @@ Everything so far belongs to the layout's one railroad, which has no name yet: t
 Place it on `L1-Main` near MP zero (x 12, y 74). The export then has the railroad, its MP scale
 and its anchor, and each station and yard-limit zone has `"railroad": "HD"`.
 
-> *Name the railroad: Hillside Division, reporting marks HD.*
+> **You:** *Name the railroad: Hillside Division, reporting marks HD.*
+
+*The assistant runs:*
 
 ```
 write_json_note("hillside_division.xtc",
@@ -782,7 +811,9 @@ error GROUP_UNKNOWN
 
 With the railroad named, Hillside's operating data is complete and the check is clean:
 
-> *Check my layout's operating data, then export it.*
+> **You:** *Check my layout's operating data, then export it.*
+
+*The assistant runs:*
 
 ```
 check_conventions("hillside_division.xtc")
@@ -812,11 +843,12 @@ While the check finds an **error**, nothing is written; the result says why:
 }
 ```
 
-Fix the errors, or pass `force=True` to write the file anyway, with the errors in its `issues`.
+Fix the errors, or ask to "export it anyway" (`force=True`): the file is written with the
+errors in its `issues`.
 That's rarely what you want: an operations program reading the file gets the mistakes too.
 Warnings and info never stop the export; they're in `issues` too.
 
-`format="v1"` writes the previous format, for operations programs that don't read v2 yet
+Ask for "the v1 format" (`format="v1"`) to get the previous format, for operations programs that don't read v2 yet
 (IOTtrains, until it's updated) [9].
 
 ## 13. A timetable
@@ -853,7 +885,9 @@ trains:
 This file is for the tutorial: an operations program has far more to go on (cars, waybills,
 crews, several trains meeting). It shows what the layout's data is good for.
 
-> *Make a timetable for the Hillside Local from hillside_operations.yaml.*
+> **You:** *Make a timetable for the Hillside Local from hillside_operations.yaml.*
+
+*The assistant runs:*
 
 ```
 make_timetable("hillside_division.xtc", "hillside_operations.yaml")
@@ -909,7 +943,9 @@ info NOTE_TEXT_PREFIX
 `apply_conventions` does that, for every note at once. A file older than version 13 has to be
 saved in XTrkCAD 5.4 first. Close the layout in XTrkCAD, then:
 
-> *Upgrade the notes in my layout to the conventions.*
+> **You:** *Upgrade the notes in my layout to the conventions.*
+
+*The assistant runs:*
 
 ```
 apply_conventions("my_layout.xtc")
@@ -930,7 +966,7 @@ Two things need you:
 - **A switchback** (`STATION: SUMMIT !SWB`) is a note of its own now, on the tail track (chapter 10).
   The tool finds the tail, the off-main track that leaves a main switch through its points
   near the station, and places the note. When it finds more than one, it lists them: name the
-  right one by its track id, `tails={"SUMMIT": 415}`.
+  right one by its track id ("Summit's tail is track 415": `tails={"SUMMIT": 415}`).
 - **A `STORAGE:` note that looks like a facility** (on service track, or named like one: coal,
   water, a turntable) stays as it is: a `facility` note needs its type (chapter 9), which only
   you know.
@@ -984,8 +1020,8 @@ layers are named by line section:
    world, not a yard, so the tool never guesses it: staging is only where you say so, by a
    layer whose name says staging (as DVRR's do; the tool names the layers it used) or by an
    override. A turntable and the tracks ending at it are **service**. For each category
-   you get the number of tracks, their length and why. To see which tracks, ask for the ids
-   too (`detail=True`); on a layout the size of DVRR that's hundreds of numbers.
+   you get the number of tracks, their length and why. To see which tracks, ask for the track
+   ids too (`detail=True`); on a layout the size of DVRR that's hundreds of numbers.
 
    Two lists are for you. `questions`: what the track can't tell, such as tracks side by side at
    an end of the main: a yard at the end of the line (proposed as storage), or staging? Some
@@ -1023,7 +1059,9 @@ layers are named by line section:
 says a good deal: a passing siding is a station, a spur with one dead end an industry, storage
 tracks side by side a yard. Close the layout in XTrkCAD, then:
 
-> *Suggest the convention notes for dvrr.xtc.*
+> **You:** *Suggest the convention notes for dvrr.xtc.*
+
+*The assistant runs:*
 
 ```
 suggest_notes("dvrr.xtc")
@@ -1035,7 +1073,9 @@ Service track is listed apart: a facility's type (coal, water, turntable, ...) i
 Track that already has a note is left out. Pick the ones you want, give them their names, and
 ask for them to be written, for example:
 
-> *Write candidates 1, 2 and 5. 1 is Matamoras, MA; 5 is its feed mill, 3 car spots.*
+> **You:** *Write candidates 1, 2 and 5. 1 is Matamoras, MA; 5 is its feed mill, 3 car spots.*
+
+*The assistant runs:*
 
 ```
 suggest_notes("dvrr.xtc", write=[1, 2, 5],

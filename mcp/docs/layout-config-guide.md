@@ -1,101 +1,250 @@
 # Layout Config Guide
 
-This guide walks you through building a layout configuration file from scratch,
-using the **Hillside Division** — a simple two-deck HO layout in a 12×16 ft room
-— as the worked example.  By the end you will have four YAML files that together
-describe the layout, the room, the benchwork and the track plan; and two tools
-that turn them into an XTrkCAD `.xtc` file with the track already laid.
+This guide builds a layout from a description of the room: the **Hillside Division**, a
+simple two-deck HO layout in a 12×16 ft room. By the end you will have an XTrkCAD `.xtc` file
+with the room, the benchwork and the track already laid, and you will know how to describe your
+own room the same way.
 
-The complete Hillside Division files live in `mcp/tests/fixtures/`:
+**What the MCP server is.** The XTrkCAD MCP server is a set of tools your AI assistant
+(Claude) can use on your layout files: generate them, read them, check them, write reports and
+drawings. MCP, the Model Context Protocol, is how an assistant connects to tools like these.
+The server only works on files; XTrkCAD itself is unchanged by it.
 
-| File | Purpose |
-|------|---------|
-| `hillside_division.yaml` | Top-level config — scale, levels, links to the other three files |
-| `hillside_floor_plan.yaml` | Room geometry — walls, doors, partitions, restricted areas |
-| `hillside_benchwork.yaml` | Physical benchwork — shelf shapes, elevations, thicknesses |
-| `hillside_track_plan.yaml` | Track plan — the main, the yard, the stations and their spurs |
+**What you type.** You talk to the assistant in plain words, the way you'd ask a person.
+Each step in this guide shows a request you could type, and the tool the assistant runs for it:
 
-All four files use the same coordinate system: **origin (0, 0) at the SW corner
-of the room, X increases east, Y increases north, dimensions in model inches**
-(1 inch in the file = 1 inch on the physical layout).
+> **You:** *Generate the Hillside layout from hillside_division.yaml.*
+
+*The assistant runs:*
+
+```
+generate_layout("hillside_division.yaml", "hillside_division.xtc")
+```
+
+You type **only the request**, in your own words: the ones here are examples, not commands to
+learn. You never type the tool call. It is shown so you know which tool does the job and what it
+was given; the assistant shows each call it makes too, and what came back. The tools and their
+arguments are listed in [Appendix A](#appendix-a-the-tools).
 
 ---
 
 ## Before you begin
 
-You need XTrkCAD 5.4 (to open the layouts; its parameter files also supply the
-turnouts), an AI assistant that can use MCP servers (Claude Code or Claude
-Desktop), and [uv](https://docs.astral.sh/uv/), which installs the server.
+### What you need
 
-1. **Get the server.** On the project's GitHub Releases page, the
-   **latest-mcp** prerelease (or a tagged MCP release) has the package,
-   `xtrkcad_mcp-<version>-py3-none-any.whl`. Download it and install it:
+- **XTrkCAD 5.4**, to open the layouts. A current development build works; its parameter
+  files also supply the turnouts the track plan uses.
+- **An AI assistant that runs on your computer and can use MCP servers**: the Claude Desktop
+  app, or Claude Code. The server runs on your computer and works on the files there, so the
+  assistant has to run there too: the claude.ai web page and the phone apps can't reach it, and
+  without the server Claude can only describe a layout, not write one. Check Anthropic's plans
+  for what your account includes.
+- **[uv](https://docs.astral.sh/uv/getting-started/installation/)**, which installs the
+  server (and the Python it needs).
 
-   ```sh
-   uv tool install ~/Downloads/xtrkcad_mcp-<version>-py3-none-any.whl
+None of it is needed to *read* this guide, or to follow it by hand: the Hillside files below
+are ordinary text files, and everything the tools do can also be done in XTrkCAD.
+
+### 1. Install the server
+
+On the project's GitHub Releases page, the **latest-mcp** prerelease (or a tagged MCP
+release) has the package, `xtrkcad_mcp-<version>-py3-none-any.whl`. Download it, then in a
+terminal (Windows: Command Prompt, PowerShell or an MSYS2 shell):
+
+```sh
+uv tool install ~/Downloads/xtrkcad_mcp-<version>-py3-none-any.whl
+```
+
+(Windows Command Prompt: `uv tool install %USERPROFILE%\Downloads\xtrkcad_mcp-<version>-py3-none-any.whl`.)
+To install a newer version later, add `--force`.
+
+That gives you the program `xtrkcad-mcp`. To see the folder it is in, run
+
+```sh
+uv tool dir --bin
+```
+
+You need that folder's full path in step 3. It is usually:
+
+| System | Folder |
+|---|---|
+| Linux, macOS | `~/.local/bin` (`/home/you/.local/bin`, `/Users/you/.local/bin`) |
+| Windows | `C:\Users\you\.local\bin` |
+
+**Windows with MSYS2:** uv is a Windows program, so it installs into your *Windows* home,
+`C:\Users\you\.local\bin`, even when you run it from an MSYS2 (UCRT64, MINGW64) shell, not into
+`C:\msys64\home\you\.local\bin`. The program is `xtrkcad-mcp.exe` there.
+
+To run the server from a source checkout instead, see the [README](../README.md).
+
+### 2. Choose your layouts folder
+
+The tools read and write files in one folder, your **layouts folder**. In this guide a file
+name like `hillside_division.xtc` means that folder; a full path works too. Use the folder
+your layouts are already in, or make a new one, say `Layouts` in your home folder. The tools
+only change the files you ask them to, and back up a layout before they change it
+(`hillside_division_v1.xtc`, `_v2`, ...). Reports and drawings are new files; one of the same
+name is replaced.
+
+Note its full path, e.g. `/home/you/Layouts`, `/Users/you/Layouts` or `C:\Users\you\Layouts`.
+On Windows with MSYS2, a folder in your MSYS2 home is `C:\msys64\home\you\Layouts`
+(`cygpath -w ~/Layouts` prints it).
+
+### 3. Connect the server to your assistant
+
+The assistant starts the server itself. It needs the server program's full path (step 1) and,
+as `XTRKCAD_PLANS_DIR`, your layouts folder (step 2).
+
+**Claude Desktop.** The settings are in a file, `claude_desktop_config.json`:
+
+| System | File |
+|---|---|
+| Windows | `%APPDATA%\Claude\claude_desktop_config.json` (`C:\Users\you\AppData\Roaming\Claude\...`) |
+| macOS | `~/Library/Application Support/Claude/claude_desktop_config.json` |
+
+The app opens it for you: **Settings > Developer > Edit Config** (the menus move between
+versions of the app; look for "Developer" or "Local MCP servers"). Then:
+
+1. **Quit Claude Desktop completely** first. Closing its window isn't enough: it keeps
+   running (Windows: right-click its icon in the taskbar's notification area > Quit, or end it
+   in Task Manager; macOS: Claude > Quit Claude). A copy still running can write its own
+   settings over your change when it closes.
+2. Add an `"mcpServers"` entry at the **top level** of the file, beside what is already there
+   (such as `"preferences"`), not inside it. On Windows, with each backslash doubled:
+
+   ```
+   {
+     "mcpServers": {
+       "xtrkcad": {
+         "command": "C:\\Users\\you\\.local\\bin\\xtrkcad-mcp.exe",
+         "env": {
+           "XTRKCAD_PLANS_DIR": "C:\\Users\\you\\Layouts"
+         }
+       }
+     },
+     "preferences": {
+       ...what was there before...
+     }
+   }
    ```
 
-   That gives you the command `xtrkcad-mcp` (`uv tool dir --bin` shows where
-   it is). To run it from a source checkout instead, see the
-   [README](../README.md).
-
-2. **Make a folder for your layouts**, say `~/Layouts`. The tools read and
-   write files there: in this guide a file name like `hillside_division.xtc`
-   means that folder. A full path works too.
-
-3. **Connect the server to your assistant**, telling it where the folder is
-   (`XTRKCAD_PLANS_DIR`). Claude Code:
-
-   ```sh
-   claude mcp add xtrkcad -s user -e XTRKCAD_PLANS_DIR=$HOME/Layouts -- xtrkcad-mcp
-   ```
-
-   Claude Desktop: in its `claude_desktop_config.json` (Settings > Developer >
-   Edit Config), with the full path of `xtrkcad-mcp`, since the app doesn't
-   see your shell's PATH:
+   On macOS:
 
    ```json
    {
      "mcpServers": {
        "xtrkcad": {
          "command": "/Users/you/.local/bin/xtrkcad-mcp",
-         "env": {"XTRKCAD_PLANS_DIR": "/Users/you/Layouts"}
+         "env": {
+           "XTRKCAD_PLANS_DIR": "/Users/you/Layouts"
+         }
        }
      }
    }
    ```
 
-   (macOS paths; on Windows the command is
-   `C:\\Users\\you\\.local\\bin\\xtrkcad-mcp.exe`, with each backslash doubled in JSON.)
+   Put your own paths in. If the file had nothing else in it, write it like the macOS one,
+   with no `"preferences"` (and no comma after the `"mcpServers"` block).
+3. Start Claude Desktop again.
 
-   The server reads XTrkCAD's turnouts from its parameter files. It finds
-   them in the usual install folders: on Linux, macOS (the archive unpacked
-   into `~/Applications/XTrkCAD`, or MacPorts) and Windows
-   (`C:\Program Files\XTrkCAD`). If you installed XTrkCAD somewhere else,
-   add `XTRKCAD_PARAMS_DIR`, the `params` folder in its `share/xtrkcad…`
-   folder: `-e XTRKCAD_PARAMS_DIR=...` in the `claude mcp add` line, or a
-   second entry in `"env"`. Without them, `generate_track_plan` says where
-   it looked.
+**Claude Code**, in a terminal:
 
-   Restart the assistant (or run `/mcp` in Claude Code) after a change.
+```sh
+claude mcp add xtrkcad -s user -e XTRKCAD_PLANS_DIR=$HOME/Layouts -- xtrkcad-mcp
+```
 
-4. **Get the Hillside files.** The same release page has
-   `hillside-tutorial-files.zip`: the four YAML files below and the
-   operations file Part 2 uses. Unzip it into your layouts folder.
+Run `/mcp` in Claude Code after a change.
 
-5. **Check the connection.** Ask your assistant:
+**Where XTrkCAD is.** The server reads XTrkCAD's turnouts from its parameter files. It finds
+them in the usual install folders: on Linux, on macOS (the archive unpacked into
+`~/Applications/XTrkCAD`, or MacPorts) and on Windows (`C:\Program Files\XTrkCAD`). If XTrkCAD
+is somewhere else, for example a development build in `C:\xtrkcad-dev`, add
+`XTRKCAD_PARAMS_DIR` with that folder: a second entry in `"env"`,
 
-   > *List the layouts in my folder.*
+```json
+         "env": {
+           "XTRKCAD_PLANS_DIR": "C:\\Users\\you\\Layouts",
+           "XTRKCAD_PARAMS_DIR": "C:\\xtrkcad-dev"
+         }
+```
 
-   It calls `list_track_plans()`; an empty list is fine before you've
-   generated anything. If it says it has no such tool, the server isn't
-   connected: check step 3.
+or `-e XTRKCAD_PARAMS_DIR=...` in the `claude mcp add` line. The install folder, its
+`share\xtrkcad-5.4.0` folder or the `params` folder inside that all work.
 
-**XTrkCAD and the tools share the files, not a live connection.** The tools
-read what is saved on disk, so save in XTrkCAD before you ask for a check.
-When a tool changes a layout, save and close it in XTrkCAD first, and open
-it again after (**File > Open**): XTrkCAD doesn't lock files, so whichever
-saves last wins.
+### 4. Check the connection
+
+Ask your assistant:
+
+> **You:** *Check the XTrkCAD server's setup.*
+
+*The assistant runs:*
+
+```
+check_setup()
+```
+
+It answers with the server's version, the layouts folder it uses and how many layouts are in
+it, and where it found XTrkCAD's parameter files, and it lists anything wrong in words, such
+as a layouts folder that doesn't exist. If the assistant says it has no such tool, the server
+isn't connected: see [Troubleshooting](#troubleshooting).
+
+### 5. Get the Hillside files
+
+The Hillside layout is described by four small text files (YAML), which this guide explains
+one by one. You don't have to type them: the release page has them ready in
+`hillside-tutorial-files.zip`, with the operations file Part 2 uses. Unzip it into your layouts
+folder. The tools turn these descriptions into the `.xtc` layout; later you copy them and change
+them to describe your own room.
+
+| File | Purpose |
+|------|---------|
+| `hillside_division.yaml` | Top-level config: scale, levels, the names of the other three files |
+| `hillside_floor_plan.yaml` | Room geometry: walls, doors, partitions, restricted areas |
+| `hillside_benchwork.yaml` | Physical benchwork: shelf shapes, elevations, thicknesses |
+| `hillside_track_plan.yaml` | Track plan: the main, the yard, the stations and their spurs |
+
+(In the source tree they are in `mcp/tests/fixtures/`.)
+
+All four files use the same coordinate system: **origin (0, 0) at the SW corner of the room, X
+increases east, Y increases north, dimensions in model inches** (1 inch in the file = 1 inch on
+the physical layout).
+
+**XTrkCAD and the tools share the files, not a live connection.** The tools read what is
+saved on disk, so save in XTrkCAD before you ask for a check. When a tool changes a layout,
+save and close it in XTrkCAD first, and open it again after (**File > Open**): XTrkCAD doesn't
+lock files, so whichever saves last wins.
+
+---
+
+## A first run
+
+Before the details, the whole trip in four requests. With the Hillside files in your layouts
+folder:
+
+> **You:** *Check hillside_division.yaml.*
+
+*The assistant runs:* `load_layout_config("hillside_division.yaml")`. It reads the four files
+and answers with a summary (scale, levels, room size, benchwork sections) or with what is wrong
+in them.
+
+> **You:** *Generate the Hillside layout from it, then lay its track plan.*
+
+*The assistant runs:* `generate_layout("hillside_division.yaml", "hillside_division.xtc")`, then
+`generate_track_plan("hillside_division.yaml", "hillside_division.xtc")`. The first writes the
+room, the benchwork and the layers; the second lays the main, the yard, the sidings and spurs,
+turnouts included.
+
+> **You:** *Draw a plan view of level 1 with the track.*
+
+*The assistant runs:* `write_plan_view("hillside_division.yaml", "hillside_plan_l1.svg",
+level=1, xtc_path="hillside_division.xtc")`. Open the `.svg` file in a web browser.
+
+Then open `hillside_division.xtc` in XTrkCAD (**File > Open**).
+
+![The Hillside layout in XTrkCAD: the yard and Alder on the west wall, Birch on the north, Cedar on the east](images/tutorial/hillside-level1.png)
+
+That is the layout Part 2 makes operable. Sections 1 to 3 explain the files you just used, so
+you can write your own; sections 4 and 5 the tools that turn them into a layout.
 
 ---
 
@@ -483,80 +632,79 @@ so the outer edge is continuous along every wall.
 
 ## 4. Generating the .xtc file and views
 
-### MCP server tools
+Once the files describe the room, the benchwork and the track you want, the tools
+turn them into a layout and into drawings to check it by. Appendix A lists every tool.
 
-The layout config system is exposed as an MCP server with tools you can call
-from Claude or any MCP-compatible client:
+**Check the files first:**
 
-| Tool | What it does |
-|------|-------------|
-| `load_layout_config` | Validate a config and show a summary before generating |
-| `generate_layout` | Write the `.xtc` file from a validated config |
-| `generate_track_plan` | Lay the config's track plan into that `.xtc` (section 5) |
-| `merge_benchwork` | Replace floor/benchwork layers in an existing layout (preserves tracks and NOTEs) |
-| `write_plan_view` | Top-down SVG plan — one deck or all decks |
-| `write_elevation_view` | Wall-profile SVG showing benchwork heights |
-| `write_benchwork_report` | Text/HTML table of every section with area and bounding box |
-| `add_track_layers` | Add standard Fugate track-type layers to any .xtc |
-| `rename_layers` | Rename layers by name so auto-categorization works |
-| `get_operation_density` | Compute Fugate op-density metrics; returns `by_level` breakdown |
-| `write_operation_density_report` | Write op-density report (txt / md / html) |
+> **You:** *Check hillside_division.yaml.*
+
+*The assistant runs:*
+
+```
+load_layout_config("hillside_division.yaml")
+```
+
+The answer is a summary of the layout to be made, or what is missing (with the question to
+answer for each) and any warnings, such as a benchwork file that isn't there.
 
 **Generate the layout:**
+
+> **You:** *Generate the Hillside layout from hillside_division.yaml.*
+
+*The assistant runs:*
+
 ```
 generate_layout("hillside_division.yaml", "hillside_division.xtc")
 ```
 
-**Generate plan views** (one per deck):
+If `hillside_division.xtc` already exists it is backed up first, as
+`hillside_division_v1.xtc`, `_v2`, and so on.
+
+**Draw plan views**, one per deck:
+
+> **You:** *Draw plan views of level 1 and level 2.*
+
+*The assistant runs:*
+
 ```
 write_plan_view("hillside_division.yaml", "hillside_plan_l1.svg", level=1)
 write_plan_view("hillside_division.yaml", "hillside_plan_l2.svg", level=2)
 ```
-Pass `level=0` (the default) to draw all decks together on one view.
 
-Pass `xtc_path` to overlay real track geometry (straights, curves, turnouts,
-turntables) from a generated `.xtc`/`.xtce` file on top of the benchwork,
-filtered to the same deck via each track's layer name (`L1-*` → level 1,
-`L2-*` → level 2):
-```
-write_plan_view("hillside_division.yaml", "hillside_plan_l1.svg", level=1,
-                 xtc_path="hillside_division.xtc")
-```
-Without `xtc_path` the plan view shows benchwork only, which is normal when
-no `.xtc` has been generated yet.
+Ask for "all levels" to get every deck on one view (`level=0`). Once there is track, ask for
+it "with the track": the view then draws the straights, curves, turnouts and turntables of each
+deck from the `.xtc` on top of the benchwork (`xtc_path="hillside_division.xtc"`). Without it
+the view shows the benchwork only, which is all there is before section 5.
 
-**Generate elevation views** (one per wall):
+**Draw elevation views**, one per wall:
+
+> **You:** *Draw the west and south wall elevations.*
+
+*The assistant runs:*
+
 ```
 write_elevation_view("hillside_division.yaml", "hillside_elev_west.svg",  wall="west")
 write_elevation_view("hillside_division.yaml", "hillside_elev_south.svg", wall="south")
 ```
-The `levels` argument filters by deck: `levels=[1]` for Level 1 only,
-`levels=[1, 2]` for both.  Valid walls: `west`, `south`, `east`, `north`.
 
-Open the SVG files in any web browser to review the benchwork plan visually
-before committing to the `.xtc`.
+Name a deck to draw only that one ("level 1 only": `levels=[1]`). The walls are `west`,
+`south`, `east` and `north`.
 
-### Direct Python API
+**List the benchwork:**
 
-The same operations work as a Python library:
+> **You:** *Write a benchwork report for Hillside.*
 
-```python
-from pathlib import Path
-from xtrkcad_mcp.config import load_config
-from xtrkcad_mcp.generator import generate, default_output_path
-from xtrkcad_mcp.svg_views import generate_plan_view, generate_elevation_view
+*The assistant runs:*
 
-p = Path("hillside_division.yaml")
-result = load_config(p)
-out = default_output_path(result.config, p)   # hillside_division.xtc
-generate(result.config, out)
-
-generate_plan_view(str(p), "hillside_plan_l1.svg", level=1)
-generate_elevation_view(str(p), "hillside_elev_west.svg", wall="west")
+```
+write_benchwork_report("hillside_division.yaml", "hillside_benchwork.txt")
 ```
 
-If a `.xtc` file already exists at `out` it is backed up automatically as
-`hillside_division_v1.xtc`, `_v2`, etc. before being overwritten.
+Every section by level, with its extent and approximate area; ask for HTML or Markdown to get
+it as a table.
+
+Open the SVG files in any web browser to review the benchwork before you go on.
 
 Open the `.xtc` in XTrkCAD.  The Floor layer (0) shows the room perimeter,
 door clearance zones, the furnace wall partition, and the HVAC restricted area.  The
@@ -581,13 +729,18 @@ If you started placing track before running `generate_layout` with the current
 config, or if you have a hand-built `.xtc`, use `add_track_layers` to inject
 the standard layers without disturbing any existing track:
 
+> **You:** *Add the standard track layers to my_layout.xtc.*
+
+*The assistant runs:*
+
 ```
-add_track_layers("hillside_division.xtc")
+add_track_layers("my_layout.xtc")
 ```
 
 The tool detects the number of levels from existing `Ln-*` layer names, adds
 any missing layers (skipping ones already present), and backs up the file
-before writing.  Pass `levels=N` to override the auto-detected count.
+before writing.  To set the number of levels yourself, say so ("... with 2 levels":
+`levels=2`).
 
 **Fixing benchwork in a hand-drawn layout:**
 
@@ -596,11 +749,12 @@ benchwork, or if you later revised the benchwork YAML (e.g. extended a corner
 module), use `merge_benchwork` to replace only the floor/benchwork fill objects
 while leaving all track and NOTE objects intact:
 
+> **You:** *Replace the benchwork in my_layout.xtc with the one in my_layout_config.yaml.*
+
+*The assistant runs:*
+
 ```
-merge_benchwork(
-    "my_layout.xtc",          # existing hand-drawn layout
-    "my_layout_config.yaml",  # updated benchwork config
-)
+merge_benchwork("my_layout.xtc", "my_layout_config.yaml")
 ```
 
 The existing file must already have `Floor` and `L{n}-Benchwork` layers — use
@@ -608,11 +762,8 @@ The existing file must already have `Floor` and `L{n}-Benchwork` layers — use
 (to `_v1.xtc`, `_v2.xtc`, etc.) then writes the merged output in-place.  Room
 wall DRAWs (Q3 type) are also preserved.
 
-Pass a third argument to write to a different path instead of replacing in-place:
-
-```
-merge_benchwork("my_layout.xtc", "my_layout_config.yaml", "my_layout_fixed.xtc")
-```
+To keep the original as it is, ask for the result in a new file ("... and save it as
+my_layout_fixed.xtc"): the assistant passes that name as a third argument.
 
 **Renaming custom layer names to standard names:**
 
@@ -620,11 +771,12 @@ If you placed track using your own layer names and want op-density
 auto-categorization to work without always passing a `layer_categories` dict,
 use `rename_layers` to update the names in-place:
 
+> **You:** *In my_layout.xtc, rename layer "My Yard" to L1-Staging and "Upper Main" to L2-Main.*
+
+*The assistant runs:*
+
 ```
-rename_layers("hillside_division.xtc", {
-    "My Yard":    "L1-Staging",
-    "Upper Main": "L2-Main",
-})
+rename_layers("my_layout.xtc", {"My Yard": "L1-Staging", "Upper Main": "L2-Main"})
 ```
 
 Layer IDs and all track object references stay unchanged — only the display
@@ -643,8 +795,11 @@ which shelves the main runs along, a yard at the start, and a station on each
 wall.  `generate_track_plan` works out the curves, turnouts and track and adds
 them to the `.xtc` from `generate_layout`:
 
+> **You:** *Lay the Hillside track plan.*
+
+*The assistant runs:*
+
 ```
-generate_layout("hillside_division.yaml", "hillside_division.xtc")
 generate_track_plan("hillside_division.yaml", "hillside_division.xtc")
 ```
 
@@ -754,6 +909,11 @@ Group names).  Only tracks and notes on the selected layers are used.  This is
 how one file holding two railroads (here with Layer Groups `Eastern` and `Western`)
 gets a separate report for each:
 
+> **You:** *Which Layer Groups does my_layout.xtc have? Then write an HTML layout report for
+> the Eastern only, and give me the station distances on the Western.*
+
+*The assistant runs:*
+
 ```
 get_layer_groups("my_layout.xtc")
 write_layout_report("my_layout.xtc", "eastern_report.html", format="html",
@@ -777,4 +937,94 @@ mainline.
 4. Set `elevation:` and `thickness:` on every section.
 5. Set `levels:` in the top-level config to match your deck count.
 6. Generate the `.xtc` and open it in XTrkCAD to verify the floor plan and benchwork look right before placing any track.
-7. Write the track plan and run `generate_track_plan`, then open the `.xtc` in XTrkCAD and refine the plan from there.
+7. Write the track plan and ask the assistant to lay it (`generate_track_plan`), then open the `.xtc` in XTrkCAD and refine the plan from there.
+
+---
+
+## Troubleshooting
+
+**The assistant has no XTrkCAD tools** (it says it can't read or write files, or has no such
+tool). The server isn't connected:
+
+- The claude.ai web page and the phone apps can't use it; use Claude Desktop or Claude Code
+  on the computer the layouts are on.
+- Claude Desktop: check that `"mcpServers"` is at the top level of
+  `claude_desktop_config.json`, not inside `"preferences"` or another entry; that the
+  `"command"` path is the full path of `xtrkcad-mcp` (`xtrkcad-mcp.exe` on Windows, with
+  doubled backslashes); and that you quit the app completely before editing the file and
+  started it again after. The app's settings (Developer, or Extensions > Local MCP servers)
+  list each server and whether it started.
+- Claude Code: `claude mcp list` shows whether `xtrkcad` is connected.
+
+**"List my layouts" finds nothing, or a file isn't found.** Ask the assistant to *check the
+XTrkCAD server's setup* (`check_setup`). It shows the layouts folder the server uses and says
+if it doesn't exist. The usual causes: `XTRKCAD_PLANS_DIR` not set, so file names are relative
+to wherever the app started the server; a typing mistake in the path; or a layout saved
+somewhere else. (The server ignores spaces or quotes around the path.) After changing the
+settings, restart the assistant.
+
+**"No left and right 'PECO Code 83 #6' turnout ..."** from `generate_track_plan`: the server
+didn't find XTrkCAD's parameter files. The message lists where it looked. Set
+`XTRKCAD_PARAMS_DIR` to the folder XTrkCAD is installed in (Before you begin, step 3) and
+restart the assistant. If it did find them, check the turnout's manufacturer and number in
+the track plan against XTrkCAD's turnout list.
+
+**The assistant tells you what to type instead of doing it.** Say so: "use the XTrkCAD tools
+to do it". If it still can't, the server isn't connected (above).
+
+**A tool changed a layout that is open in XTrkCAD.** XTrkCAD doesn't notice: close the layout
+without saving and open it again. Each tool that changes a layout backs it up first and
+names the backup, so an unwanted change can be undone from it.
+
+---
+
+## Appendix A: the tools
+
+You don't need to know the tools to use them: the assistant picks them from what you ask. This
+list helps you know what to ask for. The [README](../README.md) describes every tool.
+
+| To... | Ask, for example | Tool |
+|---|---|---|
+| check the setup | *Check the XTrkCAD server's setup.* | `check_setup` |
+| list your layouts | *List my layouts.* | `list_track_plans` |
+| check a config | *Check hillside_division.yaml.* | `load_layout_config` |
+| make a layout from a config | *Generate the layout from hillside_division.yaml.* | `generate_layout` |
+| lay the track plan | *Lay the track plan.* | `generate_track_plan` |
+| replace the benchwork of a layout | *Replace the benchwork in my_layout.xtc from my_config.yaml.* | `merge_benchwork` |
+| draw the benchwork, with or without track | *Draw a plan view of level 1 with the track.* | `write_plan_view` |
+| draw a wall's benchwork heights | *Draw the west wall elevation.* | `write_elevation_view` |
+| list the benchwork | *Write a benchwork report.* | `write_benchwork_report` |
+| add the standard layers | *Add the standard track layers to my_layout.xtc.* | `add_track_layers` |
+| rename layers | *Rename layer "My Yard" to L1-Staging.* | `rename_layers` |
+| summarise a layout | *Summarise my_layout.xtc.* | `get_layout_summary`, `write_layout_report` |
+| find gaps | *Find the gaps in my_layout.xtc.* | `find_unconnected_endpoints`, `write_gaps_report` |
+| see curve radii | *Draw a radius map of my_layout.xtc.* | `get_curve_stats`, `write_radius_map` |
+| check rolling stock against the curves | *Which equipment can run on my_layout.xtc?* | `write_equipment_report` |
+| measure operating potential | *Write an operation density report.* | `get_operation_density`, `write_operation_density_report` |
+| the operating data (Part 2) | *Check my layout's operating data.* | `check_conventions` and the tools in Part 2 |
+
+Each request names the file it is about, or the assistant asks which one; once you've named a
+layout it usually keeps to it. File names are in your layouts folder unless you give a full
+path.
+
+## Appendix B: the Python API
+
+The tools are also a Python library, for scripts:
+
+```python
+from pathlib import Path
+from xtrkcad_mcp.config import load_config
+from xtrkcad_mcp.generator import generate, default_output_path
+from xtrkcad_mcp.svg_views import generate_plan_view, generate_elevation_view
+
+p = Path("hillside_division.yaml")
+result = load_config(p)
+out = default_output_path(result.config, p)   # hillside_division.xtc
+generate(result.config, out)
+
+generate_plan_view(str(p), "hillside_plan_l1.svg", level=1)
+generate_elevation_view(str(p), "hillside_elev_west.svg", wall="west")
+```
+
+As with the tools, an existing `.xtc` at `out` is backed up first. The MCP tools themselves are
+plain functions in `xtrkcad_mcp.server` and take the arguments shown in this guide.
