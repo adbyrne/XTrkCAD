@@ -10,6 +10,7 @@ from pathlib import Path
 from mcp.server.fastmcp import FastMCP
 
 from xtrkcad_mcp.config import load_config
+from xtrkcad_mcp.envpaths import env_path
 from xtrkcad_mcp.conventions import CONVENTIONS_VERSION, check_conventions as _check_conventions
 from xtrkcad_mcp.export_v2 import build_export_v2
 from xtrkcad_mcp.od_views import note_views, txt_table, view_sections
@@ -41,7 +42,7 @@ logger = logging.getLogger(__name__)
 
 mcp = FastMCP("xtrkcad")
 
-_PLANS_DIR = Path(os.environ.get("XTRKCAD_PLANS_DIR", ".")).expanduser()
+_PLANS_DIR = env_path("XTRKCAD_PLANS_DIR") or Path(".")
 
 
 # Every tool that rewrites a layout says this (MCP review 2026-11-20, finding 2).
@@ -123,6 +124,55 @@ def _load_layout(
 
 
 @mcp.tool()
+def check_setup() -> dict:
+    """Show how the server is set up, and what is wrong with it: the first
+    thing to run when it doesn't find layouts or turnouts.
+
+    Returns:
+        version: the server's version.
+        layouts_folder: the folder file names are relative to
+            (XTRKCAD_PLANS_DIR), whether it exists and how many layouts
+            (.xtc, .xtce) it holds.
+        params_folders: the XTrkCAD parameter folders the server found
+            (turnouts for generate_track_plan), XTRKCAD_PARAMS_DIR first.
+        problems: what to fix, in words to pass on to the user; empty when
+            all is well.
+    """
+    from importlib.metadata import PackageNotFoundError, version
+    from xtrkcad_mcp.trackgeom import params_dirs, params_hint
+
+    try:
+        server_version = version("xtrkcad-mcp")
+    except PackageNotFoundError:
+        server_version = "unknown (run from a source tree)"
+    problems: list[str] = []
+    plans_set = env_path("XTRKCAD_PLANS_DIR") is not None
+    folder = _PLANS_DIR.resolve()
+    layouts = (sum(1 for p in folder.rglob("*") if p.suffix.lower() in {".xtc", ".xtce"})
+               if folder.is_dir() else 0)
+    if not plans_set:
+        problems.append("XTRKCAD_PLANS_DIR is not set: file names are relative to the "
+                        f"server's working folder, {str(folder)!r}. Set it to your layouts "
+                        "folder in the server's settings and restart the assistant.")
+    elif not folder.is_dir():
+        problems.append(f"XTRKCAD_PLANS_DIR is {str(_PLANS_DIR)!r}, which is not a folder "
+                        "on this computer. Check the path (a stray space or quote counts) "
+                        "and restart the assistant.")
+    params = params_dirs()
+    if not params:
+        problems.append("No XTrkCAD parameter files found, so generate_track_plan can't "
+                        "place turnouts. " + params_hint())
+    return {
+        "version": server_version,
+        "layouts_folder": {"path": str(folder), "set_by_XTRKCAD_PLANS_DIR": plans_set,
+                           "exists": folder.is_dir(), "layouts": layouts},
+        "params_folders": [str(d) for d in params],
+        "XTRKCAD_PARAMS_DIR": str(env_path("XTRKCAD_PARAMS_DIR") or ""),
+        "problems": problems,
+    }
+
+
+@mcp.tool()
 def list_track_plans(directory: str = "") -> list[str]:
     """List all XTrkCAD layout files (.xtc and .xtce) in a directory.
 
@@ -130,11 +180,18 @@ def list_track_plans(directory: str = "") -> list[str]:
         directory: Path to search. Uses XTRKCAD_PLANS_DIR if empty.
 
     Returns:
-        Sorted list of absolute file paths.
+        Sorted list of absolute file paths; empty when the folder has none.
+        A folder that doesn't exist is an error that names it: a wrong
+        XTRKCAD_PLANS_DIR, not an empty folder (check_setup shows the
+        server's settings).
     """
     base = _resolve_plans_dir(directory)
-    if not base.exists():
-        return []
+    if not base.is_dir():
+        where = ("XTRKCAD_PLANS_DIR, the layouts folder in the server's settings,"
+                 if not directory else "The folder")
+        raise ValueError(f"{where} is {str(base)!r}, which is not a folder on this "
+                         "computer. Check the path (a stray space or quote counts), "
+                         "or give the folder's full path.")
     return sorted(
         str(p) for p in base.rglob("*") if p.suffix.lower() in {".xtc", ".xtce"}
     )
@@ -3555,7 +3612,10 @@ def write_elevation_view(
 @mcp.resource("xtrkcad://plans")
 def list_plans_resource() -> str:
     """List all layout files in XTRKCAD_PLANS_DIR."""
-    files = list_track_plans("")
+    try:
+        files = list_track_plans("")
+    except ValueError as err:
+        return str(err)
     if not files:
         return f"No .xtc or .xtce files found in {_PLANS_DIR}"
     return "\n".join(files)

@@ -59,13 +59,21 @@ claude mcp add xtrkcad -s user -e XTRKCAD_PLANS_DIR=$HOME/Layouts -- \
 `XTRKCAD_PLANS_DIR` is the folder a relative file name means: `hillside_division.xtc`
 in a tool call is that folder's file (absolute paths work too). Without it, it's the
 server's working directory, which a desktop app doesn't make obvious, so set it.
+Spaces and quotes around either variable's value are ignored (a path pasted into a JSON
+config easily picks some up), and a folder that doesn't exist is reported, not taken as an
+empty one.
 
 `generate_track_plan` reads turnouts from XTrkCAD's parameter files (`.xtp`). It looks in
 `$XTRKCAD_PARAMS_DIR` first, then in `app/lib/params` when run from the source tree, then in
 an XTrkCAD install: `share/xtrkcad*/params` under `~/.local`, `/usr/local`, `/usr`,
 `/opt/local` (MacPorts) and `/opt/homebrew`, and under each `XTrkCAD*` folder in
 `~/Applications`, `/Applications` (the macOS archive) and `%ProgramFiles%` (Windows). XTrkCAD
-installed anywhere else: set `XTRKCAD_PARAMS_DIR` to its `params` folder.
+installed anywhere else: set `XTRKCAD_PARAMS_DIR` to its install folder (e.g. `C:\xtrkcad-dev`),
+the `share/xtrkcad*` folder in it, or the `params` folder itself.
+
+`check_setup` reports all of this: the server's version, the layouts folder and how many
+layouts it holds, the parameter folders found, and what is wrong in words to pass on to the
+user. It's the first thing to run when the server doesn't find layouts or turnouts.
 
 ## Tests
 
@@ -128,7 +136,8 @@ or later.
 
 | Tool | Description |
 |---|---|
-| `list_track_plans` | List `.xtc`/`.xtce` files in a directory |
+| `check_setup` | The server's version, layouts folder, parameter folders, and what's wrong with the setup |
+| `list_track_plans` | List `.xtc`/`.xtce` files in a directory (a folder that doesn't exist is an error) |
 | `load_layout_config` | Load and validate a YAML layout config; returns questionnaire for missing fields |
 | `generate_layout` | Generate an initial `.xtc` file from a YAML config, with standard layers and Layer Groups |
 | `generate_track_plan` | Lay a track plan (`track_plan_file`) along the benchwork shelves of that `.xtc`: main, corner curves, stub yard, passing sidings or a terminus runaround, spurs, with turnouts from XTrkCAD's parameter files; says what doesn't fit and by how much |

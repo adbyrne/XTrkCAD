@@ -21,6 +21,8 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from .envpaths import env_path
+
 _EPS = 1e-4          # ends closer than this (layout inches) are one point
 
 
@@ -90,14 +92,26 @@ _SYSTEM_APP_FOLDERS = (Path("/Applications"),)
 _PROGRAM_FILES_VARS = ("ProgramFiles", "ProgramW6432", "ProgramFiles(x86)")
 
 
+def _params_in(folder: Path) -> list[Path]:
+    """The params folders XTRKCAD_PARAMS_DIR names: the params folder itself,
+    the share/xtrkcad... folder holding it, or the whole install folder
+    (C:\\xtrkcad-dev, the folder the Windows ZIP was unpacked into)."""
+    if any(folder.glob("*.xtp")):
+        return [folder]
+    below = [*sorted(folder.glob("xtrkcad*/params")),
+             *sorted(folder.glob("share/xtrkcad*/params")),
+             *([folder / "params"] if (folder / "params").is_dir() else [])]
+    return below or [folder]
+
+
 def params_dirs() -> list[Path]:
     """Where XTrkCAD parameter files are looked for, in order:
     $XTRKCAD_PARAMS_DIR, the source tree this package sits in, and the
     usual install locations on Linux, macOS and Windows."""
     dirs: list[Path] = []
-    env = os.environ.get("XTRKCAD_PARAMS_DIR")
+    env = env_path("XTRKCAD_PARAMS_DIR")
     if env:
-        dirs.append(Path(env))
+        dirs += _params_in(env)
     dirs.append(_REPO_PARAMS)
     shares = [Path.home() / ".local" / "share", *_SYSTEM_SHARES]
     folders = [Path.home() / "Applications", *_SYSTEM_APP_FOLDERS]
@@ -172,7 +186,27 @@ def find_turnouts(name: str, scale: str) -> TurnoutPair:
             return TurnoutPair(found["left"], found["right"])
     raise LookupError(f"No left and right {name!r} turnout in {scale} parameter files "
                       f"(looked in: {', '.join(str(d) for d in params_dirs()) or 'none'}). "
-                      "Set XTRKCAD_PARAMS_DIR to the params folder of your XTrkCAD install.")
+                      + params_hint())
+
+
+def params_hint() -> str:
+    """What to do when the parameter files aren't found: says what
+    XTRKCAD_PARAMS_DIR holds now, if it is set."""
+    hint = ("Set XTRKCAD_PARAMS_DIR in the server's settings to the folder XTrkCAD "
+            "is installed in (on Windows for example C:\\Program Files\\XTrkCAD or "
+            "C:\\xtrkcad-dev), or to the params folder inside it, then restart the "
+            "assistant.")
+    env = env_path("XTRKCAD_PARAMS_DIR")
+    if env is None:
+        return hint
+    if not env.is_dir():
+        return f"XTRKCAD_PARAMS_DIR is {str(env)!r}, which is not a folder. " + hint
+    if not any(f for d in _params_in(env) for f in d.glob("*.xtp")):
+        return (f"XTRKCAD_PARAMS_DIR is {str(env)!r}, which holds no XTrkCAD "
+                "parameter files (.xtp). " + hint)
+    return ("The parameter files there have no such turnout in this scale: check "
+            "the manufacturer and number (e.g. \"PECO Code 83 #6\") against XTrkCAD's "
+            "turnout list.")
 
 
 # -- pieces ----------------------------------------------------------------------
