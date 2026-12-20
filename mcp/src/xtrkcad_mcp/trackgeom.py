@@ -200,9 +200,9 @@ def params_hint() -> str:
     if env is None:
         return hint
     if not env.is_dir():
-        return f"XTRKCAD_PARAMS_DIR is {str(env)!r}, which is not a folder. " + hint
+        return f"XTRKCAD_PARAMS_DIR is '{env}', which is not a folder. " + hint
     if not any(f for d in _params_in(env) for f in d.glob("*.xtp")):
-        return (f"XTRKCAD_PARAMS_DIR is {str(env)!r}, which holds no XTrkCAD "
+        return (f"XTRKCAD_PARAMS_DIR is '{env}', which holds no XTrkCAD "
                 "parameter files (.xtp). " + hint)
     return ("The parameter files there have no such turnout in this scale: check "
             "the manufacturer and number (e.g. \"PECO Code 83 #6\") against XTrkCAD's "

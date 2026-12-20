@@ -152,10 +152,10 @@ def check_setup() -> dict:
                if folder.is_dir() else 0)
     if not plans_set:
         problems.append("XTRKCAD_PLANS_DIR is not set: file names are relative to the "
-                        f"server's working folder, {str(folder)!r}. Set it to your layouts "
+                        f"server's working folder, '{folder}'. Set it to your layouts "
                         "folder in the server's settings and restart the assistant.")
     elif not folder.is_dir():
-        problems.append(f"XTRKCAD_PLANS_DIR is {str(_PLANS_DIR)!r}, which is not a folder "
+        problems.append(f"XTRKCAD_PLANS_DIR is '{_PLANS_DIR}', which is not a folder "
                         "on this computer. Check the path (a stray space or quote counts) "
                         "and restart the assistant.")
     params = params_dirs()
@@ -189,7 +189,7 @@ def list_track_plans(directory: str = "") -> list[str]:
     if not base.is_dir():
         where = ("XTRKCAD_PLANS_DIR, the layouts folder in the server's settings,"
                  if not directory else "The folder")
-        raise ValueError(f"{where} is {str(base)!r}, which is not a folder on this "
+        raise ValueError(f"{where} is '{base}', which is not a folder on this "
                          "computer. Check the path (a stray space or quote counts), "
                          "or give the folder's full path.")
     return sorted(

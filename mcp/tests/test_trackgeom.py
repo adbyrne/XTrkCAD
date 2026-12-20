@@ -225,3 +225,12 @@ def test_records_parse_back(tmp_path, peco):
     assert any(ep.connected_to == 10 for ep in by_id[11].endpoints)
     assert by_id[11].length_model_inches() == pytest.approx(30.0 - 9.192913, abs=1e-3)
     assert "PECO Code 83\t#6 Right Hand Turnout" in text
+
+
+def test_messages_show_a_windows_path_as_typed(no_installs, monkeypatch):
+    """Not repr()'d: C:\\\\xtrkcad-dev, not C:\\\\\\\\xtrkcad-dev (CI on Windows)."""
+    from xtrkcad_mcp import trackgeom
+    typed = "C:\\nowhere\\xtrkcad-dev"
+    monkeypatch.setenv("XTRKCAD_PARAMS_DIR", typed)
+    hint = trackgeom.params_hint()
+    assert f"'{typed}'" in hint and "\\\\" not in hint.split(" Set ")[0]
