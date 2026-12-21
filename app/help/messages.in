@@ -1380,6 +1380,27 @@ Unlink failed for: %s
 END
 
 # fileio.c
+MESSAGE MSG_REVERT_FILE_CHANGED
+The layout file %s was changed by another program since you last opened or saved it.
+Revert can't return to the state you saved. Load the file as it is now? Any changes you made since then will be lost.
+ALT
+The layout file was changed by another program...
+HELP
+\f{File>Revert} goes back to the layout as you last saved it. Another program, such as the XTrkCAD MCP server or a second copy of \e{XTrackCAD}, has written the layout file since you opened or saved it, so the file is no longer the state you saved.
+
+\f{Load from disk} loads the file as it is now, the other program's changes included. Any changes you made since you last saved are lost. \f{Cancel} keeps the layout as it is; use \f{File>Save As} to keep it under another name.
+END
+
+# fileio.c
+MESSAGE MSG_REVERT_FILE_GONE
+The layout file %s can't be found. There is nothing to revert to.
+ALT
+The layout file can't be found...
+HELP
+\f{File>Revert} loads the layout file again, but the file has been moved, renamed or deleted since you opened or saved it. The layout is kept as it is; use \f{File>Save As} to save it.
+END
+
+# fileio.c
 MESSAGE MSG_RMDIR_FAIL
 Remove Directory failed for: %s
 #NOHELP
