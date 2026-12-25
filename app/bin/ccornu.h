@@ -17,8 +17,6 @@ typedef void (*cornuMessageProc)( const char *, ... );
 #define cornuCmdHotBar		  (3)
 
 
-#endif /* APP_BIN_CCORNU_H_ */
-
 STATUS_T CmdCornu( wAction_t action, coOrd pos );
 BOOL_T CallCornu0(coOrd pos[2], coOrd center[2], ANGLE_T angle[2],
                   DIST_T radius[2], dynArr_t * array_p, BOOL_T spots);
@@ -35,3 +33,7 @@ STATUS_T CmdCornuModify (track_p trk, wAction_t action, coOrd pos,
 void InitCmdCornu( wMenu_p menu );
 
 void AddHotBarCornu( void );
+EXPORT void FreeCornuSegs( dynArr_t * array_p );
+
+#endif /* APP_BIN_CCORNU_H_ */
+

@@ -60,5 +60,4 @@ int DrawArrowHeads(trkSeg_p sp, coOrd pos,	ANGLE_T angle, BOOL_T bidirectional,
                    wDrawColor color );
 int DrawArrowHeadsArray(dynArr_t *anchor_array,coOrd pos,ANGLE_T angle,
                         BOOL_T bidirectional,wDrawColor color );
-
 #endif // !HAVE_CCURVE_H

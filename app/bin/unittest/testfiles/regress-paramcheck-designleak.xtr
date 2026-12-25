@@ -1,0 +1,128 @@
+# Design a Cornu Curved Turnout again and again under the same name, and
+# keep the old one: memory must not grow (Development Issues #114).
+# LoadCurvedCornuSegs() (ctodesgn.c) solves a Cornu curve only to find the
+# toe on it. It solved it into tempSegs_da, and new_bezctx_xtrkcad() drops
+# the array it is given, so every Ok lost the whole tempSegs_da buffer.
+# LoadWye3WayCornuSegs() did the same; it is not driven here, as its one
+# refusal that keeps no definition (CheckPath) is an INPUT ERROR notice.
+# The design is saved once. Each round: the same design, Ok, which builds
+# the segments, then replace: No (MSG_TODSGN_REPLACE), which keeps the old
+# definition and the dialog open, Cancel. So no definition and no
+# customInfo string is added (an accepted design keeps its customInfo:
+# a leak of its own, not covered here).
+# The first two rounds fill the caches; MEMCHECK checks two more.
+VERSION 13
+DEMOINIT
+ORIG 0.000 0.000 0.000
+ROOMSIZE 60.000 x 80.000
+SCALE HO
+REDRAW
+CTURNOUT DESIGNER SHOW Cornu Curved Turnout
+PARAMETER turnout-designer anglemode 1
+PARAMETER turnout-designer td_corcrv_len1 6.000
+PARAMETER turnout-designer td_corcrv_off1 0.500
+PARAMETER turnout-designer td_corcrv_ang1 10.000
+PARAMETER turnout-designer td_corcrv_rad1 0.000
+PARAMETER turnout-designer td_corcrv_len2 7.000
+PARAMETER turnout-designer td_corcrv_off2 1.250
+PARAMETER turnout-designer td_corcrv_ang2 20.000
+PARAMETER turnout-designer td_corcrv_rad2 0.000
+PARAMETER turnout-designer td_corcrv_len3 1.000
+PARAMETER turnout-designer td_corcrv_rad3 0.000
+PARAMETER turnout-designer manuf TestCo
+PARAMETER turnout-designer desc1 CornuL
+PARAMETER turnout-designer partno1 CC1
+PARAMETER turnout-designer desc2 CornuR
+PARAMETER turnout-designer partno2 CC1R
+PARAMETER turnout-designer ok
+PARAMCHECK turnout-designer window hidden
+NOTICEANSWER second
+CTURNOUT DESIGNER SHOW Cornu Curved Turnout
+PARAMETER turnout-designer anglemode 1
+PARAMETER turnout-designer td_corcrv_len1 6.000
+PARAMETER turnout-designer td_corcrv_off1 0.500
+PARAMETER turnout-designer td_corcrv_ang1 10.000
+PARAMETER turnout-designer td_corcrv_rad1 0.000
+PARAMETER turnout-designer td_corcrv_len2 7.000
+PARAMETER turnout-designer td_corcrv_off2 1.250
+PARAMETER turnout-designer td_corcrv_ang2 20.000
+PARAMETER turnout-designer td_corcrv_rad2 0.000
+PARAMETER turnout-designer td_corcrv_len3 1.000
+PARAMETER turnout-designer td_corcrv_rad3 0.000
+PARAMETER turnout-designer manuf TestCo
+PARAMETER turnout-designer desc1 CornuL
+PARAMETER turnout-designer partno1 CC1
+PARAMETER turnout-designer desc2 CornuR
+PARAMETER turnout-designer partno2 CC1R
+PARAMETER turnout-designer ok
+PARAMCHECK turnout-designer window shown
+PARAMETER turnout-designer cancel
+PARAMCHECK turnout-designer window hidden
+NOTICEANSWER second
+CTURNOUT DESIGNER SHOW Cornu Curved Turnout
+PARAMETER turnout-designer anglemode 1
+PARAMETER turnout-designer td_corcrv_len1 6.000
+PARAMETER turnout-designer td_corcrv_off1 0.500
+PARAMETER turnout-designer td_corcrv_ang1 10.000
+PARAMETER turnout-designer td_corcrv_rad1 0.000
+PARAMETER turnout-designer td_corcrv_len2 7.000
+PARAMETER turnout-designer td_corcrv_off2 1.250
+PARAMETER turnout-designer td_corcrv_ang2 20.000
+PARAMETER turnout-designer td_corcrv_rad2 0.000
+PARAMETER turnout-designer td_corcrv_len3 1.000
+PARAMETER turnout-designer td_corcrv_rad3 0.000
+PARAMETER turnout-designer manuf TestCo
+PARAMETER turnout-designer desc1 CornuL
+PARAMETER turnout-designer partno1 CC1
+PARAMETER turnout-designer desc2 CornuR
+PARAMETER turnout-designer partno2 CC1R
+PARAMETER turnout-designer ok
+PARAMCHECK turnout-designer window shown
+PARAMETER turnout-designer cancel
+PARAMCHECK turnout-designer window hidden
+MEMCHECK mark
+NOTICEANSWER second
+CTURNOUT DESIGNER SHOW Cornu Curved Turnout
+PARAMETER turnout-designer anglemode 1
+PARAMETER turnout-designer td_corcrv_len1 6.000
+PARAMETER turnout-designer td_corcrv_off1 0.500
+PARAMETER turnout-designer td_corcrv_ang1 10.000
+PARAMETER turnout-designer td_corcrv_rad1 0.000
+PARAMETER turnout-designer td_corcrv_len2 7.000
+PARAMETER turnout-designer td_corcrv_off2 1.250
+PARAMETER turnout-designer td_corcrv_ang2 20.000
+PARAMETER turnout-designer td_corcrv_rad2 0.000
+PARAMETER turnout-designer td_corcrv_len3 1.000
+PARAMETER turnout-designer td_corcrv_rad3 0.000
+PARAMETER turnout-designer manuf TestCo
+PARAMETER turnout-designer desc1 CornuL
+PARAMETER turnout-designer partno1 CC1
+PARAMETER turnout-designer desc2 CornuR
+PARAMETER turnout-designer partno2 CC1R
+PARAMETER turnout-designer ok
+PARAMCHECK turnout-designer window shown
+PARAMETER turnout-designer cancel
+PARAMCHECK turnout-designer window hidden
+NOTICEANSWER second
+CTURNOUT DESIGNER SHOW Cornu Curved Turnout
+PARAMETER turnout-designer anglemode 1
+PARAMETER turnout-designer td_corcrv_len1 6.000
+PARAMETER turnout-designer td_corcrv_off1 0.500
+PARAMETER turnout-designer td_corcrv_ang1 10.000
+PARAMETER turnout-designer td_corcrv_rad1 0.000
+PARAMETER turnout-designer td_corcrv_len2 7.000
+PARAMETER turnout-designer td_corcrv_off2 1.250
+PARAMETER turnout-designer td_corcrv_ang2 20.000
+PARAMETER turnout-designer td_corcrv_rad2 0.000
+PARAMETER turnout-designer td_corcrv_len3 1.000
+PARAMETER turnout-designer td_corcrv_rad3 0.000
+PARAMETER turnout-designer manuf TestCo
+PARAMETER turnout-designer desc1 CornuL
+PARAMETER turnout-designer partno1 CC1
+PARAMETER turnout-designer desc2 CornuR
+PARAMETER turnout-designer partno2 CC1R
+PARAMETER turnout-designer ok
+PARAMCHECK turnout-designer window shown
+PARAMETER turnout-designer cancel
+PARAMCHECK turnout-designer window hidden
+MEMCHECK same

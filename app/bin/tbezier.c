@@ -308,7 +308,7 @@ static void UpdateBezier( track_p trk, int inx, descData_p descUpd,
 	case P0:
 		updateEndPts = TRUE;
 		xx->pos[0] = bezData.pos[0];
-		xx->a0 = bezData.angle[1] = FindAngle(xx->pos[1],xx->pos[0]);
+		xx->a0 = bezData.angle[0] = FindAngle(xx->pos[1],xx->pos[0]);
 		bezDesc[A0].mode |= DESC_CHANGE;
 		bezDesc[P0].mode |= DESC_CHANGE;
 		__attribute__((fallthrough));
@@ -600,22 +600,34 @@ static void DrawBezier( track_p t, drawCmd_p d, wDrawColor color )
 	DrawEndPt( d, t, 0, color );
 	DrawEndPt( d, t, 1, color );
 }
+/*
+ * Undo (Development Issues #110). A Bezier rebuilds its arcs from its four
+ * points (RebuildBezier()), so its snapshots hold no copy of them: Undo
+ * keeps the live array, then rebuilds.
+ */
+
+static void ReleaseBezierData( void * extra )
+{
+	struct extraDataBezier_t * xx = extra;
+	for (int i=0; i<xx->arcSegs.cnt; i++) {
+		trkSeg_p s = &DYNARR_N( trkSeg_t, xx->arcSegs, i );
+		if (s->type == SEG_BEZTRK || s->type == SEG_BEZLIN) {
+			DYNARR_FREE( trkSeg_t, s->bezSegs );
+		}
+	}
+	DYNARR_FREE( trkSeg_t, xx->arcSegs );
+}
+
+static void KeepBezierData( void * extra, const void * live )
+{
+	struct extraDataBezier_t * xx = extra;
+	const struct extraDataBezier_t * lx = live;
+	xx->arcSegs = lx->arcSegs;	/* the whole header: cnt, max and ptr */
+}
 
 static void DeleteBezier( track_p t )
 {
-	struct extraDataBezier_t *xx = GET_EXTRA_DATA(t, T_NOTRACK, extraDataBezier_t);
-
-	// NOTE - should use trkSeg_p so we free seg in orig trk, instead of copy
-	for (int i=0; i<xx->arcSegs.cnt; i++) {
-		trkSeg_t s = DYNARR_N(trkSeg_t,xx->arcSegs,i);
-		if (s.type == SEG_BEZTRK || s.type == SEG_BEZLIN) {
-			// cppcheck-suppress unreadVariable -- DYNARR_FREE's .max/.cnt reset on a
-			// local copy about to go out of scope; the MyFree() it also does is not dead
-			DYNARR_FREE( trkSeg_t, s.bezSegs );
-		}
-	}
-	// NOTE orig tests !xx->arcSegs.max ???
-	DYNARR_FREE( trkSeg_t, xx->arcSegs );
+	ReleaseBezierData( GET_EXTRA_DATA( t, T_NOTRACK, extraDataBezier_t ) );
 }
 
 static BOOL_T WriteBezier( track_p t, FILE * f )
@@ -1325,13 +1337,16 @@ static BOOL_T MakeParallelBezier(
 			*newTrkR = NewBezierLine( np, NULL, 0, wDrawColorBlack, 0);
 		}
 	} else {
-		DYNARR_SET( trkSeg_t, tempSegs_da, 1 );
-		tempSegs(0).color = wDrawColorBlack;
-		tempSegs(0).lineWidth = 0;
-		tempSegs(0).type = track?SEG_BEZTRK:SEG_BEZLIN;
-		DYNARR_INIT( trkSeg_t, tempSegs(0).bezSegs );
-		for (int i=0; i<4; i++) { tempSegs(0).u.b.pos[i] = np[i]; }
-		FixUpBezierSeg(tempSegs(0).u.b.pos,&tempSegs(0),track);
+		// Preview (cparalle.c, every mouse move): plain arcs in tempSegs_da,
+		// which then owns nothing. They are built in a private array that is
+		// reused: ConvertToArcs() empties it, and arcs own nothing
+		static dynArr_t parallelArcs_da;
+		ConvertToArcs( np, &parallelArcs_da, track, wDrawColorBlack, 0 );
+		DYNARR_SET( trkSeg_t, tempSegs_da, parallelArcs_da.cnt );
+		if ( parallelArcs_da.cnt > 0 ) {
+			memcpy( &tempSegs(0), parallelArcs_da.ptr,
+			        parallelArcs_da.cnt * sizeof (trkSeg_t) );
+		}
 	}
 	// The new track's ends, where Parallel connects it to an open end
 	// (cparalle.c). np[1] and np[2] are control points.
@@ -1352,12 +1367,9 @@ BOOL_T RebuildBezier (track_p trk)
 	CHECK( trk != NULL && !IsTrackDeleted(trk) );
 	struct extraDataBezier_t *xx;
 	xx = GET_EXTRA_DATA(trk, T_NOTRACK, extraDataBezier_t);
-	// Only Undo calls this (ReadObject()), after copying the saved extra
-	// data back in, so arcSegs.ptr is the array as it was when the object
-	// was saved. A change since may have reallocated and freed it, so start
-	// a new array, as RebuildCornu() does. DYNARR_RESET kept the old
-	// pointer: Modify, Undo, Redo on a Bezier wrote into freed memory.
-	DYNARR_INIT( trkSeg_t, xx->arcSegs );
+	// Only Undo calls this (ReadObject()). arcSegs is the live array:
+	// Undo keeps it (KeepBezierData()). ConvertToArcs() empties and
+	// reuses it.
 	FixUpBezier(xx->pos,xx,IsTrack(trk));
 	ComputeBezierBoundingBox(trk, xx);
 	return TRUE;
@@ -1440,7 +1452,9 @@ static trackCmd_t bezlinCmds = {
 	NULL,
 	NULL,
 	NULL,
-	CompareBezier
+	CompareBezier,
+	ReleaseBezierData,	/* releaseData */
+	KeepBezierData		/* keepData */
 };
 
 static trackCmd_t bezierCmds = {
@@ -1478,7 +1492,9 @@ static trackCmd_t bezierCmds = {
 	NULL,
 	NULL,
 	NULL,
-	CompareBezier
+	CompareBezier,
+	ReleaseBezierData,	/* releaseData */
+	KeepBezierData		/* keepData */
 };
 
 

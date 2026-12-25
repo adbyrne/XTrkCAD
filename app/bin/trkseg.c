@@ -1965,7 +1965,7 @@ EXPORT void DrawSegsO(
 						if (color1 == wDrawColorBlack)	{ color1 = normalColor; }
 						p0.x = p0.y = p1.x = p1.y = 0;
 						if (options&DTS_CENTERONLY) {
-							DrawArc( d, c, fabs(segPtr->u.c.radius), a0, segPtr->u.c.a1,
+							DrawArc( d, c, fabs(tempPtr->u.c.radius), a0, tempPtr->u.c.a1,
 							         FALSE, thick, color1 );
 							break;
 						}
@@ -2148,10 +2148,11 @@ EXPORT void DrawSegsDA(
 
 /*
  * Free dynamic storage added to each of an array of Track Segments.
+ * tempSegs_da keeps its buffer; any other array is freed, also when it is
+ * empty (Development Issues #114).
  */
 EXPORT void CleanSegs(dynArr_t * seg_p)
 {
-	if (seg_p->cnt ==0) { return; }
 	for (int i=0; i<seg_p->cnt; i++) {
 		trkSeg_p t = &DYNARR_N(trkSeg_t,* seg_p,i);
 		if (t->type == SEG_BEZLIN || t->type == SEG_BEZTRK) {

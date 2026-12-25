@@ -178,7 +178,7 @@ EXPORT turnoutInfo_t* CreateNewTurnout(
 	} else {
 		to->contentsLabel = curSubContents;
 	}
-	FreeFilledDraw(oldSegCnt, oldSegs);
+	FreeCompoundSegs(oldSegCnt, oldSegs);
 	MyFree(oldSegs);
 	MyFree(oldEndPt);
 	MyFree(oldPaths);
@@ -214,7 +214,7 @@ DeleteTurnout(void* toInfo)
 {
 	turnoutInfo_t* to = (turnoutInfo_t*)toInfo;
 	MyFree(to->title);
-	FreeFilledDraw(to->segCnt, to->segs);
+	FreeCompoundSegs(to->segCnt, to->segs);
 	MyFree(to->segs);
 	MyFree(to->endPt);
 	MyFree(to->paths);
@@ -994,6 +994,17 @@ static void SplitTurnoutCheckEndPt(
 	}
 }
 
+/*
+ * SEGPROC_SPLIT builds the arcs of a Bezier half in its own bezSegs; only a
+ * Bezier has them (a straight or curve half leaves bezSegs unset).
+ */
+static void FreeSplitArcs(trkSeg_p seg)
+{
+	if (seg->type == SEG_BEZTRK || seg->type == SEG_BEZLIN) {
+		DYNARR_FREE(trkSeg_t, seg->bezSegs);
+	}
+}
+
 EXPORT BOOL_T SplitTurnoutCheck(
         track_p trk,
         coOrd pos,
@@ -1144,6 +1155,15 @@ foundSeg:
 	s0 = (splitTurnoutPath[0] > 0) != (splitTurnoutDir > 0);
 	s1 = 1 - s0;
 	SegProc(SEGPROC_SPLIT, xx->segs + segInx0, &segProcDataSplit);
+	// Both halves own the arcs SEGPROC_SPLIT built, unless one is too short:
+	// then the long one is the compound's own segment, whose arcs the
+	// compound frees, and both halves are dropped (Development Issues #114)
+	BOOL_T splitOwnsArcs = segProcDataSplit.split.length[s0] > minLength &&
+	                       segProcDataSplit.split.length[s1] > minLength;
+	if (!splitOwnsArcs) {
+		FreeSplitArcs(&segProcDataSplit.split.newSeg[0]);
+		FreeSplitArcs(&segProcDataSplit.split.newSeg[1]);
+	}
 	if (segProcDataSplit.split.length[s1] <= minLength) {
 		if (splitTurnoutPath[splitTurnoutDir] == '\0') {
 			return FALSE;
@@ -1192,8 +1212,15 @@ foundSeg:
 			} else {
 				tempSegs(segIndexMap(segInx) - 1) = xx->segs[segInx];
 			}
+			// The copy gets its own arcs: MoveSegs() below rebuilds them and
+			// must not write into the old array's, which is freed in step 8
+			DYNARR_INIT(trkSeg_t, tempSegs(segIndexMap(segInx) - 1).bezSegs);
 			posCnt++;
 		}
+	}
+	if (splitOwnsArcs) {
+		// Its copy in tempSegs_da was detached above: nothing else uses them
+		FreeSplitArcs(&segProcDataSplit.split.newSeg[s0]);
 	}
 
 	/*
@@ -1266,6 +1293,12 @@ foundSeg:
 		MoveSegs(1, &newSeg, xx->orig);
 		RotateSegs(1, &newSeg, xx->orig, xx->angle);
 		SegProc(SEGPROC_NEWTRACK, &newSeg, &segProcDataNewTrack);
+		if (segInx0 == segInx && splitOwnsArcs) {
+			// The new track built its own arcs. Free this copy's, not those
+			// of newSeg[s1]: MoveSegs() and RotateSegs() rebuilt them here,
+			// and could have moved them
+			FreeSplitArcs(&newSeg);
+		}
 		if (*leftover == NULL) {
 			*ep0 = segProcDataNewTrack.newTrack.ep[s0];
 			*leftover = trk2 = segProcDataNewTrack.newTrack.trk;
@@ -1294,8 +1327,15 @@ foundSeg:
 	xx->segCnt = tempSegs_da.cnt;
 	xx->segs = (trkSeg_p)memdup(&tempSegs(0), tempSegs_da.cnt * sizeof tempSegs(0));
 	CloneFilledDraw(xx->segCnt, xx->segs, TRUE);
-	FreeFilledDraw(oldSegCnt, oldSegs);
+	FreeCompoundSegs(oldSegCnt, oldSegs);
 	MyFree(oldSegs);
+	// The copies in tempSegs_da built their own arcs (MoveSegs() above);
+	// free them, so no slot keeps a pointer that CleanSegs() could free again
+	for (int i = 0; i < tempSegs_da.cnt; i++) {
+		if (tempSegs(i).type == SEG_BEZTRK || tempSegs(i).type == SEG_BEZLIN) {
+			DYNARR_FREE(trkSeg_t, tempSegs(i).bezSegs);
+		}
+	}
 	SetPaths(trk, (PATHPTR_T)&newPath(0));
 	epAngle = NormalizeAngle(xx->angle + epAngle);
 	epPos.x += xx->orig.x;

@@ -945,7 +945,8 @@ static void UpdateCompound( track_p trk, int inx, descData_p descUpd,
 		if ( GetTrkEndPtCnt(trk) == 1 ) {
 			break;
 		}
-		for (int i=0; i<compoundData.epCnt; i++) {
+		// elev[] and the Z fields cover the first MAX_DESCRIBE_ENDS ends only
+		for (int i=0; i<compoundData.epCnt && i<MAX_DESCRIBE_ENDS; i++) {
 			if (i==ep) { continue; }
 			ComputeElev( trk, i, FALSE, &compoundData.elev[i], NULL, TRUE );
 		}
@@ -956,7 +957,14 @@ static void UpdateCompound( track_p trk, int inx, descData_p descUpd,
 			compoundData.grade = 0.0;
 		}
 		compoundDesc[GR].mode |= DESC_CHANGE;
-		compoundDesc[Z0+(E1-E0)*inx].mode |= DESC_CHANGE;
+		// The other ends' Z fields were recomputed above. Index by end, not by
+		// the field number inx (9, 14 or 19 gave 49, 74 or 99 in a 31-entry
+		// array)
+		for (int i=0; i<compoundData.epCnt && i<MAX_DESCRIBE_ENDS; i++) {
+			if (i != ep) {
+				compoundDesc[Z0+(E1-E0)*i].mode |= DESC_CHANGE;
+			}
+		}
 		break;
 	case LY:
 		SetTrkLayer( trk, compoundData.layerNumber);
@@ -1184,12 +1192,39 @@ void DescribeCompound(
 }
 
 
+/**
+ * Free what the segments of a compound or a definition own: points and text
+ * (FreeFilledDraw()) and the arcs of their Bezier segments, which
+ * FreeFilledDraw() leaves. Only for an array whose Bezier segments own their
+ * arcs: a compound's (NewCompound(), ReplayCompound(), RescaleCompound(),
+ * RefreshCompound1(), SplitTurnoutCheck() clone or rebuild them) or a
+ * definition's (CreateNewTurnout(), CreateNewStructure()).
+ *
+ * \param segCnt IN number of segments
+ * \param segs IN OUT the segments; the array itself is not freed
+ */
+EXPORT void FreeCompoundSegs(
+        wIndex_t segCnt,
+        trkSeg_p segs )
+{
+	if ( segs == NULL ) {
+		return;
+	}
+	FreeFilledDraw( segCnt, segs );
+	for ( trkSeg_p sp = segs; sp < segs + segCnt; sp++ ) {
+		if ( sp->type == SEG_BEZTRK || sp->type == SEG_BEZLIN ) {
+			DYNARR_FREE( trkSeg_t, sp->bezSegs );
+		}
+	}
+}
+
+
 void DeleteCompound(
         track_p t )
 {
 	struct extraDataCompound_t *xx = GET_EXTRA_DATA(t, T_NOTRACK,
 	                                 extraDataCompound_t);
-	FreeFilledDraw( xx->segCnt, xx->segs );
+	FreeCompoundSegs( xx->segCnt, xx->segs );
 	// Even with no segments: NewCompound()'s memdup() of 0 bytes is still a
 	// block (Development Issues #113)
 	MyFree( xx->segs );
@@ -1386,7 +1421,7 @@ BOOL_T ReplayCompound( track_p trk, void * data, long len )
 void ReleaseCompound( void * extra )
 {
 	struct extraDataCompound_t *xx = extra;
-	FreeFilledDraw( xx->segCnt, xx->segs );
+	FreeCompoundSegs( xx->segCnt, xx->segs );
 	MyFree( xx->segs );
 	MyFree( xx->title );
 	MyFree( xx->paths );
@@ -1557,9 +1592,10 @@ EXPORT track_p NewCompound(
 	SetPaths( trk, paths );
 	xx->segCnt = segCnt;
 	xx->segs = memdup( segs, segCnt * sizeof *segs );
-//	trkSeg_p p = xx->segs;
-	CopyPoly(xx->segs, xx->segCnt);
-	FixUpBezierSegs(xx->segs,xx->segCnt);
+	// The compound gets its own points, text and Bezier arcs. CopyPoly() left
+	// bezSegs shared with 'segs' (a parameter definition, another compound,
+	// a scratch array), and FixUpBezierSegs() then rebuilt them in place
+	CloneFilledDraw( xx->segCnt, xx->segs, FALSE );
 	ComputeCompoundBoundingBox( trk );
 	SetDescriptionOrig( trk );
 	for ( ep=0; ep<epCnt; ep++ ) {
@@ -1728,7 +1764,7 @@ void RescaleCompound(
 	xx->segs = (trkSeg_p)memdup( xx->segs, xx->segCnt * sizeof xx->segs[0] );
 	CloneFilledDraw( xx->segCnt, xx->segs, TRUE );
 	RescaleSegs( xx->segCnt, xx->segs, ratio, ratio, ratio );
-	FreeFilledDraw( xx->segCnt, oldSegs );
+	FreeCompoundSegs( xx->segCnt, oldSegs );
 	MyFree( oldSegs );
 }
 
@@ -1890,6 +1926,7 @@ BOOL_T EnumerateCompound( track_p trk )
 		}
 		FormatCompoundTitle( listLabelsOption, xtitle(xx) );
 		if (message[0] == '\0') {
+			MyFree(index);
 			return FALSE;        //No content
 		}
 		for (inx = 0; inx < enumCompound_da.cnt; inx++ ) {
@@ -1929,8 +1966,14 @@ BOOL_T EnumerateCompound( track_p trk )
 					               DynStringSize(&(EnumCompound(inx).indexes))?DynStringToCStr(&(EnumCompound(
 					                               inx).indexes)):NULL);
 				}
-				DynStringFree(&(EnumCompound(inx).indexes));
 			}
+		}
+		// Only after both passes: the pass for structures ('S') still needs
+		// the indexes the pass for turnouts ('T') would have freed
+		for (inx = 0; inx < enumCompound_da.cnt; inx++ ) {
+			DynStringFree(&(EnumCompound(inx).indexes));
+			MyFree(EnumCompound(inx).name);
+			EnumCompound(inx).name = NULL;
 		}
 		DYNARR_RESET( enumCompound_t, enumCompound_da );
 	}

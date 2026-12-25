@@ -133,6 +133,11 @@ EXPORT turnoutInfo_t * CreateNewStructure(
 	}
 	to->segCnt = segCnt;
 	to->segs = (trkSeg_p)memdup( segData, (sizeof *segData) * segCnt );
+	// The definition gets its own arcs, as in CreateNewTurnout(): the caller
+	// keeps those of segData (trackSegs_da in GroupOk())
+	for ( int inx = 0; inx < segCnt; inx++ ) {
+		DYNARR_INIT( trkSeg_t, to->segs[inx].bezSegs );
+	}
 	CopyPoly(to->segs,segCnt);
 	FixUpBezierSegs(to->segs, segCnt);
 	GetSegBounds( zero, 0.0, to->segCnt, to->segs, &to->orig, &to->size );
@@ -144,7 +149,7 @@ EXPORT turnoutInfo_t * CreateNewStructure(
 	}
 	to->endCnt = 0;
 	SetParamPaths( to, NULL );
-	FreeFilledDraw( oldSegCnt, oldSegs );
+	FreeCompoundSegs( oldSegCnt, oldSegs );
 	MyFree( oldSegs );
 	MyFree( oldPaths );
 	MyFree( oldLabel );
@@ -172,7 +177,7 @@ StructureDelete(void *structure)
 {
 	turnoutInfo_t * to = (turnoutInfo_t *)structure;
 	MyFree(to->title);
-	FreeFilledDraw(to->segCnt, to->segs);
+	FreeCompoundSegs(to->segCnt, to->segs);
 	MyFree(to->segs);
 
 	if (to->special) {

@@ -1099,7 +1099,10 @@ static BOOL_T CallCornuNoBez(coOrd pos[2], coOrd center[2], ANGLE_T angle[2],
 
 	wBool_t rc = CallCornu0(pos,center,angle,radius, &temp_array, FALSE);
 
-	if (!rc) { return FALSE; }
+	if (!rc) {
+		FreeCornuSegs(&temp_array);
+		return FALSE;
+	}
 
 	for (int i=0; i<temp_array.cnt; i++) {
 		trkSeg_p from_seg = &DYNARR_N(trkSeg_t,temp_array,i);
@@ -1123,7 +1126,8 @@ static BOOL_T CallCornuNoBez(coOrd pos[2], coOrd center[2], ANGLE_T angle[2],
 		}
 	}
 
-	ClearSegs(&temp_array);
+	// ClearSegs() would free the arcs but keep the array CallCornu0() built
+	FreeCornuSegs(&temp_array);
 
 	return TRUE;
 }
@@ -1137,6 +1141,15 @@ struct {
 	DIST_T radius[10];
 	DIST_T angle[10];
 } cornuData;
+
+/*
+ * The Cornu curve from the start to the main end, solved only to find the
+ * toe(s) on it. It must not be solved into tempSegs_da: CallCornu0() starts
+ * its target over without freeing it (new_bezctx_xtrkcad()), so the buffer
+ * would be lost. Owned here; FreeCornuSegs() after the last lookup
+ * (Development Issues #114).
+ */
+static dynArr_t toeCurve_da;
 
 static coOrd end_points[20];
 static coOrd end_centers[20];
@@ -1213,8 +1226,9 @@ static toDesignSchema_t * LoadCurvedCornuSegs(
 
 	/*Map out the full outer curve */
 
+	FreeCornuSegs( &toeCurve_da );
 	CallCornu0(&cornuData.pos[0],&cornuData.center[0],&cornuData.angle[0],
-	           &cornuData.radius[0],&tempSegs_da, FALSE);
+	           &cornuData.radius[0],&toeCurve_da, FALSE);
 
 	/*Get ToeAngle/Radius/Center */
 	int inx,subSeg;
@@ -1226,9 +1240,10 @@ static toDesignSchema_t * LoadCurvedCornuSegs(
 	pos.x = end_points[0].x+newTurnToeL-MIN_TRACK_LENGTH;
 	//pos.x = end_points[0].x+points[1].x-MIN_TRACK_LENGTH;
 	pos.y = end_points[0].y; 				/* This will be close to but not on the curve */
-	ANGLE_T angle = GetAngleSegs(tempSegs_da.cnt,&tempSegs(0),&pos,
+	ANGLE_T angle = GetAngleSegs(toeCurve_da.cnt,
+	                             &DYNARR_N(trkSeg_t, toeCurve_da, 0),&pos,
 	                             &inx,NULL,&back,&subSeg,&neg);
-	segPtr = &DYNARR_N(trkSeg_t, tempSegs_da, inx);
+	segPtr = &DYNARR_N(trkSeg_t, toeCurve_da, inx);
 
 	if (segPtr->type == SEG_BEZTRK) {
 		segPtr = &DYNARR_N(trkSeg_t,segPtr->bezSegs,subSeg);
@@ -1253,6 +1268,8 @@ static toDesignSchema_t * LoadCurvedCornuSegs(
 	cornuData.center[4] = center;
 	cornuData.angle[4] = NormalizeAngle(180.0+angle);
 	cornuData.radius[4] = radius;
+
+	FreeCornuSegs( &toeCurve_da );
 
 	static dynArr_t cornuSegs_da;
 
@@ -1631,15 +1648,16 @@ static toDesignSchema_t * LoadWye3WayCornuSegs(
 
 	} else {
 		/*Find Toe 1 from curve */
+		FreeCornuSegs( &toeCurve_da );
 		CallCornu0(&cornuData.pos[0],&cornuData.center[0],&cornuData.angle[0],
-		           &cornuData.radius[0],&tempSegs_da, FALSE);
+		           &cornuData.radius[0],&toeCurve_da, FALSE);
 
 		/*Get ToeAngle/Radius/Center for first toe */
 		pos.x = end_points[0].x+(LH_first?newTurnToeL:newTurnToeR);
 		pos.y = end_points[0].y; 				/* This will be close to but not on the curve */
-		angle = GetAngleSegs(tempSegs_da.cnt,&tempSegs(0),&pos,&inx,
-		                     NULL,&back,&subSeg,&neg);
-		segPtr = &DYNARR_N(trkSeg_t, tempSegs_da, inx);
+		angle = GetAngleSegs(toeCurve_da.cnt,&DYNARR_N(trkSeg_t, toeCurve_da, 0),
+		                     &pos,&inx,NULL,&back,&subSeg,&neg);
+		segPtr = &DYNARR_N(trkSeg_t, toeCurve_da, inx);
 
 		if (segPtr->type == SEG_BEZTRK) {
 			segPtr = &DYNARR_N(trkSeg_t,segPtr->bezSegs,subSeg);
@@ -1701,9 +1719,11 @@ static toDesignSchema_t * LoadWye3WayCornuSegs(
 			} else {
 				pos.x = end_points[0].x+(LH_first?newTurnToeR:newTurnToeL);
 				pos.y = end_points[0].y; 				/* This will be close to but not on the curve */
-				angle = GetAngleSegs(tempSegs_da.cnt,&tempSegs(0),&pos,&inx,
+				/* The curve of the first toe, still in toeCurve_da */
+				angle = GetAngleSegs(toeCurve_da.cnt,
+				                     &DYNARR_N(trkSeg_t, toeCurve_da, 0),&pos,&inx,
 				                     NULL,&back,&subSeg,&neg);
-				segPtr = &DYNARR_N(trkSeg_t, tempSegs_da, inx);
+				segPtr = &DYNARR_N(trkSeg_t, toeCurve_da, inx);
 
 				if (segPtr->type == SEG_BEZTRK) {
 					segPtr = &DYNARR_N(trkSeg_t,segPtr->bezSegs,subSeg);
@@ -1755,6 +1775,8 @@ static toDesignSchema_t * LoadWye3WayCornuSegs(
 			cornuData.radius[4] = radius;
 		}
 	}
+
+	FreeCornuSegs( &toeCurve_da );
 
 	static dynArr_t cornuSegs_da;
 

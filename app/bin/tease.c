@@ -2000,6 +2000,11 @@ BOOL_T JoinTracks(
 			angle[0] = NormalizeAngle(GetTrkEndAngle(trk0,ep0)+180.0);
 			angle[1] = NormalizeAngle(GetTrkEndAngle(trk1,ep1)+180.0);
 			joint = NewCornuTrack(pos,center,angle,radius, NULL, 0);
+			if (joint == NULL) {
+				/* NewCornuTrack() reported it; the ends stay moved, as after a
+				 * failed MoveEndPt() above, and the caller sees FALSE */
+				return FALSE;
+			}
 		} else {
 			joint = NewJoint( GetTrkEndPos(trk0,ep0), GetTrkEndAngle(trk0,ep0),
 			                  GetTrkEndPos(trk1,ep1), GetTrkEndAngle(trk1,ep1),

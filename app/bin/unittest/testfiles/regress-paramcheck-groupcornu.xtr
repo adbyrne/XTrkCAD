@@ -1,0 +1,25 @@
+# Group a single Cornu track: no memory error (Development Issues #114).
+# GroupOk() (cgroup.c) asks FindPathBtwEP() for a path through each track,
+# once per direction, so twice for a lone Cornu. For a Cornu that is
+# CreateSegPathList() (tcornu.c), which freed the Cornu's path and made a
+# new one on every call: the first path GroupOk() kept then pointed at freed
+# memory, and GroupOk() read it (cgroup.c ~1603, a heap-use-after-free under
+# AddressSanitizer). It now reuses the path made for the same segment count.
+# The Cornu is the one of regress-paramcheck-cornuleak.xtr.
+VERSION 13 5.4.0
+DEMOINIT
+ROOMSIZE 80.000000 x 60.000000
+SCALE HO
+CORNU 2 0 0 0 0 HO 2 5.000000 5.000000 270.000000 0.000000 0.000000 0.000000 20.000000 8.000000 90.000000 0.000000 0.000000 0.000000
+	E4 5.000000 5.000000 270.000000 0 0.0 0.0 0.0 0.0 0 0 0 0.000000
+	E4 20.000000 8.000000 90.000000 0 0.0 0.0 0.0 0.0 0 0 0 0.000000
+	END$SEGS
+REDRAW
+NOTICEANSWER first
+PARAMETER misc cmdSelectAll
+PARAMETER misc cmdGroup
+PARAMETER group manuf Test
+PARAMETER group desc CornuGroup
+PARAMETER group partno 1
+PARAMETER group replace 0
+PARAMETER group ok

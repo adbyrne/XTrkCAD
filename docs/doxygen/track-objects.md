@@ -271,6 +271,54 @@ command (get length, split, traverse, get angle, …) to `StraightSegProc()`, `C
 just loop over its segments and call these. `trkseg.h` says which union member of `trkSeg_t`
 each `SEG_*` uses.
 
+## Who owns a segment's memory {#track-objects-segment-ownership}
+
+A `trkSeg_t` can point to memory: the points of a polygon (`u.p.pts`), the string of a text
+(`u.t.string`), and the arcs of a Bezier segment (`bezSegs`), which are worked out from its four
+control points. A byte copy of a segment copies these pointers, not what they point to, so every
+array of segments has to say who frees what (\devissue{114}).
+
+1. **Derived data.** `bezSegs` and a Cornu track's `arcSegs` are a cache. They can always be
+   rebuilt from the definition: the control points (`FixUpBezierSeg()`), or the Cornu's end
+   positions, angles, radii and centres (`FixUpCornu0()`).
+2. **One owner.** Each non-empty `bezSegs` belongs to exactly one segment in exactly one owning
+   array. Owning arrays are a track's extra data (`arcSegs`), a compound's `segs`, a turnout or
+   structure definition's `segs`, and a command's private scratch array (`Da.crvSegs_da` in the
+   Cornu editor, `parallelCornu_da` in `tcornu.c`). Static arrays such as the hot bar's are views
+   and are never freed.
+3. **Slots.** A slot past `max` is zero: `MyRealloc()` always allocates a new, zeroed block and
+   moves the array, so no pointer into a dynamic array survives an append. A slot between `cnt` and
+   `max` still holds what it held before `DYNARR_RESET`. Before an owning array is emptied, what
+   its slots own is freed (`FreeCornuSegs()`, `FreeCompoundSegs()`).
+4. **Copying.** A byte copy of segments is finished only when `CloneFilledDraw()` has run on it:
+   it copies points and text, clears `bezSegs` and rebuilds the arcs. `CopyPoly()` copies points
+   and text but leaves `bezSegs` shared; the definition constructors (`CreateNewTurnout()`,
+   `CreateNewStructure()`) clear `bezSegs` themselves before they rebuild. A copy that is moved or
+   rotated (`MoveSegs()`, `RotateSegs()`, `FlipSegs()` rebuild the arcs in place) is detached first
+   with `DYNARR_INIT( trkSeg_t, seg.bezSegs )`.
+5. **Undo.** Undo never stores derived data. Compounds store copies of their definition
+   (`StoreCompound()`, `ReplayCompound()` rebuilds the arcs). Bezier and Cornu tracks store none:
+   `keepData` puts the live arrays back after a snapshot is read, and `rebuildSegs` regenerates them
+   (\ref track-objects-trackcmd "trackCmd_t", \devissue{110}).
+6. **Freeing.** Owned members are freed by segment type, and only where the memory really goes:
+   `deleteTrk` (called from `FreeTrack()`), `releaseData`, or when an old array is replaced.
+   `FreeFilledDraw()` frees points and text only; `FreeCompoundSegs()` (`compound.c`) also frees
+   the arcs, and is the one to use for a compound's or a definition's own array.
+7. **Producers borrow.** `ConvertToArcs()` and the Cornu Bezier context (`CallCornu0()`,
+   `new_bezctx_xtrkcad()`) fill an array that its owner has emptied. They never free it.
+   `new_bezctx_xtrkcad()` takes only an array without storage: the owner frees it first
+   (`FreeCornuSegs()`). An array that still holds storage, such as `tempSegs_da`, fails a
+   `CHECK` and aborts the program.
+8. **Scratch.** `tempSegs_da` holds no owning segments from Bezier or Cornu code: a preview builds
+   into a private array and copies only plain lines and arcs into it (`MakeParallelBezier()`,
+   `MakeParallelCornu()`, and the turnout designer's `CallCornuNoBez()`).
+
+**Known exceptions**, not yet following these rules: other users of `tempSegs_da`, and cars.
+
+To check a change against the rules: run the `*leak` ParamCheck tests (\ref regression-tests) on
+the AddressSanitizer build. A use-after-free means a pointer was freed while another array still
+shared it; `MEMCHECK` growth means an array was emptied without releasing its slots.
+
 # Adding a new object type {#track-objects-new-type}
 
 1. **Data.** Declare `extraData<Name>_t` with `extraDataBase_t base;` as its first member. If
@@ -290,6 +338,8 @@ each `SEG_*` uses.
    (index 0 takes the next free one) and set up the extra data and endpoints after it.
 7. **Undo.** If the extra data points to arrays or strings the object frees or replaces, add
    `storeData`, `replayData`, `releaseData` and `keepData` (\devissue{110}, \devissue{122}).
+   A type whose segments are derived data, as Bezier and Cornu are, keeps the live arrays
+   instead of copying them (\ref track-objects-segment-ownership "Who owns a segment's memory").
 8. **Test.** A unit test in `app/bin/unittest/` for the geometry, and a save/reload round trip:
    `write` and `read` must agree, and `compare`, if you add one, is what the regression tests use
    to check a replayed layout against the expected one.

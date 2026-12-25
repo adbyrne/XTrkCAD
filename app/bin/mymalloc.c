@@ -86,18 +86,19 @@ static void RecordMalloc(void* p, size_t size)
 {
 
 
-	if (!StorageLog) { StorageLog = malloc(sizeof(slog_t) * LOG_SIZE); }
+	// Zeroed, so a record's freed flag starts FALSE
+	if (!StorageLog) { StorageLog = calloc(LOG_SIZE, sizeof(slog_t)); }
+	if (!StorageLog) { return; }
 	slog_p log_p = StorageLog;
-	if (StorageLogCurrent < LOG_SIZE) {
-		log_p[StorageLogCurrent].storage_p = p;
-		log_p[StorageLogCurrent].storage_size = size;
-		StorageLogCurrent++;
-	} else {
+	if (StorageLogCurrent >= LOG_SIZE) {
 		printf("Storage Log size exceeded, wrapped\n");
-		log_p[0].storage_p = p;
-		log_p[0].storage_size = size;
-		StorageLogCurrent = 1;
+		StorageLogCurrent = 0;
 	}
+	// A record reused after a wrap must not keep the old flag
+	log_p[StorageLogCurrent].storage_p = p;
+	log_p[StorageLogCurrent].storage_size = size;
+	log_p[StorageLogCurrent].freed = FALSE;
+	StorageLogCurrent++;
 }
 
 static void RecordMyFree(const void* p)
