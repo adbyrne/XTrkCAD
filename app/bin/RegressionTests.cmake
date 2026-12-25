@@ -122,7 +122,7 @@ endforeach()
 # The paramcheck test cases (RegressionParamCheck.<case>, script
 # regress-paramcheck-<case>.xtr). Set once: the home dirs, the tests and the
 # INPUT ERROR pattern below all use it.
-set(_xtrkcad_paramcheck_cases block wrong undo props gapsmax longname longkeep drawlen longsignal manage carnew carfind carsedit carsdelete carscsv carsproto jsonnote todesign layers modify reports movebelow blockends splitops trimmerge blockmove switchmotor easement shorttracks trackclearance gapsturntable mapredraw custmgm paramsearch loadleak scaleleak carleak groupleak textleak record rescaleleak flipleak undoshape splitleak splitbezleak splitbezshort refreshleak textundoleak noteundoleak undotext cornuleak bezierleak compoundleak parallelleak designleak joinlineleak groupcornu pierleak pierplace carbezleak custdelleak drawbezleak joincornu)
+set(_xtrkcad_paramcheck_cases block wrong undo props gapsmax longname longkeep drawlen longsignal manage carnew carfind carsedit carsdelete carscsv carsproto jsonnote todesign layers modify reports movebelow blockends splitops trimmerge blockmove switchmotor easement shorttracks trackclearance gapsturntable mapredraw custmgm paramsearch loadleak scaleleak carleak outlineleak outlinekeep groupleak textleak record rescaleleak flipleak undoshape splitleak splitbezleak splitbezshort refreshleak textundoleak noteundoleak undotext cornuleak bezierleak compoundleak parallelleak designleak joinlineleak groupcornu pierleak pierplace carbezleak custdelleak drawbezleak joincornu)
 foreach(_xtrkcad_paramcheck_case IN LISTS _xtrkcad_paramcheck_cases)
     list(APPEND _xtrkcad_regression_home_dirs "${XTRKCAD_REGRESSION_HOME_ROOT}/paramcheck-${_xtrkcad_paramcheck_case}")
 endforeach()
@@ -443,6 +443,29 @@ foreach(_xtrkcad_seed_case pierplace carbezleak custdelleak)
 endforeach()
 set_tests_properties(RegressionParamCheck.pierplace RegressionParamCheck.custdelleak PROPERTIES
     FAIL_REGULAR_EXPRESSION "NOTICE ID: MSG_PLAYBACK_LISTENTRY")
+# The outline a prototype was given with Import, after a line was drawn while
+# the car dialog was open (Development Issues #132): the prototype is moved to
+# a parameter file, as in custmgm, and that file compared.
+set(_xtrkcad_outline_work "${XTRKCAD_REGRESSION_HOME_ROOT}/paramcheck-outlinekeep/.${XTRKCAD_BIN}")
+add_test(NAME RegressionParamCheck.outlinekeep_seed
+    COMMAND sh -c "mkdir -p '${_xtrkcad_outline_work}' && cp '${_xtrkcad_compare_dir}/outlinekeep-seed.xtp' '${_xtrkcad_outline_work}/'"
+)
+set_tests_properties(RegressionParamCheck.outlinekeep_seed PROPERTIES
+    FIXTURES_REQUIRED regression_clean_homes
+    FIXTURES_SETUP regression_outlinekeep_seed
+    LABELS "regression;regression-ci"
+)
+set_tests_properties(RegressionParamCheck.outlinekeep PROPERTIES
+    FIXTURES_REQUIRED "regression_install;regression_clean_homes;regression_outlinekeep_seed"
+    FIXTURES_SETUP regression_outlinekeep
+    FAIL_REGULAR_EXPRESSION "NOTICE ID: MSG_PLAYBACK_LISTENTRY")
+add_test(NAME RegressionParamCheck.outlinekeep_check
+    COMMAND sh -c "tr -d '\\r' < '${_xtrkcad_compare_dir}/outlinekeep-expected.xtp' > '${_xtrkcad_outline_work}/expected.xtp' && tr -d '\\r' < '${_xtrkcad_outline_work}/outlinekeep-seed.xtp' | diff '${_xtrkcad_outline_work}/expected.xtp' -"
+)
+set_tests_properties(RegressionParamCheck.outlinekeep_check PROPERTIES
+    FIXTURES_REQUIRED regression_outlinekeep
+    LABELS "regression;regression-ci"
+)
 # Every report saved to a file, checked against the expected text: the demos
 # only open and cancel them. A row the script selects has to exist.
 set_tests_properties(RegressionParamCheck.reports PROPERTIES

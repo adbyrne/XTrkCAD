@@ -215,7 +215,8 @@ bug:
   value, as recording writes it. For a text field, `<value>` is the whole text, with
   `\n` for a line break and `\t` for a tab. For a button, and for `ok` and `cancel`, `<value>` is
   `active` or `inactive`: playback presses a button whether or not it's active, so a script checks
-  what the user could press (`wControlIsActive()`). `PARAMCHECK <dialog> window shown|hidden`
+  what the user could press (`wControlIsActive()`). A button without a callback of its own goes to
+  the dialog's change handler, as a click does. `PARAMCHECK <dialog> window shown|hidden`
   checks whether the dialog is open, for instance still open after OK refused its values. A
   `HOTBARSELECT` that finds no object logs `FAIL: playback` and fails the test
   (`PlaybackFail()`), where it used to do nothing; the clicks after it then placed nothing. `FILESELECT <file>` answers the next file dialog without opening it
@@ -312,7 +313,10 @@ bug:
   `scaleleak`, `carleak`, `groupleak` and `textleak` check the same way (\devissue{107}):
   changing the scale (the hot bar is rebuilt each time), loading two cars on the layout and clearing
   it, grouping two tracks again under the same title (which replaces the custom definition), and
-  loading two text objects and clearing them.
+  loading two text objects and clearing them. `outlineleak` presses Import in the car dialog
+  again and again (\devissue{132}). `outlinekeep` draws a line while that dialog is open and
+  compares the prototype it then saves with `outlinekeep-expected.xtp`: the outline has to be
+  the imported one.
   `rescaleleak`, `flipleak`, `splitleak` and `refreshleak` check Undo (\devissue{110}):
   each Rescales, Flips, Splits (Shift) or Updates (Refresh) a turnout or structure, then Undo,
   Redo and Undo, round after round. An Undo snapshot keeps its own copy of a compound's segments,
