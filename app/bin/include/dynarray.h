@@ -37,7 +37,9 @@ typedef struct {
  * Append INCR members to DA
  * INCR is > 1 if we plan to add more members soon
  * Increments .cnt for the next member
- * Note: new members may not be empty
+ * A member past the old .max is zero: MyRealloc() always allocates a new,
+ * zeroed block. A member reused after DYNARR_RESET is not empty: it still
+ * holds what it held before.
  */
 #define DYNARR_APPEND(T,DA,INCR) \
 		{ if ((DA).cnt >= (DA).max) { \

@@ -245,7 +245,7 @@ void addSegBezier(dynArr_t * array_p, trkSeg_p seg)
 	trkSeg_p s;
 
 
-	DYNARR_APPEND(trkSeg_t,* array_p, 1);          //Adds 1 to cnt
+	DYNARR_APPEND(trkSeg_t,* array_p, 10);         //Adds 1 to cnt, room for 10
 	s = &DYNARR_N(trkSeg_t,*array_p,(array_p->cnt)-1);
 	s->type = seg->type;
 	s->color = seg->color;
@@ -257,10 +257,9 @@ void addSegBezier(dynArr_t * array_p, trkSeg_p seg)
 		s->u.b.length = seg->u.b.length;
 		s->u.b.minRadius = seg->u.b.minRadius;
 		for (int i=0; i<4; i++) { s->u.b.pos[i] = seg->u.b.pos[i]; }
-		s->u.b.radius0 = seg->u.b.radius3;
-		// TODO we init'd the DA above, why free it now?
-		DYNARR_FREE( trkSeg_t, s->bezSegs );
-		//Make sure new space as addr copied in earlier from seg
+		s->u.b.radius0 = seg->u.b.radius0;
+		s->u.b.radius3 = seg->u.b.radius3;
+		// s->bezSegs is empty (DYNARR_INIT above): copy the arcs into new space
 		for (int i = 0; i<seg->bezSegs.cnt; i++) {
 			//recurse for copying embedded Beziers as in Cornu joint
 			addSegBezier(&s->bezSegs, &DYNARR_N( trkSeg_t, seg->bezSegs, i ) );

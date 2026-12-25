@@ -82,43 +82,14 @@ void SetUpCornuParmFromTracks(track_p const trk[2],cornuParm_t * cp,
 	}
 }
 
-EXPORT BOOL_T FixUpCornu(coOrd pos[4], track_p trk[2], EPINX_T ep[2],
-                         struct extraDataCornu_t* xx)
-{
-
-	cornuParm_t cp;
-
-	SetUpCornuParmFromTracks(trk,&cp,xx);
-
-	if (!CallCornu(pos, trk, ep, &xx->arcSegs, &cp)) { return FALSE; }
-
-	xx->r[0] = cp.radius[0];
-	if (cp.radius[0]==0) {
-		xx->a[0] = cp.angle[0];
-	} else {
-		xx->c[0] = cp.center[0];
-	}
-	xx->r[1] = cp.radius[1];
-	if (cp.radius[1]==0) {
-		xx->a[1] = cp.angle[1];
-	} else {
-		xx->c[1] = cp.center[1];
-	}
-
-	xx->minCurveRadius = CornuMinRadius(pos,xx->arcSegs);
-	xx->windingAngle = CornuTotalWindingArc(pos,xx->arcSegs);
-	DIST_T last_c;
-	if (xx->r[0] == 0) { last_c = 0; }
-	else { last_c = 1/xx->r[0]; }
-	xx->maxRateofChange = CornuMaxRateofChangeofCurvature(pos,xx->arcSegs,&last_c);
-	xx->length = CornuLength(pos, xx->arcSegs);
-	return TRUE;
-}
-
 EXPORT BOOL_T FixUpCornu0(coOrd pos[4],coOrd center[2],ANGLE_T angle[2],
                           DIST_T radius[2],struct extraDataCornu_t* xx)
 {
 	DIST_T last_c;
+
+	/* The track owns its segments: free them before they are rebuilt */
+	FreeCornuSegs( &xx->arcSegs );
+
 	if (!CallCornu0(pos, center, angle, radius,&xx->arcSegs,FALSE)) { return FALSE; }
 	xx->minCurveRadius = CornuMinRadius(pos,
 	                                    xx->arcSegs);
@@ -135,6 +106,22 @@ EXPORT char * CreateSegPathList(track_p trk)
 	char * cp = "\0\0";
 	if (GetTrkType(trk) != T_CORNU) { return cp; }
 	struct extraDataCornu_t *xx = GET_EXTRA_DATA(trk, T_CORNU, extraDataCornu_t);
+	/*
+	 * Reuse the path made for this segment count: GroupOk() calls this once
+	 * per group path through the Cornu (FindPathBtwEP()) and keeps each
+	 * returned pointer, so a new path would leave the earlier pointer
+	 * dangling (Development Issues #114).
+	 * A path holds one byte per segment, the segment numbers 1..cnt as
+	 * values, not as digit characters, then two 0 bytes. So strlen() is the
+	 * number of segments, and the path depends on cnt alone: same strlen,
+	 * same path. A byte holds 1..127 as a forward segment number; GroupOk()
+	 * refuses more than MAX_PATH_SEGS (127) segments before it reads the
+	 * path. From 256 segments a number wraps to 0 and strlen() is shorter
+	 * than cnt, so such a path is built again each time, as before.
+	 */
+	if (xx->cornuPath && strlen(xx->cornuPath) == (size_t)xx->arcSegs.cnt) {
+		return xx->cornuPath;
+	}
 	if (xx->cornuPath) { MyFree(xx->cornuPath); }
 	xx->cornuPath = MyMalloc(xx->arcSegs.cnt+2);
 	int j= 0;
@@ -561,16 +548,30 @@ void FreeSubSegs(trkSeg_t* s)
 	}
 }
 
+/*
+ * Undo (Development Issues #110). A Cornu rebuilds its segments from its
+ * definition (RebuildCornu()), so its snapshots hold no copy of them: Undo
+ * keeps the live arrays, then rebuilds.
+ */
+static void ReleaseCornuData( void * extra )
+{
+	struct extraDataCornu_t * xx = extra;
+	FreeCornuSegs( &xx->arcSegs );
+	MyFree( xx->cornuPath );
+	xx->cornuPath = NULL;
+}
+
+static void KeepCornuData( void * extra, const void * live )
+{
+	struct extraDataCornu_t * xx = extra;
+	const struct extraDataCornu_t * lx = live;
+	xx->arcSegs = lx->arcSegs;		/* the whole header: cnt, max and ptr */
+	xx->cornuPath = lx->cornuPath;
+}
+
 static void DeleteCornu( track_p t )
 {
-	struct extraDataCornu_t *xx = GET_EXTRA_DATA(t, T_CORNU, extraDataCornu_t);
-
-	for (int i=0; i<xx->arcSegs.cnt; i++) {
-		trkSeg_t s = DYNARR_N(trkSeg_t,xx->arcSegs,i);
-		FreeSubSegs(&s);
-	}
-
-	DYNARR_FREE( trkSeg_t, xx->arcSegs );
+	ReleaseCornuData( GET_EXTRA_DATA( t, T_CORNU, extraDataCornu_t ) );
 }
 
 static BOOL_T WriteCornu( track_p t, FILE * f )
@@ -1300,6 +1301,43 @@ BOOL_T GetCornuSegmentFromTrack(track_p trk, trkSeg_p seg_p)
 
 //static dynArr_t cornuSegs_da;
 
+/*
+ * The Cornu solver's output for MakeParallelCornu(): a private array, owned
+ * here, freed (FreeCornuSegs()) before every fill. tempSegs_da gets only
+ * plain lines and arcs copied from it, so it owns nothing.
+ */
+static dynArr_t parallelCornu_da;
+
+/**
+ * Append to tempSegs_da a plain copy of every line and arc of a Cornu
+ * segment array, the arcs of its Bezier segments included. As lines (not
+ * track) when 'track' is FALSE.
+ */
+static void CopyCornuArcsToTempSegs( dynArr_t * from_p, BOOL_T track )
+{
+	for (int i=0; i<from_p->cnt; i++) {
+		trkSeg_p seg = &DYNARR_N(trkSeg_t,*from_p,i);
+		int subCnt = 1;
+		trkSeg_p sub = seg;
+		if (seg->type == SEG_BEZTRK || seg->type == SEG_BEZLIN) {
+			subCnt = seg->bezSegs.cnt;
+			sub = subCnt > 0 ? &DYNARR_N(trkSeg_t,seg->bezSegs,0) : NULL;
+		}
+		for (int j=0; j<subCnt; j++, sub++) {
+			DYNARR_APPEND( trkSeg_t, tempSegs_da, 10 );
+			trkSeg_p to = &DYNARR_LAST( trkSeg_t, tempSegs_da );
+			*to = *sub;
+			DYNARR_INIT( trkSeg_t, to->bezSegs );
+			if (!track) {
+				if (to->type == SEG_STRTRK) { to->type = SEG_STRLIN; }
+				if (to->type == SEG_CRVTRK) { to->type = SEG_CRVLIN; }
+				to->color = wDrawColorBlack;
+				to->lineWidth = 0;
+			}
+		}
+	}
+}
+
 static BOOL_T MakeParallelCornu(
         track_p trk,
         coOrd pos,
@@ -1375,46 +1413,21 @@ static BOOL_T MakeParallelCornu(
 				return FALSE;
 			}
 		} else {
-			DYNARR_RESET( trkSeg_t, tempSegs_da );
-			CallCornu0(np,nc,na,nr,&tempSegs_da,FALSE);
-			*newTrkR = MakePolyLineFromSegs( zero, 0.0, &tempSegs_da );
+			// MakePolyLineFromSegs() only reads the array
+			FreeCornuSegs( &parallelCornu_da );
+			CallCornu0(np,nc,na,nr,&parallelCornu_da,FALSE);
+			*newTrkR = MakePolyLineFromSegs( zero, 0.0, &parallelCornu_da );
+			FreeCornuSegs( &parallelCornu_da );
 		}
 
 	} else {
+		// Preview (cparalle.c, every mouse move). CallCornu0() into
+		// tempSegs_da would drop its buffer (new_bezctx_xtrkcad() clears the
+		// target) and keep owning arcs in it
+		FreeCornuSegs( &parallelCornu_da );
 		DYNARR_RESET( trkSeg_t, tempSegs_da );
-		CallCornu0(np,nc,na,nr,&tempSegs_da,FALSE);
-		if (!track) {
-			for (int i=0; i<tempSegs_da.cnt; i++) {
-				trkSeg_p seg = &tempSegs(i);
-				if (seg->type == SEG_STRTRK) {
-					seg->type = SEG_STRLIN;
-					seg->color = wDrawColorBlack;
-					seg->lineWidth = 0;
-				}
-				if (seg->type == SEG_CRVTRK) {
-					seg->type = SEG_CRVLIN;
-					seg->color = wDrawColorBlack;
-					seg->lineWidth = 0;
-				}
-				if (seg->type == SEG_BEZTRK) {
-					for (int j=0; j<seg->bezSegs.cnt; j++) {
-						trkSeg_p bseg = &DYNARR_N(trkSeg_t,seg->bezSegs,j);
-						if (bseg->type == SEG_STRTRK) {
-							bseg->type = SEG_STRLIN;
-							bseg->color = wDrawColorBlack;
-							bseg->lineWidth = 0;
-						}
-						if (bseg->type == SEG_CRVTRK) {
-							bseg->type = SEG_CRVLIN;
-							bseg->color = wDrawColorBlack;
-							bseg->lineWidth = 0;
-						}
-					}
-					seg->type = SEG_BEZLIN;
-					seg->color = wDrawColorBlack;
-					seg->lineWidth = 0;
-				}
-			}
+		if (CallCornu0(np,nc,na,nr,&parallelCornu_da,FALSE)) {
+			CopyCornuArcsToTempSegs( &parallelCornu_da, track );
 		}
 	}
 	if ( p0R ) { *p0R = np[0]; }
@@ -1455,8 +1468,8 @@ EXPORT BOOL_T RebuildCornu (track_p trk)
 {
 	struct extraDataCornu_t *xx;
 	xx = GET_EXTRA_DATA(trk, T_CORNU, extraDataCornu_t);
-	//NOTE - Original code did not Free .ptr? See CS:c1b85944f448
-	DYNARR_INIT( trkSeg_t, xx->arcSegs );
+	/* arcSegs is live here, also after Undo (KeepCornuData()); FixUpCornu0()
+	 * frees it before the rebuild */
 	if (!FixUpCornu0(xx->pos,xx->c,xx->a,xx->r, xx)) { return FALSE; }
 	ComputeCornuBoundingBox(trk, xx);
 	return TRUE;
@@ -1523,7 +1536,9 @@ static trackCmd_t cornuCmds = {
 	NULL,
 	NULL,
 	NULL,
-	CompareCornu
+	CompareCornu,
+	ReleaseCornuData,
+	KeepCornuData
 };
 
 
@@ -1544,21 +1559,41 @@ track_p NewCornuTrack(coOrd pos[2], coOrd center[2],ANGLE_T angle[2],
 {
 	struct extraDataCornu_t *xx;
 	track_p p;
-	p = NewTrack( 0, T_CORNU, 2, sizeof *xx );
-	xx = GET_EXTRA_DATA(p, T_CORNU, extraDataCornu_t);
-	xx->pos[0] = pos[0];
-	xx->pos[1] = pos[1];
-	xx->a[0] = angle[0];
-	xx->a[1] = angle[1];
-	xx->r[0] = radius[0];
-	xx->r[1] = radius[1];
-	xx->c[0] = center[0];
-	xx->c[1] = center[1];
+	/*
+	 * Solve first, into a local: a curve that can't be solved must not leave
+	 * a half-built track in the track list and in Undo (Development Issues
+	 * #114).
+	 */
+	struct extraDataCornu_t solved;
+	memset( &solved, 0, sizeof solved );
+	solved.pos[0] = pos[0];
+	solved.pos[1] = pos[1];
+	solved.a[0] = angle[0];
+	solved.a[1] = angle[1];
+	solved.r[0] = radius[0];
+	solved.r[1] = radius[1];
+	solved.c[0] = center[0];
+	solved.c[1] = center[1];
 
-	if (!FixUpCornu0(xx->pos,xx->c,xx->a,xx->r, xx)) {
+	if (!FixUpCornu0(solved.pos,solved.c,solved.a,solved.r, &solved)) {
+		FreeCornuSegs( &solved.arcSegs );
 		ErrorMessage("Create Cornu Failed");
 		return NULL;
 	}
+
+	p = NewTrack( 0, T_CORNU, 2, sizeof *xx );
+	xx = GET_EXTRA_DATA(p, T_CORNU, extraDataCornu_t);
+	for (int i = 0; i < 2; i++) {
+		xx->pos[i] = solved.pos[i];
+		xx->a[i] = solved.a[i];
+		xx->r[i] = solved.r[i];
+		xx->c[i] = solved.c[i];
+	}
+	xx->minCurveRadius = solved.minCurveRadius;
+	xx->maxRateofChange = solved.maxRateofChange;
+	xx->length = solved.length;
+	xx->windingAngle = solved.windingAngle;
+	xx->arcSegs = solved.arcSegs;	/* moved: solved is not used again */
 	LOG( log_cornu, 1,
 	     ( "NewCornuTrack( EP1 %0.3f, %0.3f, EP2 %0.3f, %0.3f )  = %d\n", pos[0].x,
 	       pos[0].y, pos[1].x, pos[1].y, GetTrkIndex(p) ) )

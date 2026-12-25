@@ -134,10 +134,10 @@ static struct {
 
 	BOOL_T extend[2];
 	trkSeg_t extendSeg[2];
-
-	trkSeg_t ep1Segs[11];
+	/* createEndPoint() writes up to 12 segments */
+	trkSeg_t ep1Segs[12];
 	int ep1Segs_da_cnt;
-	trkSeg_t ep2Segs[11];
+	trkSeg_t ep2Segs[12];
 	int ep2Segs_da_cnt;
 	dynArr_t crvSegs_da;
 	trkSeg_t trk1Seg;
@@ -542,7 +542,8 @@ void addSegCornu(dynArr_t * const array_p, trkSeg_p seg)
 		s->u.b.length = seg->u.b.length;
 		s->u.b.minRadius = seg->u.b.minRadius;
 		for (int i=0; i<4; i++) { s->u.b.pos[i] = seg->u.b.pos[i]; }
-		s->u.b.radius0 = seg->u.b.radius3;
+		s->u.b.radius0 = seg->u.b.radius0;
+		s->u.b.radius3 = seg->u.b.radius3;
 		for (int i = 0; i<seg->bezSegs.cnt; i++) {
 			//recurse for copying embedded Beziers as in Cornu joint
 			addSegCornu(&s->bezSegs,
@@ -563,15 +564,15 @@ EXPORT void SetKnots(spiro_cp knots[], coOrd posk[], const char type[],
 }
 
 /**
- * Free a segment array that only the Cornu command owns, with the arcs each
- * of its Bezier segments owns. Every slot up to max is freed: a slot past
- * cnt still owns the arcs of the curve it held before a DYNARR_RESET.
- * new_bezctx_xtrkcad() starts the array over without freeing it, so without
- * this each mouse move leaked the last curve (Development Issues #103).
+ * Free a Cornu segment array with the arcs its Bezier segments own. Every
+ * slot up to max is freed. Only for arrays the Cornu code built from a freed
+ * start (Da.crvSegs_da, a Cornu track's arcSegs, a private scratch array):
+ * there every slot's bezSegs is NULL or owned.
  *
- * \param array_p IN OUT the array, empty afterwards
+ * \param array_p IN OUT the array, empty and without storage afterwards
  */
-static void FreeCornuSegs( dynArr_t * array_p )
+
+EXPORT void FreeCornuSegs( dynArr_t * array_p )
 {
 	for (int i = 0; i < array_p->max; i++) {
 		DYNARR_FREE( trkSeg_t, DYNARR_N( trkSeg_t, *array_p, i ).bezSegs );
@@ -660,7 +661,11 @@ BOOL_T CallCornuM(dynArr_t extra_points, BOOL_T end[2], coOrd pos[2],
 	MyFree(posk);
 	MyFree(knots);
 	MyFree(type);
-	if (!bezctx_xtrkcad_close(Da.bezc)) {
+	BOOL_T ok = bezctx_xtrkcad_close(Da.bezc);
+	// The context is done with the array: don't keep it pointing there
+	free(Da.bezc);
+	Da.bezc = NULL;
+	if (!ok) {
 		// Not a curve: nothing should draw or measure the segments made
 		DYNARR_RESET( trkSeg_t, *array_p );
 		return FALSE;
@@ -727,57 +732,12 @@ EXPORT BOOL_T CallCornu0(coOrd pos[2], coOrd center[2], ANGLE_T angle[2],
 
 	SetKnots(knots, posk, type, 6);
 	TaggedSpiroCPsToBezier(knots,Da.bezc);
-	if (!bezctx_xtrkcad_close(Da.bezc)) {
-		return FALSE;
-	}
-	return TRUE;
+	BOOL_T ok = bezctx_xtrkcad_close(Da.bezc);
+	// The context is done with the array: don't keep it pointing there
+	free(Da.bezc);
+	Da.bezc = NULL;
+	return ok;
 }
-
-/*
- * Set up the call to Cornu0. Take the conditions of the two ends from the connected tracks.
- */
-BOOL_T CallCornu(coOrd pos[2], track_p trk[2], EPINX_T ep[2],
-                 dynArr_t * array_p, cornuParm_t * cp)
-{
-
-	trackParams_t params;
-	ANGLE_T angle;
-	for (int i=0; i<2; i++) {
-		if (trk[i]) {
-			if (!GetTrackParams(PARAMS_CORNU,trk[i],pos[i],&params)) { return FALSE; }
-			cp->pos[i] = pos[i];
-			if (ep && ep[i]>=0) { angle = GetTrkEndAngle(trk[i],ep[i]); }
-			else { angle = params.angle; } //Turntable only
-			if (Da.circleorHelix[i]) { //Helix/Circle only
-				cp->radius[i] = params.arcR;
-				cp->center[i] = params.arcP;
-				if (ep && ep[i]>=0) { cp->angle[i] = NormalizeAngle(params.track_angle+(ep[i]?180:0)); }
-			} else if (params.type == curveTypeStraight) {
-				cp->angle[i] = NormalizeAngle(angle+180);       //Because end always backwards
-				cp->radius[i] = 0.0;
-			} else if ((params.type == curveTypeCornu || params.type == curveTypeBezier)
-			           && params.arcR == 0.0 ) {
-				cp->radius[i] = 0.0;
-				if (ep && ep[i]>=0) { cp->angle[i] = NormalizeAngle(params.track_angle+(ep[i]?180:0)); }  //Use point not end
-			} else if (params.type == curveTypeCurve ||
-			           ((params.type == curveTypeCornu || params.type == curveTypeBezier)
-			            && params.arcR != 0.0 )) {
-				if (ep && ep[i]>=0) { cp->angle[i] = NormalizeAngle(params.track_angle+(ep[i]?180:0)); }
-				cp->radius[i] = params.arcR;
-				cp->center[i] = params.arcP;
-			} else {
-				cp->angle[i] = NormalizeAngle(angle
-				                              +180);             //Unknown - treat like straight
-				cp->radius[i] = params.arcR;
-				cp->center[i] = params.arcP;
-			}
-		}
-	}
-
-	return CallCornu0(pos,cp->center,cp->angle,cp->radius,array_p,ep?TRUE:FALSE);
-}
-
-
 
 /*
  * Draw Cornu while editing it. It consists of up to five elements - the ends, the curve and one or two End Points.
@@ -2653,7 +2613,7 @@ STATUS_T CmdCornu( wAction_t action, coOrd pos )
 			Da.selectEndPoint = 1;
 			Da.angle[1] = NormalizeAngle(FindAngle(Da.pos[1],pos)+180);
 			Da.radius[1] = 0.0;  /*No end*/
-			Da.ep1Segs_da_cnt = createEndPoint(Da.ep2Segs,Da.pos[1],TRUE,TRUE,TRUE,FALSE,
+			Da.ep2Segs_da_cnt = createEndPoint(Da.ep2Segs,Da.pos[1],TRUE,TRUE,TRUE,FALSE,
 			                                   Da.angle[1],0.0,zero,&Da.endHandle[1]);
 			SetUpCornuParms(&cp);
 			CallCornuM(Da.mid_points,Da.ends,Da.pos,&cp,&Da.crvSegs_da,TRUE);

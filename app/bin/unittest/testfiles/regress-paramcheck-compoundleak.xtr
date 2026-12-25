@@ -1,0 +1,211 @@
+# Group a Bezier track into a compound, then move, rotate, flip, ungroup
+# and delete the compound, each followed by Undo, Redo and Undo, over and
+# over: memory must not grow (Development Issues #114, CU5).
+# Group copies the track's segments into a turnout definition and the new
+# compound (GroupOk(), CreateNewTurnout(), NewCompound() with CopyPoly() and
+# FixUpBezierSegs(), the source in addSegBezier()); Ungroup copies them back
+# into tracks (UngroupCompound()). The companion of
+# regress-paramcheck-bezierleak.xtr.
+# Each round, starting from the original track:
+# - Group it, with the same names every round, so that the definition is
+#   replaced rather than added (a new definition each round would be real
+#   growth, not a leak)
+# - Move the compound up 10"
+# - Rotate it 30 degrees clockwise about its middle (12.5, 14): the angle
+#   between the first and the last drag from the centre, 10" out (north,
+#   then 30 degrees east of north)
+# - Flip it about y = 30
+# - Ungroup it
+#   each of these followed by Undo, Redo and Undo
+# - Delete it, Undo
+# - Undo the Group, Redo, Undo: back to the original track
+# The first two rounds fill the caches; MEMCHECK checks two more.
+# Group must replace the selection (replace 1, every round: the toggle is a
+# preference), otherwise GroupOk() makes only a definition, no compound and
+# no Undo step. NOTICEANSWER answers "replace definition?" (MSG_TODSGN_REPLACE)
+# when xtrkcad.cus already holds this title.
+VERSION 13 5.4.0
+DEMOINIT
+ROOMSIZE 80.000000 x 60.000000
+SCALE HO
+BEZIER 1 0 0 0 0.000000 HO 2 5.000000 14.000000 10.000000 17.000000 15.000000 11.000000 20.000000 14.000000 0 0.000000 0.000000
+	E4 5.000000 14.000000 239.036243 0 0.0 0.0 0.0 0.0 0 0 0 0.000000
+	E4 20.000000 14.000000 59.036243 0 0.0 0.0 0.0 0.0 0 0 0 0.000000
+	END$SEGS
+REDRAW
+UNDORESUME
+NOTICEANSWER first
+PARAMETER misc cmdSelectAll
+PARAMETER misc cmdGroup
+PARAMETER group manuf Test
+PARAMETER group desc CompoundLeak
+PARAMETER group partno 1
+PARAMETER group replace 1
+PARAMETER group ok
+PARAMETER misc cmdSelectAll
+COMMAND Move
+MOUSE 2 12.500 14.000
+MOUSE 3 12.500 19.000
+MOUSE 3 12.500 24.000
+MOUSE 4 12.500 24.000
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+PARAMETER misc cmdSelectAll
+COMMAND Rotate
+MOUSE 2 12.500 14.000
+MOUSE 3 12.500 24.000
+MOUSE 3 17.500 22.660
+MOUSE 4 17.500 22.660
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+PARAMETER misc cmdSelectAll
+COMMAND Flip
+MOUSE 2 0.000 30.000
+MOUSE 4 60.000 30.000
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+PARAMETER misc cmdSelectAll
+PARAMETER misc cmdUngroup
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+PARAMETER misc cmdSelectAll
+PARAMETER misc cmdDelete
+UNDOSTEP
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+PARAMETER misc cmdSelectAll
+PARAMETER misc cmdGroup
+PARAMETER group manuf Test
+PARAMETER group desc CompoundLeak
+PARAMETER group partno 1
+PARAMETER group replace 1
+PARAMETER group ok
+PARAMETER misc cmdSelectAll
+COMMAND Move
+MOUSE 2 12.500 14.000
+MOUSE 3 12.500 19.000
+MOUSE 3 12.500 24.000
+MOUSE 4 12.500 24.000
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+PARAMETER misc cmdSelectAll
+COMMAND Rotate
+MOUSE 2 12.500 14.000
+MOUSE 3 12.500 24.000
+MOUSE 3 17.500 22.660
+MOUSE 4 17.500 22.660
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+PARAMETER misc cmdSelectAll
+COMMAND Flip
+MOUSE 2 0.000 30.000
+MOUSE 4 60.000 30.000
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+PARAMETER misc cmdSelectAll
+PARAMETER misc cmdUngroup
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+PARAMETER misc cmdSelectAll
+PARAMETER misc cmdDelete
+UNDOSTEP
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+MEMCHECK mark
+PARAMETER misc cmdSelectAll
+PARAMETER misc cmdGroup
+PARAMETER group manuf Test
+PARAMETER group desc CompoundLeak
+PARAMETER group partno 1
+PARAMETER group replace 1
+PARAMETER group ok
+PARAMETER misc cmdSelectAll
+COMMAND Move
+MOUSE 2 12.500 14.000
+MOUSE 3 12.500 19.000
+MOUSE 3 12.500 24.000
+MOUSE 4 12.500 24.000
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+PARAMETER misc cmdSelectAll
+COMMAND Rotate
+MOUSE 2 12.500 14.000
+MOUSE 3 12.500 24.000
+MOUSE 3 17.500 22.660
+MOUSE 4 17.500 22.660
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+PARAMETER misc cmdSelectAll
+COMMAND Flip
+MOUSE 2 0.000 30.000
+MOUSE 4 60.000 30.000
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+PARAMETER misc cmdSelectAll
+PARAMETER misc cmdUngroup
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+PARAMETER misc cmdSelectAll
+PARAMETER misc cmdDelete
+UNDOSTEP
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+PARAMETER misc cmdSelectAll
+PARAMETER misc cmdGroup
+PARAMETER group manuf Test
+PARAMETER group desc CompoundLeak
+PARAMETER group partno 1
+PARAMETER group replace 1
+PARAMETER group ok
+PARAMETER misc cmdSelectAll
+COMMAND Move
+MOUSE 2 12.500 14.000
+MOUSE 3 12.500 19.000
+MOUSE 3 12.500 24.000
+MOUSE 4 12.500 24.000
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+PARAMETER misc cmdSelectAll
+COMMAND Rotate
+MOUSE 2 12.500 14.000
+MOUSE 3 12.500 24.000
+MOUSE 3 17.500 22.660
+MOUSE 4 17.500 22.660
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+PARAMETER misc cmdSelectAll
+COMMAND Flip
+MOUSE 2 0.000 30.000
+MOUSE 4 60.000 30.000
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+PARAMETER misc cmdSelectAll
+PARAMETER misc cmdUngroup
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+PARAMETER misc cmdSelectAll
+PARAMETER misc cmdDelete
+UNDOSTEP
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+MEMCHECK same

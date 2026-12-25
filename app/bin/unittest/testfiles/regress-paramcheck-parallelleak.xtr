@@ -1,0 +1,100 @@
+# Drag Parallel over a Bezier and a Cornu track, so that every mouse move
+# builds a new parallel preview in tempSegs_da, then Undo the parallel track
+# that the release creates, over and over: memory must not grow (Development
+# Issues #114). MakeParallelBezier() starts the preview segment's bezSegs over
+# with DYNARR_INIT and so leaves the previous preview's array behind;
+# MakeParallelCornu() refills tempSegs_da with CallCornu0(), whose Bezier
+# segments carry their own bezSegs arrays (bezctx_xtrkcad_curveto()).
+# The Bezier is the one of regress-paramcheck-bezierleak.xtr, the Cornu the
+# one of regress-paramcheck-cornuleak.xtr.
+# Each round:
+# - Parallel on the Bezier: press at its middle (12.5, 14), drag up through
+#   four previews to (12.5, 16), release, Undo
+# - Parallel on the Cornu: press at its middle (12.5, 6.5), drag down through
+#   four previews to (12.5, 4.5), release, Undo
+# The first two rounds fill the caches; MEMCHECK checks two more.
+VERSION 13 5.4.0
+DEMOINIT
+ROOMSIZE 80.000000 x 60.000000
+SCALE HO
+BEZIER 1 0 0 0 0.000000 HO 2 5.000000 14.000000 10.000000 17.000000 15.000000 11.000000 20.000000 14.000000 0 0.000000 0.000000
+	E4 5.000000 14.000000 239.036243 0 0.0 0.0 0.0 0.0 0 0 0 0.000000
+	E4 20.000000 14.000000 59.036243 0 0.0 0.0 0.0 0.0 0 0 0 0.000000
+	END$SEGS
+CORNU 2 0 0 0 0 HO 2 5.000000 5.000000 270.000000 0.000000 0.000000 0.000000 20.000000 8.000000 90.000000 0.000000 0.000000 0.000000
+	E4 5.000000 5.000000 270.000000 0 0.0 0.0 0.0 0.0 0 0 0 0.000000
+	E4 20.000000 8.000000 90.000000 0 0.0 0.0 0.0 0.0 0 0 0 0.000000
+	END$SEGS
+REDRAW
+UNDORESUME
+PARAMETER misc cmdDeselectAll
+COMMAND ParallelTrack
+PARAMETER parallel separation 2.000000
+MOUSE 2 12.500 14.000
+MOUSE 3 12.500 14.500
+MOUSE 3 12.500 15.000
+MOUSE 3 12.500 15.500
+MOUSE 3 12.500 16.000
+MOUSE 4 12.500 16.000
+UNDOSTEP
+COMMAND ParallelTrack
+MOUSE 2 12.500 6.500
+MOUSE 3 12.500 6.000
+MOUSE 3 12.500 5.500
+MOUSE 3 12.500 5.000
+MOUSE 3 12.500 4.500
+MOUSE 4 12.500 4.500
+UNDOSTEP
+PARAMETER misc cmdDeselectAll
+COMMAND ParallelTrack
+MOUSE 2 12.500 14.000
+MOUSE 3 12.500 14.500
+MOUSE 3 12.500 15.000
+MOUSE 3 12.500 15.500
+MOUSE 3 12.500 16.000
+MOUSE 4 12.500 16.000
+UNDOSTEP
+COMMAND ParallelTrack
+MOUSE 2 12.500 6.500
+MOUSE 3 12.500 6.000
+MOUSE 3 12.500 5.500
+MOUSE 3 12.500 5.000
+MOUSE 3 12.500 4.500
+MOUSE 4 12.500 4.500
+UNDOSTEP
+MEMCHECK mark
+PARAMETER misc cmdDeselectAll
+COMMAND ParallelTrack
+MOUSE 2 12.500 14.000
+MOUSE 3 12.500 14.500
+MOUSE 3 12.500 15.000
+MOUSE 3 12.500 15.500
+MOUSE 3 12.500 16.000
+MOUSE 4 12.500 16.000
+UNDOSTEP
+COMMAND ParallelTrack
+MOUSE 2 12.500 6.500
+MOUSE 3 12.500 6.000
+MOUSE 3 12.500 5.500
+MOUSE 3 12.500 5.000
+MOUSE 3 12.500 4.500
+MOUSE 4 12.500 4.500
+UNDOSTEP
+PARAMETER misc cmdDeselectAll
+COMMAND ParallelTrack
+MOUSE 2 12.500 14.000
+MOUSE 3 12.500 14.500
+MOUSE 3 12.500 15.000
+MOUSE 3 12.500 15.500
+MOUSE 3 12.500 16.000
+MOUSE 4 12.500 16.000
+UNDOSTEP
+COMMAND ParallelTrack
+MOUSE 2 12.500 6.500
+MOUSE 3 12.500 6.000
+MOUSE 3 12.500 5.500
+MOUSE 3 12.500 5.000
+MOUSE 3 12.500 4.500
+MOUSE 4 12.500 4.500
+UNDOSTEP
+MEMCHECK same

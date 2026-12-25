@@ -23,6 +23,7 @@
 #include "common.h"
 #include "draw.h"
 #include "ccurve.h"
+#include "ccornu.h"
 #include "tcornu.h"
 #include "tbezier.h"
 #include "track.h"
@@ -1400,8 +1401,7 @@ static void DrawMovedTracks( void )
 	int inx;
 	track_p trk;
 	dynArr_t cornu_segs;
-	// cppcheck-suppress unreadVariable -- DYNARR_INIT's .max/.cnt are reset again
-	// by DYNARR_RESET below before any read; its .ptr=NULL is not dead
+
 	DYNARR_INIT( trkSeg_t, cornu_segs );
 
 	DrawSegsDA( &tempD, NULL, moveOrig, moveAngle, &tempSegs_da, 0.0, selectedColor,
@@ -1410,7 +1410,7 @@ static void DrawMovedTracks( void )
 	for ( inx=0; inx<tlist_da.cnt; inx++ ) {
 		trk = Tlist(inx);
 		if (QueryTrack(trk,Q_IS_CORNU)) {
-			DYNARR_RESET(trkSeg_t,cornu_segs);
+			FreeCornuSegs( &cornu_segs );
 			coOrd pos[2];
 			coOrd center[2];
 			trackParams_t trackParams;
@@ -1443,6 +1443,7 @@ static void DrawMovedTracks( void )
 		}
 
 	}
+	FreeCornuSegs( &cornu_segs );
 	return;
 }
 

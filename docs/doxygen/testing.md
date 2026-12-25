@@ -317,7 +317,9 @@ bug:
   each Rescales, Flips, Splits (Shift) or Updates (Refresh) a turnout or structure, then Undo,
   Redo and Undo, round after round. An Undo snapshot keeps its own copy of a compound's segments,
   title and paths, so the command frees the ones it replaces; before \devissue{110} they were kept for the
-  snapshot and never freed. `undoshape` checks the shapes Undo and Redo give back, with a
+  snapshot and never freed. `splitbezleak` is `splitleak` with a Bezier in the turnout, whose two
+  halves each get arcs of their own (\devissue{114}); `splitbezshort` splits next to the joint of
+  two Bezier segments, where the short half is dropped. `undoshape` checks the shapes Undo and Redo give back, with a
   `REGRESSION` block after each step: a structure with polygons, text and a Bezier line, and a
   polygon draw, flipped and rescaled.
   `textundoleak` and `noteundoleak` do the same for text (\devissue{122}): each changes the text

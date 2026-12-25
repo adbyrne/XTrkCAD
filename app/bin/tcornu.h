@@ -51,8 +51,6 @@ track_p NewCornuTrack(coOrd pos[2], coOrd center[2], ANGLE_T angle[2],
                       DIST_T radius[2], trkSeg_p tempsegs, int count);
 DIST_T CornuDistance( coOrd *, coOrd[2], ANGLE_T[2], DIST_T[2], trkSeg_p,int,
                       double * );
-BOOL_T FixUpCornu(coOrd pos[4], track_p [2], EPINX_T ep[2],
-                  struct extraDataCornu_t* xx);
 BOOL_T FixUpCornu0(coOrd pos[4], coOrd center[2], ANGLE_T angle[2],
                    DIST_T radius[2], struct extraDataCornu_t* xx);
 BOOL_T GetCornuSegmentsFromTrack(track_p, trkSeg_p);

@@ -122,7 +122,7 @@ static BOOL_T RefreshCompound1(
 	UndoModify( trk );
 	struct extraDataCompound_t *xx = GET_EXTRA_DATA(trk, T_NOTRACK,
 	                                 extraDataCompound_t);
-	FreeFilledDraw( xx->segCnt, xx->segs );
+	FreeCompoundSegs( xx->segCnt, xx->segs );
 	MyFree( xx->segs );
 	xx->segCnt = to->segCnt;
 	xx->segs = (trkSeg_p)MyMalloc( xx->segCnt * sizeof *(trkSeg_p)0 );

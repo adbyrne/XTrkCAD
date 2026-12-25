@@ -146,6 +146,7 @@ void DrawCompoundDescription( track_p, drawCmd_p, wDrawColor );
 DIST_T DistanceCompound( track_p, coOrd * );
 void DescribeCompound( track_p, char *, CSIZE_T );
 void DeleteCompound( track_p );
+void FreeCompoundSegs( wIndex_t, trkSeg_p );
 BOOL_T StoreCompound( track_p, void **, long * );
 BOOL_T ReplayCompound( track_p, void *, long );
 void ReleaseCompound( void * );

@@ -31,6 +31,14 @@ typedef enum { FREEFORM, RECTANGLE, POLYLINE
              } PolyType_e;
 
 
+/*
+ * A segment can point to memory it owns: polygon points (u.p.pts), text
+ * (u.t.string) and the arcs of a Bezier segment (bezSegs), which are derived
+ * from its control points. A byte copy shares them until CloneFilledDraw()
+ * has run on it; free a compound's or definition's array with
+ * FreeCompoundSegs(). The rules: docs/doxygen/track-objects.md, "Who owns a
+ * segment's memory" (Development Issues #114).
+ */
 typedef struct trkSeg_t {
 	char type;
 	wDrawColor color;

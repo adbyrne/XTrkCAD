@@ -187,6 +187,23 @@ static void GroupCopyTitle(
 //   to 2 to create 1 EP Turnout tracks
 #define GROUP_BUMPER_REFCOUNT (1)
 
+/**
+ * Free the arcs the Bezier segments of a scratch array own. The slots stay;
+ * each has an empty bezSegs afterwards.
+ *
+ * \param segs_p IN OUT a scratch array whose Bezier slots own their arcs
+ */
+static void FreeBezierArcs( dynArr_t * segs_p )
+{
+	for ( int inx = 0; inx < segs_p->cnt; inx++ ) {
+		trkSeg_p sp = &DYNARR_N( trkSeg_t, *segs_p, inx );
+		if ( sp->type == SEG_BEZTRK || sp->type == SEG_BEZLIN ) {
+			DYNARR_FREE( trkSeg_t, sp->bezSegs );
+		}
+	}
+}
+
+
 EXPORT void UngroupCompound(
         track_p trk )
 {
@@ -462,6 +479,10 @@ EXPORT void UngroupCompound(
 			if ( refCount(segInx) == inx ) {
 				DYNARR_APPEND( trkSeg_t, tempSegs_da, 10 );
 				tempSegs(tempSegs_da.cnt-1) = xx->segs[segInx];
+				// The copy gets its own arcs: MoveSegs() below rebuilds them and
+				// must not write into the compound's. They are freed once
+				// NewCompound() has cloned them
+				DYNARR_INIT( trkSeg_t, tempSegs(tempSegs_da.cnt-1).bezSegs );
 				sprintf( message, "P%d", segInx );
 				off = pathPtr_da.cnt;
 				DYNARR_SET( char, pathPtr_da, off+(int)strlen(message)+4 );
@@ -508,6 +529,8 @@ EXPORT void UngroupCompound(
 		track_p trk1 = NewCompound( T_TURNOUT, 0, orig, xx->angle, xx->title,
 		                            TempEndPtsCount()-epCnt1, TempEndPt(epCnt1), (PATHPTR_T)&pathPtr(0),
 		                            tempSegs_da.cnt, &tempSegs(0) );
+		// The new compound has its own arcs (CloneFilledDraw() in NewCompound())
+		FreeBezierArcs( &tempSegs_da );
 		xx1 = GET_EXTRA_DATA(trk1, T_TURNOUT, extraDataCompound_t);
 		xx1->ungrouped = TRUE;
 		xx1->pathOverRide = xx->pathOverRide;
@@ -1031,6 +1054,11 @@ static BOOL_T CheckForBumper(
 	return TRUE;
 }
 
+/*
+ * Every Bezier slot of trackSegs_da owns its arcs (bezSegs): copies from
+ * compounds are detached, GetBezierSegmentFromTrack() and
+ * GetBezierSegmentsFromCornu() build into an emptied slot.
+ */
 static dynArr_t trackSegs_da;
 #define trackSegs(N) DYNARR_N( trkSeg_t, trackSegs_da, N )
 
@@ -1107,6 +1135,8 @@ static void GroupOk( const void * unused )
 	int segCnt;
 	trkEndPt_p endPtP;
 
+	// The slots own their arcs; a reused slot must not keep a stale pointer
+	FreeBezierArcs( &trackSegs_da );
 	DYNARR_RESET( trkSeg_t, trackSegs_da );
 	DYNARR_RESET( trkSeg_t, tempSegs_da );
 	DYNARR_RESET( groupTrk_t, groupTrk_da );
@@ -1155,6 +1185,9 @@ static void GroupOk( const void * unused )
 					if ( IsSegTrack(segPtr) ) {
 						DYNARR_APPEND( trkSeg_t, trackSegs_da, 10 );
 						trackSegs(trackSegs_da.cnt-1) = *segPtr;
+						// The copy gets its own arcs: RotateSegs() and MoveSegs()
+						// rebuild them and must not write into the compound's
+						DYNARR_INIT( trkSeg_t, trackSegs(trackSegs_da.cnt-1).bezSegs );
 						hasTracks = TRUE;
 						RotateSegs( 1, &trackSegs(trackSegs_da.cnt-1), zero, xx->angle );
 						MoveSegs( 1, &trackSegs(trackSegs_da.cnt-1), xx->orig );
@@ -1162,6 +1195,8 @@ static void GroupOk( const void * unused )
 					} else {
 						DYNARR_APPEND( trkSeg_t, trackSegs_da, 10 );
 						trackSegs(trackSegs_da.cnt-1) = *segPtr;
+						// As above
+						DYNARR_INIT( trkSeg_t, trackSegs(trackSegs_da.cnt-1).bezSegs );
 
 						RotateSegs( 1, &trackSegs(trackSegs_da.cnt-1), zero, xx->angle );
 						MoveSegs( 1, &trackSegs(trackSegs_da.cnt-1), xx->orig );
@@ -1190,6 +1225,11 @@ static void GroupOk( const void * unused )
 					DYNARR_APPEND( trkSeg_t, trackSegs_da, 10 );
 					segPtr = &trackSegs(trackSegs_da.cnt-1);
 					*segPtr = tempSegs( segCnt );
+					// tempSegs_da keeps its arcs: a Bezier copy builds its own
+					DYNARR_INIT( trkSeg_t, segPtr->bezSegs );
+					if ( segPtr->type == SEG_BEZTRK || segPtr->type == SEG_BEZLIN ) {
+						FixUpBezierSeg( segPtr->u.b.pos, segPtr, segPtr->type == SEG_BEZTRK );
+					}
 				}
 			}
 
@@ -1215,7 +1255,7 @@ static void GroupOk( const void * unused )
 		for ( int inx = 0; inx < trackSegs_da.cnt; inx++ ) {
 			if (!IsSegTrack(&trackSegs(inx)))  {
 				LogPrintf( " %d: ", inx+1 );
-				LogSeg( &tempSegs(inx) );
+				LogSeg( &trackSegs(inx) );
 			}
 		}
 	}
@@ -1657,6 +1697,9 @@ static void GroupOk( const void * unused )
 		 */
 
 
+		// The slots own their arcs (CloneFilledDraw() below); the definition
+		// and the compound made from them have their own
+		FreeBezierArcs( &outputSegs_da );
 		DYNARR_RESET(trkSeg_t, outputSegs_da);
 		for (int i=0; i<trackSegs_da.cnt; i++) {
 			DYNARR_APPEND(trkSeg_t,outputSegs_da,10);
@@ -1757,6 +1800,9 @@ static void GroupOk( const void * unused )
 			EnableCommands();
 		}
 	} else {
+		// CloneFilledDraw() clears bezSegs and rebuilds it: free what the
+		// slots own first
+		FreeBezierArcs( &trackSegs_da );
 		CloneFilledDraw( trackSegs_da.cnt, &trackSegs(0), TRUE );
 		GetSegBounds( zero, 0, trackSegs_da.cnt, &trackSegs(0), &orig, &size );
 

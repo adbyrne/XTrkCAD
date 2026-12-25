@@ -779,8 +779,15 @@ extendTrackUp:
 			DrawEndPt( &mainD, Dex.Trk, Dex.params.ep, wDrawColorBlack );
 		} else {
 			UndrawNewTrack( Dex.Trk );
-			JoinTracks( Dex.Trk, Dex.params.ep, Dex.pos00, trk, inx, Dex.pos01,
-			            &Dex.jointD );
+			if ( !JoinTracks( Dex.Trk, Dex.params.ep, Dex.pos00, trk, inx, Dex.pos01,
+			                  &Dex.jointD ) ) {
+				/* It reported why, but may have shortened the tracks already:
+				 * put the old one back and drop the new one. Without
+				 * Dex.Trk, or Undo asks whether to finish the change */
+				Dex.Trk = NULL;
+				UndoUndo( NULL );
+				return C_TERMINATE;
+			}
 			DrawNewTrack( Dex.Trk );
 		}
 		UndoEnd();
