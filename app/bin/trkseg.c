@@ -1223,7 +1223,18 @@ static void AppendPath( signed char c )
 }
 
 
-EXPORT BOOL_T ReadSegs( void )
+/**
+ * Read the lines of an object or definition up to END$SEGS: its segments, and
+ * into globals its end points, paths, special and custom information and
+ * description offset.
+ *
+ * \param segs_p OUT the segments, which own their points and text. Has to be
+ * empty and without storage: a reused slot would still hold the pointers of
+ * its last segment. The caller frees it with CleanSegs(), or takes the
+ * segments over and frees only the array. Empty if FALSE is returned
+ * \return FALSE if a line can't be read; the rest of the lines are skipped
+ */
+EXPORT BOOL_T ReadSegs( dynArr_t * segs_p )
 {
 	char *cp, *cpp;
 	BOOL_T rc=TRUE;
@@ -1240,7 +1251,7 @@ EXPORT BOOL_T ReadSegs( void )
 	descriptionOff = zero;
 	tempSpecial[0] = '\0';
 	tempCustom[0] = '\0';
-	DYNARR_RESET( trkSeg_t, tempSegs_da );
+	CHECK( segs_p->ptr == NULL );
 	TempEndPtsReset();
 	pathCnt = 0;
 	AppendPath(0);	// End of all paths
@@ -1284,8 +1295,8 @@ EXPORT BOOL_T ReadSegs( void )
 		switch (type) {
 		case SEG_STRLIN:
 		case SEG_TBLEDGE:
-			DYNARR_APPEND( trkSeg_t, tempSegs_da, 10 );
-			s = &tempSegs(tempSegs_da.cnt-1);
+			DYNARR_APPEND( trkSeg_t, *segs_p, 10 );
+			s = &DYNARR_LAST( trkSeg_t, *segs_p );
 			s->type = type;
 			if ( !GetArgs( cp, hasElev?"lwpfpf":"lwpYpY",
 			               &rgb, &s->lineWidth, &s->u.l.pos[0], &elev0, &s->u.l.pos[1], &elev1 ) ) {
@@ -1297,8 +1308,8 @@ EXPORT BOOL_T ReadSegs( void )
 			break;
 		case SEG_DIMLIN:
 		case SEG_BENCH:
-			DYNARR_APPEND( trkSeg_t, tempSegs_da, 10 );
-			s = &tempSegs(tempSegs_da.cnt-1);
+			DYNARR_APPEND( trkSeg_t, *segs_p, 10 );
+			s = &DYNARR_LAST( trkSeg_t, *segs_p );
 			s->type = type;
 			if ( !GetArgs( cp, hasElev?"lwpfpfl":"lwpYpYZ",
 			               &rgb, &s->lineWidth, &s->u.l.pos[0], &elev0, &s->u.l.pos[1], &elev1,
@@ -1314,8 +1325,8 @@ EXPORT BOOL_T ReadSegs( void )
 			s->color = rgb;
 			break;
 		case SEG_CRVLIN:
-			DYNARR_APPEND( trkSeg_t, tempSegs_da, 10 );
-			s = &tempSegs(tempSegs_da.cnt-1);
+			DYNARR_APPEND( trkSeg_t, *segs_p, 10 );
+			s = &DYNARR_LAST( trkSeg_t, *segs_p );
 			s->type = SEG_CRVLIN;
 			if ( !GetArgs( cp, hasElev?"lwfpfff":"lwfpYff",
 			               &rgb, &s->lineWidth,
@@ -1329,8 +1340,8 @@ EXPORT BOOL_T ReadSegs( void )
 			s->color = rgb;
 			break;
 		case SEG_STRTRK:
-			DYNARR_APPEND( trkSeg_t, tempSegs_da, 10 );
-			s = &tempSegs(tempSegs_da.cnt-1);
+			DYNARR_APPEND( trkSeg_t, *segs_p, 10 );
+			s = &DYNARR_LAST( trkSeg_t, *segs_p );
 			s->type = SEG_STRTRK;
 			DYNARR_INIT( trkSeg_t, s->bezSegs );
 			if ( !GetArgs( cp, hasElev?"lwpfpf":"lwpYpY",
@@ -1343,8 +1354,8 @@ EXPORT BOOL_T ReadSegs( void )
 			s->color = rgb;
 			break;
 		case SEG_CRVTRK:
-			DYNARR_APPEND( trkSeg_t, tempSegs_da, 10 );
-			s = &tempSegs(tempSegs_da.cnt-1);
+			DYNARR_APPEND( trkSeg_t, *segs_p, 10 );
+			s = &DYNARR_LAST( trkSeg_t, *segs_p );
 			s->type = SEG_CRVTRK;
 			DYNARR_INIT( trkSeg_t, s->bezSegs );
 			if ( !GetArgs( cp, hasElev?"lwfpfff":"lwfpYff",
@@ -1359,8 +1370,8 @@ EXPORT BOOL_T ReadSegs( void )
 			s->color = rgb;
 			break;
 		case SEG_JNTTRK:
-			DYNARR_APPEND( trkSeg_t, tempSegs_da, 10 );
-			s = &tempSegs(tempSegs_da.cnt-1);
+			DYNARR_APPEND( trkSeg_t, *segs_p, 10 );
+			s = &DYNARR_LAST( trkSeg_t, *segs_p );
 			s->type = SEG_JNTTRK;
 			if ( !GetArgs( cp, hasElev?"lwpffffffl":"lwpYfffffl",
 			               &rgb, &s->lineWidth,
@@ -1381,8 +1392,8 @@ EXPORT BOOL_T ReadSegs( void )
 			s->color = rgb;
 			break;
 		case SEG_BEZTRK:
-			DYNARR_APPEND( trkSeg_t, tempSegs_da, 10);
-			s = &tempSegs(tempSegs_da.cnt-1);
+			DYNARR_APPEND( trkSeg_t, *segs_p, 10);
+			s = &DYNARR_LAST( trkSeg_t, *segs_p );
 			s->type=SEG_BEZTRK;
 			DYNARR_INIT( trkSet_t, s->bezSegs );
 			if ( !GetArgs( cp, "lwpppp",
@@ -1397,8 +1408,8 @@ EXPORT BOOL_T ReadSegs( void )
 			s->color = rgb;
 			break;
 		case SEG_BEZLIN:
-			DYNARR_APPEND( trkSeg_t, tempSegs_da, 10);
-			s = &tempSegs(tempSegs_da.cnt-1);
+			DYNARR_APPEND( trkSeg_t, *segs_p, 10);
+			s = &DYNARR_LAST( trkSeg_t, *segs_p );
 			s->type=SEG_BEZLIN;
 			DYNARR_INIT( trkSet_t, s->bezSegs );
 			if ( !GetArgs( cp, "lwpppp",
@@ -1413,8 +1424,8 @@ EXPORT BOOL_T ReadSegs( void )
 			s->color = rgb;
 			break;
 		case SEG_FILCRCL:
-			DYNARR_APPEND( trkSeg_t, tempSegs_da, 10 );
-			s = &tempSegs(tempSegs_da.cnt-1);
+			DYNARR_APPEND( trkSeg_t, *segs_p, 10 );
+			s = &DYNARR_LAST( trkSeg_t, *segs_p );
 			s->type = SEG_FILCRCL;
 			if ( !GetArgs( cp, hasElev?"lwfpf":"lwfpY",
 			               &rgb, &s->lineWidth,
@@ -1430,8 +1441,8 @@ EXPORT BOOL_T ReadSegs( void )
 			break;
 		case SEG_POLY:
 		case SEG_FILPOLY:
-			DYNARR_APPEND( trkSeg_t, tempSegs_da, 10 );
-			s = &tempSegs(tempSegs_da.cnt-1);
+			DYNARR_APPEND( trkSeg_t, *segs_p, 10 );
+			s = &DYNARR_LAST( trkSeg_t, *segs_p );
 			s->type = type;
 			s->u.p.polyType = FREEFORM;
 			if ( !GetArgs( cp,
@@ -1461,8 +1472,8 @@ EXPORT BOOL_T ReadSegs( void )
 			s->u.p.orig = zero;
 			break;
 		case SEG_TEXT:
-			DYNARR_APPEND( trkSeg_t, tempSegs_da, 10 );
-			s = &tempSegs(tempSegs_da.cnt-1);
+			DYNARR_APPEND( trkSeg_t, *segs_p, 10 );
+			s = &DYNARR_LAST( trkSeg_t, *segs_p );
 			s->type = type;
 			s->u.t.fontP = NULL;
 			if ( !GetArgs( cp, "lpfdfqc", &rgb, &s->u.t.pos, &s->u.t.angle, &s->u.t.boxed,
@@ -1529,7 +1540,23 @@ EXPORT BOOL_T ReadSegs( void )
 
 	while ( GetNextLine() && !IsEND( END_SEGS ) );	// Chomp, Chomp
 
+	CleanSegs( segs_p );
 	return FALSE;
+}
+
+/**
+ * ReadSegs() for an object that keeps none of the segments, only the globals:
+ * most track types have just their end points there.
+ *
+ * \return FALSE if a line can't be read
+ */
+EXPORT BOOL_T ReadSegsEndPts( void )
+{
+	dynArr_t segs_da;
+	DYNARR_INIT( trkSeg_t, segs_da );
+	BOOL_T rc = ReadSegs( &segs_da );
+	CleanSegs( &segs_da );
+	return rc;
 }
 
 EXPORT BOOL_T WriteSegs(

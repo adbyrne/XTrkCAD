@@ -440,18 +440,21 @@ static BOOL_T ReadTurnoutParam(
 		}
 	TempEndPtsReset();
 	pathCnt = 0;
-	if (!ReadSegs()) {
+	dynArr_t segs_da;
+	DYNARR_INIT(trkSeg_t, segs_da);
+	if (!ReadSegs(&segs_da)) {
+		MyFree(title);
 		return FALSE;
 	}
 	PATHPTR_T pPaths = NULL;
 	if ( pathPtr && pathPtr[0] && pathCnt > 0 ) {
 		pPaths = pathPtr;
 	}
-	CheckPaths( tempSegs_da.cnt, &tempSegs(0), pPaths, title );
-	to = CreateNewTurnout(scale, title, tempSegs_da.cnt, &tempSegs(0),
+	CheckPaths( segs_da.cnt, segs_da.ptr, pPaths, title );
+	to = CreateNewTurnout(scale, title, segs_da.cnt, segs_da.ptr,
 	                      pPaths, TempEndPtsCount(), TempEndPt(0), FALSE, options );
 	// The turnout has its own copies of the points and text ReadSegs() read
-	FreeFilledDraw( tempSegs_da.cnt, &tempSegs(0) );
+	CleanSegs(&segs_da);
 	MyFree(title);
 	if (to == NULL) {
 		return FALSE;

@@ -624,7 +624,7 @@ static BOOL_T ReadCornu( char * line )
 	              &c1 ) ) {
 		return FALSE;
 	}
-	if ( !ReadSegs() ) {
+	if ( !ReadSegsEndPts() ) {
 		return FALSE;
 	}
 	t = NewTrack( index, T_CORNU, 0, sizeof *xx );

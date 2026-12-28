@@ -568,7 +568,7 @@ static BOOL_T ReadStraight( char * line )
 			return FALSE;
 		}
 	}
-	if ( !ReadSegs() ) {
+	if ( !ReadSegsEndPts() ) {
 		return FALSE;
 	}
 	trk = NewTrack( index, T_STRAIGHT, 0, sizeof *xx );

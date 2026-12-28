@@ -681,7 +681,7 @@ static BOOL_T ReadBezier( char * line )
 	              &lt, &dp ) ) {
 		return FALSE;
 	}
-	if ( !ReadSegs() ) {
+	if ( !ReadSegsEndPts() ) {
 		return FALSE;
 	}
 	t = NewTrack( index, trkTyp, 0, sizeof *xx );

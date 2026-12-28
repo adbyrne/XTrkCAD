@@ -1011,7 +1011,7 @@ static BOOL_T ReadJoint(
 			return FALSE;
 		}
 	}
-	if ( !ReadSegs() ) {
+	if ( !ReadSegsEndPts() ) {
 		return FALSE;
 	}
 	trk = NewTrack( index, T_EASEMENT, 0, sizeof e );

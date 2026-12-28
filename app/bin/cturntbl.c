@@ -349,7 +349,7 @@ static BOOL_T ReadTurntable( char * line )
 	               &index, &layer, scale, &visible, &p, &elev, &r, &currEp )) {
 		return FALSE;
 	}
-	if ( !ReadSegs() ) {
+	if ( !ReadSegsEndPts() ) {
 		return FALSE;
 	}
 	trk = NewTrack( index, T_TURNTABLE, 0, sizeof *xx );

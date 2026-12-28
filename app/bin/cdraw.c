@@ -1570,28 +1570,32 @@ static BOOL_T ReadDraw( char * header )
 	               &index, &layer, &lineType, &orig, &elev, &angle ) ) {
 		return FALSE;
 	}
-	if ( !ReadSegs() ) {
+	dynArr_t segs_da;
+	DYNARR_INIT( trkSeg_t, segs_da );
+	if ( !ReadSegs( &segs_da ) ) {
 		return FALSE;
 	}
-	if (tempSegs_da.cnt == 1) {
-		trk = MakeDrawFromSeg1( index, orig, angle, &tempSegs(0) );
+	if (segs_da.cnt == 1) {
+		trk = MakeDrawFromSeg1( index, orig, angle, segs_da.ptr );
 		// The track has its own copy of the points and text ReadSegs() read
-		FreeFilledDraw( tempSegs_da.cnt, &tempSegs(0) );
+		CleanSegs( &segs_da );
 		xx = GET_EXTRA_DATA(trk, T_DRAW, extraDataDraw_t);
 		xx->lineType = lineType;
 		SetTrkLayer( trk, layer );
 	} else {
 		trk = NewTrack( index, T_DRAW, 0,
-		                sizeof *xx + (tempSegs_da.cnt-1) * sizeof *(trkSeg_p)0 );
+		                sizeof *xx + (segs_da.cnt-1) * sizeof *(trkSeg_p)0 );
 		SetTrkLayer( trk, layer );
 		xx = GET_EXTRA_DATA(trk, T_DRAW, extraDataDraw_t);
 		xx->orig = orig;
 		xx->angle = angle;
-		xx->segCnt = tempSegs_da.cnt;
+		xx->segCnt = segs_da.cnt;
 		xx->lineType = lineType;
-		memcpy( xx->segs, &tempSegs(0), tempSegs_da.cnt * sizeof *(trkSeg_p)0 );
-		// The points and text ReadSegs() read are the track's now
-		DYNARR_RESET( trkSeg_t, tempSegs_da );
+		if ( segs_da.cnt > 0 ) {
+			memcpy( xx->segs, segs_da.ptr, segs_da.cnt * sizeof *(trkSeg_p)0 );
+		}
+		// The points and text ReadSegs() read are the track's now: free only the array
+		DYNARR_FREE( trkSeg_t, segs_da );
 		FixUpBezierSegs( xx->segs, xx->segCnt );
 		ComputeDrawBoundingBox( trk );
 	}

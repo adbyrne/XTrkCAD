@@ -970,7 +970,7 @@ static BOOL_T ReadCurve( char * line )
 			return FALSE;
 		}
 	}
-	if ( !ReadSegs() ) {
+	if ( !ReadSegsEndPts() ) {
 		return FALSE;
 	}
 	t = NewTrack( index, T_CURVE, 0, sizeof *xx );

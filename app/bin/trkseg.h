@@ -168,7 +168,8 @@ DIST_T DistanceSegs( coOrd, ANGLE_T, wIndex_t, trkSeg_p, coOrd *, wIndex_t * );
 ANGLE_T GetAngleSegs( wIndex_t, trkSeg_p, coOrd *, wIndex_t *, DIST_T *,
                       BOOL_T *, wIndex_t *, BOOL_T * );
 void RecolorSegs( wIndex_t, trkSeg_p, wDrawColor );
-BOOL_T ReadSegs( void );
+BOOL_T ReadSegs( dynArr_t * );
+BOOL_T ReadSegsEndPts( void );
 BOOL_T WriteSegs( FILE * f, wIndex_t segCnt, trkSeg_p segs );
 BOOL_T WriteSegsEnd(FILE * f, wIndex_t segCnt, trkSeg_p segs, BOOL_T writeEnd);
 
