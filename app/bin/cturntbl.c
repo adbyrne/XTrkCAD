@@ -622,8 +622,11 @@ static STATUS_T ModifyTurntable( track_p trk, wAction_t action, coOrd pos )
 	switch ( action ) {
 	case C_DOWN:
 		TurntableGetCenter( trk, &ttCenter, &ttRadius );
+		// Room for the preview; shown once the stall is long enough
+		DYNARR_SET( trkSeg_t, tempSegs_da, 1 );
 		tempSegs(0).type = SEG_STRTRK;
 		tempSegs(0).lineWidth = 0;
+		DYNARR_RESET( trkSeg_t, tempSegs_da );
 		InfoMessage( _("Drag to create stall track") );
 		__attribute__((fallthrough));
 	case C_MOVE: {

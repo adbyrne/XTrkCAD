@@ -36,6 +36,8 @@ static long drawGeomCurveMode;
 static dynArr_t points_da;
 static dynArr_t anchors_da;
 static dynArr_t select_da;
+/** The corners of the box in the preview, which borrows them */
+static pts_t boxPts[4];
 
 #define points(N) DYNARR_N( pts_t, points_da, N )
 #define point_selected(N) DYNARR_N( wBool_t, select_da, N)
@@ -73,6 +75,8 @@ static void EndPoly( const drawContext_t * context, int cnt, wBool_t open)
 	segPtr->u.p.polyType = open?POLYLINE:FREEFORM;
 	UndoStart( _("Create Lines"), "newDraw" );
 	trk = MakeDrawFromSeg( zero, 0.0, segPtr );
+	// The new object has its own copy
+	MyFree( pts );
 	DrawNewTrack( trk );
 	DYNARR_RESET( trkSeg_t, tempSegs_da );
 }
@@ -296,7 +300,6 @@ STATUS_T DrawGeomMouse(
 		context->State = 0;
 		context->Changed = FALSE;
 		segCnt = 0;
-		CleanSegs(&tempSegs_da);
 		DYNARR_RESET( trkSeg_t, tempSegs_da );
 		DYNARR_RESET( trkSeg_t, anchors_da );
 		locked = FALSE;
@@ -908,7 +911,7 @@ STATUS_T DrawGeomMouse(
 			break;
 		case OP_BOX:
 		case OP_FILLBOX:
-			pts = (pts_t*)MyMalloc( 4 * sizeof (pts_t) );
+			pts = boxPts;
 			for ( inx=0; inx<4; inx++ ) {
 				pts[inx].pt = tempSegs(inx).u.l.pos[0];
 				pts[inx].pt_type = wPolyLineStraight;
@@ -936,7 +939,7 @@ STATUS_T DrawGeomMouse(
 			if ( segCnt>2 && IsClose(FindDistance(tempSegs(0).u.l.pos[0], pos))) {
 				EndPoly(context, tempSegs_da.cnt, context->Op==OP_POLYLINE);
 				DYNARR_RESET(pts_t, points_da);
-				CleanSegs(&tempSegs_da);
+				DYNARR_RESET( trkSeg_t, tempSegs_da );
 				context->State = 0;
 				segCnt = 0;
 				return C_TERMINATE;
@@ -967,7 +970,8 @@ STATUS_T DrawGeomMouse(
 				context->angle = NormalizeAngle(FindAngle(tempSegs(text_inx).u.l.pos[0],
 				                                tempSegs(text_inx).u.l.pos[1])-an);
 			} else {
-				context->angle = FindAngle(tempSegs(1).u.l.pos[0],tempSegs(1).u.l.pos[1]);
+				context->angle = FindAngle(tempSegs(text_inx).u.l.pos[0],
+				                           tempSegs(text_inx).u.l.pos[1]);
 			}
 			context->State = 1;
 			context->index = text_inx;
