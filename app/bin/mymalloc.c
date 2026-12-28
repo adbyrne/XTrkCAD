@@ -276,7 +276,10 @@ EXPORT void* memdup(const void* src, size_t size)
 {
 	void* p;
 	p = MyMalloc(size);
-	memcpy(p, src, size);
+	// An empty array can have no storage, and memcpy() mustn't get NULL
+	if (size > 0) {
+		memcpy(p, src, size);
+	}
 	return p;
 }
 

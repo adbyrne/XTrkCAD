@@ -460,7 +460,8 @@ set_tests_properties(RegressionParamCheck.outlinekeep PROPERTIES
     FIXTURES_SETUP regression_outlinekeep
     FAIL_REGULAR_EXPRESSION "NOTICE ID: MSG_PLAYBACK_LISTENTRY")
 add_test(NAME RegressionParamCheck.outlinekeep_check
-    COMMAND sh -c "tr -d '\\r' < '${_xtrkcad_compare_dir}/outlinekeep-expected.xtp' > '${_xtrkcad_outline_work}/expected.xtp' && tr -d '\\r' < '${_xtrkcad_outline_work}/outlinekeep-seed.xtp' | diff '${_xtrkcad_outline_work}/expected.xtp' -"
+    # Not with diff: the Windows runners don't have it
+    COMMAND sh -c "want=$(tr -d '\\r' < '${_xtrkcad_compare_dir}/outlinekeep-expected.xtp'); got=$(tr -d '\\r' < '${_xtrkcad_outline_work}/outlinekeep-seed.xtp'); [ -n \"$want\" ] && [ \"$got\" = \"$want\" ] || { echo \"FAIL: expected:\"; echo \"$want\"; echo \"actual:\"; echo \"$got\"; exit 1; }"
 )
 set_tests_properties(RegressionParamCheck.outlinekeep_check PROPERTIES
     FIXTURES_REQUIRED regression_outlinekeep
