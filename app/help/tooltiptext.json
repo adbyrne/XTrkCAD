@@ -613,7 +613,7 @@
 		{"line": "structure-hide", "contents": "Hide Selection window when placing Structure" },
 		{"line": "structure-stats", "contents": "Drawing scale and size" },
 		{"line": "structure-ok", "contents": "Complete structure placement" },
-		{"line": "structure-pier-inx", "contents": "Choose a Pier number" },
+		{"line": "main-piernumber", "contents": "Choose a Pier number" },
 		{"line": "switchmotor-name", "contents": "Name of the Motor" },
 		{"line": "switchmotor-normal", "contents": "Value when switch is normal" },
 		{"line": "switchmotor-reverse", "contents": "Value when the switch is reversed" },

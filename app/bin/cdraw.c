@@ -1535,7 +1535,7 @@ static void DrawDraw( track_p t, drawCmd_p d, wDrawColor color )
 
 static void DeleteDraw( track_p t )
 {
-	/* Get rid of the points and text of every segment */
+	/* Get rid of the points, text and arcs of every segment */
 	struct extraDataDraw_t * xx = GET_EXTRA_DATA(t, T_DRAW, extraDataDraw_t);
 	FreeFilledDraw( xx->segCnt, xx->segs );
 }
@@ -1590,6 +1590,9 @@ static BOOL_T ReadDraw( char * header )
 		xx->segCnt = tempSegs_da.cnt;
 		xx->lineType = lineType;
 		memcpy( xx->segs, &tempSegs(0), tempSegs_da.cnt * sizeof *(trkSeg_p)0 );
+		// The points and text ReadSegs() read are the track's now
+		DYNARR_RESET( trkSeg_t, tempSegs_da );
+		FixUpBezierSegs( xx->segs, xx->segCnt );
 		ComputeDrawBoundingBox( trk );
 	}
 	return TRUE;
@@ -2098,20 +2101,41 @@ static BOOL_T ReplayDraw(
 	    xx->segs[0].type == SEG_FILPOLY) {
 		xx->segs[0].u.p.pts = MyMalloc(len);
 		memcpy(xx->segs[0].u.p.pts,data,len);
-		return TRUE;
-	}
-	if ( xx->segs[0].type == SEG_TEXT && len > 0 &&
-	     ((char *)data)[len-1] == '\0' ) {
+	} else if ( xx->segs[0].type == SEG_TEXT && len > 0 &&
+	            ((char *)data)[len-1] == '\0' ) {
 		xx->segs[0].u.t.string = memdup( data, len );
-		return TRUE;
+	} else {
+		return FALSE;
 	}
-	return FALSE;
+	// The snapshot's arcs may be freed since: RebuildDraw() makes new ones
+	for ( int inx=0; inx<xx->segCnt; inx++ ) {
+		if ( xx->segs[inx].type == SEG_BEZLIN ||
+		     xx->segs[inx].type == SEG_BEZTRK ) {
+			DYNARR_INIT( trkSeg_t, xx->segs[inx].bezSegs );
+		}
+	}
+	return TRUE;
 }
 
 /**
- * Free the points a polygon's extra data owns, or a text's string, before
- * Undo gives it the snapshot's copy (ReplayDraw(); Development Issues #110,
- * #122).
+ * Work out the arcs of a draw's Bezier segments again after Undo read a
+ * snapshot, which has none (Development Issues #131). Only a draw of more
+ * than one segment has them: a single Bezier line is a T_BZRLIN.
+ *
+ * \param trk IN OUT the draw
+ * \return TRUE
+ */
+static BOOL_T RebuildDraw( track_p trk )
+{
+	struct extraDataDraw_t * xx = GET_EXTRA_DATA(trk, T_DRAW, extraDataDraw_t);
+	FixUpBezierSegs( xx->segs, xx->segCnt );
+	return TRUE;
+}
+
+/**
+ * Free the points a polygon's extra data owns, or a text's string, and the
+ * arcs of Bezier segments, before Undo gives it the snapshot's copy
+ * (ReplayDraw(); Development Issues #110, #122, #131).
  *
  * \param extra IN a copy of the draw's extra data
  */
@@ -2124,11 +2148,18 @@ static void ReleaseDraw( void * extra )
 	} else if ( xx->segs[0].type == SEG_TEXT ) {
 		MyFree( xx->segs[0].u.t.string );
 	}
+	for ( int inx=0; inx<xx->segCnt; inx++ ) {
+		if ( xx->segs[inx].type == SEG_BEZLIN ||
+		     xx->segs[inx].type == SEG_BEZTRK ) {
+			DYNARR_FREE( trkSeg_t, xx->segs[inx].bezSegs );
+		}
+	}
 }
 
 /**
- * Give a polygon back its points, or a text its string, after Undo read a
- * snapshot without a copy (a deleted object's) over its extra data.
+ * Give a polygon back its points, or a text its string, and Bezier segments
+ * their arcs, after Undo read a snapshot without a copy (a deleted object's)
+ * over its extra data.
  *
  * \param extra IN OUT the extra data read from the snapshot
  * \param live IN a copy of the extra data the draw had before
@@ -2145,6 +2176,12 @@ static void KeepDraw( void * extra, const void * live )
 	} else if ( xx->segs[0].type == SEG_TEXT &&
 	            lx->segs[0].type == SEG_TEXT ) {
 		xx->segs[0].u.t.string = lx->segs[0].u.t.string;
+	}
+	for ( int inx=0; inx<xx->segCnt; inx++ ) {
+		if ( xx->segs[inx].type == SEG_BEZLIN ||
+		     xx->segs[inx].type == SEG_BEZTRK ) {
+			xx->segs[inx].bezSegs = lx->segs[inx].bezSegs;
+		}
 	}
 }
 
@@ -2894,7 +2931,7 @@ static trackCmd_t drawCmds = {
 	NULL,
 	MakeParallelDraw, /*Parallel*/
 	NULL,
-	NULL, /*MakeSegs*/
+	RebuildDraw, /* rebuildSegs */
 	ReplayDraw,
 	StoreDraw,
 	NULL,

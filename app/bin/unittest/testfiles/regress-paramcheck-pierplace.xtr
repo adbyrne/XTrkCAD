@@ -1,0 +1,77 @@
+# Place a pier from a set with several heights, with the Pier Number list in
+# the status bar (ShowPierL(), cstruct.c). The list had no widget in
+# appwindow.ui, so choosing such a structure crashed XTrkCAD, and
+# wListAddValue() doesn't take a combo box. The part comes from
+# pierplace-seed.cus, which the test copies into the work directory.
+# Each round picks number 3 and places the pier, then Undo, Redo and Undo.
+# The first two rounds fill the caches; MEMCHECK checks two more: the pier's
+# name belongs to the structure (Development Issues #131). The last block
+# checks that the pier has the name and height of number 3.
+VERSION 13 5.4.0
+DEMOINIT
+ORIG 0.000 0.000 0.000
+ROOMSIZE 40.000 x 20.000
+SCALE HO
+REDRAW
+UNDORESUME
+HOTBARSELECT Test	Pier Set	1
+COMMAND StructureHotBar
+PARAMETER pier piernumber 2 3
+MOUSE 2 10.000 10.000
+MOUSE 4 10.000 10.000
+MOUSE 8200 10.000 10.000
+RESET
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+HOTBARSELECT Test	Pier Set	1
+COMMAND StructureHotBar
+PARAMETER pier piernumber 2 3
+MOUSE 2 10.000 10.000
+MOUSE 4 10.000 10.000
+MOUSE 8200 10.000 10.000
+RESET
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+MEMCHECK mark
+HOTBARSELECT Test	Pier Set	1
+COMMAND StructureHotBar
+PARAMETER pier piernumber 2 3
+MOUSE 2 10.000 10.000
+MOUSE 4 10.000 10.000
+MOUSE 8200 10.000 10.000
+RESET
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+HOTBARSELECT Test	Pier Set	1
+COMMAND StructureHotBar
+PARAMETER pier piernumber 2 3
+MOUSE 2 10.000 10.000
+MOUSE 4 10.000 10.000
+MOUSE 8200 10.000 10.000
+RESET
+UNDOSTEP
+REDOSTEP
+UNDOSTEP
+MEMCHECK same
+HOTBARSELECT Test	Pier Set	1
+COMMAND StructureHotBar
+PARAMETER pier piernumber 2 3
+MOUSE 2 10.000 10.000
+MOUSE 4 10.000 10.000
+MOUSE 8200 10.000 10.000
+RESET
+UNDOSTEP
+REDOSTEP
+REGRESSION START 13 - pier number 3 after Undo and Redo
+STRUCTURE 1 0 0 0 0 HO 2 10.000000 10.000000 0 0.000000 "Test	Pier Set	1"
+	X pier 1.500000 "3"
+	D 0.000000 0.000000
+	L3 0 0.053333 -0.625000 1.875000 0 0.625000 1.875000 0
+	L3 0 0.053333 -0.625000 -1.875000 0 0.625000 -1.875000 0
+	L3 0 0.053333 -0.625000 1.875000 0 -0.625000 -1.875000 0
+	L3 0 0.053333 0.625000 1.875000 0 0.625000 -1.875000 0
+	END$SEGS
+REGRESSION END

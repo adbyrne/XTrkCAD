@@ -22,6 +22,7 @@
 #include "common.h"
 #include "cars/carsprivate.h"
 #include "fileio.h"   /* PARAM_CUSTOM */
+#include "trkseg.h"
 
 /* -----------------------------------------------------------------------
  * Call log
@@ -52,6 +53,7 @@ static BOOL_T saveRet;
 static int saveCalls;
 static void *segFreed;          /* protoSegPtr once MyFree() has it */
 static void *segPtr;
+static BOOL_T segContentsFreed; /* FreeFilledDraw() ran on it first */
 
 static carProto_t existingProto;
 static carPart_t existingPart;
@@ -91,8 +93,19 @@ static void Disown(void *p)
 void *MyMalloc(size_t n) { return calloc(1, n); }
 void MyFree(void *p)
 {
-	if (p != NULL && p == segPtr) { segFreed = p; }
+	if (p != NULL && p == segPtr) {
+		assert_true(segContentsFreed);
+		segFreed = p;
+	}
 	free(p);
+}
+void FreeFilledDraw(int segCnt, trkSeg_p segs)
+{
+	(void)segCnt;
+	if (segs != NULL && (void *)segs == segPtr) {
+		assert_null(segFreed);
+		segContentsFreed = TRUE;
+	}
 }
 char *MyStrdup(const char *s) { return s ? strdup(s) : NULL; }
 
@@ -210,6 +223,7 @@ static int Setup(void **state)
 	saveRet = TRUE;
 	saveCalls = 0;
 	segFreed = NULL;
+	segContentsFreed = FALSE;
 	segPtr = NULL;
 	memset(&existingProto, 0, sizeof existingProto);
 	memset(&existingPart, 0, sizeof existingPart);

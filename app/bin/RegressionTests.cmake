@@ -122,7 +122,7 @@ endforeach()
 # The paramcheck test cases (RegressionParamCheck.<case>, script
 # regress-paramcheck-<case>.xtr). Set once: the home dirs, the tests and the
 # INPUT ERROR pattern below all use it.
-set(_xtrkcad_paramcheck_cases block wrong undo props gapsmax longname longkeep drawlen longsignal manage carnew carfind carsedit carsdelete carscsv carsproto jsonnote todesign layers modify reports movebelow blockends splitops trimmerge blockmove switchmotor easement shorttracks trackclearance gapsturntable mapredraw custmgm paramsearch loadleak scaleleak carleak groupleak textleak record rescaleleak flipleak undoshape splitleak splitbezleak splitbezshort refreshleak textundoleak noteundoleak undotext cornuleak bezierleak compoundleak parallelleak designleak joinlineleak groupcornu)
+set(_xtrkcad_paramcheck_cases block wrong undo props gapsmax longname longkeep drawlen longsignal manage carnew carfind carsedit carsdelete carscsv carsproto jsonnote todesign layers modify reports movebelow blockends splitops trimmerge blockmove switchmotor easement shorttracks trackclearance gapsturntable mapredraw custmgm paramsearch loadleak scaleleak carleak groupleak textleak record rescaleleak flipleak undoshape splitleak splitbezleak splitbezshort refreshleak textundoleak noteundoleak undotext cornuleak bezierleak compoundleak parallelleak designleak joinlineleak groupcornu pierleak pierplace carbezleak custdelleak drawbezleak joincornu)
 foreach(_xtrkcad_paramcheck_case IN LISTS _xtrkcad_paramcheck_cases)
     list(APPEND _xtrkcad_regression_home_dirs "${XTRKCAD_REGRESSION_HOME_ROOT}/paramcheck-${_xtrkcad_paramcheck_case}")
 endforeach()
@@ -425,6 +425,23 @@ set_tests_properties(RegressionParamCheck.custmgm_seed PROPERTIES
 )
 set_tests_properties(RegressionParamCheck.custmgm PROPERTIES
     FIXTURES_REQUIRED "regression_install;regression_clean_homes;regression_custmgm_seed"
+    FAIL_REGULAR_EXPRESSION "NOTICE ID: MSG_PLAYBACK_LISTENTRY")
+# These use custom parts: no parameter file is loaded in a test's home. The
+# seed becomes the work directory's xtrkcad.cus
+foreach(_xtrkcad_seed_case pierplace carbezleak custdelleak)
+    set(_xtrkcad_seed_work "${XTRKCAD_REGRESSION_HOME_ROOT}/paramcheck-${_xtrkcad_seed_case}/.${XTRKCAD_BIN}")
+    add_test(NAME RegressionParamCheck.${_xtrkcad_seed_case}_seed
+        COMMAND sh -c "mkdir -p '${_xtrkcad_seed_work}' && cp '${_xtrkcad_compare_dir}/${_xtrkcad_seed_case}-seed.cus' '${_xtrkcad_seed_work}/xtrkcad.cus'"
+    )
+    set_tests_properties(RegressionParamCheck.${_xtrkcad_seed_case}_seed PROPERTIES
+        FIXTURES_REQUIRED regression_clean_homes
+        FIXTURES_SETUP regression_${_xtrkcad_seed_case}_seed
+        LABELS "regression;regression-ci"
+    )
+    set_tests_properties(RegressionParamCheck.${_xtrkcad_seed_case} PROPERTIES
+        FIXTURES_REQUIRED "regression_install;regression_clean_homes;regression_${_xtrkcad_seed_case}_seed")
+endforeach()
+set_tests_properties(RegressionParamCheck.pierplace RegressionParamCheck.custdelleak PROPERTIES
     FAIL_REGULAR_EXPRESSION "NOTICE ID: MSG_PLAYBACK_LISTENTRY")
 # Every report saved to a file, checked against the expected text: the demos
 # only open and cancel them. A row the script selects has to exist.

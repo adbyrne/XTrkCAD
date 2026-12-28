@@ -1,0 +1,56 @@
+# Deleting a custom part, or replacing it in the Turnout Designer, frees its
+# segments (Development Issues #131). Both only marked the definition as
+# deleted (segCnt 0), and nothing freed the segments afterwards.
+# custdelleak-seed.cus, which the test copies into the work directory, has a
+# left and a right turnout and two structures, with 20 polygons each. A
+# deleted definition stays in its list, so memory can't be the same as
+# before: MEMCHECK max counts the blocks instead.
+VERSION 13
+DEMOINIT
+ORIG 0.000 0.000 0.000
+ROOMSIZE 40.000 x 20.000
+SCALE HO
+REDRAW
+NOTICEANSWER first
+# Edit the turnouts and keep their polygons (Yes). The new definitions have 40
+# polygons as well, so memory grows by more than that if the old ones aren't
+# freed. The first two rounds fill the caches. All four parts have to be there
+# after each round: Edit took a deleted definition for the other half of the
+# pair, and the third round lost a turnout.
+PARAMETER misc cmdCustmgm
+PARAMCHECK custmgm inx count 4
+PARAMETER custmgm inx 0
+PARAMETER custmgm edit
+PARAMETER turnout-designer ok
+PARAMCHECK turnout-designer window hidden
+PARAMETER custmgm ok
+PARAMETER misc cmdCustmgm
+PARAMCHECK custmgm inx count 4
+PARAMETER custmgm inx 0
+PARAMETER custmgm edit
+PARAMETER turnout-designer ok
+PARAMCHECK turnout-designer window hidden
+PARAMETER custmgm ok
+MEMCHECK mark
+PARAMETER misc cmdCustmgm
+PARAMCHECK custmgm inx count 4
+PARAMETER custmgm inx 0
+PARAMETER custmgm edit
+PARAMETER turnout-designer ok
+PARAMCHECK turnout-designer window hidden
+PARAMETER custmgm ok
+MEMCHECK max 39
+# Delete a structure: at least its 20 polygons are freed
+PARAMETER misc cmdCustmgm
+PARAMCHECK custmgm inx count 4
+PARAMETER custmgm inx 2
+PARAMETER custmgm delete
+PARAMCHECK custmgm inx count 3
+PARAMETER custmgm ok
+PARAMETER misc cmdCustmgm
+MEMCHECK mark
+PARAMETER custmgm inx 2
+PARAMETER custmgm delete
+PARAMCHECK custmgm inx count 2
+MEMCHECK max -20
+PARAMETER custmgm ok

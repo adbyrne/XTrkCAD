@@ -289,21 +289,24 @@ array of segments has to say who frees what (\devissue{114}).
 3. **Slots.** A slot past `max` is zero: `MyRealloc()` always allocates a new, zeroed block and
    moves the array, so no pointer into a dynamic array survives an append. A slot between `cnt` and
    `max` still holds what it held before `DYNARR_RESET`. Before an owning array is emptied, what
-   its slots own is freed (`FreeCornuSegs()`, `FreeCompoundSegs()`).
+   its slots own is freed (`FreeCornuSegs()`, `FreeFilledDraw()`).
 4. **Copying.** A byte copy of segments is finished only when `CloneFilledDraw()` has run on it:
    it copies points and text, clears `bezSegs` and rebuilds the arcs. `CopyPoly()` copies points
    and text but leaves `bezSegs` shared; the definition constructors (`CreateNewTurnout()`,
    `CreateNewStructure()`) clear `bezSegs` themselves before they rebuild. A copy that is moved or
    rotated (`MoveSegs()`, `RotateSegs()`, `FlipSegs()` rebuild the arcs in place) is detached first
    with `DYNARR_INIT( trkSeg_t, seg.bezSegs )`.
-5. **Undo.** Undo never stores derived data. Compounds store copies of their definition
-   (`StoreCompound()`, `ReplayCompound()` rebuilds the arcs). Bezier and Cornu tracks store none:
+5. **Undo.** Undo never stores derived data. Compounds store copies of their definition, title,
+   paths and pier name (`StoreCompound()`, `ReplayCompound()` rebuilds the arcs). Bezier and Cornu tracks store none:
    `keepData` puts the live arrays back after a snapshot is read, and `rebuildSegs` regenerates them
    (\ref track-objects-trackcmd "trackCmd_t", \devissue{110}).
 6. **Freeing.** Owned members are freed by segment type, and only where the memory really goes:
    `deleteTrk` (called from `FreeTrack()`), `releaseData`, or when an old array is replaced.
-   `FreeFilledDraw()` frees points and text only; `FreeCompoundSegs()` (`compound.c`) also frees
-   the arcs, and is the one to use for a compound's or a definition's own array.
+   `FreeFilledDraw()` frees all three (points, text and arcs) and is the counterpart of
+   `CloneFilledDraw()`: compounds, definitions, draws and cars all use it (\devissue{131}).
+   `EmptyDefinition()` (`compound.c`) frees the segments of a deleted turnout or structure
+   definition. The definition stays in its list with `segCnt` 0, as the hot bar and Refresh keep
+   pointers to it, so code that walks the list has to skip it.
 7. **Producers borrow.** `ConvertToArcs()` and the Cornu Bezier context (`CallCornu0()`,
    `new_bezctx_xtrkcad()`) fill an array that its owner has emptied. They never free it.
    `new_bezctx_xtrkcad()` takes only an array without storage: the owner frees it first
@@ -313,7 +316,8 @@ array of segments has to say who frees what (\devissue{114}).
    into a private array and copies only plain lines and arcs into it (`MakeParallelBezier()`,
    `MakeParallelCornu()`, and the turnout designer's `CallCornuNoBez()`).
 
-**Known exceptions**, not yet following these rules: other users of `tempSegs_da`, and cars.
+**Known exceptions**, not yet following these rules: other users of `tempSegs_da`
+(\devissue{132}).
 
 To check a change against the rules: run the `*leak` ParamCheck tests (\ref regression-tests) on
 the AddressSanitizer build. A use-after-free means a pointer was freed while another array still

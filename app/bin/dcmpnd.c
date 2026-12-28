@@ -122,7 +122,7 @@ static BOOL_T RefreshCompound1(
 	UndoModify( trk );
 	struct extraDataCompound_t *xx = GET_EXTRA_DATA(trk, T_NOTRACK,
 	                                 extraDataCompound_t);
-	FreeCompoundSegs( xx->segCnt, xx->segs );
+	FreeFilledDraw( xx->segCnt, xx->segs );
 	MyFree( xx->segs );
 	xx->segCnt = to->segCnt;
 	xx->segs = (trkSeg_p)MyMalloc( xx->segCnt * sizeof *(trkSeg_p)0 );
@@ -447,15 +447,26 @@ static int CompoundCustMgmProc(
 		} else {
 			int inx;
 			for (inx=0; inx<turnoutInfo_da.cnt && to!=turnoutInfo(inx); inx++);
-			if ( inx > 0 &&
-			     turnoutInfo(inx-1)->customInfo &&
-			     strcmp( to->customInfo, turnoutInfo(inx-1)->customInfo ) == 0 ) {
+			// The other half of a left/right pair is next to it. A deleted
+			// definition stays in the list, so after an earlier edit the one
+			// before can be a leftover: then the one after is the other half
+			// (Development Issues #131)
+			turnoutInfo_t * prev = inx > 0 ? turnoutInfo(inx-1) : NULL;
+			turnoutInfo_t * next = inx < turnoutInfo_da.cnt-1 ?
+			                       turnoutInfo(inx+1) : NULL;
+			if ( prev && ( prev->customInfo == NULL ||
+			               strcmp( to->customInfo, prev->customInfo ) != 0 ) ) {
+				prev = NULL;
+			}
+			if ( next && ( next->customInfo == NULL ||
+			               strcmp( to->customInfo, next->customInfo ) != 0 ) ) {
+				next = NULL;
+			}
+			if ( prev && ( prev->segCnt > 0 || next == NULL ) ) {
 				to2 = to;
-				to = turnoutInfo(inx-1);
-			} else if ( inx < turnoutInfo_da.cnt-1 &&
-			            turnoutInfo(inx+1)->customInfo &&
-			            strcmp( to->customInfo, turnoutInfo(inx+1)->customInfo ) == 0 ) {
-				to2 = turnoutInfo(inx+1);
+				to = prev;
+			} else if ( next ) {
+				to2 = next;
 			}
 			EditCustomTurnout( to, to2 );
 		}
@@ -463,7 +474,7 @@ static int CompoundCustMgmProc(
 	case CUSTMGM_CAN_DELETE:
 		return TRUE;
 	case CUSTMGM_DO_DELETE:
-		to->segCnt = 0;
+		EmptyDefinition( to );
 		return TRUE;
 	case CUSTMGM_GET_TITLE:
 		ParseCompoundTitle( to->title, &mP, &mL, &pP, &pL, &nP, &nL );

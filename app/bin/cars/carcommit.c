@@ -38,6 +38,7 @@
 #include "fileio.h"
 
 #include "carsprivate.h"
+#include "trkseg.h"
 
 
 /* --- atomic commit ------------------------------------------------------ *
@@ -233,7 +234,8 @@ CommitStaged( const commitPlan_t *plan, commitSaveFn_t save, void *saveCtx,
 	res.itemsCreated  = nCreated;
 	res.nextItemIndex = plan->itemIndexStart + nCreated;
 	if ( createdItems != NULL ) { MyFree( createdItems ); }
-	if ( plan->protoSegPtr != NULL ) { MyFree( plan->protoSegPtr ); }
+	FreeFilledDraw( plan->protoSegCnt, plan->protoSegPtr );
+	MyFree( plan->protoSegPtr );
 	if ( out != NULL ) { *out = res; }
 	return TRUE;
 
@@ -254,7 +256,8 @@ fail:
 	if ( createdProto != NULL ) {
 		CarProtoDelete( createdProto );
 	}
-	if ( plan->protoSegPtr != NULL ) { MyFree( plan->protoSegPtr ); }
+	FreeFilledDraw( plan->protoSegCnt, plan->protoSegPtr );
+	MyFree( plan->protoSegPtr );
 	if ( out != NULL ) { memset( out, 0, sizeof *out ); }
 	return FALSE;
 }

@@ -100,18 +100,15 @@ typedef struct {
 		(DA).max = 0; \
 		(DA).cnt = 0; }
 /**
-* Removes N'th member from DA
-* (Not used)
+* Removes N'th member from DA and moves the later ones down
+* Does nothing if there is no N'th member
 */
 #define DYNARR_REMOVE(T,DA,N) \
-		{ \
-		 { if ((DA).cnt-1 > (N)) { \
-				for (int i=(N);i<(DA).cnt-1;i++) { \
+		{ if ((N) >= 0 && (N) < (DA).cnt) { \
+			for (int i=(N);i<(DA).cnt-1;i++) { \
 				(((T*)(DA).ptr)[i])= (((T*)(DA).ptr)[i+1]); \
-				} \
 			} \
-		 } \
-		if ((DA).cnt>=(N)) (DA).cnt--; \
-		}
+			(DA).cnt--; \
+		} }
 
 #endif

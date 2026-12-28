@@ -3145,13 +3145,15 @@ static void MapCheckPlayback(char *line)
 }
 
 /*
- * MEMCHECK mark | same: "mark" remembers how many bytes and how many blocks
+ * MEMCHECK mark | same | max <n>: "mark" remembers how many bytes and blocks
  * MyMalloc() has out; "same" fails if more of either are out than at the
  * mark. Blocks are counted too because a block of 0 bytes adds no bytes
  * (Development Issues #113). Loading a layout and
  * clearing it again should leave nothing behind, so a script loads and
  * clears once to fill the caches, marks, then loads and clears again
- * (Development Issues #105).
+ * (Development Issues #105). "max" fails if more than <n> blocks more are
+ * out than at the mark; <n> can be negative, for a step that has to free
+ * something (Development Issues #131).
  */
 static void MemCheckPlayback(char *line)
 {
@@ -3169,17 +3171,21 @@ static void MemCheckPlayback(char *line)
 		markCount = liveCount;
 		return;
 	}
-	if (strncmp(line, "same", 4) != 0) {
+	long maxBlocks = 0;
+	BOOL_T bMax = (strncmp(line, "max ", 4) == 0);
+	if (bMax) {
+		maxBlocks = atol(line + 4);
+	} else if (strncmp(line, "same", 4) != 0) {
 		lprintf("  FAIL: MEMCHECK %d: unknown check: %s\n", paramLineNum, line);
 		nRegressionFail++;
-		return;
-	}
-	if (live <= mark && liveCount <= markCount) {
 		return;
 	}
 	// Signed: one can grow while the other shrinks
 	long moreBytes = (long)live - (long)mark;
 	long moreBlocks = (long)liveCount - (long)markCount;
+	if (moreBlocks <= maxBlocks && (bMax || moreBytes <= 0)) {
+		return;
+	}
 	if (bRunTests) {
 		lprintf("  FAIL: MEMCHECK %d: %ld more bytes and %ld more blocks allocated than at the mark (%zu bytes, %zu blocks)\n",
 		        paramLineNum, moreBytes, moreBlocks, mark, markCount);

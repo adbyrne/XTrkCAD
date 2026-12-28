@@ -733,6 +733,15 @@ EXPORT void CloneFilledDraw(
 }
 
 
+/**
+ * Free what an array of segments owns, by segment type: the points of a
+ * polygon, the string of a text and the arcs of a Bezier segment. The
+ * counterpart of CloneFilledDraw(). Only for an array that owns all of it,
+ * not for a byte copy that still shares it (Development Issues #131).
+ *
+ * \param segCnt IN number of segments
+ * \param segs IN OUT the segments; the array itself is not freed
+ */
 EXPORT void FreeFilledDraw(
         int segCnt,
         trkSeg_p segs )
@@ -757,6 +766,10 @@ EXPORT void FreeFilledDraw(
 				MyFree(sp->u.t.string);
 			}
 			sp->u.t.string = NULL;
+			break;
+		case SEG_BEZTRK:
+		case SEG_BEZLIN:
+			DYNARR_FREE( trkSeg_t, sp->bezSegs );
 			break;
 		default:
 			break;
@@ -2149,10 +2162,16 @@ EXPORT void DrawSegsDA(
 /*
  * Free dynamic storage added to each of an array of Track Segments.
  * tempSegs_da keeps its buffer; any other array is freed, also when it is
- * empty (Development Issues #114).
+ * empty (Development Issues #114). The text in tempSegs_da is left alone: it
+ * can be borrowed from an object (Development Issues #132).
  */
 EXPORT void CleanSegs(dynArr_t * seg_p)
 {
+	if ( seg_p != &tempSegs_da ) {
+		FreeFilledDraw( seg_p->cnt, seg_p->ptr );
+		DYNARR_FREE( trkSeg_t, *seg_p );
+		return;
+	}
 	for (int i=0; i<seg_p->cnt; i++) {
 		trkSeg_p t = &DYNARR_N(trkSeg_t,* seg_p,i);
 		if (t->type == SEG_BEZLIN || t->type == SEG_BEZTRK) {
@@ -2165,11 +2184,7 @@ EXPORT void CleanSegs(dynArr_t * seg_p)
 		}
 	}
 
-	if ( seg_p == &tempSegs_da ) {
-		DYNARR_RESET( trkSeg_t, *seg_p );
-	} else {
-		DYNARR_FREE( trkSeg_t, *seg_p );
-	}
+	DYNARR_RESET( trkSeg_t, *seg_p );
 }
 
 
