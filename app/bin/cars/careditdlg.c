@@ -2753,8 +2753,8 @@ static char *CarDlgExtractNotes( void )
  * copy it verbatim. Otherwise scale the model-scale authoring outline
  * carProtoSegPtr up to real-world and apply flip (the former CarDlgAutoCreate-
  * Proto transform). Falls back to a generated dummy box when no outline
- * exists. Always yields an OWNED heap buffer (CommitStaged frees it) and sets
- * *segCntP. */
+ * exists. Always yields an OWNED heap buffer, whose segments own their points,
+ * text and arcs (CommitStaged frees them all), and sets *segCntP. */
 static trkSeg_p CarDlgBuildProtoSegs( const carDim_t *protoDim, long typeVal,
                                       wIndex_t *segCntP )
 {
@@ -2765,6 +2765,7 @@ static trkSeg_p CarDlgBuildProtoSegs( const carDim_t *protoDim, long typeVal,
 		wIndex_t cnt = carDlgSegs_da.cnt;
 		*segCntP = cnt;
 		owned = (trkSeg_p)memdup( &carDlgSegs(0), cnt * sizeof carDlgSegs(0) );
+		CloneFilledDraw( cnt, owned, FALSE );
 		return owned;
 	}
 
@@ -2772,6 +2773,8 @@ static trkSeg_p CarDlgBuildProtoSegs( const carDim_t *protoDim, long typeVal,
 		DIST_T ratio = GetScaleRatio( carDlgScaleInx );
 		wIndex_t cnt = carProtoSegCnt;
 		owned = (trkSeg_p)memdup( carProtoSegPtr, cnt * sizeof *carProtoSegPtr );
+		/* its own points: they are rescaled and rotated in place */
+		CloneFilledDraw( cnt, owned, FALSE );
 		RescaleSegs( cnt, owned, ratio, ratio, ratio );
 		if ( carDlgFlipToggle ) {
 			coOrd pos;
@@ -2790,6 +2793,7 @@ static trkSeg_p CarDlgBuildProtoSegs( const carDim_t *protoDim, long typeVal,
 		                               carDlgBodyColor );
 		*segCntP = dumCnt;
 		owned = (trkSeg_p)memdup( dumPtr, dumCnt * sizeof *dumPtr );
+		CloneFilledDraw( dumCnt, owned, FALSE );
 		return owned;
 	}
 }

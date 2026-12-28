@@ -322,6 +322,22 @@ bug:
   two Bezier segments, where the short half is dropped. `undoshape` checks the shapes Undo and Redo give back, with a
   `REGRESSION` block after each step: a structure with polygons, text and a Bezier line, and a
   polygon draw, flipped and rescaled.
+  `pierleak` loads a pier, moves and deletes it, with Undo, Redo and Undo after each, and clears the
+  layout (\devissue{131}): the pier's name belongs to the compound, and nothing freed it. The
+  compare after it checks that Undo gives the name back.
+  `pierplace` places a pier from a set of three heights, choosing number 3 in the status bar's Pier
+  Number list, with the same Undo steps and memory check, and compares its name and height. The set
+  is a custom part, `testfiles/pierplace-seed.cus`, which the test copies into the work directory.
+  `carbezleak`, `custdelleak` and `drawbezleak` check that segments are freed with all they own
+  (\devissue{131}): `carbezleak` is `carleak` with a Bezier line in the cars' outline;
+  `custdelleak` edits a pair of custom turnouts in the Turnout Designer three times and deletes a
+  custom structure, with `MEMCHECK max` as the deleted definitions stay in their list;
+  `drawbezleak` rescales and deletes draws of several segments with Bezier lines, with Undo, Redo
+  and Undo after each. The first two have a seed file as `pierplace` has.
+  `joincornu` extends tracks (Modify, right drag) with Cornu easements on, the only way into the
+  Cornu branch of `JoinTracks()` (\devissue{131}). For four of the extends the Cornu solver really
+  fails ("Create Cornu Failed"). Which ones fail depends on rounding, so the test checks what holds
+  either way: Undo gives back the layout and memory doesn't grow.
   `textundoleak` and `noteundoleak` do the same for text (\devissue{122}): each changes the text
   of a text object (field 4 of the Describe dialog) or of a text, link, file or JSON note, then
   Undo, Redo and Undo, round after round. The snapshot keeps its own copy of the strings, so the

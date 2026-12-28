@@ -2699,6 +2699,8 @@ static void OutputTurnoutDef(
         char * customInfoP	)
 {
 	turnoutInfo_t *to;
+	trkSeg_p oldSegs = NULL;
+	wIndex_t oldSegCnt = 0;
 
 	BuildTrimedTitle( tempCustom, "\t", newTurnManufacturer,
 	                  bFirst ? newTurnLeftDesc : newTurnRightDesc,
@@ -2713,6 +2715,11 @@ static void OutputTurnoutDef(
 		CopyNonTracks( customTurnout );
 	}
 	if ( customTurnout ) {
+		// CopyNonTracks() lent its points and text to tempSegs_da, so its
+		// segments are freed below, once they are copied and written
+		oldSegs = customTurnout->segs;
+		oldSegCnt = customTurnout->segCnt;
+		customTurnout->segs = NULL;
 		customTurnout->segCnt = 0;
 	}
 
@@ -2729,6 +2736,11 @@ static void OutputTurnoutDef(
 		WriteCompoundPathsEndPtsSegs( f, pp->paths,
 		                              tempSegs_da.cnt, &tempSegs(0),
 		                              TempEndPtsCount(), TempEndPt(0) );
+	}
+	if ( oldSegs ) {
+		DYNARR_RESET( trkSeg_t, tempSegs_da );
+		FreeFilledDraw( oldSegCnt, oldSegs );
+		MyFree( oldSegs );
 	}
 }
 

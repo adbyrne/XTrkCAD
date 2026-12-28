@@ -149,7 +149,7 @@ EXPORT turnoutInfo_t * CreateNewStructure(
 	}
 	to->endCnt = 0;
 	SetParamPaths( to, NULL );
-	FreeCompoundSegs( oldSegCnt, oldSegs );
+	FreeFilledDraw( oldSegCnt, oldSegs );
 	MyFree( oldSegs );
 	MyFree( oldPaths );
 	MyFree( oldLabel );
@@ -177,7 +177,7 @@ StructureDelete(void *structure)
 {
 	turnoutInfo_t * to = (turnoutInfo_t *)structure;
 	MyFree(to->title);
-	FreeCompoundSegs(to->segCnt, to->segs);
+	FreeFilledDraw(to->segCnt, to->segs);
 	MyFree(to->segs);
 
 	if (to->special) {
@@ -497,6 +497,11 @@ static wBool_t CompareStruct( track_cp trk1, track_cp trk2 )
 	REGRESS_CHECK_POS( "DescOrig", xx1, xx2, descriptionOrig ) */
 	REGRESS_CHECK_POS( "DescOff", xx1, xx2, descriptionOff )
 	REGRESS_CHECK_POS( "DescSize", xx1, xx2, descriptionSize )
+	REGRESS_CHECK_INT( "Special", xx1, xx2, special )
+	if ( xx1->special == TOpier ) {
+		REGRESS_CHECK_DIST( "PierHeight", xx1, xx2, u.pier.height )
+		REGRESS_CHECK_STR( "PierName", xx1, xx2, u.pier.name )
+	}
 	return CompareSegs( xx1->segs, xx1->segCnt, xx2->segs, xx2->segCnt );
 }
 
@@ -541,9 +546,9 @@ static trackCmd_t structureCmds = {
 };
 
 static paramData_t pierPLs[] = {
-	{	PD_COMBOLIST, &pierListInx, "inx", 0, I2VP(50), N_("Pier Number") }
+	{	PD_COMBOLIST, &pierListInx, "piernumber", PDO_NOPREF|PDO_LISTINDEX, I2VP(50), N_("Pier Number") }
 };
-static paramGroup_t pierPG = { "pier", 0, pierPLs, COUNT( pierPLs ) };
+static paramGroup_t pierPG = { "pier", PGO_FULLDIALOGFROMBUILDER, pierPLs, COUNT( pierPLs ) };
 #define pierL (pierPLs[0].control)
 
 static void ShowPierL( void )
@@ -557,7 +562,7 @@ static void ShowPierL( void )
 		wIndex_t currInx = wListGetIndex( pierL );
 		wListClear( pierL );
 		for (int inx=0; inx<curStructure->u.pierInfo.cnt; inx++) {
-			wListAddValue( pierL, curStructure->u.pierInfo.info[inx].name, NULL, NULL );
+			wComboBoxAddValue( pierL, curStructure->u.pierInfo.info[inx].name, NULL );
 		}
 		if ( currInx < 0 ) {
 			currInx = 0;

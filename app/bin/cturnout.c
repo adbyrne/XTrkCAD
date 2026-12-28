@@ -178,7 +178,7 @@ EXPORT turnoutInfo_t* CreateNewTurnout(
 	} else {
 		to->contentsLabel = curSubContents;
 	}
-	FreeCompoundSegs(oldSegCnt, oldSegs);
+	FreeFilledDraw(oldSegCnt, oldSegs);
 	MyFree(oldSegs);
 	MyFree(oldEndPt);
 	MyFree(oldPaths);
@@ -214,7 +214,7 @@ DeleteTurnout(void* toInfo)
 {
 	turnoutInfo_t* to = (turnoutInfo_t*)toInfo;
 	MyFree(to->title);
-	FreeCompoundSegs(to->segCnt, to->segs);
+	FreeFilledDraw(to->segCnt, to->segs);
 	MyFree(to->segs);
 	MyFree(to->endPt);
 	MyFree(to->paths);
@@ -1327,7 +1327,7 @@ foundSeg:
 	xx->segCnt = tempSegs_da.cnt;
 	xx->segs = (trkSeg_p)memdup(&tempSegs(0), tempSegs_da.cnt * sizeof tempSegs(0));
 	CloneFilledDraw(xx->segCnt, xx->segs, TRUE);
-	FreeCompoundSegs(oldSegCnt, oldSegs);
+	FreeFilledDraw(oldSegCnt, oldSegs);
 	MyFree(oldSegs);
 	// The copies in tempSegs_da built their own arcs (MoveSegs() above);
 	// free them, so no slot keeps a pointer that CleanSegs() could free again
@@ -2036,6 +2036,10 @@ static BOOL_T MakeParallelTurnout(
 			xx->pathNoCombine = yy->pathNoCombine;
 
 			xx->u = yy->u;
+			if ( xx->special == TOpier ) {
+				// The parallel copy owns its name
+				xx->u.pier.name = MyStrdup( yy->u.pier.name );
+			}
 
 			SetDescriptionOrig(*newTrk);
 			xx->descriptionOff = zero;

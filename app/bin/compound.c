@@ -404,6 +404,23 @@ char * CompoundGetTitle( const turnoutInfo_t * to )
 }
 
 
+/**
+ * Empty a definition: free its segments and mark it as deleted (segCnt 0).
+ * The definition itself stays in its list, as the hot bar and Refresh keep
+ * pointers to it, and a placed turnout borrows its customInfo (Development
+ * Issues #131).
+ *
+ * \param to IN OUT the definition
+ */
+EXPORT void EmptyDefinition( turnoutInfo_t * to )
+{
+	FreeFilledDraw( to->segCnt, to->segs );
+	MyFree( to->segs );
+	to->segs = NULL;
+	to->segCnt = 0;
+}
+
+
 EXPORT void CompoundClearDemoDefns( void )
 {
 	turnoutInfo_t * to;
@@ -413,14 +430,14 @@ EXPORT void CompoundClearDemoDefns( void )
 		to = turnoutInfo(inx);
 		if ( to->paramFileIndex == PARAM_CUSTOM
 		     && strcasecmp( GetScaleName(to->scaleInx), "DEMO" ) == 0 ) {
-			to->segCnt = 0;
+			EmptyDefinition( to );
 		}
 	}
 	for (inx=0; inx<structureInfo_da.cnt; inx++) {
 		to = structureInfo(inx);
 		if ( to->paramFileIndex == PARAM_CUSTOM
 		     && strcasecmp( GetScaleName(to->scaleInx), "DEMO" ) == 0 ) {
-			to->segCnt = 0;
+			EmptyDefinition( to );
 		}
 	}
 }
@@ -1193,28 +1210,16 @@ void DescribeCompound(
 
 
 /**
- * Free what the segments of a compound or a definition own: points and text
- * (FreeFilledDraw()) and the arcs of their Bezier segments, which
- * FreeFilledDraw() leaves. Only for an array whose Bezier segments own their
- * arcs: a compound's (NewCompound(), ReplayCompound(), RescaleCompound(),
- * RefreshCompound1(), SplitTurnoutCheck() clone or rebuild them) or a
- * definition's (CreateNewTurnout(), CreateNewStructure()).
+ * Free the name of a pier. The compound owns it: NewStructure() and
+ * ReadCompound() each give it a copy.
  *
- * \param segCnt IN number of segments
- * \param segs IN OUT the segments; the array itself is not freed
+ * \param xx IN OUT the compound's extra data
  */
-EXPORT void FreeCompoundSegs(
-        wIndex_t segCnt,
-        trkSeg_p segs )
+static void FreePierName( struct extraDataCompound_t * xx )
 {
-	if ( segs == NULL ) {
-		return;
-	}
-	FreeFilledDraw( segCnt, segs );
-	for ( trkSeg_p sp = segs; sp < segs + segCnt; sp++ ) {
-		if ( sp->type == SEG_BEZTRK || sp->type == SEG_BEZLIN ) {
-			DYNARR_FREE( trkSeg_t, sp->bezSegs );
-		}
+	if ( xx->special == TOpier ) {
+		MyFree( xx->u.pier.name );
+		xx->u.pier.name = NULL;
 	}
 }
 
@@ -1224,7 +1229,7 @@ void DeleteCompound(
 {
 	struct extraDataCompound_t *xx = GET_EXTRA_DATA(t, T_NOTRACK,
 	                                 extraDataCompound_t);
-	FreeCompoundSegs( xx->segCnt, xx->segs );
+	FreeFilledDraw( xx->segCnt, xx->segs );
 	// Even with no segments: NewCompound()'s memdup() of 0 bytes is still a
 	// block (Development Issues #113)
 	MyFree( xx->segs );
@@ -1234,6 +1239,7 @@ void DeleteCompound(
 	xx->title = NULL;
 	if (xx->paths) { MyFree( xx->paths ); }
 	xx->paths = NULL;
+	FreePierName( xx );
 }
 
 
@@ -1242,8 +1248,8 @@ void DeleteCompound(
  * UNDO (Development Issues #110)
  *
  * A compound owns its segment array and what the segments point to (polygon
- * points, text), its title and its paths. An Undo snapshot copies the extra
- * data byte for byte, so it would share them: an old array couldn't be freed
+ * points, text), its title, its paths and a pier's name. An Undo snapshot
+ * copies the extra data byte for byte, so it would share them: an old array couldn't be freed
  * after Rescale, Flip, Split or Refresh, and Undo would read an old pointer
  * over the live one. So a snapshot also keeps its own copy of all of them
  * (StoreCompound()), Undo rebuilds the object's from it (ReplayCompound()),
@@ -1263,10 +1269,11 @@ static void UndoAppend( const void * data, size_t size )
 }
 
 /**
- * Copy a compound's segments, with their points and text, its title and its
- * paths, for an Undo snapshot. Layout: the count, the segments as they are,
- * then for each polygon its points and for each text its string, then the
- * title, then the paths, each after its size.
+ * Copy a compound's segments, with their points and text, its title, its
+ * paths and a pier's name, for an Undo snapshot. Layout: the count, the
+ * segments as they are, then for each polygon its points and for each text
+ * its string, then the title, the paths and the pier's name, each after its
+ * size.
  *
  * \param trk IN the compound
  * \param data OUT the copy, valid until the next call
@@ -1305,15 +1312,19 @@ BOOL_T StoreCompound( track_p trk, void ** data, long * len )
 	size = xx->paths ? GetPathsLength( xx->paths ) * (long)sizeof *xx->paths : 0;
 	UndoAppend( &size, sizeof size );
 	UndoAppend( xx->paths, size );
+	const char * pierName = xx->special == TOpier ? xx->u.pier.name : NULL;
+	size = pierName ? (long)strlen( pierName ) + 1 : 0;
+	UndoAppend( &size, sizeof size );
+	UndoAppend( pierName, size );
 	*data = &DYNARR_N( char, compoundUndo_da, 0 );
 	*len = compoundUndo_da.cnt;
 	return TRUE;
 }
 
 /**
- * Give a compound new segments, title and paths from an Undo snapshot's
- * copy (StoreCompound()). The snapshot is read again on every Undo or Redo,
- * so the object gets copies; the pointers in its extra data, read from the
+ * Give a compound new segments, title, paths and pier name from an Undo
+ * snapshot's copy (StoreCompound()). The snapshot is read again on every
+ * Undo or Redo, so the object gets copies; the pointers in its extra data, read from the
  * snapshot, are out of date and aren't used.
  *
  * \param trk IN the compound, with the snapshot's extra data
@@ -1358,7 +1369,8 @@ BOOL_T ReplayCompound( track_p trk, void * data, long len )
 		}
 		check += size;
 	}
-	for ( int inx = 0; inx < 2; inx++ ) {
+	// The title, the paths and the pier's name
+	for ( int inx = 0; inx < 3; inx++ ) {
 		long size;
 		if ( end - check < (long)sizeof size ) {
 			return FALSE;
@@ -1407,29 +1419,36 @@ BOOL_T ReplayCompound( track_p trk, void * data, long len )
 	memcpy( &size, cp, sizeof size );
 	cp += sizeof size;
 	xx->paths = size > 0 ? memdup( cp, size ) : NULL;
+	cp += size;
+	memcpy( &size, cp, sizeof size );
+	cp += sizeof size;
+	if ( xx->special == TOpier ) {
+		xx->u.pier.name = size > 0 ? memdup( cp, size ) : NULL;
+	}
 	// A pointer into the paths, worked out again from currPathIndex
 	xx->currPath = NULL;
 	return TRUE;
 }
 
 /**
- * Free the segments, title and paths a compound's extra data owns, before
- * Undo gives it the snapshot's copies (ReadObject(), cundo.c).
+ * Free the segments, title, paths and pier name a compound's extra data
+ * owns, before Undo gives it the snapshot's copies (ReadObject(), cundo.c).
  *
  * \param extra IN a copy of the compound's extra data
  */
 void ReleaseCompound( void * extra )
 {
 	struct extraDataCompound_t *xx = extra;
-	FreeCompoundSegs( xx->segCnt, xx->segs );
+	FreeFilledDraw( xx->segCnt, xx->segs );
 	MyFree( xx->segs );
 	MyFree( xx->title );
 	MyFree( xx->paths );
+	FreePierName( xx );
 }
 
 /**
- * Give a compound back its segments, title and paths after Undo read a
- * snapshot without a copy (a deleted object's) over its extra data.
+ * Give a compound back its segments, title, paths and pier name after Undo
+ * read a snapshot without a copy (a deleted object's) over its extra data.
  *
  * \param extra IN OUT the extra data read from the snapshot
  * \param live IN a copy of the extra data the compound had before
@@ -1443,6 +1462,9 @@ void KeepCompound( void * extra, const void * live )
 	xx->title = lx->title;
 	xx->paths = lx->paths;
 	xx->currPath = lx->currPath;
+	if ( lx->special == TOpier ) {
+		xx->u.pier.name = lx->u.pier.name;
+	}
 }
 
 
@@ -1764,7 +1786,7 @@ void RescaleCompound(
 	xx->segs = (trkSeg_p)memdup( xx->segs, xx->segCnt * sizeof xx->segs[0] );
 	CloneFilledDraw( xx->segCnt, xx->segs, TRUE );
 	RescaleSegs( xx->segCnt, xx->segs, ratio, ratio, ratio );
-	FreeCompoundSegs( xx->segCnt, oldSegs );
+	FreeFilledDraw( xx->segCnt, oldSegs );
 	MyFree( oldSegs );
 }
 
