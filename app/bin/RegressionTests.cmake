@@ -122,7 +122,7 @@ endforeach()
 # The paramcheck test cases (RegressionParamCheck.<case>, script
 # regress-paramcheck-<case>.xtr). Set once: the home dirs, the tests and the
 # INPUT ERROR pattern below all use it.
-set(_xtrkcad_paramcheck_cases block wrong undo props gapsmax longname longkeep drawlen longsignal manage carnew carfind carsedit carsdelete carscsv carsproto jsonnote todesign layers modify reports movebelow blockends splitops trimmerge blockmove switchmotor easement shorttracks trackclearance gapsturntable mapredraw custmgm paramsearch loadleak scaleleak carleak outlineleak outlinekeep groupleak textleak record rescaleleak flipleak undoshape splitleak splitbezleak splitbezshort refreshleak textundoleak noteundoleak undotext cornuleak bezierleak compoundleak parallelleak designleak joinlineleak groupcornu pierleak pierplace carbezleak custdelleak drawbezleak joincornu)
+set(_xtrkcad_paramcheck_cases block wrong undo props gapsmax longname longkeep drawlen longsignal manage carnew carfind carsedit carsdelete carscsv carsproto jsonnote todesign layers modify reports movebelow blockends splitops trimmerge blockmove switchmotor easement shorttracks trackclearance gapsturntable mapredraw custmgm paramsearch loadleak scaleleak carleak outlineleak outlinekeep groupleak textleak record rescaleleak flipleak undoshape splitleak splitbezleak splitbezshort refreshleak textundoleak noteundoleak undotext cornuleak bezierleak compoundleak parallelleak designleak joinlineleak groupcornu pierleak pierplace carbezleak custdelleak drawbezleak joincornu drawpolyleak parpolyleak movedrawleak groupdrawleak groupkeep readsegsleak)
 foreach(_xtrkcad_paramcheck_case IN LISTS _xtrkcad_paramcheck_cases)
     list(APPEND _xtrkcad_regression_home_dirs "${XTRKCAD_REGRESSION_HOME_ROOT}/paramcheck-${_xtrkcad_paramcheck_case}")
 endforeach()
@@ -596,10 +596,11 @@ if(NOT WIN32)
 endif()
 # A script line that doesn't parse ends the script with an INPUT ERROR
 # notice, and the test still passed. Added to each test's own pattern, set
-# above, since setting the property replaces it. Not "wrong", which has to fail.
+# above, since setting the property replaces it. Not "wrong", which has to fail,
+# or "readsegsleak", whose bad lines are on purpose.
 if(NOT WIN32)
     set(_xtrkcad_paramcheck_input_cases ${_xtrkcad_paramcheck_cases})
-    list(REMOVE_ITEM _xtrkcad_paramcheck_input_cases wrong)
+    list(REMOVE_ITEM _xtrkcad_paramcheck_input_cases wrong readsegsleak)
     foreach(_xtrkcad_paramcheck_case IN LISTS _xtrkcad_paramcheck_input_cases)
         get_test_property("RegressionParamCheck.${_xtrkcad_paramcheck_case}"
             FAIL_REGULAR_EXPRESSION _xtrkcad_fail_regex)

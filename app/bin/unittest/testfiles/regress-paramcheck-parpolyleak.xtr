@@ -1,0 +1,55 @@
+# Drag Parallel over a polyline: every mouse move builds a new preview, and
+# its points were never freed (Development Issues #132). On the release the
+# points were freed first and read afterwards for the ends of the new line.
+# The release is undone. The first two rounds fill the caches.
+VERSION 13 5.4.0
+DEMOINIT
+ROOMSIZE 80.000000 x 60.000000
+SCALE HO
+DRAW 1 0 0 0 0 0.000000 0.000000 0 0.000000
+	Y4 0 0.062500 4 2 
+		10.000000 20.000000 0
+		20.000000 20.000000 0
+		25.000000 25.000000 0
+		35.000000 25.000000 0
+	END$SEGS
+REDRAW
+UNDORESUME
+PARAMETER misc cmdDeselectAll
+COMMAND ParallelLine
+PARAMETER parallel separation 2.000000
+MOUSE 2 15.000 20.000
+MOUSE 3 15.000 21.000
+MOUSE 3 15.000 22.000
+MOUSE 3 15.000 23.000
+MOUSE 4 15.000 23.000
+UNDOSTEP
+PARAMETER misc cmdDeselectAll
+COMMAND ParallelLine
+PARAMETER parallel separation 2.000000
+MOUSE 2 15.000 20.000
+MOUSE 3 15.000 21.000
+MOUSE 3 15.000 22.000
+MOUSE 3 15.000 23.000
+MOUSE 4 15.000 23.000
+UNDOSTEP
+MEMCHECK mark
+PARAMETER misc cmdDeselectAll
+COMMAND ParallelLine
+PARAMETER parallel separation 2.000000
+MOUSE 2 15.000 20.000
+MOUSE 3 15.000 21.000
+MOUSE 3 15.000 22.000
+MOUSE 3 15.000 23.000
+MOUSE 4 15.000 23.000
+UNDOSTEP
+PARAMETER misc cmdDeselectAll
+COMMAND ParallelLine
+PARAMETER parallel separation 2.000000
+MOUSE 2 15.000 20.000
+MOUSE 3 15.000 21.000
+MOUSE 3 15.000 22.000
+MOUSE 3 15.000 23.000
+MOUSE 4 15.000 23.000
+UNDOSTEP
+MEMCHECK same
