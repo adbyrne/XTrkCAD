@@ -317,6 +317,11 @@ bug:
   again and again (\devissue{132}). `outlinekeep` draws a line while that dialog is open and
   compares the prototype it then saves with `outlinekeep-expected.xtp`: the outline has to be
   the imported one.
+  `drawpolyleak`, `parpolyleak`, `movedrawleak`, `groupdrawleak` and `readsegsleak` check the other
+  users of segment arrays (\devissue{132}): drawing polygons and boxes, dragging a parallel of a
+  polyline, moving and rotating a polygon and a text, grouping them, and reading a draw with a line
+  that doesn't parse (its `INPUT ERROR` is on purpose). `groupkeep` groups a structure without
+  replacing it, which must not move the polygon of the structure on the layout.
   `rescaleleak`, `flipleak`, `splitleak` and `refreshleak` check Undo (\devissue{110}):
   each Rescales, Flips, Splits (Shift) or Updates (Refresh) a turnout or structure, then Undo,
   Redo and Undo, round after round. An Undo snapshot keeps its own copy of a compound's segments,
