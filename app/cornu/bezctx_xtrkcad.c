@@ -204,8 +204,8 @@ new_bezctx_xtrkcad(dynArr_t * segArray, int ends[2], BOOL_T spots,
 	result->spot_size = spot_size;
 	result->track = TRUE;
 	/* The caller owns the array and has freed it (FreeCornuSegs()). Solving
-	 * into an array that still holds storage, such as tempSegs_da, would
-	 * lose that storage, so it is refused (Development Issues #114). */
+	 * into an array that still holds storage would lose that storage, so it
+	 * is refused (Development Issues #114). */
 	CHECK( result->segsArray->ptr == NULL );
 	DYNARR_RESET( trkSeg_t, *result->segsArray );
 

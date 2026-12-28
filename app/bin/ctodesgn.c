@@ -108,6 +108,11 @@ static paramDrawData_t designerDrawData = {
 static char * newTurnScaleName;
 static DIST_T newTurnTrackGauge;
 
+/** The turnout being designed. Owns its points, text and arcs: LoadSegs()
+ * starts it over with CleanSegs() (Development Issues #132) */
+static dynArr_t designSegs_da;
+#define designSegs(N) DYNARR_N( trkSeg_t, designSegs_da, N )
+
 static DIST_T radii[20];
 static coOrd points[20];
 static double angles[20];
@@ -944,7 +949,7 @@ static void AddRoadbedPieces(
 	if (last<=first) {
 		return;
 	}
-	sp = &tempSegs(inx);
+	sp = &designSegs(inx);
 	if ( sp->type == SEG_STRTRK ) {
 		DIST_T d1;
 		d0 = FindDistance( sp->u.l.pos[0], sp->u.l.pos[1] );
@@ -956,7 +961,7 @@ static void AddRoadbedPieces(
 		Translate( &p1, sp->u.l.pos[0], a0, d1 );
 		Translate( &p1, p1, a0+side, newTurnRoadbedWidth/2.0 );
 		if ( first==0 || last==32 ) {
-			for ( sq=&tempSegs(0); sq<&tempSegs(tempSegs_da.cnt); sq++ ) {
+			for ( sq=&designSegs(0); sq<&designSegs(designSegs_da.cnt); sq++ ) {
 				if ( sq->type == SEG_STRLIN ) {
 					a1 = FindAngle( sq->u.l.pos[0], sq->u.l.pos[1] );
 					a1 = NormalizeAngle( a1-a0+0.5 );
@@ -982,9 +987,9 @@ static void AddRoadbedPieces(
 			}
 		}
 	}
-	DYNARR_APPEND( trkSeg_t, tempSegs_da, 10 );
-	sp = &tempSegs(inx);
-	sq = &tempSegs(tempSegs_da.cnt-1);
+	DYNARR_APPEND( trkSeg_t, designSegs_da, 10 );
+	sp = &designSegs(inx);
+	sq = &designSegs(designSegs_da.cnt-1);
 	sq->lineWidth = newTurnRoadbedLineWidth;
 	sq->color = newTurnRoadbedColor;
 	if (sp->type == SEG_STRTRK) {
@@ -1021,7 +1026,7 @@ static void AddRoadbedToOneSide(
 {
 	unsigned long res;
 
-	res = ComputeTurnoutRoadbedSide( &tempSegs(0), trkCnt, inx, side,
+	res = ComputeTurnoutRoadbedSide( &designSegs(0), trkCnt, inx, side,
 	                                 newTurnRoadbedWidth );
 	if ( res == 0L ) {
 		return;
@@ -1044,9 +1049,9 @@ static void AddRoadbed( void )
 	if ( newTurnRoadbedWidth < newTurnTrackGauge ) {
 		return;
 	}
-	trkCnt = tempSegs_da.cnt;
+	trkCnt = designSegs_da.cnt;
 	for ( inx=0; inx<trkCnt; inx++ ) {
-		trkSeg_p sp = &tempSegs(inx);
+		trkSeg_p sp = &designSegs(inx);
 		if ( sp->type!=SEG_STRTRK && sp->type!=SEG_CRVTRK ) {
 			continue;
 		}
@@ -1144,7 +1149,7 @@ struct {
 
 /*
  * The Cornu curve from the start to the main end, solved only to find the
- * toe(s) on it. It must not be solved into tempSegs_da: CallCornu0() starts
+ * toe(s) on it. It must not be solved into designSegs_da: CallCornu0() starts
  * its target over without freeing it (new_bezctx_xtrkcad()), so the buffer
  * would be lost. Owned here; FreeCornuSegs() after the last lookup
  * (Development Issues #114).
@@ -1222,7 +1227,7 @@ static toDesignSchema_t * LoadCurvedCornuSegs(
 	cornuData.radius[3] = fabs(radii[2]);
 	cornuData.radius[5] = fabs(radii[1]);        /*Inner*/
 
-	DYNARR_RESET( trkSeg_t, tempSegs_da );
+	DYNARR_RESET( trkSeg_t, designSegs_da );
 
 	/*Map out the full outer curve */
 
@@ -1273,13 +1278,13 @@ static toDesignSchema_t * LoadCurvedCornuSegs(
 
 	static dynArr_t cornuSegs_da;
 
-	ClearSegs(&tempSegs_da);
+	ClearSegs(&designSegs_da);
 	ClearSegs(&cornuSegs_da);
 
 	/* Override if at zero radius at base don't compute end */
 	if (cornuData.radius[0] == 0.0) {
-		DYNARR_APPEND(trkSeg_t,tempSegs_da,1);
-		trkSeg_p temp_p = &DYNARR_LAST(trkSeg_t,tempSegs_da);
+		DYNARR_APPEND(trkSeg_t,designSegs_da,1);
+		trkSeg_p temp_p = &DYNARR_LAST(trkSeg_t,designSegs_da);
 		temp_p->type = SEG_STRTRK;
 		temp_p->color = wDrawColorBlack;
 		temp_p->lineWidth = 0.0;
@@ -1289,8 +1294,8 @@ static toDesignSchema_t * LoadCurvedCornuSegs(
 		                                    temp_p->u.l.pos[0].x,temp_p->u.l.pos[0].y,temp_p->u.l.pos[1].x,
 		                                    temp_p->u.l.pos[1].y  ) );
 	} else {
-		DYNARR_APPEND(trkSeg_t,tempSegs_da,1);
-		trkSeg_p temp_p = &DYNARR_LAST(trkSeg_t,tempSegs_da);
+		DYNARR_APPEND(trkSeg_t,designSegs_da,1);
+		trkSeg_p temp_p = &DYNARR_LAST(trkSeg_t,designSegs_da);
 		temp_p->type = SEG_CRVTRK;
 		temp_p->color = wDrawColorBlack;
 		temp_p->lineWidth = 0.0;
@@ -1314,12 +1319,12 @@ static toDesignSchema_t * LoadCurvedCornuSegs(
 		       points[0].x,points[0].y,end_points[0].x,end_points[0].y, \
 		       rp0.x,rp0.y,rp1.x,rp1.y) );
 
-		/* Base to Toe in tempSegs array */
+		/* Base to Toe in designSegs array */
 		CallCornuNoBez(&cornuData.pos[0],&cornuData.center[0],& cornuData.angle[0],
-		               &cornuData.radius[0],&tempSegs_da);
+		               &cornuData.radius[0],&designSegs_da);
 	}
 
-	int ToeSeg = tempSegs_da.cnt;
+	int ToeSeg = designSegs_da.cnt;
 
 	/* Toe to Outer in cornuSegs array */
 	CallCornuNoBez(&cornuData.pos[2],&cornuData.center[2],&cornuData.angle[2],
@@ -1364,8 +1369,8 @@ static toDesignSchema_t * LoadCurvedCornuSegs(
 
 	int OuterEndSeg = cornuSegs_da.cnt + ToeSeg;
 
-	/* Add to second cornu to tempSegs array */
-	AppendSegs(&tempSegs_da,&cornuSegs_da);
+	/* Add to second cornu to designSegs array */
+	AppendSegs(&designSegs_da,&cornuSegs_da);
 
 	/* Get ready to reuse cornuSegs array*/
 	ClearSegs(&cornuSegs_da);
@@ -1414,14 +1419,14 @@ static toDesignSchema_t * LoadCurvedCornuSegs(
 
 	int InnerEndSeg = cornuSegs_da.cnt + OuterEndSeg;
 
-	/*Add Third Part to tempSegs Array */
-	AppendSegs(&tempSegs_da,&cornuSegs_da);
+	/*Add Third Part to designSegs Array */
+	AppendSegs(&designSegs_da,&cornuSegs_da);
 
 
 	/* Safety - clear out cornu Array */
 	ClearSegs(&cornuSegs_da);
 
-	if (tempSegs_da.cnt >128 ) {
+	if (designSegs_da.cnt >128 ) {
 		NoticeMessage( MSG_TODSGN_CORNU_TOO_COMPLEX, _("Ok"), NULL );
 		return NULL;
 	}
@@ -1629,7 +1634,7 @@ static toDesignSchema_t * LoadWye3WayCornuSegs(
 
 	/* Ready to find Toe points */
 
-	DYNARR_RESET( trkSeg_t, tempSegs_da );
+	DYNARR_RESET( trkSeg_t, designSegs_da );
 	DIST_T radius = 0.0;
 	coOrd center = {0};
 	ANGLE_T angle;
@@ -1780,15 +1785,15 @@ static toDesignSchema_t * LoadWye3WayCornuSegs(
 
 	static dynArr_t cornuSegs_da;
 
-	ClearSegs(&tempSegs_da);
+	ClearSegs(&designSegs_da);
 	ClearSegs(&cornuSegs_da);
 
 	int Toe1Seg = 0, Toe2Seg = 0, CenterEndSeg = 0, LeftEndSeg = 0, RightEndSeg = 0;
 
 	/* Override if at zero radius at base don't compute end */
 	if (cornuData.radius[0] == 0.0) {
-		DYNARR_APPEND(trkSeg_t,tempSegs_da,1);
-		trkSeg_p temp_p = &DYNARR_LAST(trkSeg_t,tempSegs_da);
+		DYNARR_APPEND(trkSeg_t,designSegs_da,1);
+		trkSeg_p temp_p = &DYNARR_LAST(trkSeg_t,designSegs_da);
 		temp_p->type = SEG_STRTRK;
 		temp_p->color = wDrawColorBlack;
 		temp_p->lineWidth = 0.0;
@@ -1798,8 +1803,8 @@ static toDesignSchema_t * LoadWye3WayCornuSegs(
 		                                    temp_p->u.l.pos[0].x,temp_p->u.l.pos[0].y,temp_p->u.l.pos[1].x,
 		                                    temp_p->u.l.pos[1].y  ) );
 	} else {
-		DYNARR_APPEND(trkSeg_t,tempSegs_da,1);
-		trkSeg_p temp_p = &DYNARR_LAST(trkSeg_t,tempSegs_da);
+		DYNARR_APPEND(trkSeg_t,designSegs_da,1);
+		trkSeg_p temp_p = &DYNARR_LAST(trkSeg_t,designSegs_da);
 		temp_p->type = SEG_CRVTRK;
 		temp_p->color = wDrawColorBlack;
 		temp_p->lineWidth = 0.0;
@@ -1827,8 +1832,8 @@ static toDesignSchema_t * LoadWye3WayCornuSegs(
 	if (cornuData.radius[0] == 0.0) {
 		if ((cornuData.pos[0].x != cornuData.pos[1].x) ||
 		    (cornuData.pos[0].y != cornuData.pos[1].y)) {
-			DYNARR_APPEND(trkSeg_t,tempSegs_da,1);
-			trkSeg_p temp_p = &DYNARR_LAST(trkSeg_t,tempSegs_da);
+			DYNARR_APPEND(trkSeg_t,designSegs_da,1);
+			trkSeg_p temp_p = &DYNARR_LAST(trkSeg_t,designSegs_da);
 			temp_p->type = SEG_STRTRK;
 			temp_p->color = wDrawColorBlack;
 			temp_p->lineWidth = 0.0;
@@ -1838,14 +1843,14 @@ static toDesignSchema_t * LoadWye3WayCornuSegs(
 	} else if ((cornuData.pos[0].x != cornuData.pos[1].x) ||
 	           (cornuData.pos[0].y != cornuData.pos[1].y) ) {
 		CallCornuNoBez(&cornuData.pos[0],&cornuData.center[0],&cornuData.angle[0],
-		               &cornuData.radius[0],&tempSegs_da);
+		               &cornuData.radius[0],&designSegs_da);
 	}
 
-	Toe1Seg = tempSegs_da.cnt;
+	Toe1Seg = designSegs_da.cnt;
 
 	if (tdType == NTO_CORNU3WAY) {
 		if (newTurnToeR!=newTurnToeL) {
-			/* Toe1 to Toe2 in tempSegs array */
+			/* Toe1 to Toe2 in designSegs array */
 			if (cornuData.radius[0] == 0.0) {
 				DYNARR_APPEND(trkSeg_t,cornuSegs_da,1);
 				trkSeg_p temp_p = &DYNARR_LAST(trkSeg_t,cornuSegs_da);
@@ -1861,8 +1866,8 @@ static toDesignSchema_t * LoadWye3WayCornuSegs(
 			}
 
 			Toe2Seg = cornuSegs_da.cnt+Toe1Seg;
-			/* Add to second cornu to tempSegs array */
-			AppendSegs(&tempSegs_da,&cornuSegs_da);
+			/* Add to second cornu to designSegs array */
+			AppendSegs(&designSegs_da,&cornuSegs_da);
 			/* Get ready to reuse cornuSegs array*/
 			ClearSegs(&cornuSegs_da);
 		} else {
@@ -1911,8 +1916,8 @@ static toDesignSchema_t * LoadWye3WayCornuSegs(
 		}
 
 		CenterEndSeg = cornuSegs_da.cnt+Toe2Seg;
-		/* Add to second cornu to tempSegs array */
-		AppendSegs(&tempSegs_da,&cornuSegs_da);
+		/* Add to second cornu to designSegs array */
+		AppendSegs(&designSegs_da,&cornuSegs_da);
 		/* Get ready to reuse cornuSegs array*/
 		ClearSegs(&cornuSegs_da);
 	} else {
@@ -1963,8 +1968,8 @@ static toDesignSchema_t * LoadWye3WayCornuSegs(
 
 	LeftEndSeg = cornuSegs_da.cnt+CenterEndSeg;
 
-	/* Add to second cornu to tempSegs array */
-	AppendSegs(&tempSegs_da,&cornuSegs_da);
+	/* Add to second cornu to designSegs array */
+	AppendSegs(&designSegs_da,&cornuSegs_da);
 	/* Get ready to reuse cornuSegs array*/
 	ClearSegs(&cornuSegs_da);
 
@@ -2012,12 +2017,12 @@ static toDesignSchema_t * LoadWye3WayCornuSegs(
 
 	RightEndSeg = cornuSegs_da.cnt+LeftEndSeg;
 
-	/*Add Third Part to tempSegs Array */
-	AppendSegs(&tempSegs_da,&cornuSegs_da);
+	/*Add Third Part to designSegs Array */
+	AppendSegs(&designSegs_da,&cornuSegs_da);
 	/* Safety - clear out cornu Array */
 	ClearSegs(&cornuSegs_da);
 
-	if (tempSegs_da.cnt >128 ) {
+	if (designSegs_da.cnt >128 ) {
 		NoticeMessage( MSG_TODSGN_CORNU_TOO_COMPLEX, _("Ok"), NULL );
 		return NULL;
 	}
@@ -2144,7 +2149,7 @@ static toDesignSchema_t * LoadSegs(
 	wIndex_t segCnt = 0;
 	pp = dp->paths;
 
-	DYNARR_RESET( trkSeg_t, tempSegs_da );
+	CleanSegs( &designSegs_da );
 
 	if (bFirst) {
 		// Handle Left or only
@@ -2444,10 +2449,10 @@ static toDesignSchema_t * LoadSegs(
 		segCnt = (wIndex_t)strlen( segOrder );
 		CHECKMSG( segCnt%3 == 0, ( "%s", dp->label ) );
 		segCnt /= 3;
-		DYNARR_SET( trkSeg_t, tempSegs_da, segCnt );
-		memset( &tempSegs(0), 0, segCnt * sizeof tempSegs(0) );
+		DYNARR_SET( trkSeg_t, designSegs_da, segCnt );
+		memset( &designSegs(0), 0, segCnt * sizeof designSegs(0) );
 		for ( s=0; s<segCnt; s++ ) {
-			trkSeg_p segPtr = &tempSegs(s);
+			trkSeg_p segPtr = &designSegs(s);
 			segPtr->color = wDrawColorBlack;
 			if (*segOrder <= '9') {
 				p0 = *segOrder++ - '0';
@@ -2476,7 +2481,8 @@ static toDesignSchema_t * LoadSegs(
 
 	AddRoadbed();
 
-	if ( CheckPaths( tempSegs_da.cnt, &tempSegs(0), pp->paths, dp->label ) < 0 ) {
+	if ( CheckPaths( designSegs_da.cnt, &designSegs(0), pp->paths,
+	                 dp->label ) < 0 ) {
 		return NULL;
 	}
 	return pp;
@@ -2489,8 +2495,9 @@ static void CopyNonTracks( turnoutInfo_t * to )
 	for ( sp0=to->segs; sp0<&to->segs[to->segCnt]; sp0++ ) {
 		if ( sp0->type != SEG_STRTRK && sp0->type != SEG_CRVTRK
 		     && sp0->type != SEG_BEZTRK ) {
-			DYNARR_APPEND( trkSeg_t, tempSegs_da, 10 );
-			tempSegs(tempSegs_da.cnt-1) = *sp0;
+			DYNARR_APPEND( trkSeg_t, designSegs_da, 10 );
+			designSegs(designSegs_da.cnt-1) = *sp0;
+			CloneFilledDraw( 1, &designSegs(designSegs_da.cnt-1), FALSE );
 		}
 	}
 }
@@ -2603,7 +2610,7 @@ static wBool_t RenderNewTurnPage( int pageNr, void * data )
 	DrawRectangle( &newTurnout_d, newTurnout_d.orig, newTurnout_d.size,
 	               wDrawColorBlack, DRAW_CLOSED );
 
-	DrawSegsDA( &newTurnout_d, NULL, zero, 270.0, &tempSegs_da, newTurnTrackGauge,
+	DrawSegsDA( &newTurnout_d, NULL, zero, 270.0, &designSegs_da, newTurnTrackGauge,
 	            wDrawColorBlack, 0 );
 
 	for ( ep=0; ep<TempEndPtsCount(); ep++ ) {
@@ -2645,7 +2652,7 @@ static void NewTurnPrint(
 		CopyNonTracks( customTurnout1 );
 	}
 
-	GetSegBounds( zero, 0.0, tempSegs_da.cnt, &tempSegs(0), &orig, &size );
+	GetSegBounds( zero, 0.0, designSegs_da.cnt, &designSegs(0), &orig, &size );
 	tmp = orig.x; orig.x = orig.y; orig.y = tmp;
 
 	newTurnPrintFont = wStandardFont( F_TIMES, FALSE, FALSE );
@@ -2699,8 +2706,6 @@ static void OutputTurnoutDef(
         char * customInfoP	)
 {
 	turnoutInfo_t *to;
-	trkSeg_p oldSegs = NULL;
-	wIndex_t oldSegCnt = 0;
 
 	BuildTrimedTitle( tempCustom, "\t", newTurnManufacturer,
 	                  bFirst ? newTurnLeftDesc : newTurnRightDesc,
@@ -2715,16 +2720,15 @@ static void OutputTurnoutDef(
 		CopyNonTracks( customTurnout );
 	}
 	if ( customTurnout ) {
-		// CopyNonTracks() lent its points and text to tempSegs_da, so its
-		// segments are freed below, once they are copied and written
-		oldSegs = customTurnout->segs;
-		oldSegCnt = customTurnout->segCnt;
+		// designSegs_da has its own copies of what CopyNonTracks() added
+		FreeFilledDraw( customTurnout->segCnt, customTurnout->segs );
+		MyFree( customTurnout->segs );
 		customTurnout->segs = NULL;
 		customTurnout->segCnt = 0;
 	}
 
 	to = CreateNewTurnout( newTurnScaleName, tempCustom,
-	                       tempSegs_da.cnt, &tempSegs(0),
+	                       designSegs_da.cnt, &designSegs(0),
 	                       pp->paths,
 	                       TempEndPtsCount(), TempEndPt(0),
 	                       FALSE, options );
@@ -2734,13 +2738,8 @@ static void OutputTurnoutDef(
 		         options );
 		fprintf( f, "\tU5 %s\n", customInfoP );
 		WriteCompoundPathsEndPtsSegs( f, pp->paths,
-		                              tempSegs_da.cnt, &tempSegs(0),
+		                              designSegs_da.cnt, &designSegs(0),
 		                              TempEndPtsCount(), TempEndPt(0) );
-	}
-	if ( oldSegs ) {
-		DYNARR_RESET( trkSeg_t, tempSegs_da );
-		FreeFilledDraw( oldSegCnt, oldSegs );
-		MyFree( oldSegs );
 	}
 }
 
@@ -3248,8 +3247,8 @@ EXPORT void EditCustomTurnout( turnoutInfo_t * to, turnoutInfo_t * to1 )
 	if ( to ) {
 		LoadSegs( dp, TRUE );
 		segsDiff = FALSE;
-		if ( to->segCnt == tempSegs_da.cnt ) {
-			for ( sp0=to->segs,sp1=&tempSegs(0); (!segsDiff)
+		if ( to->segCnt == designSegs_da.cnt ) {
+			for ( sp0=to->segs,sp1=&designSegs(0); (!segsDiff)
 			      && sp0<&to->segs[to->segCnt]; sp0++,sp1++ ) {
 				switch (sp0->type) {
 				case SEG_STRLIN:
@@ -3328,8 +3327,8 @@ EXPORT void EditCustomTurnout( turnoutInfo_t * to, turnoutInfo_t * to1 )
 			radii[1] = - radii[1];
 		}
 		segsDiff = FALSE;
-		if ( to1->segCnt == tempSegs_da.cnt ) {
-			for ( sp0=to1->segs,sp1=&tempSegs(0); (!segsDiff)
+		if ( to1->segCnt == designSegs_da.cnt ) {
+			for ( sp0=to1->segs,sp1=&designSegs(0); (!segsDiff)
 			      && sp0<&to1->segs[to1->segCnt]; sp0++,sp1++ ) {
 				switch (sp0->type) {
 				case SEG_STRLIN:

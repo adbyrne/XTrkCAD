@@ -471,24 +471,26 @@ EXPORT void UngroupCompound(
 		if ( mp->inx != inx ) {
 			continue;
 		}
-		DYNARR_RESET( trkSeg_t, tempSegs_da );
+		dynArr_t newSegs_da;
+#define newSegs(N) DYNARR_N( trkSeg_t, newSegs_da, N )
+		DYNARR_INIT( trkSeg_t, newSegs_da );
 		DYNARR_RESET( char, pathPtr_da );
 		// Mark start of virtual EPs for this MergePt
 		epCnt1 = TempEndPtsCount();
 		for ( segInx=0; segInx<segCnt; segInx++ ) {
 			if ( refCount(segInx) == inx ) {
-				DYNARR_APPEND( trkSeg_t, tempSegs_da, 10 );
-				tempSegs(tempSegs_da.cnt-1) = xx->segs[segInx];
+				DYNARR_APPEND( trkSeg_t, newSegs_da, 10 );
+				newSegs(newSegs_da.cnt-1) = xx->segs[segInx];
 				// The copy gets its own arcs: MoveSegs() below rebuilds them and
 				// must not write into the compound's. They are freed once
 				// NewCompound() has cloned them
-				DYNARR_INIT( trkSeg_t, tempSegs(tempSegs_da.cnt-1).bezSegs );
+				DYNARR_INIT( trkSeg_t, newSegs(newSegs_da.cnt-1).bezSegs );
 				sprintf( message, "P%d", segInx );
 				off = pathPtr_da.cnt;
 				DYNARR_SET( char, pathPtr_da, off+(int)strlen(message)+4 );
 				strcpy( &pathPtr(off), message );
 				off = pathPtr_da.cnt-3;
-				pathPtr(off+0) = (char)tempSegs_da.cnt;
+				pathPtr(off+0) = (char)newSegs_da.cnt;
 				pathPtr(off+1) = '\0';
 				pathPtr(off+2) = '\0';
 				for ( ep=0; ep<2; ep++ ) {
@@ -518,19 +520,21 @@ EXPORT void UngroupCompound(
 		}
 		DYNARR_SET( char, pathPtr_da, pathPtr_da.cnt+1 );
 		pathPtr(pathPtr_da.cnt-1) = '\0';
-		CHECK ( tempSegs_da.cnt != 0 );
-		GetSegBounds( zero, 0, tempSegs_da.cnt, &tempSegs(0), &orig, &size );
+		CHECK ( newSegs_da.cnt != 0 );
+		GetSegBounds( zero, 0, newSegs_da.cnt, &newSegs(0), &orig, &size );
 		orig.x = -orig.x;
 		orig.y = -orig.y;
-		MoveSegs( tempSegs_da.cnt, &tempSegs(0), orig );
+		MoveSegs( newSegs_da.cnt, &newSegs(0), orig );
 		Rotate( &orig, zero, xx->angle );
 		orig.x = xx->orig.x - orig.x;
 		orig.y = xx->orig.y - orig.y;
 		track_p trk1 = NewCompound( T_TURNOUT, 0, orig, xx->angle, xx->title,
 		                            TempEndPtsCount()-epCnt1, TempEndPt(epCnt1), (PATHPTR_T)&pathPtr(0),
-		                            tempSegs_da.cnt, &tempSegs(0) );
+		                            newSegs_da.cnt, &newSegs(0) );
 		// The new compound has its own arcs (CloneFilledDraw() in NewCompound())
-		FreeBezierArcs( &tempSegs_da );
+		FreeBezierArcs( &newSegs_da );
+		DYNARR_FREE( trkSeg_t, newSegs_da );
+#undef newSegs
 		xx1 = GET_EXTRA_DATA(trk1, T_TURNOUT, extraDataCompound_t);
 		xx1->ungrouped = TRUE;
 		xx1->pathOverRide = xx->pathOverRide;
