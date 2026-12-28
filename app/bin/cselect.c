@@ -1153,10 +1153,17 @@ EXPORT void AddElevations( DIST_T delta )
 static drawCmd_t tempSegsD = {
 	NULL, &tempSegDrawFuncs, 0, 1, 0.0, {0.0, 0.0}, {0.0, 0.0}, Pix2CoOrd, CoOrd2Pix
 };
-EXPORT void WriteSelectedTracksToTempSegs( void )
+/**
+ * Draw the selected objects that aren't track into an array, as segments.
+ *
+ * \param segs_p IN OUT the array, which owns the points and text of the
+ * segments; what it held before is freed. Free it with CleanSegs()
+ */
+EXPORT void CaptureSelectedTracks( dynArr_t * segs_p )
 {
 	track_p trk;
-	DYNARR_RESET( trkSeg_t, tempSegs_da );
+	CleanSegs( segs_p );
+	tempSegsD.segs_p = segs_p;
 	tempSegsD.dpi = mainD.dpi;
 	for ( trk=NULL; TrackIterate(&trk); ) {
 		if ( GetTrkSelected( trk ) ) {
@@ -1168,6 +1175,7 @@ EXPORT void WriteSelectedTracksToTempSegs( void )
 			SetTrkBits( trk, TB_SELECTED );
 		}
 	}
+	tempSegsD.segs_p = NULL;
 }
 
 
@@ -1267,16 +1275,20 @@ static ANGLE_T moveAngle;
 
 static coOrd moveD_hi, moveD_lo;
 
+/** The selected objects as Move and Rotate preview them; owns its points and
+ * text (Development Issues #132) */
+static dynArr_t moveSegs_da;
+
 static drawCmd_t moveD = {
-	NULL, &tempSegDrawFuncs, DC_SIMPLE, 1, 0.0, {0.0, 0.0}, {0.0, 0.0}, Pix2CoOrd, CoOrd2Pix
+	NULL, &tempSegDrawFuncs, DC_SIMPLE, 1, 0.0, {0.0, 0.0}, {0.0, 0.0}, Pix2CoOrd, CoOrd2Pix, 0.0, &moveSegs_da
 };
 
 
 
 
-/* Draw selected (on-screen) tracks to tempSegs,
-   and use drawSegs to draw them (moved/rotated) to mainD
-   Incremently add new tracks as they scroll on-screen.
+/* Draw selected (on-screen) tracks to moveSegs_da,
+   and use drawSegs to draw them (moved/rotated) to mainD.
+   Starts over each time, as other tracks scroll on-screen.
 */
 
 
@@ -1285,6 +1297,7 @@ static void AccumulateTracks( void )
 	wIndex_t inx;
 	coOrd lo, hi;
 
+	CleanSegs( &moveSegs_da );
 	/*wDrawDelayUpdate( moveD.d, TRUE );*/
 	for ( inx = 0; inx<tlist_da.cnt; inx++ ) {
 		track_p trk = Tlist(inx);
@@ -1339,7 +1352,6 @@ static void GetMovedTracks( BOOL_T undraw )
 	DYNARR_RESET( track_p, tlist_da );
 	DoSelectedTracks( AddSelectedTrack );
 	AddEndCornus();							//Include Cornus that are attached at ends of selected
-	DYNARR_RESET( trkSeg_p, tempSegs_da );
 	moveOrig = mainD.orig;
 	wSetCursor( mainD.d, defaultCursor );
 	moveD_hi = moveD_lo = mainD.orig;
@@ -1404,7 +1416,7 @@ static void DrawMovedTracks( void )
 
 	DYNARR_INIT( trkSeg_t, cornu_segs );
 
-	DrawSegsDA( &tempD, NULL, moveOrig, moveAngle, &tempSegs_da, 0.0, selectedColor,
+	DrawSegsDA( &tempD, NULL, moveOrig, moveAngle, &moveSegs_da, 0.0, selectedColor,
 	            0 );
 
 	for ( inx=0; inx<tlist_da.cnt; inx++ ) {
@@ -1632,19 +1644,6 @@ void MoveToJoin(
 		}
 	}
 }
-
-void FreeTempStrings()
-{
-	for (int i = 0; i<tempSegs_da.cnt; i++) {
-		if (tempSegs(i).type == SEG_TEXT) {
-			if (tempSegs(i).u.t.string) {
-				MyFree(tempSegs(i).u.t.string);
-			}
-			tempSegs(i).u.t.string = NULL;
-		}
-	}
-}
-
 
 wBool_t FindEndIntersection(coOrd base, coOrd orig, ANGLE_T angle, track_p * t1,
                             EPINX_T * ep1, track_p * t2, EPINX_T * ep2)
@@ -1891,7 +1890,7 @@ static STATUS_T CmdMove(
 	case C_UP:
 		DYNARR_RESET(trkSeg_t,anchors_da);
 		state = 0;
-		FreeTempStrings();
+		CleanSegs( &moveSegs_da );
 		if (t1 && ep1>=0 && t2 && ep2>=0) {
 			MoveToJoin(t2,ep2,t1,ep1);
 		} else {
@@ -2283,7 +2282,7 @@ static STATUS_T CmdRotate(
 		state = 0;
 		if (t1 && ep1>=0 && t2 && ep2>=0) {
 			MoveToJoin(t2,ep2,t1,ep1);
-			CleanSegs(&tempSegs_da);
+			CleanSegs( &moveSegs_da );
 			rotateAlignState = 0;
 		} else {
 			if ( rotateAlignState == 1 ) {
@@ -2293,7 +2292,7 @@ static STATUS_T CmdRotate(
 				}
 				return C_CONTINUE;
 			}
-			CleanSegs(&tempSegs_da);
+			CleanSegs( &moveSegs_da );
 			if ( rotateAlignState == 2 ) {
 				MoveTracks( FALSE, FALSE, TRUE, zero, orig, angle, TRUE );
 				rotateAlignState = 0;

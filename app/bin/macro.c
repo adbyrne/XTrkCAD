@@ -2256,6 +2256,9 @@ static void ParamPlayback(char *line)
 			case PD_BUTTON:
 				if (p->valueP) {
 					((wButtonCallBack_p)(p->valueP))(p->context);
+				} else if ((p->option & PDO_NOPSHACT) == 0 && pg->changeProc) {
+					// The dialog handles the button, as in ButtonPush()
+					pg->changeProc(pg, inx, NULL);
 				}
 				if (playbackTimer == 0) {
 					SimulateButtonClick(p->control);

@@ -882,8 +882,7 @@ EXPORT void DrawJointTrack(
 	trkSeg_p segPtr;
 
 	if ( (d->options&DC_SEGTRACK) ) {
-		DYNARR_APPEND( trkSeg_t, tempSegs_da, 10 );
-		segPtr = &tempSegs(tempSegs_da.cnt-1);
+		segPtr = CaptureSeg( d );
 		segPtr->type = SEG_JNTTRK;
 		segPtr->lineWidth = 0;
 		segPtr->color = wDrawColorBlack;
@@ -1012,7 +1011,7 @@ static BOOL_T ReadJoint(
 			return FALSE;
 		}
 	}
-	if ( !ReadSegs() ) {
+	if ( !ReadSegsEndPts() ) {
 		return FALSE;
 	}
 	trk = NewTrack( index, T_EASEMENT, 0, sizeof e );

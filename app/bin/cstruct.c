@@ -304,12 +304,15 @@ static BOOL_T ReadStructureParam(
 	if ( !GetArgs( firstLine+10, "s9q", scale, &title ) ) {
 		return FALSE;
 	}
-	if ( !ReadSegs() ) {
+	dynArr_t segs_da;
+	DYNARR_INIT( trkSeg_t, segs_da );
+	if ( !ReadSegs( &segs_da ) ) {
+		MyFree( title );
 		return FALSE;
 	}
-	to = CreateNewStructure( scale, title, tempSegs_da.cnt, &tempSegs(0), FALSE );
+	to = CreateNewStructure( scale, title, segs_da.cnt, segs_da.ptr, FALSE );
 	// The new object has its own copies of the points and text ReadSegs() read
-	FreeFilledDraw( tempSegs_da.cnt, &tempSegs(0) );
+	CleanSegs( &segs_da );
 	if (to == NULL) {
 		return FALSE;
 	}

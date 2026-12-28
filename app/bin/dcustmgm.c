@@ -36,6 +36,7 @@ static void CustomEdit( void * action );
 static void CustomDelete( void * action );
 static void CustomExport( void * action );
 static void CustomDone( const void * action );
+static void CustomNew(void *junk );
 static void SelectNew(void *context );
 
 static wIndex_t selectedType;
@@ -59,7 +60,7 @@ static paramData_t customPLs[] = {
 #define I_CUSTOMNEWTYPE (1)
 	{   PD_MENU, &selectedType, "select_new", 0L, I2VP(150), NULL },
 #define I_CUSTOMNEW     (2)
-	{   PD_BUTTON, NULL, "newcar", PDO_DLGHORZ| PDO_DLGBOXEND, NULL },
+	{   PD_BUTTON, CustomNew, "newcar", PDO_DLGHORZ| PDO_DLGBOXEND, NULL },
 #define I_CUSTOMEDIT	(3)
 	{	PD_BUTTON, CustomEdit, "edit", PDO_DLGCMDBUTTON, NULL},
 #define I_CUSTOMDEL		(4)
@@ -145,6 +146,16 @@ static void CustomEdit( void * action )
 	context->proc( CUSTMGM_DO_EDIT, context->data );
 }
 
+/** What the New button opens, as picked from the menu next to it */
+static void (*customNewProc)(void) = NULL;
+
+static void CustomNew(void *junk)
+{
+	if ( customNewProc ) {
+		customNewProc();
+	}
+}
+
 static void
 SelectNew(void *context)
 {
@@ -170,7 +181,7 @@ SelectNew(void *context)
 
 	// configure the button
 	wButtonSetLabel((customPLs+I_CUSTOMNEW)->control, label);
-	customPLs[I_CUSTOMNEW].valueP = handler;
+	customNewProc = handler;
 }
 
 static void CustomDelete( void * action )

@@ -471,24 +471,26 @@ EXPORT void UngroupCompound(
 		if ( mp->inx != inx ) {
 			continue;
 		}
-		DYNARR_RESET( trkSeg_t, tempSegs_da );
+		dynArr_t newSegs_da;
+#define newSegs(N) DYNARR_N( trkSeg_t, newSegs_da, N )
+		DYNARR_INIT( trkSeg_t, newSegs_da );
 		DYNARR_RESET( char, pathPtr_da );
 		// Mark start of virtual EPs for this MergePt
 		epCnt1 = TempEndPtsCount();
 		for ( segInx=0; segInx<segCnt; segInx++ ) {
 			if ( refCount(segInx) == inx ) {
-				DYNARR_APPEND( trkSeg_t, tempSegs_da, 10 );
-				tempSegs(tempSegs_da.cnt-1) = xx->segs[segInx];
+				DYNARR_APPEND( trkSeg_t, newSegs_da, 10 );
+				newSegs(newSegs_da.cnt-1) = xx->segs[segInx];
 				// The copy gets its own arcs: MoveSegs() below rebuilds them and
 				// must not write into the compound's. They are freed once
 				// NewCompound() has cloned them
-				DYNARR_INIT( trkSeg_t, tempSegs(tempSegs_da.cnt-1).bezSegs );
+				DYNARR_INIT( trkSeg_t, newSegs(newSegs_da.cnt-1).bezSegs );
 				sprintf( message, "P%d", segInx );
 				off = pathPtr_da.cnt;
 				DYNARR_SET( char, pathPtr_da, off+(int)strlen(message)+4 );
 				strcpy( &pathPtr(off), message );
 				off = pathPtr_da.cnt-3;
-				pathPtr(off+0) = (char)tempSegs_da.cnt;
+				pathPtr(off+0) = (char)newSegs_da.cnt;
 				pathPtr(off+1) = '\0';
 				pathPtr(off+2) = '\0';
 				for ( ep=0; ep<2; ep++ ) {
@@ -518,19 +520,21 @@ EXPORT void UngroupCompound(
 		}
 		DYNARR_SET( char, pathPtr_da, pathPtr_da.cnt+1 );
 		pathPtr(pathPtr_da.cnt-1) = '\0';
-		CHECK ( tempSegs_da.cnt != 0 );
-		GetSegBounds( zero, 0, tempSegs_da.cnt, &tempSegs(0), &orig, &size );
+		CHECK ( newSegs_da.cnt != 0 );
+		GetSegBounds( zero, 0, newSegs_da.cnt, &newSegs(0), &orig, &size );
 		orig.x = -orig.x;
 		orig.y = -orig.y;
-		MoveSegs( tempSegs_da.cnt, &tempSegs(0), orig );
+		MoveSegs( newSegs_da.cnt, &newSegs(0), orig );
 		Rotate( &orig, zero, xx->angle );
 		orig.x = xx->orig.x - orig.x;
 		orig.y = xx->orig.y - orig.y;
 		track_p trk1 = NewCompound( T_TURNOUT, 0, orig, xx->angle, xx->title,
 		                            TempEndPtsCount()-epCnt1, TempEndPt(epCnt1), (PATHPTR_T)&pathPtr(0),
-		                            tempSegs_da.cnt, &tempSegs(0) );
+		                            newSegs_da.cnt, &newSegs(0) );
 		// The new compound has its own arcs (CloneFilledDraw() in NewCompound())
-		FreeBezierArcs( &tempSegs_da );
+		FreeBezierArcs( &newSegs_da );
+		DYNARR_FREE( trkSeg_t, newSegs_da );
+#undef newSegs
 		xx1 = GET_EXTRA_DATA(trk1, T_TURNOUT, extraDataCompound_t);
 		xx1->ungrouped = TRUE;
 		xx1->pathOverRide = xx->pathOverRide;
@@ -716,7 +720,6 @@ typedef struct {
 	track_p trk;
 	int segStart;
 	int segEnd;
-	int totalSegStart;  //Where we are overall
 	int totalSegEnd;
 } groupTrk_t, * groupTrk_p;
 static dynArr_t groupTrk_da;
@@ -1132,13 +1135,13 @@ static void GroupOk( const void * unused )
 #define groupOrder( N )			DYNARR_N( int, groupOrder_da, N )
 #define groupMap( I, J )		DYNARR_N( int, groupMap_da, (I)*(path_da.cnt+1)+(J) )
 	trkSeg_p segPtr;
-	int segCnt;
 	trkEndPt_p endPtP;
 
-	// The slots own their arcs; a reused slot must not keep a stale pointer
-	FreeBezierArcs( &trackSegs_da );
-	DYNARR_RESET( trkSeg_t, trackSegs_da );
-	DYNARR_RESET( trkSeg_t, tempSegs_da );
+	// Both own their points, text and arcs (Development Issues #132). An
+	// earlier Group that stopped halfway can have left some
+	CleanSegs( &trackSegs_da );
+	CleanSegs( &outputSegs_da );
+	groupD.segs_p = &trackSegs_da;
 	DYNARR_RESET( groupTrk_t, groupTrk_da );
 	DYNARR_RESET( path_t, path_da );
 	DYNARR_RESET( pathElem_t, pathElem_da );
@@ -1175,33 +1178,22 @@ static void GroupOk( const void * unused )
 			groupP = &groupTrk(groupTrk_da.cnt-1);
 			groupP->trk = trk;
 			groupP->segStart = trackSegs_da.cnt;
-			groupP->totalSegStart = tempSegs_da.cnt+trackSegs_da.cnt;
 			if (IsTrack(trk)) { hasTracks = TRUE; }
 			if ( GetTrkType(trk) == T_TURNOUT || GetTrkType(trk) == T_STRUCTURE) {
 				struct extraDataCompound_t *xx = GET_EXTRA_DATA(trk, T_NOTRACK,
 				                                 extraDataCompound_t);
 				for ( int pinx=0; pinx<xx->segCnt; pinx++ ) {
-					segPtr = &xx->segs[pinx];
+					DYNARR_APPEND( trkSeg_t, trackSegs_da, 10 );
+					segPtr = &trackSegs(trackSegs_da.cnt-1);
+					*segPtr = xx->segs[pinx];
+					// The copy gets its own points, text and arcs: RotateSegs()
+					// and MoveSegs() must not write into the compound's
+					CloneFilledDraw( 1, segPtr, FALSE );
 					if ( IsSegTrack(segPtr) ) {
-						DYNARR_APPEND( trkSeg_t, trackSegs_da, 10 );
-						trackSegs(trackSegs_da.cnt-1) = *segPtr;
-						// The copy gets its own arcs: RotateSegs() and MoveSegs()
-						// rebuild them and must not write into the compound's
-						DYNARR_INIT( trkSeg_t, trackSegs(trackSegs_da.cnt-1).bezSegs );
 						hasTracks = TRUE;
-						RotateSegs( 1, &trackSegs(trackSegs_da.cnt-1), zero, xx->angle );
-						MoveSegs( 1, &trackSegs(trackSegs_da.cnt-1), xx->orig );
-
-					} else {
-						DYNARR_APPEND( trkSeg_t, trackSegs_da, 10 );
-						trackSegs(trackSegs_da.cnt-1) = *segPtr;
-						// As above
-						DYNARR_INIT( trkSeg_t, trackSegs(trackSegs_da.cnt-1).bezSegs );
-
-						RotateSegs( 1, &trackSegs(trackSegs_da.cnt-1), zero, xx->angle );
-						MoveSegs( 1, &trackSegs(trackSegs_da.cnt-1), xx->orig );
-
 					}
+					RotateSegs( 1, segPtr, zero, xx->angle );
+					MoveSegs( 1, segPtr, xx->orig );
 				}
 			} else if (GetTrkType(trk) == T_BEZIER || GetTrkType(trk) == T_BZRLIN ) {
 				DYNARR_APPEND(trkSeg_t, trackSegs_da, 10);
@@ -1218,19 +1210,8 @@ static void GroupOk( const void * unused )
 
 			} else {
 				if (IsTrack(trk)) { hasTracks=TRUE; }
-				segCnt = tempSegs_da.cnt;
+				// Adds to trackSegs_da
 				DrawTrack( trk, &groupD, wDrawColorBlack );
-				for ( ; segCnt < tempSegs_da.cnt; segCnt++ ) {
-					// Copy drawn segments
-					DYNARR_APPEND( trkSeg_t, trackSegs_da, 10 );
-					segPtr = &trackSegs(trackSegs_da.cnt-1);
-					*segPtr = tempSegs( segCnt );
-					// tempSegs_da keeps its arcs: a Bezier copy builds its own
-					DYNARR_INIT( trkSeg_t, segPtr->bezSegs );
-					if ( segPtr->type == SEG_BEZTRK || segPtr->type == SEG_BEZLIN ) {
-						FixUpBezierSeg( segPtr->u.b.pos, segPtr, segPtr->type == SEG_BEZTRK );
-					}
-				}
 			}
 
 			// Count number of track segs and if any appear after seg 127
@@ -1697,10 +1678,8 @@ static void GroupOk( const void * unused )
 		 */
 
 
-		// The slots own their arcs (CloneFilledDraw() below); the definition
-		// and the compound made from them have their own
-		FreeBezierArcs( &outputSegs_da );
-		DYNARR_RESET(trkSeg_t, outputSegs_da);
+		// The slots own their points, text and arcs (CloneFilledDraw() below);
+		// the definition and the compound made from them have their own
 		for (int i=0; i<trackSegs_da.cnt; i++) {
 			DYNARR_APPEND(trkSeg_t,outputSegs_da,10);
 			trkSeg_p from_p = &trackSegs(i);
@@ -1800,10 +1779,15 @@ static void GroupOk( const void * unused )
 			EnableCommands();
 		}
 	} else {
-		// CloneFilledDraw() clears bezSegs and rebuilds it: free what the
-		// slots own first
-		FreeBezierArcs( &trackSegs_da );
-		CloneFilledDraw( trackSegs_da.cnt, &trackSegs(0), TRUE );
+		// CloneFilledDraw() replaces the points, text and arcs by copies, moved
+		// to the segments' origin: free the ones it copied from
+		if ( trackSegs_da.cnt > 0 ) {
+			trkSeg_p oldSegs = (trkSeg_p)memdup( &trackSegs(0),
+			                                     trackSegs_da.cnt * sizeof trackSegs(0) );
+			CloneFilledDraw( trackSegs_da.cnt, &trackSegs(0), TRUE );
+			FreeFilledDraw( trackSegs_da.cnt, oldSegs );
+			MyFree( oldSegs );
+		}
 		GetSegBounds( zero, 0, trackSegs_da.cnt, &trackSegs(0), &orig, &size );
 
 		orig.x = - orig.x-groupOriginX;  //Include orig offset
@@ -1846,6 +1830,8 @@ static void GroupOk( const void * unused )
 		}
 		fclose(f);
 	}
+	CleanSegs( &trackSegs_da );
+	CleanSegs( &outputSegs_da );
 	DoChangeNotification( CHANGE_PARAMS );
 	wHide( groupW );
 	wDrawDelayUpdate( mainD.d, FALSE );

@@ -225,9 +225,10 @@ that keyword's lines too. `CAR ` and `TURNOUT ` end in a space to rule that out;
 not be a prefix of any other line keyword in a layout file.
 
 `read` parses the line with `GetArgs()` (see \ref getargs-extensibility "GetArgs() extensibility"),
-reads the segment and endpoint lines that follow (`ReadSegs()`), and creates the object with
-`NewTrack()`. `write` writes the same record. `ReadTrack()`'s callers are `fileio.c` (layout
-files), `macro.c` (demo playback) and `track.c` (reading the expected tracks in a regression check).
+reads the segment and endpoint lines that follow (`ReadSegs()` into an array of its own, or
+`ReadSegsEndPts()` if it keeps only the end points), and creates the object with `NewTrack()`.
+`write` writes the same record. `ReadTrack()`'s callers are `fileio.c` (layout files), `macro.c`
+(demo playback) and `track.c` (reading the expected tracks in a regression check).
 
 ## Capabilities instead of type tests: `query` {#track-objects-query}
 
@@ -310,14 +311,21 @@ array of segments has to say who frees what (\devissue{114}).
 7. **Producers borrow.** `ConvertToArcs()` and the Cornu Bezier context (`CallCornu0()`,
    `new_bezctx_xtrkcad()`) fill an array that its owner has emptied. They never free it.
    `new_bezctx_xtrkcad()` takes only an array without storage: the owner frees it first
-   (`FreeCornuSegs()`). An array that still holds storage, such as `tempSegs_da`, fails a
-   `CHECK` and aborts the program.
-8. **Scratch.** `tempSegs_da` holds no owning segments from Bezier or Cornu code: a preview builds
-   into a private array and copies only plain lines and arcs into it (`MakeParallelBezier()`,
-   `MakeParallelCornu()`, and the turnout designer's `CallCornuNoBez()`).
-
-**Known exceptions**, not yet following these rules: other users of `tempSegs_da`
-(\devissue{132}).
+   (`FreeCornuSegs()`). An array that still holds storage fails a `CHECK` and aborts the program.
+8. **The preview owns nothing.** `tempSegs_da` is only the preview of the active tool, so a plain
+   `DYNARR_RESET` empties it (\devissue{132}). A preview that needs points borrows them from a buffer
+   of the tool (`boxPts` in `drawgeom.c`, `parallelPts_da` in `cdraw.c`), and one with Bezier or
+   Cornu curves builds them in a private array and copies only plain lines and arcs
+   (`MakeParallelBezier()`, `MakeParallelCornu()`). Size the array with `DYNARR_SET` before writing to
+   a slot: nothing else gives it room. It is not for a dialog's data either: a dialog can stay open
+   while another tool runs, and that tool's preview would replace it.
+9. **Reading.** `ReadSegs()` fills an array of the caller's, which has to be empty and without
+   storage, as a reused slot would still hold the pointers of its last segment. The caller frees it
+   with `CleanSegs()`, or takes the segments over and frees only the array (`ReadDraw()`). If a line
+   can't be read, `ReadSegs()` frees what it has read.
+10. **Capturing.** `tempSegDrawFuncs` and `DC_SEGTRACK` draw an object as segments, into the array
+    `segs_p` of the `drawCmd_t` (`CaptureSeg()`). That array owns the points and text; the car dialog's
+    Import, Group, and the preview of Move and Rotate each have their own, freed with `CleanSegs()`.
 
 To check a change against the rules: run the `*leak` ParamCheck tests (\ref regression-tests) on
 the AddressSanitizer build. A use-after-free means a pointer was freed while another array still

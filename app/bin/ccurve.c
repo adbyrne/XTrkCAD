@@ -944,6 +944,10 @@ static STATUS_T CmdCircleCommon( wAction_t action, coOrd pos, BOOL_T helix )
 			}
 		}
 		SnapPos(&pos);
+		// A click without a drag puts the helix here
+		DYNARR_SET(trkSeg_t, tempSegs_da, 1);
+		tempSegs(0).type = SEG_CRVTRK;
+		tempSegs(0).u.c.center = pos;
 		DYNARR_RESET(trkSeg_t, tempSegs_da);
 		pos0 = pos;
 		return C_CONTINUE;

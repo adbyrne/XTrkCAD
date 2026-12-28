@@ -272,12 +272,15 @@ static BOOL_T CarProtoRead(char* line)
 	/* truck-center-offset is car-only (spec §3/§4); ignore whatever is in
 	 * this reserved slot rather than treating it as a real proto value. */
 	dim.truckCenterOffset = 0.0;
-	if (!ReadSegs()) {
+	dynArr_t segs_da;
+	DYNARR_INIT(trkSeg_t, segs_da);
+	if (!ReadSegs(&segs_da)) {
+		MyFree(desc);
 		return FALSE;
 	}
 	CarProtoNew(NULL, curParamFileIndex, desc, options, type, &dim,
-	            tempSegs_da.cnt, &tempSegs(0));
-	FreeFilledDraw(tempSegs_da.cnt, &tempSegs(0));
+	            segs_da.cnt, segs_da.ptr);
+	CleanSegs(&segs_da);
 	MyFree(desc);
 	return TRUE;
 }

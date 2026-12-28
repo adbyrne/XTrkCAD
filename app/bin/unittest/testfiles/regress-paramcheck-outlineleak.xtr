@@ -1,0 +1,39 @@
+# The car dialog's Import takes the selected objects as the outline of a new
+# prototype (Development Issues #132). It captured them in tempSegs_da and
+# replaced the captured points and text by copies without freeing them; the
+# next Import dropped the copies the same way.
+# The outline is a polygon with a text in it, so that both can leak. The
+# first two Imports fill the caches; MEMCHECK checks two more.
+VERSION 13 5.4.0
+DEMOINIT
+ROOMSIZE 80.000000 x 60.000000
+SCALE HO
+DRAW 1 0 0 0 0 10.000000 10.000000 0 0.000000
+	F4 16711680 0.000000 4 0 
+		0.000000 0.000000 0
+		7.000000 0.000000 0
+		7.000000 1.500000 0
+		0.000000 1.500000 0
+	END$SEGS
+TEXT 2 0 0 0 0 11.000000 10.500000 0.000000 "Box" 12
+REDRAW
+PARAMETER misc cmdSelectAll
+PARAMETER misc cmdCustmgm
+PARAMETER custmgm newproto
+PARAMETER custmgm newcar
+PARAMCHECK carpart window shown
+PARAMCHECK carpart import active
+PARAMETER carpart import
+# The dialog takes the size of the outline in full size, 7 x 87.1 and
+# 1.5 x 87.1 rounded: the Import did something
+PARAMCHECK carpart carLength 610.0
+PARAMCHECK carpart carWidth 131.0
+PARAMETER carpart import
+MEMCHECK mark
+PARAMETER carpart import
+PARAMETER carpart import
+MEMCHECK same
+NOTICEANSWER first
+PARAMETER carpart cancel
+PARAMCHECK carpart window hidden
+PARAMETER custmgm ok

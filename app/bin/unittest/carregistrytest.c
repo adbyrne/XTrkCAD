@@ -130,10 +130,11 @@ SCALE_FIT_T CompatibleScale(SCALE_FIT_TYPE_T type, SCALEINX_T s1, SCALEINX_T s2)
 }
 void AddParam(char *name, readParam_t proc) { (void)name; (void)proc; }
 int LogFindIndex(const char *name) { (void)name; return 0; }
-BOOL_T ReadSegs(void) { return TRUE; }
+BOOL_T ReadSegs(dynArr_t *segs_p) { (void)segs_p; return TRUE; }
+BOOL_T ReadSegsEndPts(void) { return TRUE; }
+void CleanSegs(dynArr_t *segs_p) { (void)segs_p; }
 wDrawColor drawColorBlack;
 int curParamFileIndex;
-dynArr_t tempSegs_da;
 void Rotate(coOrd *p, coOrd orig, double angle) { (void)p; (void)orig; (void)angle; }
 
 /* -----------------------------------------------------------------------

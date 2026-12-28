@@ -134,6 +134,9 @@ typedef struct trkSeg_t * trkSeg_p;
  * encountered is walkable. */
 #define IsSegTrack( S ) ( (S)->type == SEG_STRTRK || (S)->type == SEG_CRVTRK || (S)->type == SEG_JNTTRK || (S)->type == SEG_BEZTRK)
 
+/** The preview of the active tool. It owns no memory: a point array or text in
+ * it belongs to the tool, so DYNARR_RESET is all it takes to empty it. Segments
+ * that own memory go in an array of their own (Development Issues #132) */
 extern dynArr_t tempSegs_da;
 
 #define tempSegs(N) DYNARR_N( trkSeg_t, tempSegs_da, N )
@@ -165,7 +168,8 @@ DIST_T DistanceSegs( coOrd, ANGLE_T, wIndex_t, trkSeg_p, coOrd *, wIndex_t * );
 ANGLE_T GetAngleSegs( wIndex_t, trkSeg_p, coOrd *, wIndex_t *, DIST_T *,
                       BOOL_T *, wIndex_t *, BOOL_T * );
 void RecolorSegs( wIndex_t, trkSeg_p, wDrawColor );
-BOOL_T ReadSegs( void );
+BOOL_T ReadSegs( dynArr_t * );
+BOOL_T ReadSegsEndPts( void );
 BOOL_T WriteSegs( FILE * f, wIndex_t segCnt, trkSeg_p segs );
 BOOL_T WriteSegsEnd(FILE * f, wIndex_t segCnt, trkSeg_p segs, BOOL_T writeEnd);
 
@@ -274,6 +278,7 @@ void CurveSegProc( segProc_e, trkSeg_p, segProcData_p );
 void JointSegProc( segProc_e, trkSeg_p, segProcData_p );
 void BezierSegProc( segProc_e, trkSeg_p, segProcData_p );   //Used in Cornu join
 void CleanSegs( dynArr_t *);
+trkSeg_p CaptureSeg( drawCmd_p d );
 void CopyPoly(trkSeg_p seg_p, wIndex_t segCnt);
 wBool_t CompareSegs( trkSeg_p, int, trkSeg_p, int );
 #endif

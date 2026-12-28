@@ -1438,7 +1438,6 @@ errorReturn:
 			//InfoMessage( _("Select 2nd track") );
 			return C_CONTINUE;
 		}
-		tempSegs(0).color = drawColorBlack;
 		DYNARR_RESET( trkSeg_t, tempSegs_da );
 		if (Dj.jRes.type == curveTypeNone) {
 			Dj.state = 1;

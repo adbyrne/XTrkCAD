@@ -260,7 +260,7 @@ EXPORT BOOL_T CarItemRead(
 		             &index, &layer, &pos, &angle)) {
 			return FALSE;
 		}
-		if (!ReadSegs()) {
+		if (!ReadSegsEndPts()) {
 			return FALSE;
 		}
 		item->car = NewCar(index, item, pos, angle);

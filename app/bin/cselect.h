@@ -62,7 +62,7 @@ void SelectLayerSet( const unsigned int *layerIndices, int count,
 void SelectByIndex( void* string);
 void ClearElevations( void * unused );
 void AddElevations( DIST_T );
-void WriteSelectedTracksToTempSegs( void );
+void CaptureSelectedTracks( dynArr_t * segs_p );
 void GetSelectedBounds( coOrd *, coOrd * );
 STATUS_T CmdMoveDescription( wAction_t, coOrd );
 void DrawHighlightBoxes(BOOL_T, BOOL_T,track_p);

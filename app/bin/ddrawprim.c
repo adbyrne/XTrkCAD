@@ -713,59 +713,61 @@ static void DDrawBitMap(drawCmd_p d, coOrd p, wDrawBitMap_p bm,
 /****************************************************************************
  *
  * TEMP-SEG (record-mode) DRAWING FUNCTIONS
+ * They add what is drawn to the array d->segs_p as segments, which own their
+ * points and text (Development Issues #132).
  *
  */
 
 static void TempSegLine(drawCmd_p d, coOrd p0, coOrd p1, wDrawWidth width,
                         wDrawColor color)
 {
-	DYNARR_APPEND(trkSeg_t, tempSegs_da, 10);
-	tempSegs(tempSegs_da.cnt - 1).type = SEG_STRLIN;
-	tempSegs(tempSegs_da.cnt - 1).color = color;
+	trkSeg_p segPtr = CaptureSeg(d);
+	segPtr->type = SEG_STRLIN;
+	segPtr->color = color;
 	if (d->options & DC_SIMPLE) {
-		tempSegs(tempSegs_da.cnt - 1).lineWidth = 0;
+		segPtr->lineWidth = 0;
 	} else if (width < 0) {
-		tempSegs(tempSegs_da.cnt - 1).lineWidth = width;
+		segPtr->lineWidth = width;
 	} else {
-		tempSegs(tempSegs_da.cnt - 1).lineWidth = width * d->scale / d->dpi;
+		segPtr->lineWidth = width * d->scale / d->dpi;
 	}
-	tempSegs(tempSegs_da.cnt - 1).u.l.pos[0] = p0;
-	tempSegs(tempSegs_da.cnt - 1).u.l.pos[1] = p1;
+	segPtr->u.l.pos[0] = p0;
+	segPtr->u.l.pos[1] = p1;
 }
 
 static void TempSegArc(drawCmd_p d, coOrd p, DIST_T r, ANGLE_T angle0,
                        ANGLE_T angle1, BOOL_T drawCenter, wDrawWidth width,
                        wDrawColor color)
 {
-	DYNARR_APPEND(trkSeg_t, tempSegs_da, 10);
-	tempSegs(tempSegs_da.cnt - 1).type = SEG_CRVLIN;
-	tempSegs(tempSegs_da.cnt - 1).color = color;
+	trkSeg_p segPtr = CaptureSeg(d);
+	segPtr->type = SEG_CRVLIN;
+	segPtr->color = color;
 	if (d->options & DC_SIMPLE) {
-		tempSegs(tempSegs_da.cnt - 1).lineWidth = 0;
+		segPtr->lineWidth = 0;
 	} else if (width < 0) {
-		tempSegs(tempSegs_da.cnt - 1).lineWidth = width;
+		segPtr->lineWidth = width;
 	} else {
-		tempSegs(tempSegs_da.cnt - 1).lineWidth = width * d->scale / d->dpi;
+		segPtr->lineWidth = width * d->scale / d->dpi;
 	}
-	tempSegs(tempSegs_da.cnt - 1).u.c.center = p;
-	tempSegs(tempSegs_da.cnt - 1).u.c.radius = r;
-	tempSegs(tempSegs_da.cnt - 1).u.c.a0 = angle0;
-	tempSegs(tempSegs_da.cnt - 1).u.c.a1 = angle1;
+	segPtr->u.c.center = p;
+	segPtr->u.c.radius = r;
+	segPtr->u.c.a0 = angle0;
+	segPtr->u.c.a1 = angle1;
 }
 
 static void TempSegString(drawCmd_p d, coOrd p, ANGLE_T a, char *s, wFont_p fp,
                           FONTSIZE_T fontSize, wDrawColor color)
 {
-	DYNARR_APPEND(trkSeg_t, tempSegs_da, 10);
-	tempSegs(tempSegs_da.cnt - 1).type = SEG_TEXT;
-	tempSegs(tempSegs_da.cnt - 1).color = color;
-	tempSegs(tempSegs_da.cnt - 1).u.t.boxed = FALSE;
-	tempSegs(tempSegs_da.cnt - 1).lineWidth = 0;
-	tempSegs(tempSegs_da.cnt - 1).u.t.pos = p;
-	tempSegs(tempSegs_da.cnt - 1).u.t.angle = a;
-	tempSegs(tempSegs_da.cnt - 1).u.t.fontP = fp;
-	tempSegs(tempSegs_da.cnt - 1).u.t.fontSize = fontSize;
-	tempSegs(tempSegs_da.cnt - 1).u.t.string = MyStrdup(s);
+	trkSeg_p segPtr = CaptureSeg(d);
+	segPtr->type = SEG_TEXT;
+	segPtr->color = color;
+	segPtr->u.t.boxed = FALSE;
+	segPtr->lineWidth = 0;
+	segPtr->u.t.pos = p;
+	segPtr->u.t.angle = a;
+	segPtr->u.t.fontP = fp;
+	segPtr->u.t.fontSize = fontSize;
+	segPtr->u.t.string = MyStrdup(s);
 }
 
 static void TempSegPoly(drawCmd_p d, int cnt, coOrd *pts, int *types,
@@ -787,25 +789,24 @@ static void TempSegPoly(drawCmd_p d, int cnt, coOrd *pts, int *types,
 	default:
 		CHECK(FALSE);
 	}
-	DYNARR_APPEND(trkSeg_t, tempSegs_da, 1);
-	tempSegs(tempSegs_da.cnt - 1).type = fill ? SEG_FILPOLY : SEG_POLY;
-	tempSegs(tempSegs_da.cnt - 1).color = color;
+	trkSeg_p segPtr = CaptureSeg(d);
+	segPtr->type = fill ? SEG_FILPOLY : SEG_POLY;
+	segPtr->color = color;
 	if (d->options & DC_SIMPLE) {
-		tempSegs(tempSegs_da.cnt - 1).lineWidth = 0;
+		segPtr->lineWidth = 0;
 	} else if (width < 0) {
-		tempSegs(tempSegs_da.cnt - 1).lineWidth = width;
+		segPtr->lineWidth = width;
 	} else {
-		tempSegs(tempSegs_da.cnt - 1).lineWidth = width * d->scale / d->dpi;
+		segPtr->lineWidth = width * d->scale / d->dpi;
 	}
-	tempSegs(tempSegs_da.cnt - 1).u.p.polyType = open ? POLYLINE : FREEFORM;
-	tempSegs(tempSegs_da.cnt - 1).u.p.cnt = cnt;
-	tempSegs(tempSegs_da.cnt - 1).u.p.orig = zero;
-	tempSegs(tempSegs_da.cnt - 1).u.p.angle = 0.0;
-	tempSegs(tempSegs_da.cnt - 1).u.p.pts =
-	        (pts_t *)MyMalloc(cnt * sizeof(pts_t));
+	segPtr->u.p.polyType = open ? POLYLINE : FREEFORM;
+	segPtr->u.p.cnt = cnt;
+	segPtr->u.p.orig = zero;
+	segPtr->u.p.angle = 0.0;
+	segPtr->u.p.pts = (pts_t *)MyMalloc(cnt * sizeof(pts_t));
 	for (int i = 0; i <= cnt - 1; i++) {
-		tempSegs(tempSegs_da.cnt - 1).u.p.pts[i].pt = pts[i];
-		tempSegs(tempSegs_da.cnt - 1).u.p.pts[i].pt_type =
+		segPtr->u.p.pts[i].pt = pts[i];
+		segPtr->u.p.pts[i].pt_type =
 		        ((d->options & DC_SIMPLE) == 0 && (types != 0)) ? types[i]
 		        : wPolyLineStraight;
 	}
@@ -814,14 +815,14 @@ static void TempSegPoly(drawCmd_p d, int cnt, coOrd *pts, int *types,
 static void TempSegFillCircle(drawCmd_p d, coOrd p, DIST_T r,
                               wDrawColor color)
 {
-	DYNARR_APPEND(trkSeg_t, tempSegs_da, 10);
-	tempSegs(tempSegs_da.cnt - 1).type = SEG_FILCRCL;
-	tempSegs(tempSegs_da.cnt - 1).color = color;
-	tempSegs(tempSegs_da.cnt - 1).lineWidth = 0;
-	tempSegs(tempSegs_da.cnt - 1).u.c.center = p;
-	tempSegs(tempSegs_da.cnt - 1).u.c.radius = r;
-	tempSegs(tempSegs_da.cnt - 1).u.c.a0 = 0.0;
-	tempSegs(tempSegs_da.cnt - 1).u.c.a1 = 360.0;
+	trkSeg_p segPtr = CaptureSeg(d);
+	segPtr->type = SEG_FILCRCL;
+	segPtr->color = color;
+	segPtr->lineWidth = 0;
+	segPtr->u.c.center = p;
+	segPtr->u.c.radius = r;
+	segPtr->u.c.a0 = 0.0;
+	segPtr->u.c.a1 = 360.0;
 }
 
 static void TempSegRectangle(drawCmd_p d, coOrd orig, coOrd size,

@@ -1570,28 +1570,32 @@ static BOOL_T ReadDraw( char * header )
 	               &index, &layer, &lineType, &orig, &elev, &angle ) ) {
 		return FALSE;
 	}
-	if ( !ReadSegs() ) {
+	dynArr_t segs_da;
+	DYNARR_INIT( trkSeg_t, segs_da );
+	if ( !ReadSegs( &segs_da ) ) {
 		return FALSE;
 	}
-	if (tempSegs_da.cnt == 1) {
-		trk = MakeDrawFromSeg1( index, orig, angle, &tempSegs(0) );
+	if (segs_da.cnt == 1) {
+		trk = MakeDrawFromSeg1( index, orig, angle, segs_da.ptr );
 		// The track has its own copy of the points and text ReadSegs() read
-		FreeFilledDraw( tempSegs_da.cnt, &tempSegs(0) );
+		CleanSegs( &segs_da );
 		xx = GET_EXTRA_DATA(trk, T_DRAW, extraDataDraw_t);
 		xx->lineType = lineType;
 		SetTrkLayer( trk, layer );
 	} else {
 		trk = NewTrack( index, T_DRAW, 0,
-		                sizeof *xx + (tempSegs_da.cnt-1) * sizeof *(trkSeg_p)0 );
+		                sizeof *xx + (segs_da.cnt-1) * sizeof *(trkSeg_p)0 );
 		SetTrkLayer( trk, layer );
 		xx = GET_EXTRA_DATA(trk, T_DRAW, extraDataDraw_t);
 		xx->orig = orig;
 		xx->angle = angle;
-		xx->segCnt = tempSegs_da.cnt;
+		xx->segCnt = segs_da.cnt;
 		xx->lineType = lineType;
-		memcpy( xx->segs, &tempSegs(0), tempSegs_da.cnt * sizeof *(trkSeg_p)0 );
-		// The points and text ReadSegs() read are the track's now
-		DYNARR_RESET( trkSeg_t, tempSegs_da );
+		if ( segs_da.cnt > 0 ) {
+			memcpy( xx->segs, segs_da.ptr, segs_da.cnt * sizeof *(trkSeg_p)0 );
+		}
+		// The points and text ReadSegs() read are the track's now: free only the array
+		DYNARR_FREE( trkSeg_t, segs_da );
 		FixUpBezierSegs( xx->segs, xx->segCnt );
 		ComputeDrawBoundingBox( trk );
 	}
@@ -2431,9 +2435,10 @@ static BOOL_T SplitDraw( track_p trk, coOrd pos, EPINX_T ep, track_p *leftover,
 	BOOL_T polyline_trim = FALSE, new_last = ep;
 
 
-	DYNARR_SET(trkSeg_t, tempSegs_da, 1);
+	trkSeg_t newSeg;			// The part cut off
+	memset( &newSeg, 0, sizeof newSeg );
 
-	tempSegs(0).type = -1;
+	newSeg.type = -1;
 
 	switch (xx->segs[0].type) {
 	case SEG_STRLIN:
@@ -2441,12 +2446,11 @@ static BOOL_T SplitDraw( track_p trk, coOrd pos, EPINX_T ep, track_p *leftover,
 	case SEG_TBLEDGE:
 		REORIGIN(p0,xx->segs[0].u.l.pos[0],xx->angle,xx->orig);
 		REORIGIN(p1,xx->segs[0].u.l.pos[1],xx->angle,xx->orig);
-		DYNARR_SET( trkSeg_t, tempSegs_da, 1 );
-		tempSegs(0).color = xx->segs[0].color;
-		tempSegs(0).lineWidth = xx->segs[0].lineWidth;
-		tempSegs(0).type = xx->segs[0].type;
-		tempSegs(0).u.l.pos[0] = (1-ep)?p0:pos;
-		tempSegs(0).u.l.pos[1] = (1-ep)?pos:p1;
+		newSeg.color = xx->segs[0].color;
+		newSeg.lineWidth = xx->segs[0].lineWidth;
+		newSeg.type = xx->segs[0].type;
+		newSeg.u.l.pos[0] = (1-ep)?p0:pos;
+		newSeg.u.l.pos[1] = (1-ep)?pos:p1;
 		xx->segs[0].u.l.pos[0] = (1-ep)?pos:p0;
 		xx->segs[0].u.l.pos[1] = (1-ep)?p1:pos;
 		break;
@@ -2465,18 +2469,17 @@ static BOOL_T SplitDraw( track_p trk, coOrd pos, EPINX_T ep, track_p *leftover,
 			Translate(&c0,c,xx->segs[0].u.c.a0+xx->angle,xx->segs[0].u.c.radius);
 			Translate(&c1,c,xx->segs[0].u.c.a1+xx->segs[0].u.c.a0+xx->angle,
 			          xx->segs[0].u.c.radius);
-			DYNARR_SET( trkSeg_t, tempSegs_da, 1 );
-			tempSegs(0).color = xx->segs[0].color;
-			tempSegs(0).lineWidth = xx->segs[0].lineWidth;
-			tempSegs(0).type = SEG_CRVLIN;
-			tempSegs(0).u.c.center = c;
-			tempSegs(0).u.c.radius = xx->segs[0].u.c.radius;
+			newSeg.color = xx->segs[0].color;
+			newSeg.lineWidth = xx->segs[0].lineWidth;
+			newSeg.type = SEG_CRVLIN;
+			newSeg.u.c.center = c;
+			newSeg.u.c.radius = xx->segs[0].u.c.radius;
 			if (ep) {
-				tempSegs(0).u.c.a0 = FindAngle(c,c0);
-				tempSegs(0).u.c.a1 = NormalizeAngle(FindAngle(c,pos)-tempSegs(0).u.c.a0);
+				newSeg.u.c.a0 = FindAngle(c,c0);
+				newSeg.u.c.a1 = NormalizeAngle(FindAngle(c,pos)-newSeg.u.c.a0);
 			} else {
-				tempSegs(0).u.c.a0 = FindAngle(c,pos);
-				tempSegs(0).u.c.a1 = NormalizeAngle(FindAngle(c,c1)-tempSegs(0).u.c.a0);
+				newSeg.u.c.a0 = FindAngle(c,pos);
+				newSeg.u.c.a1 = NormalizeAngle(FindAngle(c,c1)-newSeg.u.c.a0);
 			}
 			xx->segs[0].u.c.center = c;
 			if (ep) {
@@ -2599,12 +2602,11 @@ static BOOL_T SplitDraw( track_p trk, coOrd pos, EPINX_T ep, track_p *leftover,
 					         xx->orig);
 				}
 			}
-			DYNARR_SET( trkSeg_t, tempSegs_da, 1 );
-			tempSegs(0).color = xx->segs[0].color;
-			tempSegs(0).lineWidth = xx->segs[0].lineWidth;
-			tempSegs(0).type = SEG_STRLIN;
-			tempSegs(0).u.l.pos[0] = pos;
-			tempSegs(0).u.l.pos[1] = end;
+			newSeg.color = xx->segs[0].color;
+			newSeg.lineWidth = xx->segs[0].lineWidth;
+			newSeg.type = SEG_STRLIN;
+			newSeg.u.l.pos[0] = pos;
+			newSeg.u.l.pos[1] = end;
 			polyline_trim = TRUE;
 			new_last = FALSE;
 		} else if (polyInx == xx->segs[0].u.p.cnt-2) {
@@ -2624,47 +2626,45 @@ static BOOL_T SplitDraw( track_p trk, coOrd pos, EPINX_T ep, track_p *leftover,
 					         xx->orig);
 				}
 			}
-			DYNARR_SET( trkSeg_t, tempSegs_da, 1 );
-			tempSegs(0).color = xx->segs[0].color;
-			tempSegs(0).lineWidth = xx->segs[0].lineWidth;
-			tempSegs(0).type = SEG_STRLIN;
-			tempSegs(0).u.l.pos[0] = end;
-			tempSegs(0).u.l.pos[1] = pos;
+			newSeg.color = xx->segs[0].color;
+			newSeg.lineWidth = xx->segs[0].lineWidth;
+			newSeg.type = SEG_STRLIN;
+			newSeg.u.l.pos[0] = end;
+			newSeg.u.l.pos[1] = pos;
 			polyline_trim = TRUE;
 			new_last = TRUE;
 		} else {
 			//Check that new line will have >=3 spots if not -> reject
 			if (xx->segs[0].u.p.cnt >3) {
-				DYNARR_SET( trkSeg_t, tempSegs_da, 1 );
-				tempSegs(0).color = xx->segs[0].color;
-				tempSegs(0).lineWidth = xx->segs[0].lineWidth;
-				tempSegs(0).type = SEG_POLY;
-				tempSegs(0).u.p.polyType = POLYLINE;
+				newSeg.color = xx->segs[0].color;
+				newSeg.lineWidth = xx->segs[0].lineWidth;
+				newSeg.type = SEG_POLY;
+				newSeg.u.p.polyType = POLYLINE;
 				if (1-ep) {
-					tempSegs(0).u.p.cnt = xx->segs[0].u.p.cnt - polyInx;
+					newSeg.u.p.cnt = xx->segs[0].u.p.cnt - polyInx;
 				} else {
-					tempSegs(0).u.p.cnt = polyInx + 2 - onPoint;
+					newSeg.u.p.cnt = polyInx + 2 - onPoint;
 				}
-				tempSegs(0).u.p.pts = MyMalloc(tempSegs(0).u.p.cnt*sizeof(pts_t));
+				newSeg.u.p.pts = MyMalloc(newSeg.u.p.cnt*sizeof(pts_t));
 				int j = 0;
 				if (1-ep) {
-					tempSegs(0).u.p.pts[0].pt=pos;
-					tempSegs(0).u.p.pts[0].pt_type = wPolyLineStraight;
+					newSeg.u.p.pts[0].pt=pos;
+					newSeg.u.p.pts[0].pt_type = wPolyLineStraight;
 					j = 1;
 					for (int i=polyInx+1; i<xx->segs[0].u.p.cnt; i++,j++) {
-						tempSegs(0).u.p.pts[j] = xx->segs[0].u.p.pts[i];
-						REORIGIN(tempSegs(0).u.p.pts[j].pt,tempSegs(0).u.p.pts[j].pt,xx->angle,
+						newSeg.u.p.pts[j] = xx->segs[0].u.p.pts[i];
+						REORIGIN(newSeg.u.p.pts[j].pt,newSeg.u.p.pts[j].pt,xx->angle,
 						         xx->orig);
 					}
 				} else {
 					for (int i=0; i<=polyInx+1; i++,j++) {
-						tempSegs(0).u.p.pts[j] = xx->segs[0].u.p.pts[i];
-						REORIGIN(tempSegs(0).u.p.pts[j].pt,tempSegs(0).u.p.pts[j].pt,xx->angle,
+						newSeg.u.p.pts[j] = xx->segs[0].u.p.pts[i];
+						REORIGIN(newSeg.u.p.pts[j].pt,newSeg.u.p.pts[j].pt,xx->angle,
 						         xx->orig);
 					}
 					if (!onPoint) {
-						tempSegs(0).u.p.pts[tempSegs(0).u.p.cnt-1].pt = pos;
-						tempSegs(0).u.p.pts[tempSegs(0).u.p.cnt-1].pt_type = wPolyLineStraight;
+						newSeg.u.p.pts[newSeg.u.p.cnt-1].pt = pos;
+						newSeg.u.p.pts[newSeg.u.p.cnt-1].pt_type = wPolyLineStraight;
 					}
 				}
 			} else {
@@ -2708,15 +2708,15 @@ static BOOL_T SplitDraw( track_p trk, coOrd pos, EPINX_T ep, track_p *leftover,
 		return FALSE;
 	}
 	*leftover = NULL;
-	if ((unsigned char)tempSegs(0).type != (unsigned char) -1) {
-		*leftover = MakeDrawFromSeg( zero, 0.0, &tempSegs(0) );
+	if ((unsigned char)newSeg.type != (unsigned char) -1) {
+		*leftover = MakeDrawFromSeg( zero, 0.0, &newSeg );
 		struct extraDataDraw_t * yy = GET_EXTRA_DATA(*leftover, T_DRAW,
 		                              extraDataDraw_t);
 		yy->lineType = xx->lineType;
-		if (tempSegs(0).type == SEG_POLY && tempSegs(0).u.p.pts)  {
-			MyFree(tempSegs(0).u.p.pts);
-			tempSegs(0).u.p.cnt = 0;
-			tempSegs(0).u.p.pts = NULL;
+		if (newSeg.type == SEG_POLY && newSeg.u.p.pts)  {
+			MyFree(newSeg.u.p.pts);
+			newSeg.u.p.cnt = 0;
+			newSeg.u.p.pts = NULL;
 		}
 	}
 
@@ -2836,8 +2836,12 @@ static BOOL_T MakeParallelDraw(
 		tempSegs(0).type = SEG_POLY;
 		tempSegs(0).u.p.polyType = xx->segs[0].type==SEG_POLY?xx->segs[0].u.p.polyType:
 		                           POLYLINE;
-		tempSegs(0).u.p.pts = memdup( xx->segs[0].u.p.pts,
-		                              xx->segs[0].u.p.cnt*sizeof (pts_t) );
+		// The preview only borrows the points (Development Issues #132)
+		static dynArr_t parallelPts_da;
+		DYNARR_SET( pts_t, parallelPts_da, xx->segs[0].u.p.cnt );
+		memcpy( parallelPts_da.ptr, xx->segs[0].u.p.pts,
+		        xx->segs[0].u.p.cnt*sizeof (pts_t) );
+		tempSegs(0).u.p.pts = parallelPts_da.ptr;
 		tempSegs(0).u.p.cnt = xx->segs[0].u.p.cnt;
 		ANGLE_T a,b;
 		for (int i=0; i<xx->segs[0].u.p.cnt; i++) {
@@ -2888,7 +2892,6 @@ static BOOL_T MakeParallelDraw(
 			*newTrkR = MakeDrawFromSeg( zero, 0.0, &tempSegs(0) );
 			struct extraDataDraw_t * yy = GET_EXTRA_DATA(*newTrkR, T_DRAW, extraDataDraw_t);
 			yy->lineType = xx->lineType;
-			if (tempSegs(0).u.p.pts) { MyFree(tempSegs(0).u.p.pts); }
 		}
 		if (p0R) { *p0R = tempSegs(0).u.p.pts[0].pt; }
 		if (p1R) { *p1R = tempSegs(0).u.p.pts[tempSegs(0).u.p.cnt-1].pt; }

@@ -440,18 +440,21 @@ static BOOL_T ReadTurnoutParam(
 		}
 	TempEndPtsReset();
 	pathCnt = 0;
-	if (!ReadSegs()) {
+	dynArr_t segs_da;
+	DYNARR_INIT(trkSeg_t, segs_da);
+	if (!ReadSegs(&segs_da)) {
+		MyFree(title);
 		return FALSE;
 	}
 	PATHPTR_T pPaths = NULL;
 	if ( pathPtr && pathPtr[0] && pathCnt > 0 ) {
 		pPaths = pathPtr;
 	}
-	CheckPaths( tempSegs_da.cnt, &tempSegs(0), pPaths, title );
-	to = CreateNewTurnout(scale, title, tempSegs_da.cnt, &tempSegs(0),
+	CheckPaths( segs_da.cnt, segs_da.ptr, pPaths, title );
+	to = CreateNewTurnout(scale, title, segs_da.cnt, segs_da.ptr,
 	                      pPaths, TempEndPtsCount(), TempEndPt(0), FALSE, options );
 	// The turnout has its own copies of the points and text ReadSegs() read
-	FreeFilledDraw( tempSegs_da.cnt, &tempSegs(0) );
+	CleanSegs(&segs_da);
 	MyFree(title);
 	if (to == NULL) {
 		return FALSE;
@@ -1204,22 +1207,26 @@ foundSeg:
 			segIndexMap(segInx) = ++posCnt;
 		}
 	}
-	DYNARR_SET(trkSeg_t, tempSegs_da, posCnt);
+	// Borrows the points and text of the old array, but owns its arcs
+	dynArr_t splitSegs_da;
+#define splitSegs(N) DYNARR_N(trkSeg_t, splitSegs_da, N)
+	DYNARR_INIT(trkSeg_t, splitSegs_da);
+	DYNARR_SET(trkSeg_t, splitSegs_da, posCnt);
 	for (segInx = posCnt = 0; segInx < xx->segCnt; segInx++) {
 		if (segIndexMap(segInx) > 0) {
 			if (segInx == segInx0) {
-				tempSegs(segIndexMap(segInx) - 1) = segProcDataSplit.split.newSeg[s0];
+				splitSegs(segIndexMap(segInx) - 1) = segProcDataSplit.split.newSeg[s0];
 			} else {
-				tempSegs(segIndexMap(segInx) - 1) = xx->segs[segInx];
+				splitSegs(segIndexMap(segInx) - 1) = xx->segs[segInx];
 			}
 			// The copy gets its own arcs: MoveSegs() below rebuilds them and
 			// must not write into the old array's, which is freed in step 8
-			DYNARR_INIT(trkSeg_t, tempSegs(segIndexMap(segInx) - 1).bezSegs);
+			DYNARR_INIT(trkSeg_t, splitSegs(segIndexMap(segInx) - 1).bezSegs);
 			posCnt++;
 		}
 	}
 	if (splitOwnsArcs) {
-		// Its copy in tempSegs_da was detached above: nothing else uses them
+		// Its copy in splitSegs_da was detached above: nothing else uses them
 		FreeSplitArcs(&segProcDataSplit.split.newSeg[s0]);
 	}
 
@@ -1256,10 +1263,10 @@ foundSeg:
 	/*
 	 * 6. Reorigin segments
 	 */
-	GetSegBounds(zero, 0, tempSegs_da.cnt, &tempSegs(0), &orig, &size);
+	GetSegBounds(zero, 0, splitSegs_da.cnt, &splitSegs(0), &orig, &size);
 	orig.x = -orig.x;
 	orig.y = -orig.y;
-	MoveSegs(tempSegs_da.cnt, &tempSegs(0), orig);
+	MoveSegs(splitSegs_da.cnt, &splitSegs(0), orig);
 	epPos.x += orig.x;
 	epPos.y += orig.y;
 	cp = strchr(xx->title, '\t');
@@ -1324,18 +1331,20 @@ foundSeg:
 	// the old one can go (Development Issues #110)
 	wIndex_t oldSegCnt = xx->segCnt;
 	trkSeg_p oldSegs = xx->segs;
-	xx->segCnt = tempSegs_da.cnt;
-	xx->segs = (trkSeg_p)memdup(&tempSegs(0), tempSegs_da.cnt * sizeof tempSegs(0));
+	xx->segCnt = splitSegs_da.cnt;
+	xx->segs = (trkSeg_p)memdup(&splitSegs(0),
+	                            splitSegs_da.cnt * sizeof splitSegs(0));
 	CloneFilledDraw(xx->segCnt, xx->segs, TRUE);
 	FreeFilledDraw(oldSegCnt, oldSegs);
 	MyFree(oldSegs);
-	// The copies in tempSegs_da built their own arcs (MoveSegs() above);
-	// free them, so no slot keeps a pointer that CleanSegs() could free again
-	for (int i = 0; i < tempSegs_da.cnt; i++) {
-		if (tempSegs(i).type == SEG_BEZTRK || tempSegs(i).type == SEG_BEZLIN) {
-			DYNARR_FREE(trkSeg_t, tempSegs(i).bezSegs);
+	// The copies in splitSegs_da built their own arcs (MoveSegs() above)
+	for (int i = 0; i < splitSegs_da.cnt; i++) {
+		if (splitSegs(i).type == SEG_BEZTRK || splitSegs(i).type == SEG_BEZLIN) {
+			DYNARR_FREE(trkSeg_t, splitSegs(i).bezSegs);
 		}
 	}
+	DYNARR_FREE(trkSeg_t, splitSegs_da);
+#undef splitSegs
 	SetPaths(trk, (PATHPTR_T)&newPath(0));
 	epAngle = NormalizeAngle(xx->angle + epAngle);
 	epPos.x += xx->orig.x;

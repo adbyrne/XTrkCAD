@@ -1668,29 +1668,33 @@ BOOL_T ReadCompound(
 	}
 	TempEndPtsReset();
 	pathCnt = 0;
-	if ( !ReadSegs() ) {
+	dynArr_t segs_da;
+	DYNARR_INIT( trkSeg_t, segs_da );
+	if ( !ReadSegs( &segs_da ) ) {
 		MyFree( title );
 		return FALSE;
 	}
 	if ( trkType == T_TURNOUT ) {
 		if ( TempEndPtsCount() <= 0 ) {
 			InputError( "Turnout defn without EndPoints", TRUE );
+			CleanSegs( &segs_da );
 			MyFree( title );
 			return FALSE;
 		}
 		if ( pathCnt <= 1 ) {
 			InputError( "Turnout defn without a Path", TRUE );
+			CleanSegs( &segs_da );
 			MyFree( title );
 			return FALSE;
 		}
 	}
 	trk = NewCompound( trkType, index, orig, angle, title, 0, NULL,
 	                   pathCnt > 1 ? pathPtr : NULL,
-	                   tempSegs_da.cnt, &tempSegs(0) );
+	                   segs_da.cnt, segs_da.ptr );
 	// The new object has its own copies of the title (GetArgs() allocated
 	// it) and of the points and text ReadSegs() read
 	MyFree( title );
-	FreeFilledDraw( tempSegs_da.cnt, &tempSegs(0) );
+	CleanSegs( &segs_da );
 	SetEndPts( trk, 0 );
 	if ( paramVersion < 3 ) {
 		SetTrkVisible(trk, visible!=0);
