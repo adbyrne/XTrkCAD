@@ -97,6 +97,9 @@ typedef struct drawCmd_t {
 	drawConvertPix2CoOrd Pix2CoOrd;
 	drawConvertCoOrd2Pix CoOrd2Pix;
 	FLOAT_T dpi;
+	/** With tempSegDrawFuncs: the array the segments drawn are added to. They
+	 * own their points and text; free them with CleanSegs() */
+	dynArr_t * segs_p;
 } drawCmd_t;
 
 #define SCALEX(D,X)		((X)/(D).dpi)

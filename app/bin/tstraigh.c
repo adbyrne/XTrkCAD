@@ -428,8 +428,7 @@ EXPORT void DrawStraightTrack(
 	trkSeg_p segPtr;
 
 	if ( (d->options&DC_SEGTRACK) ) {
-		DYNARR_APPEND( trkSeg_t, tempSegs_da, 10 );
-		segPtr = &tempSegs(tempSegs_da.cnt-1);
+		segPtr = CaptureSeg( d );
 		segPtr->type = SEG_STRTRK;
 		segPtr->lineWidth = 0;
 		segPtr->color = wDrawColorBlack;

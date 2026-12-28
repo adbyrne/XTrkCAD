@@ -1882,8 +1882,7 @@ EXPORT void DrawSegsO(
 			case SEG_BENCH:
 			case SEG_TBLEDGE:
 				if ( (d->options&DC_SEGTRACK) ) {
-					DYNARR_APPEND( trkSeg_t, tempSegs_da, 10 );
-					tempPtr = &tempSegs(tempSegs_da.cnt-1);
+					tempPtr = CaptureSeg( d );
 					memcpy( tempPtr, segPtr, sizeof segPtr[0] );
 					tempPtr->u.l.pos[0] = p0;
 					tempPtr->u.l.pos[1] = p1;
@@ -2159,32 +2158,31 @@ EXPORT void DrawSegsDA(
 	}
 }
 
-/*
- * Free dynamic storage added to each of an array of Track Segments.
- * tempSegs_da keeps its buffer; any other array is freed, also when it is
- * empty (Development Issues #114). The text in tempSegs_da is left alone: it
- * can be borrowed from an object (Development Issues #132).
+/**
+ * Add an empty segment to the array a drawing command captures into, for
+ * tempSegDrawFuncs and DC_SEGTRACK.
+ *
+ * \param d IN the drawing command; its segs_p is set
+ * \return the new segment, to be filled in. Valid until the next one is added
+ */
+EXPORT trkSeg_p CaptureSeg( drawCmd_p d )
+{
+	CHECK( d->segs_p != NULL );
+	DYNARR_APPEND( trkSeg_t, *d->segs_p, 10 );
+	return &DYNARR_LAST( trkSeg_t, *d->segs_p );
+}
+
+/**
+ * Free an array of segments with all its segments own (FreeFilledDraw()).
+ * Not for the preview, tempSegs_da: that owns nothing, DYNARR_RESET empties
+ * it (Development Issues #132).
+ *
+ * \param seg_p IN OUT the array, empty and without storage afterwards
  */
 EXPORT void CleanSegs(dynArr_t * seg_p)
 {
-	if ( seg_p != &tempSegs_da ) {
-		FreeFilledDraw( seg_p->cnt, seg_p->ptr );
-		DYNARR_FREE( trkSeg_t, *seg_p );
-		return;
-	}
-	for (int i=0; i<seg_p->cnt; i++) {
-		trkSeg_p t = &DYNARR_N(trkSeg_t,* seg_p,i);
-		if (t->type == SEG_BEZLIN || t->type == SEG_BEZTRK) {
-			DYNARR_FREE( trkSeg_t, t->bezSegs );
-		}
-		if (t->type == SEG_POLY || t->type == SEG_FILPOLY) {
-			if (t->u.p.pts) { MyFree(t->u.p.pts); }
-			t->u.p.cnt = 0;
-			t->u.p.pts = NULL;
-		}
-	}
-
-	DYNARR_RESET( trkSeg_t, *seg_p );
+	FreeFilledDraw( seg_p->cnt, seg_p->ptr );
+	DYNARR_FREE( trkSeg_t, *seg_p );
 }
 
 

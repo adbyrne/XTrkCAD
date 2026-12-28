@@ -315,6 +315,8 @@ static paramData_t carDlgPLs[] = {
 static paramGroup_t carDlgPG = { "carpart", PGO_FULLDIALOGFROMBUILDER, carDlgPLs, COUNT( carDlgPLs ) };
 
 static dynArr_t carDlgSegs_da;
+/** The imported outline; owns its points and text (Development Issues #132) */
+static dynArr_t carImportSegs_da;
 #define carDlgSegs(N) DYNARR_N( trkSeg_t, carDlgSegs_da, N )
 
 #define CARDLG_STK_SIZE (2)
@@ -2189,10 +2191,11 @@ static wBool_t CarDlgUpdate(
 	}
 	case I_CD_IMPORT:
 		carDlgChanged++;
-		WriteSelectedTracksToTempSegs();
-		carProtoSegCnt = tempSegs_da.cnt;
-		carProtoSegPtr = &tempSegs(0);
-		CloneFilledDraw( carProtoSegCnt, carProtoSegPtr, TRUE );
+		/* An array of its own: other tools preview in tempSegs_da while this
+		 * dialog is open. */
+		CaptureSelectedTracks( &carImportSegs_da );
+		carProtoSegCnt = carImportSegs_da.cnt;
+		carProtoSegPtr = (trkSeg_p)carImportSegs_da.ptr;
 		GetSegBounds( zero, 0.0, carProtoSegCnt, carProtoSegPtr, &orig, &size );
 		if ( size.x <= 0.0 ||
 		     size.y <= 0.0 ||
@@ -3134,6 +3137,7 @@ void DoCarPartDlg( void )
 	CarDlgLoadRoadnameList();
 	carProtoSegCnt = 0;
 	carProtoSegPtr = NULL;
+	CleanSegs( &carImportSegs_da );
 	carDlgScaleInx = GetLayoutCurScale();
 	carDlgFlipToggle = FALSE;
 	carDlgChanged = 0;

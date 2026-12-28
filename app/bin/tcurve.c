@@ -832,8 +832,7 @@ EXPORT void DrawCurvedTrack(
 	}
 
 	if ( (d->options&DC_SEGTRACK) ) {
-		DYNARR_APPEND( trkSeg_t, tempSegs_da, 10 );
-		segPtr = &tempSegs(tempSegs_da.cnt-1);
+		segPtr = CaptureSeg( d );
 		segPtr->type = SEG_CRVTRK;
 		segPtr->lineWidth = 0;
 		segPtr->color = wDrawColorBlack;
