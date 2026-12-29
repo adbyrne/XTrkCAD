@@ -1,7 +1,9 @@
 CONTENTS Kato Unitrack HO-Scale
 
+###############################################################################
+###############################################################################
 SUBCONTENTS Kato Unitrack HO-Scale Wood-Tie Straight Track
-TURNOUT HO  "Kato Unitrack	Wood-Tie Straight 60mm(2-3/8)	2-105"
+TURNOUT HO  "Kato Unitrack	Wood-Tie Straight 60mm [2-3/8”]	2-105"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 2.362205 0.000000 90.000000
@@ -11,7 +13,7 @@ TURNOUT HO  "Kato Unitrack	Wood-Tie Straight 60mm(2-3/8)	2-105"
 	L3 11579568 0.010000 0.000000 -0.610236 0 2.362205 -0.610236 0
 	L3 11579568 0.020000 0.000000 -0.807087 0 2.362205 -0.807087 0
 	END$SEGS
-TURNOUT HO  "Kato Unitrack	Wood-Tie Straight 94mm(3-11/16)	2-111"
+TURNOUT HO  "Kato Unitrack	Wood-Tie Straight 94mm [3-11/16”]	2-111"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 3.700787 0.000000 90.000000
@@ -21,7 +23,7 @@ TURNOUT HO  "Kato Unitrack	Wood-Tie Straight 94mm(3-11/16)	2-111"
 	L3 11579568 0.010000 0.000000 -0.610236 0 3.700787 -0.610236 0
 	L3 11579568 0.020000 0.000000 -0.807087 0 3.700787 -0.807087 0
 	END$SEGS
-TURNOUT HO  "Kato Unitrack	Wood-Tie Straight 97mm(3-3/4)	2-192"
+TURNOUT HO  "Kato Unitrack	Wood-Tie Straight 97mm [3-13/16”]	2-192"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 3.818898 0.000000 90.000000
@@ -31,7 +33,7 @@ TURNOUT HO  "Kato Unitrack	Wood-Tie Straight 97mm(3-3/4)	2-192"
 	L3 11579568 0.010000 0.000000 -0.610236 0 3.818898 -0.610236 0
 	L3 11579568 0.020000 0.000000 -0.807087 0 3.818898 -0.807087 0
 	END$SEGS
-TURNOUT HO  "Kato Unitrack	Wood-Tie Straight 114mm(4-1/2)	2-120"
+TURNOUT HO  "Kato Unitrack	Wood-Tie Straight 114mm [4-1/2”] 	2-120"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 4.488189 0.000000 90.000000
@@ -41,7 +43,7 @@ TURNOUT HO  "Kato Unitrack	Wood-Tie Straight 114mm(4-1/2)	2-120"
 	L3 11579568 0.010000 0.000000 -0.610236 0 4.488189 -0.610236 0
 	L3 11579568 0.020000 0.000000 -0.807087 0 4.488189 -0.807087 0
 	END$SEGS
-TURNOUT HO  "Kato Unitrack	Wood-Tie Straight 123mm(4-7/8)	2-140"
+TURNOUT HO  "Kato Unitrack	Wood-Tie Straight 123mm [4-7/8”]	2-140"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 4.842520 0.000000 90.000000
@@ -51,7 +53,7 @@ TURNOUT HO  "Kato Unitrack	Wood-Tie Straight 123mm(4-7/8)	2-140"
 	L3 11579568 0.010000 0.000000 -0.610236 0 4.842520 -0.610236 0
 	L3 11579568 0.020000 0.000000 -0.807087 0 4.842520 -0.807087 0
 	END$SEGS
-TURNOUT HO  "Kato Unitrack	Wood-Tie Straight 149mm(5-7/8)	2-193"
+TURNOUT HO  "Kato Unitrack	Wood-Tie Straight 149mm [5-7/8”]	2-193"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 5.826772 0.000000 90.000000
@@ -61,7 +63,7 @@ TURNOUT HO  "Kato Unitrack	Wood-Tie Straight 149mm(5-7/8)	2-193"
 	L3 11579568 0.010000 0.000000 -0.610236 0 5.826772 -0.610236 0
 	L3 11579568 0.020000 0.000000 -0.807087 0 5.826772 -0.807087 0
 	END$SEGS
-TURNOUT HO  "Kato Unitrack	Wood-Tie Straight 174mm(6-7/8)	2-130"
+TURNOUT HO  "Kato Unitrack	Wood-Tie Straight 174mm [6-7/8”]	2-130"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 6.850394 0.000000 90.000000
@@ -71,7 +73,7 @@ TURNOUT HO  "Kato Unitrack	Wood-Tie Straight 174mm(6-7/8)	2-130"
 	L3 11579568 0.010000 0.000000 -0.610236 0 6.850394 -0.610236 0
 	L3 11579568 0.020000 0.000000 -0.807087 0 6.850394 -0.807087 0
 	END$SEGS
-TURNOUT HO  "Kato Unitrack	Wood-Tie Straight 227mm(8-15/16)	2-160"
+TURNOUT HO  "Kato Unitrack	Wood-Tie Straight 227mm [8-15/16”]	2-160"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 8.937008 0.000000 90.000000
@@ -81,7 +83,7 @@ TURNOUT HO  "Kato Unitrack	Wood-Tie Straight 227mm(8-15/16)	2-160"
 	L3 11579568 0.010000 0.000000 -0.610236 0 8.937008 -0.610236 0
 	L3 11579568 0.020000 0.000000 -0.807087 0 8.937008 -0.807087 0
 	END$SEGS
-TURNOUT HO  "Kato Unitrack	Wood-Tie Straight 246mm(9-3/4)	2-150"
+TURNOUT HO  "Kato Unitrack	Wood-Tie Straight  246mm [9-3/4”]	2-150"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 9.685039 0.000000 90.000000
@@ -91,7 +93,7 @@ TURNOUT HO  "Kato Unitrack	Wood-Tie Straight 246mm(9-3/4)	2-150"
 	L3 11579568 0.010000 0.000000 -0.610236 0 9.685039 -0.610236 0
 	L3 11579568 0.020000 0.000000 -0.807087 0 9.685039 -0.807087 0
 	END$SEGS
-TURNOUT HO  "Kato Unitrack	Wood-Tie Straight 369mm(14-1/2)	2-180"
+TURNOUT HO  "Kato Unitrack	Wood-Tie Straight 369mm [14-1/2”]	2-180"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 14.527559 0.000000 90.000000
@@ -105,7 +107,7 @@ TURNOUT HO  "Kato Unitrack	Wood-Tie Straight 369mm(14-1/2)	2-180"
 ###############################################################################
 ###############################################################################
 SUBCONTENTS Kato Unitrack HO-Scale Wood-Tie Curve Track
-TURNOUT HO  "Kato Unitrack	Wood-Tie Curved R370mm(14-9/16) 22.5d	2-280"
+TURNOUT HO  "Kato Unitrack	Wood-Tie Curved R370mm [R14-9/16”] 22.5°	2-280"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 5.574522 -1.108841 112.500000
@@ -115,7 +117,7 @@ TURNOUT HO  "Kato Unitrack	Wood-Tie Curved R370mm(14-9/16) 22.5d	2-280"
 	A3	11579568	0.010000	13.956693	0.000000	-14.566929	0	0.000000	22.500000
 	A3	11579568	0.020000	13.759843	0.000000	-14.566929	0	0.000000	22.500000
 	END$SEGS
-TURNOUT HO  "Kato Unitrack	Wood-Tie Curved R430mm(16-7/8) 22.5d	2-260"
+TURNOUT HO  "Kato Unitrack	Wood-Tie Curved R430mm [R16-7/8”]  22.5°	2-260"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 6.478499 -1.288654 112.500000
@@ -125,7 +127,7 @@ TURNOUT HO  "Kato Unitrack	Wood-Tie Curved R430mm(16-7/8) 22.5d	2-260"
 	A3	11579568	0.010000	16.318898	0.000000	-16.929134	0	0.000000	22.500000
 	A3	11579568	0.020000	16.122047	0.000000	-16.929134	0	0.000000	22.500000
 	END$SEGS
-TURNOUT HO  "Kato Unitrack	Wood-Tie Curved R490mm(19-1/4) 22.5d	2-270"
+TURNOUT HO  "Kato Unitrack	Wood-Tie Curved R490mm [R19-1/4”] 22.5°	2-270"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 7.382476 -1.468466 112.500000
@@ -135,7 +137,7 @@ TURNOUT HO  "Kato Unitrack	Wood-Tie Curved R490mm(19-1/4) 22.5d	2-270"
 	A3	11579568	0.010000	18.681102	0.000000	-19.291339	0	0.000000	22.500000
 	A3	11579568	0.020000	18.484252	0.000000	-19.291339	0	0.000000	22.500000
 	END$SEGS
-TURNOUT HO  "Kato Unitrack	Wood-Tie Curved R550mm(21-5/8) 22.5d	2-210"
+TURNOUT HO  "Kato Unitrack	Wood-Tie Curved R550mm [R21-5/8”] 22.5°	2-210"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 8.286452 -1.648278 112.500000
@@ -145,7 +147,7 @@ TURNOUT HO  "Kato Unitrack	Wood-Tie Curved R550mm(21-5/8) 22.5d	2-210"
 	A3 11579568 0.010000 21.043307 0.000000 -21.653543 0 0.000000 22.500000
 	A3 11579568 0.020000 20.846457 0.000000 -21.653543 0 0.000000 22.500000
 	END$SEGS
-TURNOUT HO  "Kato Unitrack	Wood-Tie Curved R610mm(24-3/8) 22.5d	2-220"
+TURNOUT HO  "Kato Unitrack	Wood-Tie Curved R610mm [R24”] 22.5°	2-220"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 9.190429 -1.828090 112.500000
@@ -155,7 +157,7 @@ TURNOUT HO  "Kato Unitrack	Wood-Tie Curved R610mm(24-3/8) 22.5d	2-220"
 	A3 11579568 0.010000 23.405512 0.000000 -24.015748 0 0.000000 22.500000
 	A3 11579568 0.020000 23.208661 0.000000 -24.015748 0 0.000000 22.500000
 	END$SEGS
-TURNOUT HO  "Kato Unitrack	Wood-Tie Curved R670mm(26-3/8) 22.5d	2-230"
+TURNOUT HO  "Kato Unitrack	Wood-Tie Curved R670mm [R26-3/8”] 22.5°	2-230"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 10.094406 -2.007902 112.500000
@@ -165,7 +167,7 @@ TURNOUT HO  "Kato Unitrack	Wood-Tie Curved R670mm(26-3/8) 22.5d	2-230"
 	A3 11579568 0.010000 25.767717 0.000000 -26.377953 0 0.000000 22.500000
 	A3 11579568 0.020000 25.570866 0.000000 -26.377953 0 0.000000 22.500000
 	END$SEGS
-TURNOUT HO  "Kato Unitrack	Wood-Tie Curved R730mm(28-3/4) 22.5d	2-240"
+TURNOUT HO  "Kato Unitrack	Wood-Tie Curved R730mm [R28-3/4”] 22.5°	2-240"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 10.998382 -2.187714 112.500000
@@ -175,7 +177,7 @@ TURNOUT HO  "Kato Unitrack	Wood-Tie Curved R730mm(28-3/4) 22.5d	2-240"
 	A3	11579568	0.010000	28.129921	0.000000	-28.740157	0	0.000000	22.500000
 	A3	11579568	0.020000	27.933071	0.000000	-28.740157	0	0.000000	22.500000
 	END$SEGS
-TURNOUT HO  "Kato Unitrack	Wood-Tie Curved R790mm(31-1/8) 22.5d	2-250"
+TURNOUT HO  "Kato Unitrack	Wood-Tie Curved R790mm [R31-3/8”] 22.5°	2-250"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 11.902359 -2.367526 112.500000
@@ -185,7 +187,7 @@ TURNOUT HO  "Kato Unitrack	Wood-Tie Curved R790mm(31-1/8) 22.5d	2-250"
 	A3	11579568	0.010000	30.492126	0.000000	-31.102362	0	0.000000	22.500000
 	A3	11579568	0.020000	30.295276	0.000000	-31.102362	0	0.000000	22.500000
 	END$SEGS
-TURNOUT HO  "Kato Unitrack	Wood-Tie Curved R867mm(34-1/8) 10.0d	2-290"
+TURNOUT HO  "Kato Unitrack	Wood-Tie Curved R867mm [R34-1/8”] 10.0°	2-290"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 5.927282 -0.518570 100.000000
@@ -199,7 +201,7 @@ TURNOUT HO  "Kato Unitrack	Wood-Tie Curved R867mm(34-1/8) 10.0d	2-290"
 ###############################################################################
 ###############################################################################
 SUBCONTENTS Kato Unitrack HO-Scale Wood-Tie #4 Turnouts
-TURNOUT HO  "Kato Unitrack	Wood-Tie #4-L Man Turnout L246mm R490mm-22.5d	2-840"
+TURNOUT HO  "Kato Unitrack	Wood-Tie 246mm [9-3/4”] #4-L Manual Turnout R490mm [R19-1/4”] 22.5° Curve	2-840"
 	P "Normal" 1
 	P "Reverse" 2
 	E 0.000000 0.000000 270.000000
@@ -214,7 +216,7 @@ TURNOUT HO  "Kato Unitrack	Wood-Tie #4-L Man Turnout L246mm R490mm-22.5d	2-840"
 	A3 11579568	0.010000	18.681102	0.000000	19.291339	0	157.500000	22.500000
 	A3 11579568	0.020000	18.484252	0.000000	19.291339	0	157.500000	22.500000
 	END$SEGS
-TURNOUT HO  "Kato Unitrack	Wood-Tie #4-R Man Turnout L246mm R490mm-22.5d	2-841"
+TURNOUT HO  "Kato Unitrack	Wood-Tie 246mm [9-3/4”] #4-R Manual Turnout R490mm [R19-1/4”] 22.5° Curve	2-841"
 	P "Normal" 1
 	P "Reverse" 2
 	E 0.000000 0.000000 270.000000
@@ -229,7 +231,7 @@ TURNOUT HO  "Kato Unitrack	Wood-Tie #4-R Man Turnout L246mm R490mm-22.5d	2-841"
 	A3	11579568	0.010000	18.681102	0.000000	-19.291339	0	0.000000	22.500000
 	A3	11579568	0.020000	18.484252	0.000000	-19.291339	0	0.000000	22.500000
 	END$SEGS
-TURNOUT HO  "Kato Unitrack	Wood-Tie #4-L Man Turnout L185mm R550mm-19d	2-852"
+TURNOUT HO  "Kato Unitrack	Wood-Tie 185mm [7-1/4”] #4-L Manual Turnout R550mm [R21-5/8”] 19° Curve	2-852"
 	P "Normal" 1
 	P "Reverse" 2
 	E 0.000000 0.000000 270.000000
@@ -242,7 +244,7 @@ TURNOUT HO  "Kato Unitrack	Wood-Tie #4-L Man Turnout L185mm R550mm-19d	2-852"
 	A3	11579568	0.010000	21.043307	0.000000	21.653543	0	161.000000	19.000000
 	A3	11579568	0.020000	20.846457	0.000000	21.653543	0	161.000000	19.000000
 	END$SEGS
-TURNOUT HO  "Kato Unitrack	Wood-Tie #4-R Man Turnout L185mm R550mm-19d	2-853"
+TURNOUT HO  "Kato Unitrack	Wood-Tie 185mm [7-1/4”] #4-R Manual Turnout R550mm [R21-5/8”] 19° Curve	2-853"
 	P "Normal" 1
 	P "Reverse" 2
 	E 0.000000 0.000000 270.000000
@@ -255,7 +257,7 @@ TURNOUT HO  "Kato Unitrack	Wood-Tie #4-R Man Turnout L185mm R550mm-19d	2-853"
 	A3	11579568	0.010000	21.043307	0.000000	-21.653543	0	0.000000	19.000000
 	A3	11579568	0.020000	20.846457	0.000000	-21.653543	0	0.000000	19.000000
 	END$SEGS
-TURNOUT HO  "Kato Unitrack	Wood-Tie Straight S61L (incl w/ 852/853)	"
+TURNOUT HO  "Kato Unitrack	Wood-Tie Straight 61mm [2-3/8”] (incl. w/2-852)	S61L"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 2.401575 0.000000 90.000000
@@ -265,7 +267,7 @@ TURNOUT HO  "Kato Unitrack	Wood-Tie Straight S61L (incl w/ 852/853)	"
 	L3 11579568 0.010000 0.000000 -0.607974 0 2.401575 -0.607974 0
 	L3 11579568 0.020000 0.000000 -0.807087 0 2.401575 -0.807087 0
 	END$SEGS
-TURNOUT HO  "Kato Unitrack	Wood-Tie Straight S61R (incl w/ 852/853)	"
+TURNOUT HO  "Kato Unitrack	Wood-Tie Straight 61mm [2-3/8”] (incl. w/2-853)	S61R"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 2.401575 0.000000 90.000000
@@ -275,7 +277,7 @@ TURNOUT HO  "Kato Unitrack	Wood-Tie Straight S61R (incl w/ 852/853)	"
 	L3 11579568 0.010000 0.000000 -0.607974 0 2.401575 -0.607974 0
 	L3 11579568 0.020000 0.000000 -0.807087 0 2.401575 -0.807087 0
 	END$SEGS
-TURNOUT HO  "Kato Unitrack	Wood-Tie Straight S114mm (incl w/ 852/853)	"
+TURNOUT HO  "Kato Unitrack	Wood-Tie Straight 114mm [4-1/2”] (incl. w/2-852 & 2-853)	S114"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 4.488189 0.000000 90.000000
@@ -285,7 +287,7 @@ TURNOUT HO  "Kato Unitrack	Wood-Tie Straight S114mm (incl w/ 852/853)	"
 	L3 11579568 0.010000 0.000000 -0.607974 0 4.488189 -0.607974 0
 	L3 11579568 0.020000 0.000000 -0.807087 0 4.488189 -0.807087 0
 	END$SEGS
-TURNOUT HO  "Kato Unitrack	Wood-Tie Curve R550mm-3.5d (incl w/ 852/853)	"
+TURNOUT HO  "Kato Unitrack	Wood-Tie Curved R550mm [R21-5/8”] 3.5° (incl. w/2-852 & 2-853)	R550-3.5d"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 1.321917 -0.040388 93.500000
@@ -295,7 +297,7 @@ TURNOUT HO  "Kato Unitrack	Wood-Tie Curve R550mm-3.5d (incl w/ 852/853)	"
 	A3	11579568	0.010000	21.043307	0.000000	-21.653543	0	0.000000	3.500000
 	A3	11579568	0.020000	20.846457	0.000000	-21.653543	0	0.000000	3.500000
 	END$SEGS
-TURNOUT HO  "Kato Unitrack	Wood-Tie Curve R550mm-15.5d (incl w/ 852/853)	"
+TURNOUT HO  "Kato Unitrack	Wood-Tie Curved R550mm [R21-5/8”] 15.5° (incl. w/2-852 & 2-853)	R550-15.5d"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 5.786658 -0.787530 105.500000
@@ -305,7 +307,7 @@ TURNOUT HO  "Kato Unitrack	Wood-Tie Curve R550mm-15.5d (incl w/ 852/853)	"
 	A3	11579568	0.010000	21.043307	0.000000	-21.653543	0	0.000000	15.500000
 	A3	11579568	0.020000	20.846457	0.000000	-21.653543	0	0.000000	15.500000
 	END$SEGS
-TURNOUT HO  "Kato Unitrack	Wood-Tie #4 Single LH Crossover Turnout L360mm	3-113"
+TURNOUT HO  "Kato Unitrack	Wood-Tie 360mm [14-3/16”] #4 Single LH Crossover Turnout	3-113"
 	P "Normal" 1 2 0 3 4
 	P "Reverse" 1 5 6 7 4
 	E 0.000000 0.000000 270.000000
@@ -336,7 +338,7 @@ TURNOUT HO  "Kato Unitrack	Wood-Tie #4 Single LH Crossover Turnout L360mm	3-113"
 	A3 11579568 0.020000 14.830892 13.083866 -13.275767 0 341.750000 18.250000
 	A3 11579568 0.010000 15.030005 13.083866 -13.275767 0 341.750000 18.250000
 END$SEGS
-TURNOUT HO  "Kato Unitrack	Wood-Tie Straight 114mm (incl w/ 3-113)	3-113B"
+TURNOUT HO  "Kato Unitrack	Wood-Tie Straight 114mm [4-1/2”] (incl. ᵂ/3-113)	3-113B"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 4.488189 0.000000 90.000000
@@ -346,7 +348,7 @@ TURNOUT HO  "Kato Unitrack	Wood-Tie Straight 114mm (incl w/ 3-113)	3-113B"
 	L3 11579568 0.010000 0.000000 -0.607974 0 4.488189 -0.607974 0
 	L3 11579568 0.020000 0.000000 -0.807087 0 4.488189 -0.807087 0
 END$SEGS
-TURNOUT HO  "Kato Unitrack	Wood-Tie Straight 246mm (incl w/ 3-113)	3-113C"
+TURNOUT HO  "Kato Unitrack	Wood-Tie Straight 246mm [9-3/4”] (incl. ᵂ/3-113)	3-113C"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 9.685039 0.000000 90.000000
@@ -360,7 +362,7 @@ END$SEGS
 ###############################################################################
 ###############################################################################
 SUBCONTENTS Kato Unitrack HO-Scale Wood-Tie #6 Turnouts
-TURNOUT HO  "Kato Unitrack	Wood-Tie #6-L Powered Turnout L249mm R867mm-10d	2-860"
+TURNOUT HO  "Kato Unitrack	Wood-Tie 492mm [19-3/8”] #6-L Powered Turnout R867mm [R34-1/8”] 10° Curve	2-860"
 	P "Normal" 1
 	P "Reverse" 2 3
 	E 0.000000 0.000000 270.000000
@@ -376,7 +378,7 @@ TURNOUT HO  "Kato Unitrack	Wood-Tie #6-L Powered Turnout L249mm R867mm-10d	2-860
 	L3 11579568 0.010000 5.824842 1.117852 0 9.700710 1.780384 0
 	L3 11579568 0.020000 5.791293 1.314118 0 9.667161 1.976650 0
 	END$SEGS
-TURNOUT HO  "Kato Unitrack	Wood-Tie #6-R Powered Turnout L249mm R867mm-10d	2-861"
+TURNOUT HO  "Kato Unitrack	Wood-Tie 492mm [19-3/8”] #6-R Powered Turnout R867mm [R34-1/8”] 10° Curve	2-861"
 	P "Normal" 1
 	P "Reverse" 2 3
 	E 0.000000 0.000000 270.000000
@@ -392,17 +394,7 @@ TURNOUT HO  "Kato Unitrack	Wood-Tie #6-R Powered Turnout L249mm R867mm-10d	2-861
 	L3 11579568 0.010000 5.824842 -1.117852 0 9.700710 -1.780384 0
 	L3 11579568 0.020000 5.791293 -1.314118 0 9.667161 -1.976650 0
 	END$SEGS
-TURNOUT HO  "Kato Unitrack	Wood-Tie Straight S97mm (incl w/ #6 TO)	"
-	P "Normal" 1
-	E 0.000000 0.000000 270.000000
-	E 3.818898 0.000000 90.000000
-	S 0 0 0.000000 0.000000 3.818898 0.000000
-	L 11579568 0.020000 0.000000 0.807087 3.818898 0.807087
-	L 11579568 0.010000 0.000000 0.607974 3.818898 0.607974
-	L 11579568 0.010000 0.000000 -0.607974 3.818898 -0.607974
-	L 11579568 0.020000 0.000000 -0.807087 3.818898 -0.807087
-	END$SEGS
-TURNOUT HO  "Kato Unitrack	Wood-Tie Straight S94mm (incl w/ #6 TO)	"
+TURNOUT HO  "Kato Unitrack	Wood-Tie Straight 94mm [3-11/16”] (incl. ᵂ/2-860 and 2-861)	S94"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 3.700787 0.000000 90.000000
@@ -412,7 +404,17 @@ TURNOUT HO  "Kato Unitrack	Wood-Tie Straight S94mm (incl w/ #6 TO)	"
 	L 11579568 0.010000 0.000000 -0.607974 3.700787 -0.607974
 	L 11579568 0.020000 0.000000 -0.807087 3.700787 -0.807087
 	END$SEGS
-TURNOUT HO  "Kato Unitrack	Wood-Tie Straight S149mm (incl w/ #6 TO)	"
+TURNOUT HO  "Kato Unitrack	Wood-Tie Straight 97mm [3-13/16”] (incl. ᵂ/2-860 and 2-861)	S97"
+	P "Normal" 1
+	E 0.000000 0.000000 270.000000
+	E 3.818898 0.000000 90.000000
+	S 0 0 0.000000 0.000000 3.818898 0.000000
+	L 11579568 0.020000 0.000000 0.807087 3.818898 0.807087
+	L 11579568 0.010000 0.000000 0.607974 3.818898 0.607974
+	L 11579568 0.010000 0.000000 -0.607974 3.818898 -0.607974
+	L 11579568 0.020000 0.000000 -0.807087 3.818898 -0.807087
+	END$SEGS
+TURNOUT HO  "Kato Unitrack	Wood-Tie Straight 149mm [5-7/8”] (incl. ᵂ/2-860 and 2-861)	S149"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 5.866142 0.000000 90.000000
@@ -422,7 +424,7 @@ TURNOUT HO  "Kato Unitrack	Wood-Tie Straight S149mm (incl w/ #6 TO)	"
 	L 11579568 0.010000 0.000000 -0.607974 5.866142 -0.607974
 	L 11579568 0.020000 0.000000 -0.807087 5.866142 -0.807087
 	END$SEGS
-TURNOUT HO  "Kato Unitrack	Wood-Tie Curve R867mm-10d (incl w/ #6 TO)	"
+TURNOUT HO  "Kato Unitrack	Wood-Tie Curved R867mm [R34-1/8”] 10° (incl. ᵂ/2-860 and 2-861)	R867-10d"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 5.927282 -0.518570 100.000000
@@ -432,7 +434,7 @@ TURNOUT HO  "Kato Unitrack	Wood-Tie Curve R867mm-10d (incl w/ #6 TO)	"
 	A3 11579568 0.010000 33.523622 0.000000	-34.133858 0 0.000000 10.000000
 	A3 11579568 0.020000 33.326772 0.000000	-34.133858 0 0.000000 10.000000
 	END$SEGS
-TURNOUT HO  "Kato Unitrack	Wood-Tie #6-L Man Turnout L343mm R867mm-10d	2-862"
+TURNOUT HO  "Kato Unitrack	Wood-Tie 343mm [13-1/2”] #6-L Manual Turnout R867mm [R34-1/8”] 10° Curve	2-862"
 	P "Normal" 1 2
 	P "Reverse" 1 3 4
 	E 0.000000 0.000000 270.000000
@@ -455,7 +457,7 @@ TURNOUT HO  "Kato Unitrack	Wood-Tie #6-L Man Turnout L343mm R867mm-10d	2-862"
 	L3 0 0.000000 12.308671 0.824243 0 13.582924 1.048928 0
 	L3 0 0.000000 5.147404 1.200594 0 13.302626 2.638580 0
 END$SEGS
-TURNOUT HO  "Kato Unitrack	Wood-Tie #6-R Man Turnout L343mm R867mm-10d	2-863"
+TURNOUT HO  "Kato Unitrack	Wood-Tie 343mm [13-1/2”] #6-R Manual Turnout R867mm [R34-1/8”] 10° Curve	2-863"
 	P "Normal" 1 2
 	P "Reverse" 1 3 4
 	E 0.000000 0.000000 270.000000
@@ -478,7 +480,7 @@ TURNOUT HO  "Kato Unitrack	Wood-Tie #6-R Man Turnout L343mm R867mm-10d	2-863"
 	L3 0 0.000000 5.147404 -1.200594 0 13.302626 -2.638580 0
 	L3 0 0.000000 12.308671 -0.824243 0 13.582924 -1.048928 0
 END$SEGS
-TURNOUT HO  "Kato Unitrack	Wood-Tie #6 Single LH Crossover Turnout L492mm	3-114"
+TURNOUT HO  "Kato Unitrack	Wood-Tie 492mm [19-3/8”] #6 Single LH Crossover Turnout	3-114"
 	P "Normal" 1 2 0 3 4
 	P "Reverse" 1 5 6 7 4
 	E 0.000000 0.000000 270.000000
@@ -512,8 +514,8 @@ END$SEGS
 
 ###############################################################################
 ###############################################################################
-SUBCONTENTS Kato Unitrack HO-Scale Wood-Tie Misc Tracks
-TURNOUT HO  "Kato Unitrack	Wood-Tie Feeder 246mm(9-3/4)	2-151"
+SUBCONTENTS Kato Unitrack HO-Scale Wood-Tie Misc. Tracks
+TURNOUT HO  "Kato Unitrack	Wood-Tie Feeder 246mm [9-3/4”]	2-151"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 9.685039 0.000000 90.000000
@@ -523,7 +525,7 @@ TURNOUT HO  "Kato Unitrack	Wood-Tie Feeder 246mm(9-3/4)	2-151"
 	L3 11579568 0.010000 0.000000 -0.610236 0 9.685039 -0.610236 0
 	L3 11579568 0.020000 0.000000 -0.807087 0 9.685039 -0.807087 0
 END$SEGS
-TURNOUT HO  "Kato Unitrack	Wood-Tie Bumper 109mm(4-1/4)	2-170"
+TURNOUT HO  "Kato Unitrack	Wood-Tie Bumper 109mm [4-1/4”]	2-170"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	S 0 0 0.000000 0.000000 3.700787 0.000000
@@ -540,7 +542,7 @@ TURNOUT HO  "Kato Unitrack	Wood-Tie Bumper 109mm(4-1/4)	2-170"
 	L3 0 0.030000 2.100000 0.000000 0 3.267717 0.314960 0
 	L3 0 0.030000 2.100000 0.000000 0 3.267717 -0.314960 0
 	END$SEGS
-TURNOUT HO  "Kato Unitrack	Wood-Tie Crossing 60mm(2-3/8) 90d	2-401"
+TURNOUT HO  "Kato Unitrack	Wood-Tie Crossing 60mm [2-3/8”] 90d	2-401"
 	P "Normal" 1 0 2
 	E 0.000000 0.000000 270.000000
 	E 2.362205 0.000000 90.000000
@@ -557,7 +559,7 @@ TURNOUT HO  "Kato Unitrack	Wood-Tie Crossing 60mm(2-3/8) 90d	2-401"
 	L3 11579568 0.020000 0.457769 -0.807087 0 0.457769 -1.181025 0
 	L3 11579568 0.020000 1.904437 -0.807087 0 1.904437 -1.181025 0
 END$SEGS
-TURNOUT HO  "Kato Unitrack	RoadCrossing+Rerailer 123mm(4-7/8)	2-142"
+TURNOUT HO  "Kato Unitrack	RoadCrossing+Rerailer 123mm [4-7/8”]	2-142"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 4.842520 0.000000 90.000000
@@ -577,7 +579,7 @@ TURNOUT HO  "Kato Unitrack	RoadCrossing+Rerailer 123mm(4-7/8)	2-142"
 		4.342520 -1.123334 0
 		4.842520 -0.807087 0
 END$SEGS
-TURNOUT HO  "Kato Unitrack	Uncoupler Track 123mm(4-7/8)	2-143"
+TURNOUT HO  "Kato Unitrack	Uncoupler Track 123mm [4-7/8”]	2-143"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 4.842520 0.000000 90.000000
@@ -588,7 +590,7 @@ TURNOUT HO  "Kato Unitrack	Uncoupler Track 123mm(4-7/8)	2-143"
 	L3 11579568 0.020000 0.000000 -0.807087 0 4.842520 -0.807087 0
 	L3 0 0.53333 1.000000 0.000000 0 3.842520 0.000000 0
 END$SEGS
-TURNOUT HO  "Kato Unitrack	Expansion Straight 212-252mm	2-194"
+TURNOUT HO  "Kato Unitrack	Expansion Straight 212–252mm [8-3/8” – 9-7/8”] 	2-194"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 8.346457 0.000000 90.000000
@@ -599,7 +601,7 @@ TURNOUT HO  "Kato Unitrack	Expansion Straight 212-252mm	2-194"
 	L3 11579568 0.010000 0.000000 -0.610236 0 8.346457 -0.610236 0
 	L3 11579568 0.020000 0.000000 -0.807087 0 8.346457 -0.807087 0
 	END$SEGS
-TURNOUT HO  "Kato Unitrack	3-Lamp Automatic Signal 123mm(4-7/8)	2-601"
+TURNOUT HO  "Kato Unitrack	3-Lamp Automatic Signal 123mm [4-7/8”]	2-601"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 4.842520 0.000000 90.000000
@@ -619,7 +621,7 @@ END$SEGS
 ###############################################################################
 ###############################################################################
 SUBCONTENTS Kato Unitrack HO-Scale Concrete-Tie Straight Track
-TURNOUT HO  "Kato Unitrack	Concrete-Tie Straight 123mm(4-7/8)	2-141"
+TURNOUT HO  "Kato Unitrack	Concrete-Tie Straight 123mm [4-7/8”]	2-141"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 4.842520 0.000000 90.000000
@@ -629,7 +631,7 @@ TURNOUT HO  "Kato Unitrack	Concrete-Tie Straight 123mm(4-7/8)	2-141"
 	L3 11579568 0.010000 0.000000 -0.610236 0 4.842520 -0.610236 0
 	L3 11579568 0.020000 0.000000 -0.807087 0 4.842520 -0.807087 0
 	END$SEGS
-TURNOUT HO  "Kato Unitrack	Concrete-Tie Straight 246mm(9-3/4)	2-152"
+TURNOUT HO  "Kato Unitrack	Concrete-Tie Straight 246mm [9-3/4”]	2-152"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 9.685039 0.000000 90.000000
@@ -639,7 +641,7 @@ TURNOUT HO  "Kato Unitrack	Concrete-Tie Straight 246mm(9-3/4)	2-152"
 	L3 11579568 0.010000 0.000000 -0.610236 0 9.685039 -0.610236 0
 	L3 11579568 0.020000 0.000000 -0.807087 0 9.685039 -0.807087 0
 	END$SEGS
-TURNOUT HO  "Kato Unitrack	Concrete-Tie Straight 369mm(14-1/2)	2-181"
+TURNOUT HO  "Kato Unitrack	Concrete-Tie Straight 369mm [14-1/2”]	2-181"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 14.527559 0.000000 90.000000
@@ -651,8 +653,10 @@ TURNOUT HO  "Kato Unitrack	Concrete-Tie Straight 369mm(14-1/2)	2-181"
 	END$SEGS
 
 
+###############################################################################
+###############################################################################
 SUBCONTENTS Kato Unitrack HO-Scale Concrete-Tie Curve Track
-TURNOUT HO  "Kato Unitrack	Concrete-Tie Flat Curved R1546mm(60-7/8) 11.25d	2-321"
+TURNOUT HO  "Kato Unitrack	Concrete-Tie Flat Curved R1546mm [R60-7/8”] 11.25°	2-321"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 11.874395 -1.169526 101.250000
@@ -662,7 +666,7 @@ TURNOUT HO  "Kato Unitrack	Concrete-Tie Flat Curved R1546mm(60-7/8) 11.25d	2-321
 	A3	11579568	0.010000	60.255906	0.000000	-60.866142	0	0.000000	11.250000
 	A3	11579568	0.020000	60.059055	0.000000	-60.866142	0	0.000000	11.250000
 	END$SEGS
-TURNOUT HO  "Kato Unitrack	Concrete-Tie Flat Curved R1606mm(63-1/4) 11.25d	2-331"
+TURNOUT HO  "Kato Unitrack	Concrete-Tie Flat Curved R1606mm [R63-1/4”] 11.25°	2-331"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 12.335238 -1.214915 101.250000
@@ -674,8 +678,10 @@ TURNOUT HO  "Kato Unitrack	Concrete-Tie Flat Curved R1606mm(63-1/4) 11.25d	2-331
 	END$SEGS
 
 
+###############################################################################
+###############################################################################
 SUBCONTENTS Kato Unitrack HO-Scale Concrete-Tie Superelevated Curve Track
-TURNOUT HO  "Kato Unitrack	Concrete-Tie Superelevated Curved R730mm(28-3/4) 22.5d	2-241"
+TURNOUT HO  "Kato Unitrack	Concrete-Tie Superelevated Curved R730mm [R28-3/4”] 22.5°	2-241"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 10.998382 -2.187714 112.500000
@@ -685,7 +691,7 @@ TURNOUT HO  "Kato Unitrack	Concrete-Tie Superelevated Curved R730mm(28-3/4) 22.5
 	A3	11579568	0.010000	28.129921	0.000000	-28.740157	0	0.000000	22.500000
 	A3	11579568	0.020000	27.933071	0.000000	-28.740157	0	0.000000	22.500000
 	END$SEGS
-TURNOUT HO  "Kato Unitrack	Concrete-Tie Superelevated Easement Curved (L) R730mm(28-3/4) 22.5d	2-242 Left"
+TURNOUT HO  "Kato Unitrack	Concrete-Tie Superelevated Easement Curved (L) R730mm [R28-3/4”] 22.5°	2-242 Left"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 10.998382 -2.187714 112.500000
@@ -695,7 +701,7 @@ TURNOUT HO  "Kato Unitrack	Concrete-Tie Superelevated Easement Curved (L) R730mm
 	A3	11579568	0.010000	28.129921	0.000000	-28.740157	0	0.000000	22.500000
 	A3	11579568	0.020000	27.933071	0.000000	-28.740157	0	0.000000	22.500000
 	END$SEGS
-TURNOUT HO  "Kato Unitrack	Concrete-Tie Superelevated Easement Curved (R) R730mm(28-3/4) 22.5d	2-242 Right"
+TURNOUT HO  "Kato Unitrack	Concrete-Tie Superelevated Easement Curved (R) R730mm [R28-3/4”] 22.5°	2-242 Right"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 10.998382 -2.187714 112.500000
@@ -705,7 +711,7 @@ TURNOUT HO  "Kato Unitrack	Concrete-Tie Superelevated Easement Curved (R) R730mm
 	A3	11579568	0.010000	28.129921	0.000000	-28.740157	0	0.000000	22.500000
 	A3	11579568	0.020000	27.933071	0.000000	-28.740157	0	0.000000	22.500000
 	END$SEGS
-TURNOUT HO  "Kato Unitrack	Concrete-Tie Superelevated Curved R790mm(31-1/8) 22.5d	2-251"
+TURNOUT HO  "Kato Unitrack	Concrete-Tie Superelevated Curved R790mm [R31-1/8”] 22.5°	2-251"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 11.902359 -2.367526 112.500000
@@ -715,7 +721,7 @@ TURNOUT HO  "Kato Unitrack	Concrete-Tie Superelevated Curved R790mm(31-1/8) 22.5
 	A3	11579568	0.010000	30.492126	0.000000	-31.102362	0	0.000000	22.500000
 	A3	11579568	0.020000	30.295276	0.000000	-31.102362	0	0.000000	22.500000
 	END$SEGS
-TURNOUT HO  "Kato Unitrack	Concrete-Tie Superelevated Easement Curved (L) R790mm(31-1/8) 22.5d	2-252 Left"
+TURNOUT HO  "Kato Unitrack	Concrete-Tie Superelevated Easement Curved (L) R790mm [R31-1/8”] 22.5°	2-252 Left"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 11.902359 -2.367526 112.500000
@@ -725,7 +731,7 @@ TURNOUT HO  "Kato Unitrack	Concrete-Tie Superelevated Easement Curved (L) R790mm
 	A3	11579568	0.010000	30.492126	0.000000	-31.102362	0	0.000000	22.500000
 	A3	11579568	0.020000	30.295276	0.000000	-31.102362	0	0.000000	22.500000
 	END$SEGS
-TURNOUT HO  "Kato Unitrack	Concrete-Tie Superelevated Easement Curved (R) R790mm(31-1/8) 22.5d	2-252 Right"
+TURNOUT HO  "Kato Unitrack	Concrete-Tie Superelevated Easement Curved (R) R790mm [R31-1/8”] 22.5°	2-252 Right"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 11.902359 -2.367526 112.500000
@@ -736,9 +742,10 @@ TURNOUT HO  "Kato Unitrack	Concrete-Tie Superelevated Easement Curved (R) R790mm
 	A3	11579568	0.020000	30.295276	0.000000	-31.102362	0	0.000000	22.500000
 	END$SEGS
 
-
-SUBCONTENTS Kato Unitrack HO-Scale Concrete-Tie Misc Tracks
-TURNOUT HO  "Kato Unitrack	Concrete-Tie Feeder 246mm(9-3/4)	2-153"
+###############################################################################
+###############################################################################
+SUBCONTENTS Kato Unitrack HO-Scale Concrete-Tie Misc. Tracks
+TURNOUT HO  "Kato Unitrack	Concrete-Tie Feeder Straight 246mm [9-3/4”]	2-153"
 	P "Normal" 1
 	E 0.000000 0.000000 270.000000
 	E 9.685039 0.000000 90.000000
