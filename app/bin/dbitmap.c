@@ -212,7 +212,7 @@ static int SaveBitmapFile(
 			                     1.4 * LINEHEIGHT );
 			DrawTextCenterXPosY( GetLayoutSubtitle(), fp, BITMAPEXPORTFONTSIZE,
 			                     0.4 * LINEHEIGHT );
-			DrawProductInfo( N_( "Drawn with " ), BITMAPEXPORTFONTSIZE, -LINEHEIGHT );
+			DrawProductInfo( _( "Drawn with " ), BITMAPEXPORTFONTSIZE, -LINEHEIGHT );
 		}
 	}
 

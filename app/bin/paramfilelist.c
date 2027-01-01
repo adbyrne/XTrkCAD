@@ -72,7 +72,7 @@ ReadParamError(char *file)
 	                _("The parameter file: %s could not be found and was probably deleted or moved. "
 	                  "The file is removed from the active parameter file list."),
 	                file);
-	wNoticeWithIcon(NT_ERROR, DynStringToCStr(&error_msg), "OK", NULL);
+	wNoticeWithIcon(NT_ERROR, DynStringToCStr(&error_msg), _("OK"), NULL);
 	DynStringFree(&error_msg);
 }
 
@@ -113,7 +113,7 @@ static BOOL_T UpdateParamFiles(void)
 			LOG1( log_paramupdate, ( "UpdateParamFiles Last: %ld, Update: %ld\n", lastTime,
 			                         updateTime ) );
 			if ( updateTime == 0 ) {
-				NoticeMessage( "xtrkcad.upd : invalid Update Time", _("OK"), NULL );
+				NoticeMessage( _("xtrkcad.upd : invalid Update Time"), _("OK"), NULL );
 				fclose(updateF);
 				return FALSE;
 			}
@@ -233,7 +233,7 @@ void LoadParamFileList(void)
 		if (contents == NULL || *contents == '\0') {
 			break;
 		}
-		InfoMessage("Parameters for %s", contents);
+		InfoMessage(_("Parameters for %s"), contents);
 		fileName = wPrefGetString("Parameter File Map", contents);
 		if (fileName == NULL || *fileName == '\0') {
 			NoticeMessage(MSG_PRMFIL_NO_MAP, _("Ok"), NULL, contents);

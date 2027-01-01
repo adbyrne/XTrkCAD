@@ -213,7 +213,7 @@
             </child>
             <child>
               <object class="GtkLabel">
-                <property name="label">New Car:</property>
+                <property name="label" translatable="yes">New Car:</property>
                 <property name="margin-right">6</property>
                 <property name="visible">True</property>
               </object>

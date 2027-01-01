@@ -143,7 +143,7 @@ EXPORT turnoutInfo_t * CreateNewStructure(
 	GetSegBounds( zero, 0.0, to->segCnt, to->segs, &to->orig, &to->size );
 	to->paramFileIndex = curParamFileIndex;
 	if (curParamFileIndex == PARAM_CUSTOM) {
-		to->contentsLabel = MyStrdup("Custom Structures");
+		to->contentsLabel = MyStrdup(_("Custom Structures"));
 	} else {
 		to->contentsLabel = curSubContents;
 	}
@@ -335,7 +335,7 @@ static BOOL_T ReadStructureParam(
 			memcpy( to->u.pierInfo.info, &pierInfo(0),
 			        pierInfo_da.cnt * sizeof *(pierInfo_t*)NULL );
 		} else {
-			InputError("Unknown special case", TRUE);
+			InputError(_("Unknown special case"), TRUE);
 		}
 	}
 	if (tempCustom[0] != '\0') {

@@ -987,7 +987,7 @@ STATUS_T DrawGeomMouse(
 		/*CheckOk();*/
 		if (context->State == 2 && IsCurCommandSticky()) {
 			segCnt = tempSegs_da.cnt;
-			UndoStart("Create Lines","Sticky Draw");
+			UndoStart(_("Create Lines"),"Sticky Draw");
 			context->UndoStarted = TRUE;
 			return C_CONTINUE;
 		}
@@ -1668,7 +1668,7 @@ static STATUS_T DrawGeomPolyModify(
 		DYNARR_SET( trkSeg_t, tempSegs_da, 1 );
 		if (action>>8 == 'o') {  //"o" -> origin mode
 			MenuMode(I2VP(1));
-			InfoMessage("Move Origin Mode: Place Origin, p for Points, Enter or Esc");
+			InfoMessage(_("Move Origin Mode: Place Origin, p for Points, Enter or Esc"));
 			return C_CONTINUE;
 		}
 		if (((prev_inx>=0 && tempSegs(0).u.p.polyType != POLYLINE) ||
@@ -1889,7 +1889,7 @@ STATUS_T DrawGeomOriginMove(
 		    && (context->prev_inx>=0)) {
 			CreateSelectedAnchor(points(context->prev_inx).pt);
 		}
-		InfoMessage("Move Origin Mode: Place Origin, 0-4, c or l, Enter or Esc");
+		InfoMessage(_("Move Origin Mode: Place Origin, 0-4, c or l, Enter or Esc"));
 		return C_CONTINUE;
 		break;
 	case wActionMove:
@@ -2110,13 +2110,13 @@ STATUS_T DrawGeomModify(
 			}
 			break;
 		case SEG_TEXT:
-			InfoMessage("Text can only be modified with Property command");
+			InfoMessage(_("Text can only be modified with Property command"));
 			wBeep();
 			return C_ERROR;
 		default:
 			;
 		}
-		InfoMessage("Points Mode - Select and drag Anchor Point");
+		InfoMessage(_("Points Mode - Select and drag Anchor Point"));
 		return C_CONTINUE;
 		break;
 	case wActionMove:
@@ -2209,9 +2209,9 @@ STATUS_T DrawGeomModify(
 				InfoMessage( _("Not close to end of line"));
 			} else {
 				if (context->type == SEG_TBLEDGE) {
-					InfoMessage("End selected, drag to move +Ctl to lock to other edge end, +Shift lock to line");
+					InfoMessage(_("End selected, drag to move +Ctrl to lock to other edge end, +Shift lock to line"));
 				} else {
-					InfoMessage("End selected, drag to reposition +Shift lock to line");
+					InfoMessage(_("End selected, drag to reposition +Shift lock to line"));
 				}
 				context->state = MOD_SELECTED_PT;
 			}
@@ -2235,7 +2235,7 @@ STATUS_T DrawGeomModify(
 			if (context->segPtr[segInx].u.c.a1 >= 360.0) {
 				tempSegs(0).u.c.a0 = 0.0;
 				tempSegs(0).u.c.a1 = 360.0;
-				InfoMessage("Drag to Change Radius");
+				InfoMessage(_("Drag to Change Radius"));
 				CreateCircleAnchor(TRUE,tempSegs(0).u.c.center,tempSegs(0).u.c.radius,
 				                   FindAngle(tempSegs(0).u.c.center,pos));
 			} else {
@@ -2268,9 +2268,9 @@ STATUS_T DrawGeomModify(
 					return C_CONTINUE;
 				} else {
 					if (curveInx <2 ) {
-						InfoMessage("Drag to move end, +Ctrl to lock to other objects");
+						InfoMessage(_("Drag to move end, +Ctrl to lock to other objects"));
 					} else {
-						InfoMessage("Drag to change radius");
+						InfoMessage(_("Drag to change radius"));
 					}
 				}
 				if (tempSegs(0).u.c.a1 < 360.0) {
@@ -2639,7 +2639,7 @@ STATUS_T DrawGeomModify(
 		curveInx = -1;
 		lineInx = -1;
 		polyInx = -1;
-		InfoMessage("Enter/Space to Accept, ESC to Reject");
+		InfoMessage(_("Enter/Space to Accept, ESC to Reject"));
 		return C_CONTINUE;
 	case C_UPDATE:
 		if (context->rotate_state) { return DrawGeomOriginMove(action, pos, context); }
@@ -2790,7 +2790,7 @@ STATUS_T DrawGeomModify(
 	/* falls through */
 	case C_OK:
 	case C_FINISH:
-		UndoStart("Modify Draw", "OK");
+		UndoStart(_("Modify Draw"), "OK");
 		UndoModify(context->trk);
 		if (polyMode) {
 			DrawGeomPolyModify(action,pos,context);

@@ -31,9 +31,9 @@
 
 #define XLABEL "X: "
 #define YLABEL "Y: "
-#define ZOOMLABEL "Zoom: "
+#define ZOOMLABEL N_("Zoom: ")
 #define ZOOMWIDEST "1024:1"	/**< widest zoom value, see zoomList in draw.c */
-#define SCALELABEL "Scale: "
+#define SCALELABEL N_("Scale: ")
 
 static struct {
 	wControl_p gauge_m;
@@ -99,15 +99,15 @@ SetInfoMessageHeight(wControl_p label)
 
 void InitInfoBar(void)
 {
-	infoD.gauge_m = wStatusCreate(mainW, "infoBarGauge", SCALELABEL);
-	infoD.scale_m = wStatusCreate(mainW, "infoBarScale", ZOOMLABEL);
+	infoD.gauge_m = wStatusCreate(mainW, "infoBarGauge", _(SCALELABEL));
+	infoD.scale_m = wStatusCreate(mainW, "infoBarScale", _(ZOOMLABEL));
 	infoD.posX_m = wStatusCreate(mainW,  "infoBarPosX", XLABEL);
 	infoD.posY_m = wStatusCreate(mainW, "infoBarPosY", YLABEL);
 	infoD.info_m = wStatusCreate(mainW, "infoBarStatus", "");
 
 	SetInfoMessageHeight(infoD.info_m);
 
-	wMessageSetLength(infoD.scale_m, strlen(ZOOMLABEL) + strlen(ZOOMWIDEST));
+	wMessageSetLength(infoD.scale_m, strlen(_(ZOOMLABEL)) + strlen(ZOOMWIDEST));
 	SetInfoPositionLength(infoD.posX_m, XLABEL);
 	SetInfoPositionLength(infoD.posY_m, YLABEL);
 }
@@ -126,13 +126,13 @@ void SetInfoBar(void)
 
 void InfoScale(void)
 {
-	char zoomString[sizeof(ZOOMLABEL) + 20 ];
+	char zoomString[STR_SHORT_SIZE];
 
 	if (mainD.scale >= 1.0) {
-		snprintf(zoomString, sizeof(zoomString),"%s%.4g:1", ZOOMLABEL,
+		snprintf(zoomString, sizeof(zoomString),"%s%.4g:1", _(ZOOMLABEL),
 		         lround(mainD.scale * 4.0) / 4.0);
 	} else {
-		snprintf(zoomString, sizeof(zoomString), "%s1:%.4g", ZOOMLABEL,
+		snprintf(zoomString, sizeof(zoomString), "%s1:%.4g", _(ZOOMLABEL),
 		         lround((1.0 / mainD.scale) * 4.0) / 4.0);
 	}
 
@@ -147,9 +147,9 @@ void InfoScale(void)
 
 void InfoScaleGauge(const char *scaleName)
 {
-	char scaleString[sizeof(SCALELABEL) + 40];
+	char scaleString[STR_SHORT_SIZE];
 
-	snprintf(scaleString, sizeof(scaleString), "%s%s", SCALELABEL,
+	snprintf(scaleString, sizeof(scaleString), "%s%s", _(SCALELABEL),
 	         scaleName ? scaleName : "");
 
 	wStatusSetValue(infoD.gauge_m, scaleString);

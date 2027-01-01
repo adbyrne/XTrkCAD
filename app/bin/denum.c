@@ -146,7 +146,7 @@ void EnumerateList(
 		}
 	}
 	if (enableListIndexes && indexes) {
-		sprintf( &message[strlen(message)], "%s -> %s \n", N_("Indexes"), indexes);
+		sprintf( &message[strlen(message)], "%s -> %s \n", _("Indexes"), indexes);
 	}
 	wTextAppend( enumT, message );
 }

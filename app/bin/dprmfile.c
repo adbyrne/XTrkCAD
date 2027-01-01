@@ -37,8 +37,8 @@ static struct wFilSel_t * paramFile_fs;
 #define FAVORITE_PARAM 1
 #define STANDARD_PARAM 0
 
-#define PARAMBUTTON_UNLOAD "Unload"
-#define PARAMBUTTON_REFRESH "Reload"
+#define PARAMBUTTON_UNLOAD N_("Unload")
+#define PARAMBUTTON_REFRESH N_("Reload")
 
 #define PARAMFILE_UNLOAD (0)
 #define PARAMFILE_REFRESH (1)
@@ -68,8 +68,8 @@ static paramData_t paramFilePLs[] = {
 	{ PD_BUTTON, ParamFileSelectAll, "selectall", PDO_DLGCMDBUTTON, NULL },
 #define I_PRMFILEFAVORITE (3)
 	{   PD_BUTTON, ParamFileFavorite, "favorite", PDO_DLGCMDBUTTON, I2VP(TRUE)},
-	{	PD_BUTTON, ParamUnloadSelectedFiles, "unload", PDO_DLGCMDBUTTON, NULL, N_(PARAMBUTTON_UNLOAD), 0L, FALSE },
-	{   PD_BUTTON, ParamRefreshSelectedFiles, "reload", PDO_DLGCMDBUTTON, NULL, N_(PARAMBUTTON_REFRESH), 0L, FALSE },
+	{	PD_BUTTON, ParamUnloadSelectedFiles, "unload", PDO_DLGCMDBUTTON, NULL, PARAMBUTTON_UNLOAD, 0L, FALSE },
+	{   PD_BUTTON, ParamRefreshSelectedFiles, "reload", PDO_DLGCMDBUTTON, NULL, PARAMBUTTON_REFRESH, 0L, FALSE },
 	{	PD_BUTTON, DoSearchParams, "find", 0, NULL },
 	{	PD_BUTTON, ParamFileBrowse, "browse", 0, NULL },
 };

@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 12:26+0100\n"
+"POT-Creation-Date: 2026-12-28 13:05+0100\n"
 "PO-Revision-Date: 2023-12-27 11:19+0100\n"
 "Last-Translator: Martin Fischer <m_fischer@users.sf.net>\n"
 "Language-Team: Welsh (https://www.transifex.com/xtrackcad/teams/112853/cy/)\n"
@@ -1123,52 +1123,69 @@ msgstr "Methodd Unlink am: %s"
 
 #: ../../build/app/help/messages.h:157
 #, c-format
+msgid ""
+"MSG_REVERT_FILE_CHANGED\tThe layout file was changed by another program..."
+"\tThe layout file %s was changed by another program since you last opened or "
+"saved it.\n"
+"Revert can't return to the state you saved. Load the file as it is now? Any "
+"changes you made since then will be lost."
+msgstr ""
+
+#: ../../build/app/help/messages.h:158
+#, c-format
+msgid ""
+"MSG_REVERT_FILE_GONE\tThe layout file can't be found...\tThe layout file %s "
+"can't be found. There is nothing to revert to."
+msgstr ""
+
+#: ../../build/app/help/messages.h:159
+#, c-format
 msgid "Remove Directory failed for: %s"
 msgstr "Methodd Dileu Cyfeiriadur ar gyfer:%s"
 
-#: ../../build/app/help/messages.h:158
+#: ../../build/app/help/messages.h:160
 #, c-format
 msgid "Cannot save archive to %s from directory: %s"
 msgstr "Methu arbed archif i %s o'r cyfeiriadur: %s"
 
-#: ../../build/app/help/messages.h:159
+#: ../../build/app/help/messages.h:161
 #, c-format
 msgid "Cannot save manifest file to %s"
 msgstr "Methu cadw ffeil amlwg i %s"
 
-#: ../../build/app/help/messages.h:160
+#: ../../build/app/help/messages.h:162
 #, c-format
 msgid "Cannot open manifest file %s"
 msgstr "Methu agor ffeil amlwg%s"
 
-#: ../../build/app/help/messages.h:161
+#: ../../build/app/help/messages.h:163
 #, c-format
 msgid "Cannot unpack file: %s for file: %s in directory: %s"
 msgstr "Methu dadbacio ffeil: %s ar gyfer ffeil: %s yn y cyfeiriadur:%s"
 
-#: ../../build/app/help/messages.h:162
+#: ../../build/app/help/messages.h:164
 #, c-format
 msgid "Cannot open file %s"
 msgstr "Methu agor ffeil %s"
 
-#: ../../build/app/help/messages.h:163
+#: ../../build/app/help/messages.h:165
 #, c-format
 msgid "Cannot copy file %s into directory %s"
 msgstr "Methu copïo ffeil %s i mewn i gyfeiriadur%s"
 
-#: ../../build/app/help/messages.h:164
+#: ../../build/app/help/messages.h:166
 #, c-format
 msgid "Unrecognized Option: %s"
 msgstr "Opsiwn heb ei gydnabod:%s"
 
-#: ../../build/app/help/messages.h:165
+#: ../../build/app/help/messages.h:167
 #, c-format
 msgid ""
 "MSG_ICON_FILE_MISSING\tThe icon file %s could not be loaded. The "
 "installation of XTrackCAD is incomplete: please install it again."
 msgstr ""
 
-#: ../../build/app/help/messages.h:166
+#: ../../build/app/help/messages.h:168
 #, c-format
 msgid ""
 "End-Of-Line is unexpected in a quoted field.\n"
@@ -1181,7 +1198,7 @@ msgstr ""
 "\n"
 "Ydych chi am barhau i ddarllen y ffeil?"
 
-#: ../../build/app/help/messages.h:167
+#: ../../build/app/help/messages.h:169
 #, c-format
 msgid ""
 "A comma was expected after this quoted field.\n"
@@ -1194,7 +1211,7 @@ msgstr ""
 "\n"
 "Ydych chi am barhau i ddarllen y ffeil?"
 
-#: ../../build/app/help/messages.h:168
+#: ../../build/app/help/messages.h:170
 #, c-format
 msgid ""
 "Error \"%s\" occurred while writing %s.\n"
@@ -1203,7 +1220,7 @@ msgstr ""
 "Gwall \"%s\" digwydd wrth ysgrifennu %s.\n"
 "Gwiriwch ofod disg a statws system."
 
-#: ../../build/app/help/messages.h:169
+#: ../../build/app/help/messages.h:171
 #, c-format
 msgid ""
 "At least one path for the Turnout T%d does not\n"
@@ -1214,28 +1231,28 @@ msgstr ""
 "terfynu ar ddiweddbwynt. Ni ellir grwpio trac o'r fath.\n"
 "Mae'r trac wedi'i ddewis."
 
-#: ../../build/app/help/messages.h:170
+#: ../../build/app/help/messages.h:172
 msgid "inv-pathEndTrk on Path."
 msgstr "inv-pathEndTrk ar Lwybr."
 
-#: ../../build/app/help/messages.h:171
+#: ../../build/app/help/messages.h:173
 msgid "inv-pathStartTrk on Path"
 msgstr "inv-pathStartTrk ar Lwybr"
 
-#: ../../build/app/help/messages.h:172
+#: ../../build/app/help/messages.h:174
 #, c-format
 msgid "%s:%d- %s"
 msgstr "%s:%d- %s"
 
-#: ../../build/app/help/messages.h:173
+#: ../../build/app/help/messages.h:175
 msgid "pathEndTrk not on Path."
 msgstr "pathEndTrk nid ar y Llwybr."
 
-#: ../../build/app/help/messages.h:174
+#: ../../build/app/help/messages.h:176
 msgid "pathStartTrk not on Path."
 msgstr "pathStartTrk nid ar y Llwybr."
 
-#: ../../build/app/help/messages.h:175
+#: ../../build/app/help/messages.h:177
 msgid ""
 "The tracks cannot be connected together.\n"
 "\n"
@@ -1249,7 +1266,7 @@ msgstr ""
 "neu gynyddu gwerth Angle Cysylltiad ar\n"
 "y dialog Dewisiadau."
 
-#: ../../build/app/help/messages.h:176
+#: ../../build/app/help/messages.h:178
 msgid ""
 "The tracks cannot be connected together.\n"
 "\n"
@@ -1263,7 +1280,7 @@ msgstr ""
 "neu gynyddu'r Pellter Cysylltiad a\n"
 "Gwerthoedd ongl ar y dialog Dewisiadau"
 
-#: ../../build/app/help/messages.h:177
+#: ../../build/app/help/messages.h:179
 msgid ""
 "The tracks cannot be connected together.\n"
 "\n"
@@ -1275,7 +1292,7 @@ msgstr ""
 "Ceisiwch newid rhai traciau i gael ffit agosach\n"
 "neu gynyddu'r Pellter Cysylltiad"
 
-#: ../../build/app/help/messages.h:178
+#: ../../build/app/help/messages.h:180
 msgid ""
 "The first track for the Align\n"
 "Rotate command must be Selected."
@@ -1283,7 +1300,7 @@ msgstr ""
 "Y trac cyntaf ar gyfer yr Alin\n"
 "Rhaid Dewis gorchymyn cylchdroi."
 
-#: ../../build/app/help/messages.h:179
+#: ../../build/app/help/messages.h:181
 msgid ""
 "The second track for the Align\n"
 "Rotate command must be Unselected."
@@ -1291,15 +1308,15 @@ msgstr ""
 "Yr ail drac ar gyfer yr Align\n"
 "Rhaid i orchymyn cylchdroi fod heb ei ddewis."
 
-#: ../../build/app/help/messages.h:180
+#: ../../build/app/help/messages.h:182
 msgid "Too many selected tracks, drawing tracks as End Point."
 msgstr "Gormod o draciau dethol, gan dynnu traciau fel diweddbwynt."
 
-#: ../../build/app/help/messages.h:181
+#: ../../build/app/help/messages.h:183
 msgid "Select an endpoint between two tracks."
 msgstr "Dewiswch ddiweddbwynt rhwng dau drac."
 
-#: ../../build/app/help/messages.h:182
+#: ../../build/app/help/messages.h:184
 msgid ""
 "According to values that have been entered the diverging\n"
 "track does not connect with the tangent track. Please\n"
@@ -1313,11 +1330,11 @@ msgstr ""
 "yn cael ei nodi fel rhif broga neu mewn graddau fel y nodir\n"
 "gan fotymau radio Ongle Mode."
 
-#: ../../build/app/help/messages.h:183
+#: ../../build/app/help/messages.h:185
 msgid "Moved before the end of the turnout"
 msgstr "Wedi'i symud cyn diwedd y nifer a bleidleisiodd"
 
-#: ../../build/app/help/messages.h:184
+#: ../../build/app/help/messages.h:186
 msgid ""
 "The Coupled Length must be greater than the Car Length,\n"
 "and the Coupler Length must be greater than 0."
@@ -1325,7 +1342,7 @@ msgstr ""
 "Rhaid i'r Hyd Cypledig fod yn fwy na Hyd y Car,\n"
 "a rhaid i'r Hyd Coupler fod yn fwy na 0."
 
-#: ../../build/app/help/messages.h:185
+#: ../../build/app/help/messages.h:187
 msgid ""
 "The Car Length value must be greater\n"
 "than the Car Width value."
@@ -1333,7 +1350,7 @@ msgstr ""
 "Rhaid i'r gwerth Hyd Car fod yn fwy\n"
 "na gwerth Lled Car."
 
-#: ../../build/app/help/messages.h:186
+#: ../../build/app/help/messages.h:188
 msgid ""
 "The specified Index is already in use.\n"
 "The Index will be updated to the next available value."
@@ -1341,7 +1358,7 @@ msgstr ""
 "Mae'r Mynegai penodedig eisoes yn cael ei ddefnyddio.\n"
 "Bydd y Mynegai yn cael ei ddiweddaru i'r gwerth nesaf sydd ar gael."
 
-#: ../../build/app/help/messages.h:187
+#: ../../build/app/help/messages.h:189
 msgid ""
 "You have changed values for this object.\n"
 "\n"
@@ -1351,7 +1368,7 @@ msgstr ""
 "\n"
 "Ydych chi'n siŵr eich bod chi am gau?"
 
-#: ../../build/app/help/messages.h:188
+#: ../../build/app/help/messages.h:190
 #, c-format
 msgid ""
 "File version %ld is lower than the minimum\n"
@@ -1362,7 +1379,7 @@ msgstr ""
 "fersiwn â chymorth %d. Mae angen i chi ddiweddaru eich\n"
 "ffeil cynllun gan ddefnyddio fersiwn hŷn o %s"
 
-#: ../../build/app/help/messages.h:189
+#: ../../build/app/help/messages.h:191
 #, c-format
 msgid ""
 "File version %ld is lower than the minimum\n"
@@ -1372,7 +1389,7 @@ msgstr ""
 "Fersiwn ffile %ld yn is na'r isafswm\n"
 "fersiwn â chymorth %d. Dim ond gan ddefnyddio fersiwn hŷn o %s"
 
-#: ../../build/app/help/messages.h:190
+#: ../../build/app/help/messages.h:192
 #, c-format
 msgid ""
 "%s cannot read the demo file:\n"
@@ -1381,16 +1398,16 @@ msgstr ""
 "%s methu darllen y ffeil demo:\n"
 "%s"
 
-#: ../../build/app/help/messages.h:191
+#: ../../build/app/help/messages.h:193
 #, c-format
 msgid "doDemo: bad number (%d)"
 msgstr "doDemo: rhif drwg (%d)"
 
-#: ../../build/app/help/messages.h:192
+#: ../../build/app/help/messages.h:194
 msgid "Playback TIMEEND without TIMESTART"
 msgstr "Chwarae TIMEEND heb TIMESTART"
 
-#: ../../build/app/help/messages.h:193
+#: ../../build/app/help/messages.h:195
 #, c-format
 msgid ""
 "Unknown playback command (%d)\n"
@@ -1399,7 +1416,7 @@ msgstr ""
 "Gorchymyn chwarae anhysbys (%d)\n"
 "%s"
 
-#: ../../build/app/help/messages.h:194
+#: ../../build/app/help/messages.h:196
 #, c-format
 msgid ""
 "Playback file version %ld is lower than the\n"
@@ -1412,7 +1429,7 @@ msgstr ""
 "Mae angen i chi ddiweddaru'ch ffeil cynllun gan ddefnyddio\n"
 "fersiwn hŷn o %s"
 
-#: ../../build/app/help/messages.h:195
+#: ../../build/app/help/messages.h:197
 #, c-format
 msgid ""
 "MSG_BAD_SCALE_INDEX\tScale index (NNN) is not valid. Do you want use the "
@@ -1423,7 +1440,7 @@ msgid ""
 "See 'Help|Recent Messages' for details."
 msgstr ""
 
-#: ../../build/app/help/messages.h:196
+#: ../../build/app/help/messages.h:198
 #, c-format
 msgid ""
 "MSG_BAD_SCALE_NAME\tScale \"SCALE1\" is not valid.  We will substitute a "
@@ -1433,63 +1450,63 @@ msgid ""
 "See 'Help|Recent Messages' for details."
 msgstr ""
 
-#: ../../build/app/help/messages.h:197
+#: ../../build/app/help/messages.h:199
 msgid "Cannot extend a helix"
 msgstr "Ni all estyn helics"
 
-#: ../../build/app/help/messages.h:198
+#: ../../build/app/help/messages.h:200
 msgid "Cannot trim a helix"
 msgstr "Methu trimio helics"
 
-#: ../../build/app/help/messages.h:199
+#: ../../build/app/help/messages.h:201
 msgid "Ignore further audit notices?"
 msgstr "Anwybyddu hysbysiadau archwilio pellach?"
 
-#: ../../build/app/help/messages.h:200 ../bin/cstruct.c:682
-#: ../bin/cstruct.c:684
+#: ../../build/app/help/messages.h:202 ../bin/cstruct.c:692
+#: ../bin/cstruct.c:694
 #, c-format
 msgid "%s"
 msgstr "%s"
 
-#: ../../build/app/help/messages.h:201
+#: ../../build/app/help/messages.h:203
 msgid "Audit Abort?"
 msgstr "Erthyliad Archwilio?"
 
-#: ../../build/app/help/messages.h:202
+#: ../../build/app/help/messages.h:204
 msgid "Write Audit File?"
 msgstr "Ysgrifennu Ffeil Archwilio?"
 
-#: ../../build/app/help/messages.h:203
+#: ../../build/app/help/messages.h:205
 #, c-format
 msgid "checkTrackLength: Short track length = %0.3f"
 msgstr "checkTrackLength: Hyd trac byr = %0.3f"
 
-#: ../../build/app/help/messages.h:204
+#: ../../build/app/help/messages.h:206
 #, c-format
 msgid "checkTrackLength: unknown type: %d"
 msgstr "checkTrackLength: math anhysbys: %d"
 
-#: ../../build/app/help/messages.h:205
+#: ../../build/app/help/messages.h:207
 #, c-format
 msgid "connectTracks: T%d[%d] T%d[%d] d=%0.3f a=%0.3f"
 msgstr "connectTracks: T%d[%d] T%d[%d] d=%0.3f a=%0.3f"
 
-#: ../../build/app/help/messages.h:206
+#: ../../build/app/help/messages.h:208
 #, c-format
 msgid "GetAngleAtPoint: bad type(%d) for T(%d)"
 msgstr "GetAngleAtPoint: math drwg (%d) canys T(%d)"
 
-#: ../../build/app/help/messages.h:207
+#: ../../build/app/help/messages.h:209
 #, c-format
 msgid "joinTracks: invalid track type=%d"
 msgstr "joinTracks: math trac annilys=%d"
 
-#: ../../build/app/help/messages.h:208
+#: ../../build/app/help/messages.h:210
 #, c-format
 msgid "resolveIndex: T%d[%d]: T%d doesn\\\\'t exist"
 msgstr "resolveIndex: T%d[%d]: T%d ddim yn bodoli"
 
-#: ../../build/app/help/messages.h:209
+#: ../../build/app/help/messages.h:211
 msgid "Moved beyond the end of the track"
 msgstr "Wedi symud y tu hwnt i ddiwedd y trac"
 
@@ -1650,7 +1667,7 @@ msgstr "Creu diffiniadau Rhan neu Brototeip car newydd"
 msgid "Notes about the car"
 msgstr "Nodiadau am y car"
 
-#: ../../build/app/help/tooltiptext.c:54 ../../build/app/help/tooltiptext.c:698
+#: ../../build/app/help/tooltiptext.c:54 ../../build/app/help/tooltiptext.c:699
 msgid "Car Number"
 msgstr "Rhif Car"
 
@@ -1733,7 +1750,7 @@ msgstr "Codi neu ostwng yr holl draciau a ddewiswyd"
 msgid "Show a protractor"
 msgstr "Dangos onglydd"
 
-#: ../../build/app/help/tooltiptext.c:77 ../bin/menu.c:1293 ../bin/menu.c:1295
+#: ../../build/app/help/tooltiptext.c:77 ../bin/menu.c:1277 ../bin/menu.c:1279
 msgid "Show/Hide Background"
 msgstr "Dangos / Cuddio Cefndir"
 
@@ -2212,10 +2229,10 @@ msgstr "Yn dewis yr haen arlunio gyfredol"
 #: ../../build/app/help/tooltiptext.c:266
 #: ../../build/app/help/tooltiptext.c:267
 #: ../../build/app/help/tooltiptext.c:268 ../bin/cdraw.c:591
-#: ../bin/compound.c:748 ../bin/cturntbl.c:245 ../bin/reports.c:884
+#: ../bin/compound.c:765 ../bin/cturntbl.c:245 ../bin/reports.c:884
 #: ../bin/reports.c:1133 ../bin/reports.c:2608 ../bin/reports.c:3019
 #: ../bin/reports.c:3020 ../bin/reports.c:3515 ../bin/tbezier.c:288
-#: ../bin/tcornu.c:314 ../bin/tcurve.c:455 ../bin/tease.c:511
+#: ../bin/tcornu.c:301 ../bin/tcurve.c:455 ../bin/tease.c:511
 #: ../bin/tstraigh.c:93 ../wlib/gtk3lib/ui/reportsnotes.ui:230
 msgid "Layer"
 msgstr "Haen"
@@ -2606,18 +2623,18 @@ msgstr "Newid graddfa arlunio"
 
 #: ../../build/app/help/tooltiptext.c:360
 #: ../../build/app/help/tooltiptext.c:361
-#: ../../build/app/help/tooltiptext.c:632
+#: ../../build/app/help/tooltiptext.c:633
 #, fuzzy
 msgid "Zoom to Fit"
 msgstr "Chwyddo allan"
 
 #: ../../build/app/help/tooltiptext.c:362
-#: ../../build/app/help/tooltiptext.c:633
+#: ../../build/app/help/tooltiptext.c:634
 msgid "Zoom in"
 msgstr "Chwyddo i mewn"
 
 #: ../../build/app/help/tooltiptext.c:363
-#: ../../build/app/help/tooltiptext.c:634
+#: ../../build/app/help/tooltiptext.c:635
 msgid "Zoom out"
 msgstr "Chwyddo allan"
 
@@ -2658,12 +2675,12 @@ msgstr "Golygu'r elfen"
 msgid "The list of control elements"
 msgstr "Y rhestr o elfennau rheoli"
 
-#: ../../build/app/help/tooltiptext.c:373 ../bin/ccornu.c:2104
+#: ../../build/app/help/tooltiptext.c:373 ../bin/ccornu.c:2064
 msgid "Modify Cornu"
 msgstr "Addasu Cornu"
 
 #: ../../build/app/help/tooltiptext.c:374 ../bin/tbezier.c:271
-#: ../bin/tbezier.c:278 ../bin/tcornu.c:300 ../bin/tcornu.c:305
+#: ../bin/tbezier.c:278 ../bin/tcornu.c:287 ../bin/tcornu.c:292
 msgid "End Angle"
 msgstr "Ongl ddiwedd"
 
@@ -2883,13 +2900,13 @@ msgstr "Math o linell"
 msgid "Width of Box"
 msgstr "Lled y Blwch"
 
-#: ../../build/app/help/tooltiptext.c:473
+#: ../../build/app/help/tooltiptext.c:473 ../bin/drawgeom.c:2789
 msgid "Modify Draw"
 msgstr "Addasu Draw"
 
-#: ../../build/app/help/tooltiptext.c:474 ../bin/cdraw.c:1716
-#: ../bin/cdraw.c:1723 ../bin/compound.c:720 ../bin/compound.c:725
-#: ../bin/compound.c:730 ../bin/compound.c:735 ../bin/compound.c:741
+#: ../../build/app/help/tooltiptext.c:474 ../bin/cdraw.c:1719
+#: ../bin/cdraw.c:1726 ../bin/compound.c:737 ../bin/compound.c:742
+#: ../bin/compound.c:747 ../bin/compound.c:752 ../bin/compound.c:758
 #: ../bin/cprint.c:160 ../bin/csignal.c:222 ../bin/ctodesgn.c:172
 #: ../bin/ctodesgn.c:176 ../bin/ctodesgn.c:179 ../bin/ctodesgn.c:183
 #: ../bin/ctodesgn.c:187 ../bin/ctodesgn.c:194 ../bin/ctodesgn.c:198
@@ -2898,8 +2915,8 @@ msgstr "Addasu Draw"
 #: ../bin/ctodesgn.c:232 ../bin/ctodesgn.c:239 ../bin/ctodesgn.c:243
 #: ../bin/ctodesgn.c:247 ../bin/ctodesgn.c:260 ../bin/ctrain.c:196
 #: ../bin/reports.c:184 ../bin/reports.c:669 ../bin/reports.c:2276
-#: ../bin/tease.c:504 ../wlib/gtk3lib/ui/appwindow.ui:1248
-#: ../wlib/gtk3lib/ui/appwindow.ui:1307 ../wlib/gtk3lib/ui/print.ui:612
+#: ../bin/tease.c:504 ../wlib/gtk3lib/ui/appwindow.ui:1256
+#: ../wlib/gtk3lib/ui/appwindow.ui:1315 ../wlib/gtk3lib/ui/print.ui:612
 #: ../wlib/gtk3lib/ui/reports.ui:179 ../wlib/gtk3lib/ui/signaledit.ui:114
 #: ../wlib/gtk3lib/ui/turnout-designer.ui:149
 #: ../wlib/gtk3lib/ui/turnout-designer.ui:235
@@ -2927,18 +2944,18 @@ msgid "Arc Angle"
 msgstr "Ongl arc"
 
 #: ../../build/app/help/tooltiptext.c:476 ../bin/cdraw.c:570
-#: ../bin/cdraw.c:1709 ../bin/cprint.c:135 ../wlib/gtk3lib/ui/appwindow.ui:1484
+#: ../bin/cdraw.c:1712 ../bin/cprint.c:135 ../wlib/gtk3lib/ui/appwindow.ui:1492
 msgid "Height"
 msgstr "Uchder"
 
 #: ../../build/app/help/tooltiptext.c:477 ../bin/cblock.c:170
-#: ../bin/cdraw.c:569 ../bin/cdraw.c:1715 ../bin/ctodesgn.c:237
+#: ../bin/cdraw.c:569 ../bin/cdraw.c:1718 ../bin/ctodesgn.c:237
 #: ../bin/ctodesgn.c:238 ../bin/ctodesgn.c:241 ../bin/ctodesgn.c:242
 #: ../bin/ctodesgn.c:245 ../bin/ctodesgn.c:246 ../bin/ctodesgn.c:249
 #: ../bin/ctodesgn.c:252 ../bin/ctodesgn.c:255 ../bin/ctrain.c:197
 #: ../bin/reports.c:2608 ../bin/reports.c:3021 ../bin/tbezier.c:283
-#: ../bin/tcornu.c:312 ../bin/tcurve.c:449 ../bin/tstraigh.c:89
-#: ../wlib/gtk3lib/ui/appwindow.ui:1224
+#: ../bin/tcornu.c:299 ../bin/tcurve.c:449 ../bin/tstraigh.c:89
+#: ../wlib/gtk3lib/ui/appwindow.ui:1232
 #: ../wlib/gtk3lib/ui/turnout-designer.ui:73
 #: ../wlib/gtk3lib/ui/turnout-designer.ui:125
 #: ../wlib/gtk3lib/ui/turnout-designer.ui:256
@@ -2972,14 +2989,14 @@ msgid "Length"
 msgstr "Hyd"
 
 #: ../../build/app/help/tooltiptext.c:478 ../bin/ccurve.c:746
-#: ../bin/cdraw.c:568 ../bin/cdraw.c:1722 ../bin/cdraw.c:1729
-#: ../bin/compound.c:722 ../bin/compound.c:727 ../bin/compound.c:732
-#: ../bin/compound.c:737 ../bin/ctodesgn.c:188 ../bin/ctodesgn.c:190
+#: ../bin/cdraw.c:568 ../bin/cdraw.c:1725 ../bin/cdraw.c:1732
+#: ../bin/compound.c:739 ../bin/compound.c:744 ../bin/compound.c:749
+#: ../bin/compound.c:754 ../bin/ctodesgn.c:188 ../bin/ctodesgn.c:190
 #: ../bin/ctodesgn.c:203 ../bin/ctodesgn.c:209 ../bin/ctodesgn.c:212
 #: ../bin/ctodesgn.c:225 ../bin/ctodesgn.c:229 ../bin/ctodesgn.c:233
 #: ../bin/ctodesgn.c:235 ../bin/ctodesgn.c:259 ../bin/tbezier.c:272
-#: ../bin/tbezier.c:279 ../bin/tcornu.c:306 ../bin/tcurve.c:446
-#: ../wlib/gtk3lib/ui/appwindow.ui:1283 ../wlib/gtk3lib/ui/appwindow.ui:1342
+#: ../bin/tbezier.c:279 ../bin/tcornu.c:293 ../bin/tcurve.c:446
+#: ../wlib/gtk3lib/ui/appwindow.ui:1291 ../wlib/gtk3lib/ui/appwindow.ui:1350
 #: ../wlib/gtk3lib/ui/turnout-designer.ui:457
 #: ../wlib/gtk3lib/ui/turnout-designer.ui:553
 #: ../wlib/gtk3lib/ui/turnout-designer.ui:615
@@ -3011,8 +3028,9 @@ msgid "Rot Center Y"
 msgstr "Canolfan cylchdroi Y"
 
 #: ../../build/app/help/tooltiptext.c:483 ../bin/cars/careditdlg.c:278
-#: ../bin/cdraw.c:571 ../bin/cdraw.c:1708 ../bin/ctrain.c:198
-#: ../wlib/gtk3lib/ui/appwindow.ui:1460 ../wlib/gtk3lib/ui/carpart.ui:491
+#: ../bin/cdraw.c:571 ../bin/cdraw.c:1711 ../bin/ctrain.c:198
+#: ../wlib/gtk3lib/ui/appwindow.ui:1468 ../wlib/gtk3lib/ui/carpart.ui:491
+#: ../wlib/gtk3lib/ui/layer.ui:487
 msgid "Width"
 msgstr "Lled"
 
@@ -3085,7 +3103,7 @@ msgid "Print parts list"
 msgstr "Argraffu rhestr rhannau"
 
 #: ../../build/app/help/tooltiptext.c:501
-#: ../../build/app/help/tooltiptext.c:755
+#: ../../build/app/help/tooltiptext.c:756
 #: ../../build/app/help/tooltiptext.c:909
 msgid "Invoke the Print Setup dialog"
 msgstr "Galw ar y ddewislen gosod Argraffu"
@@ -3136,16 +3154,17 @@ msgid "Enter the title of the file"
 msgstr "Rhowch destun ar y cynllun"
 
 #: ../../build/app/help/tooltiptext.c:512 ../bin/ccurve.c:874
-#: ../bin/cgroup.c:1853 ../bin/cnote.c:70 ../bin/command.c:485
+#: ../bin/cgroup.c:1899 ../bin/cnote.c:70 ../bin/command.c:485
 #: ../bin/command.c:552 ../bin/cprint.c:1540 ../bin/csnap.c:760
-#: ../bin/ctodesgn.c:2965 ../bin/dcmpnd.c:442 ../bin/dcustmgm.c:276
-#: ../bin/dlayergroupui.c:196 ../bin/dmanagenotesui.c:174 ../bin/doption.c:117
-#: ../bin/doption.c:192 ../bin/dpreferences.c:418 ../bin/filenoteui.c:165
-#: ../bin/filenoteui.c:259 ../bin/jsonnoteui.c:842 ../bin/layout.c:907
-#: ../bin/linknoteui.c:171 ../bin/menu.c:170 ../bin/menu.c:222
-#: ../bin/menu.c:234 ../bin/menu.c:247 ../bin/menu.c:470 ../bin/menu.c:513
-#: ../bin/problemrepui.c:101 ../bin/scale.c:1112 ../bin/svgoutput.c:453
-#: ../bin/textnoteui.c:137
+#: ../bin/ctodesgn.c:2999 ../bin/dcmpnd.c:442 ../bin/dcustmgm.c:276
+#: ../bin/dlayer.c:1117 ../bin/dlayergroupui.c:196 ../bin/dmanagenotesui.c:174
+#: ../bin/doption.c:117 ../bin/doption.c:192 ../bin/dpreferences.c:418
+#: ../bin/filenoteui.c:165 ../bin/filenoteui.c:259 ../bin/jsonnoteui.c:842
+#: ../bin/layout.c:907 ../bin/linknoteui.c:171 ../bin/menu.c:170
+#: ../bin/menu.c:222 ../bin/menu.c:234 ../bin/menu.c:247 ../bin/menu.c:454
+#: ../bin/menu.c:497 ../bin/problemrepui.c:101 ../bin/scale.c:1113
+#: ../bin/svgoutput.c:453 ../bin/textnoteui.c:137
+#: ../wlib/gtk3lib/browserhelp.c:78 ../wlib/gtk3lib/fileselector.c:455
 msgid "Cancel"
 msgstr "Canslo"
 
@@ -3155,27 +3174,27 @@ msgstr "Rhestr"
 
 #: ../../build/app/help/tooltiptext.c:514 ../bin/appmainwindow/toolbar.c:586
 #: ../bin/archive.c:300 ../bin/archive.c:338 ../bin/cars/careditdlg.c:2200
-#: ../bin/cars/careditdlg.c:2841 ../bin/cars/careditdlg.c:3243
+#: ../bin/cars/careditdlg.c:2845 ../bin/cars/careditdlg.c:3247
 #: ../bin/cars/carinvdlg.c:220 ../bin/cars/carinvdlg.c:1195 ../bin/cblock.c:197
 #: ../bin/cblock.c:209 ../bin/cblock.c:712 ../bin/cblock.c:733
 #: ../bin/cblock.c:741 ../bin/cblock.c:849 ../bin/cblock.c:861
 #: ../bin/ccontrol.c:183 ../bin/ccontrol.c:196 ../bin/ccontrol.c:208
-#: ../bin/cdraw.c:127 ../bin/cdraw.c:3196 ../bin/cgroup.c:1120
-#: ../bin/cgroup.c:1225 ../bin/cgroup.c:1232 ../bin/cgroup.c:1286
-#: ../bin/cgroup.c:1312 ../bin/cgroup.c:1405 ../bin/cgroup.c:1798
-#: ../bin/cgroup.c:1852 ../bin/cnote.c:69 ../bin/compound.c:787
-#: ../bin/compound.c:806 ../bin/compound.c:843 ../bin/cprint.c:742
+#: ../bin/cdraw.c:127 ../bin/cdraw.c:3233 ../bin/cgroup.c:1150
+#: ../bin/cgroup.c:1265 ../bin/cgroup.c:1272 ../bin/cgroup.c:1326
+#: ../bin/cgroup.c:1352 ../bin/cgroup.c:1445 ../bin/cgroup.c:1844
+#: ../bin/cgroup.c:1898 ../bin/cnote.c:69 ../bin/compound.c:804
+#: ../bin/compound.c:823 ../bin/compound.c:860 ../bin/cprint.c:742
 #: ../bin/cprint.c:1402 ../bin/cpull.c:528 ../bin/cpull.c:544
 #: ../bin/cpull.c:546 ../bin/cpull.c:548 ../bin/cpull.c:719
-#: ../bin/cselect.c:2136 ../bin/csensor.c:173 ../bin/csensor.c:185
+#: ../bin/cselect.c:2137 ../bin/csensor.c:173 ../bin/csensor.c:185
 #: ../bin/csignal.c:251 ../bin/csnap.c:623 ../bin/csnap.c:759
-#: ../bin/cstruct.c:1159 ../bin/cstruct.c:1300 ../bin/cswitchmotor.c:310
+#: ../bin/cstruct.c:1169 ../bin/cstruct.c:1310 ../bin/cswitchmotor.c:310
 #: ../bin/cswitchmotor.c:322 ../bin/cswitchmotor.c:334
 #: ../bin/cswitchmotor.c:346 ../bin/cswitchmotor.c:650
-#: ../bin/cswitchmotor.c:739 ../bin/ctext.c:182 ../bin/ctodesgn.c:1408
-#: ../bin/ctodesgn.c:1999 ../bin/ctodesgn.c:2096 ../bin/ctodesgn.c:2334
-#: ../bin/ctodesgn.c:2963 ../bin/ctrain.c:223 ../bin/cturnout.c:3131
-#: ../bin/cturnout.c:3285 ../bin/cundo.c:251 ../bin/cundo.c:261
+#: ../bin/cswitchmotor.c:739 ../bin/ctext.c:182 ../bin/ctodesgn.c:1425
+#: ../bin/ctodesgn.c:2021 ../bin/ctodesgn.c:2118 ../bin/ctodesgn.c:2356
+#: ../bin/ctodesgn.c:2997 ../bin/ctrain.c:223 ../bin/cturnout.c:3175
+#: ../bin/cturnout.c:3329 ../bin/cundo.c:251 ../bin/cundo.c:261
 #: ../bin/dbitmap.c:173 ../bin/dbitmap.c:187 ../bin/dbitmap.c:257
 #: ../bin/dcmpnd.c:249 ../bin/dcmpnd.c:266 ../bin/dcmpnd.c:441
 #: ../bin/dcustmgm.c:266 ../bin/dcustmgm.c:275 ../bin/dcustmgm.c:288
@@ -3186,24 +3205,29 @@ msgstr "Rhestr"
 #: ../bin/dpreferences.c:391 ../bin/dpreferences.c:395
 #: ../bin/dpreferences.c:417 ../bin/draw.c:1572 ../bin/dxfimport.c:89
 #: ../bin/dxfimport.c:334 ../bin/dxfimport.c:336 ../bin/dxfimport.c:528
-#: ../bin/dxfimport.c:989 ../bin/dxfimport.c:1005 ../bin/fileio.c:293
-#: ../bin/fileio.c:453 ../bin/fileio.c:456 ../bin/fileio.c:465
-#: ../bin/fileio.c:546 ../bin/fileio.c:915 ../bin/fileio.c:967
-#: ../bin/fileio.c:973 ../bin/filelines.c:43 ../bin/form/checkinputs.c:525
-#: ../bin/getargs.c:71 ../bin/layout.c:621 ../bin/layout.c:906
-#: ../bin/layout.c:1100 ../bin/macro.c:1437 ../bin/macro.c:1442
-#: ../bin/macro.c:1519 ../bin/macro.c:1599 ../bin/macro.c:1829
-#: ../bin/macro.c:1850 ../bin/macro.c:2340 ../bin/macro.c:2347
-#: ../bin/macro.c:2510 ../bin/macro.c:2518 ../bin/macro.c:2548
-#: ../bin/macro.c:2842 ../bin/menu.c:169 ../bin/menu.c:221 ../bin/menu.c:233
-#: ../bin/menu.c:246 ../bin/menu.c:469 ../bin/menu.c:512 ../bin/menu.c:624
-#: ../bin/misc.c:290 ../bin/misc.c:823 ../bin/misc.c:832 ../bin/misc.c:852
-#: ../bin/misc.c:858 ../bin/misc.c:1057 ../bin/paramfile.c:347
-#: ../bin/paramfile.c:350 ../bin/paramfile.c:356 ../bin/paramfile.c:382
-#: ../bin/paramfile.c:411 ../bin/paramfile.c:417 ../bin/paramfilelist.c:134
-#: ../bin/paramfilelist.c:186 ../bin/paramfilelist.c:239 ../bin/scale.c:305
-#: ../bin/scale.c:956 ../bin/scale.c:1111 ../bin/tease.c:1143
-#: ../bin/track.c:1983
+#: ../bin/dxfimport.c:990 ../bin/dxfimport.c:1006 ../bin/fileio.c:379
+#: ../bin/fileio.c:539 ../bin/fileio.c:542 ../bin/fileio.c:551
+#: ../bin/fileio.c:632 ../bin/fileio.c:1003 ../bin/fileio.c:1055
+#: ../bin/fileio.c:1061 ../bin/fileio.c:1349 ../bin/filelines.c:43
+#: ../bin/form/checkinputs.c:525 ../bin/getargs.c:71 ../bin/layout.c:621
+#: ../bin/layout.c:906 ../bin/layout.c:1100 ../bin/macro.c:1437
+#: ../bin/macro.c:1442 ../bin/macro.c:1519 ../bin/macro.c:1599
+#: ../bin/macro.c:1829 ../bin/macro.c:1850 ../bin/macro.c:2343
+#: ../bin/macro.c:2350 ../bin/macro.c:2513 ../bin/macro.c:2521
+#: ../bin/macro.c:2551 ../bin/macro.c:2845 ../bin/menu.c:169 ../bin/menu.c:221
+#: ../bin/menu.c:233 ../bin/menu.c:246 ../bin/menu.c:453 ../bin/menu.c:496
+#: ../bin/menu.c:608 ../bin/misc.c:290 ../bin/misc.c:823 ../bin/misc.c:832
+#: ../bin/misc.c:852 ../bin/misc.c:858 ../bin/misc.c:1057
+#: ../bin/paramfile.c:347 ../bin/paramfile.c:350 ../bin/paramfile.c:356
+#: ../bin/paramfile.c:382 ../bin/paramfile.c:411 ../bin/paramfile.c:417
+#: ../bin/paramfilelist.c:134 ../bin/paramfilelist.c:186
+#: ../bin/paramfilelist.c:239 ../bin/scale.c:306 ../bin/scale.c:957
+#: ../bin/scale.c:1112 ../bin/tease.c:1143 ../bin/track.c:1983
+#: ../wlib/gtk3lib/bitmap.c:151 ../wlib/gtk3lib/bitmap.c:182
+#: ../wlib/gtk3lib/bitmap.c:193 ../wlib/gtk3lib/bitmap.c:223
+#: ../wlib/gtk3lib/bitmap.c:228 ../wlib/gtk3lib/notice.c:109
+#: ../wlib/gtk3lib/text.c:239 ../wlib/gtk3lib/unix/ixpaths.c:220
+#: ../wlib/gtk3lib/win32/w32paths.c:118
 msgid "Ok"
 msgstr "Iawn"
 
@@ -3260,7 +3284,7 @@ msgstr "Yn nodi a yw'r grid yn cael ei ddangos"
 #: ../../build/app/help/tooltiptext.c:531
 #: ../../build/app/help/tooltiptext.c:895
 #: ../../build/app/help/tooltiptext.c:896 ../bin/appmainwindow/chotbar.c:492
-#: ../bin/cars/careditdlg.c:249 ../bin/cstruct.c:73 ../bin/ctodesgn.c:3066
+#: ../bin/cars/careditdlg.c:249 ../bin/cstruct.c:73 ../bin/ctodesgn.c:3100
 #: ../bin/ctrain.c:199 ../bin/dcmpnd.c:338 ../bin/dcustmgm.c:52
 #: ../bin/denum.c:237 ../bin/denum.c:238 ../bin/denum.c:244 ../bin/denum.c:249
 #: ../wlib/gtk3lib/ui/carinv.ui:81 ../wlib/gtk3lib/ui/carinv.ui:409
@@ -3272,7 +3296,7 @@ msgstr "Disgrifiad"
 
 #: ../../build/app/help/tooltiptext.c:532
 #: ../../build/app/help/tooltiptext.c:902 ../bin/appmainwindow/chotbar.c:490
-#: ../bin/cars/careditdlg.c:235 ../bin/compound.c:743 ../bin/cstruct.c:73
+#: ../bin/cars/careditdlg.c:235 ../bin/compound.c:760 ../bin/cstruct.c:73
 #: ../bin/ctodesgn.c:265 ../bin/dcmpnd.c:337 ../bin/dcustmgm.c:51
 #: ../wlib/gtk3lib/ui/carinv.ui:63 ../wlib/gtk3lib/ui/carinv.ui:373
 #: ../wlib/gtk3lib/ui/carpart.ui:153 ../wlib/gtk3lib/ui/custmgm.ui:59
@@ -3642,7 +3666,7 @@ msgid "Command buttons"
 msgstr "Botymau gorchymyn"
 
 #: ../../build/app/help/tooltiptext.c:616
-#: ../../build/app/help/tooltiptext.c:627
+#: ../../build/app/help/tooltiptext.c:628
 msgid "Main layout canvas"
 msgstr "Cynfas y prif gynllun"
 
@@ -3688,103 +3712,107 @@ msgid "Car or locomotive to place"
 msgstr ""
 
 #: ../../build/app/help/tooltiptext.c:626
+msgid "Choose a Pier number"
+msgstr "Dewiswch rif Pier"
+
+#: ../../build/app/help/tooltiptext.c:627
 #, fuzzy
 msgid "Title, Filename and Window Manager buttons"
 msgstr "Botymau Rheolwr Teils, Enw Ffeil a Ffenestr"
 
-#: ../../build/app/help/tooltiptext.c:629
+#: ../../build/app/help/tooltiptext.c:630
 msgid "Map window"
 msgstr "Ffenestr map"
 
-#: ../../build/app/help/tooltiptext.c:630
+#: ../../build/app/help/tooltiptext.c:631
 msgid "This is the portion of the layout shown in the Main Window canvas"
 msgstr "Dyma'r gyfran o'r cynllun a ddangosir yn gynfas y Brif Ffenestr"
 
-#: ../../build/app/help/tooltiptext.c:631
+#: ../../build/app/help/tooltiptext.c:632
 msgid "Redraw layout"
 msgstr "Cynllun ail-lunio"
 
-#: ../../build/app/help/tooltiptext.c:635
+#: ../../build/app/help/tooltiptext.c:636
 msgid "File Menu"
 msgstr "Dewislen Ffeil"
 
-#: ../../build/app/help/tooltiptext.c:636
+#: ../../build/app/help/tooltiptext.c:637
 #, fuzzy
 msgid "Load and unload parameter files"
 msgstr "Llwythi a dadlwytho ffeiliau paramedr i mewn / allan o'r bar offer"
 
-#: ../../build/app/help/tooltiptext.c:637
+#: ../../build/app/help/tooltiptext.c:638
 #, fuzzy
 msgid "Printer setup"
 msgstr "Gosod Argraffydd"
 
-#: ../../build/app/help/tooltiptext.c:638
+#: ../../build/app/help/tooltiptext.c:639
 msgid "Help menu"
 msgstr "Dewislen help"
 
-#: ../../build/app/help/tooltiptext.c:639
+#: ../../build/app/help/tooltiptext.c:640
 msgid "Open the User Guide"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:640
+#: ../../build/app/help/tooltiptext.c:641
 #, fuzzy
 msgid "Help on the current command"
 msgstr "Mae Pressing Close yn dod â'r <Turnout> gorchymyn i ben.\n"
 
-#: ../../build/app/help/tooltiptext.c:641
+#: ../../build/app/help/tooltiptext.c:642
 #, fuzzy
 msgid "Create ZIP file with problem data"
 msgstr "Creu cylch wedi'i lenwi"
 
-#: ../../build/app/help/tooltiptext.c:642
+#: ../../build/app/help/tooltiptext.c:643
 msgid "Recent error messages and explanations"
 msgstr "Negeseuon gwall ac esboniadau diweddar"
 
-#: ../../build/app/help/tooltiptext.c:643
+#: ../../build/app/help/tooltiptext.c:644
 msgid "Playback/Record commands"
 msgstr "Gorchmynion Chwarae / Cofnodi"
 
-#: ../../build/app/help/tooltiptext.c:644
+#: ../../build/app/help/tooltiptext.c:645
 msgid "Options menu"
 msgstr "Dewislen opsiynau"
 
-#: ../../build/app/help/tooltiptext.c:645
+#: ../../build/app/help/tooltiptext.c:646
 msgid "Toolbar configuration"
 msgstr "Cyfluniad bar offer"
 
-#: ../../build/app/help/tooltiptext.c:646
+#: ../../build/app/help/tooltiptext.c:647
 #: ../../build/app/help/tooltiptext.c:872
 msgid "Tools menu"
 msgstr "Dewislen offer"
 
-#: ../../build/app/help/tooltiptext.c:647
+#: ../../build/app/help/tooltiptext.c:648
 msgid "View menu"
 msgstr "Gweld y ddewislen"
 
-#: ../../build/app/help/tooltiptext.c:696
+#: ../../build/app/help/tooltiptext.c:697
 msgid "Move by X"
 msgstr "Symud heibio X"
 
-#: ../../build/app/help/tooltiptext.c:697
+#: ../../build/app/help/tooltiptext.c:698
 msgid "Move by Y"
 msgstr "Symud heibio Y"
 
-#: ../../build/app/help/tooltiptext.c:699 ../wlib/gtk3lib/ui/carinv.ui:87
+#: ../../build/app/help/tooltiptext.c:700 ../wlib/gtk3lib/ui/carinv.ui:87
 #: ../wlib/gtk3lib/ui/carinv.ui:421
 msgid "Roadname"
 msgstr "Enw'r Ffordd"
 
-#: ../../build/app/help/tooltiptext.c:701
+#: ../../build/app/help/tooltiptext.c:702
 msgid ""
 "This is the body of the Note.  To change this select Modify from the File "
 "Menu"
 msgstr "Dyma gorff y Nodyn. I newid hyn, dewiswch Addasu o'r Ddewislen Ffeil"
 
-#: ../../build/app/help/tooltiptext.c:702
+#: ../../build/app/help/tooltiptext.c:703
 msgid "Specifies number of pixels per inch (or centimeter)"
 msgstr "Yn nodi nifer y picseli fesul modfedd (neu centimetr)"
 
-#: ../../build/app/help/tooltiptext.c:704
+#: ../../build/app/help/tooltiptext.c:705
 msgid ""
 "Specifies whether Layout Titles, Borders or Track Centerlines are printed on "
 "the BitMap"
@@ -3792,7 +3820,7 @@ msgstr ""
 "Yn nodi a yw Teitlau Cynllun, Ffiniau neu Track Centerlines wedi'u hargraffu "
 "ar y BitMap"
 
-#: ../../build/app/help/tooltiptext.c:705
+#: ../../build/app/help/tooltiptext.c:706
 #, fuzzy
 msgid ""
 "Specifies the a factor that increases the separation as the radius of the "
@@ -3801,165 +3829,165 @@ msgstr ""
 "Yn nodi'r ffactor sy'n cynyddu'r trawiad wrth i radiws y trac gwreiddiol "
 "leihau. Mae 0.0 yn golygu dim cynnydd."
 
-#: ../../build/app/help/tooltiptext.c:706
+#: ../../build/app/help/tooltiptext.c:707
 msgid ""
 "Specifies the separation between the original track and the parallel track/"
 "line"
 msgstr ""
 "Yn nodi'r gwahaniad rhwng y trac gwreiddiol a'r trac / llinell gyfochrog"
 
-#: ../../build/app/help/tooltiptext.c:707
+#: ../../build/app/help/tooltiptext.c:708
 msgid "Manage Parameter Files"
 msgstr "Rheoli Ffeiliau Paramedr"
 
-#: ../../build/app/help/tooltiptext.c:708
+#: ../../build/app/help/tooltiptext.c:709
 msgid "Enter the key value as specified in the XTrackCAD Registration Notice"
 msgstr "Rhowch y gwerth allweddol fel y nodir yn Hysbysiad Cofrestru XTrackCAD"
 
-#: ../../build/app/help/tooltiptext.c:709
+#: ../../build/app/help/tooltiptext.c:710
 msgid "Enter your name as specified in the XTrackCAD Registration Notice"
 msgstr "Rhowch eich enw fel y nodir yn Hysbysiad Cofrestru XTrackCAD"
 
-#: ../../build/app/help/tooltiptext.c:710
+#: ../../build/app/help/tooltiptext.c:711
 msgid "Validates the name and key.  Terminates the registration command"
 msgstr "Yn dilysu'r enw a'r allwedd. Yn terfynu'r gorchymyn cofrestru"
 
-#: ../../build/app/help/tooltiptext.c:711
+#: ../../build/app/help/tooltiptext.c:712
 msgid "0 degrees is up or to the right"
 msgstr "Mae 0 gradd i fyny ac i'r dde"
 
-#: ../../build/app/help/tooltiptext.c:712
+#: ../../build/app/help/tooltiptext.c:713
 msgid ""
 "Number of check points between AutoSaves. 0 turns AutoSave off. Not "
 "available while check points are off."
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:713
+#: ../../build/app/help/tooltiptext.c:714
 msgid "Enable/Disable balloon popup help windows"
 msgstr "Galluogi / Analluogi ffenestri cymorth popup balŵn"
 
-#: ../../build/app/help/tooltiptext.c:714
+#: ../../build/app/help/tooltiptext.c:715
 msgid ""
 "Number of changes between check points. 0 turns check points and AutoSave "
 "off."
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:715
+#: ../../build/app/help/tooltiptext.c:716
 msgid "Minimum angle between connected End-Points"
 msgstr "Ongl leiaf rhwng pwyntiau terfyn cysylltiedig"
 
-#: ../../build/app/help/tooltiptext.c:716
+#: ../../build/app/help/tooltiptext.c:717
 msgid "Maximum distance between connected end points"
 msgstr "Y pellter mwyaf rhwng pwyntiau gorffen cysylltiedig"
 
-#: ../../build/app/help/tooltiptext.c:717
+#: ../../build/app/help/tooltiptext.c:718
 msgid "Trains will crash above this speed"
 msgstr "Bydd trenau'n chwalu uwchlaw'r cyflymder hwn"
 
-#: ../../build/app/help/tooltiptext.c:718
+#: ../../build/app/help/tooltiptext.c:719
 msgid "How far you can move the mouse before its considered a drag"
 msgstr ""
 "Pa mor bell y gallwch chi symud y llygoden cyn iddi gael ei hystyried yn "
 "llusgo"
 
-#: ../../build/app/help/tooltiptext.c:719
+#: ../../build/app/help/tooltiptext.c:720
 msgid "How long you can hold a mouse button down before its considered a drag"
 msgstr ""
 "Pa mor hir y gallwch chi ddal botwm llygoden i lawr cyn iddo gael ei "
 "ystyried yn lusgo"
 
-#: ../../build/app/help/tooltiptext.c:720
+#: ../../build/app/help/tooltiptext.c:721
 msgid "How to display length measurements"
 msgstr "Sut i arddangos mesuriadau hyd"
 
-#: ../../build/app/help/tooltiptext.c:721
+#: ../../build/app/help/tooltiptext.c:722
 msgid "Minimum distance (in pixels) between grid lines/ticks"
 msgstr "Y pellter lleiaf (mewn picseli) rhwng llinellau grid / trogod"
 
-#: ../../build/app/help/tooltiptext.c:722
+#: ../../build/app/help/tooltiptext.c:723
 msgid "Do not create tracks to be shorter than this value"
 msgstr "Peidiwch â chreu traciau i fod yn fyrrach na'r gwerth hwn"
 
-#: ../../build/app/help/tooltiptext.c:724
+#: ../../build/app/help/tooltiptext.c:725
 msgid "Resume work on last layout or start with new layout"
 msgstr ""
 "Ail-ddechrau gwaith ar y cynllun diwethaf neu ddechrau gyda gosodiad newydd"
 
-#: ../../build/app/help/tooltiptext.c:725
+#: ../../build/app/help/tooltiptext.c:726
 #, fuzzy
 msgid "Turn on beeps for positive confirmations and warnings"
 msgstr "Gwerth am gadarnhad cadarnhaol o safle'r switsh "
 
-#: ../../build/app/help/tooltiptext.c:726
+#: ../../build/app/help/tooltiptext.c:727
 msgid "Enable/Disable show of flextrack on hotbar"
 msgstr "Galluogi / Analluogi sioe o rac fflecs ar far poeth"
 
-#: ../../build/app/help/tooltiptext.c:727
+#: ../../build/app/help/tooltiptext.c:728
 msgid "Specifies the minimum angle between tracks connected to a turntable"
 msgstr "Yn nodi'r ongl leiaf rhwng traciau sydd wedi'u cysylltu â throfwrdd"
 
-#: ../../build/app/help/tooltiptext.c:728
+#: ../../build/app/help/tooltiptext.c:729
 msgid "Choose english (inches) or metric (centimeters)"
 msgstr "Dewiswch saesneg (modfedd) neu fetrig (centimetrau)"
 
-#: ../../build/app/help/tooltiptext.c:729
+#: ../../build/app/help/tooltiptext.c:730
 msgid "Updated cost of current selected item"
 msgstr "Cost wedi'i diweddaru ar gyfer yr eitem a ddewiswyd ar hyn o bryd"
 
-#: ../../build/app/help/tooltiptext.c:730 ../bin/cars/dcar.c:161
+#: ../../build/app/help/tooltiptext.c:731 ../bin/cars/dcar.c:161
 msgid "Item"
 msgstr "Eitem"
 
-#: ../../build/app/help/tooltiptext.c:731
+#: ../../build/app/help/tooltiptext.c:732
 msgid "Price of specified length of flex-track"
 msgstr "Pris hyd penodol y trac fflecs"
 
-#: ../../build/app/help/tooltiptext.c:732
+#: ../../build/app/help/tooltiptext.c:733
 #, fuzzy
 msgid "Length of a piece of flex-track"
 msgstr "Pris hyd penodol y trac fflecs"
 
-#: ../../build/app/help/tooltiptext.c:733
+#: ../../build/app/help/tooltiptext.c:734
 msgid "Selection list for prices"
 msgstr "Rhestr ddethol ar gyfer prisiau"
 
-#: ../../build/app/help/tooltiptext.c:735
+#: ../../build/app/help/tooltiptext.c:736
 msgid "Print layout"
 msgstr "Cynllun argraffu"
 
-#: ../../build/app/help/tooltiptext.c:736
+#: ../../build/app/help/tooltiptext.c:737
 msgid "Controls the printing of a centerline of track cmdPrint"
 msgstr "Mae'n rheoli argraffu llinell ganol trac cmdPrint"
 
-#: ../../build/app/help/tooltiptext.c:737
+#: ../../build/app/help/tooltiptext.c:738
 msgid "Deselects all pages"
 msgstr "Yn dad-ddewis pob tudalen"
 
-#: ../../build/app/help/tooltiptext.c:738
+#: ../../build/app/help/tooltiptext.c:739
 msgid "Print page in Portrait or Landscape format"
 msgstr "Argraffu tudalen ar ffurf Portread neu Dirwedd"
 
-#: ../../build/app/help/tooltiptext.c:739
+#: ../../build/app/help/tooltiptext.c:740
 msgid "Print Snap Grid?"
 msgstr "Argraffu Grid Snap?"
 
-#: ../../build/app/help/tooltiptext.c:740
+#: ../../build/app/help/tooltiptext.c:741
 msgid "Sets page size to the maximum (based on scale and physical page size)"
 msgstr ""
 "Yn gosod maint tudalen i'r eithaf (yn seiliedig ar raddfa a maint tudalen "
 "gorfforol)"
 
-#: ../../build/app/help/tooltiptext.c:741
+#: ../../build/app/help/tooltiptext.c:742
 msgid "Print selected pages and terminates the print command"
 msgstr "Argraffu tudalennau a ddewiswyd ac yn terfynu'r gorchymyn argraffu"
 
-#: ../../build/app/help/tooltiptext.c:742
+#: ../../build/app/help/tooltiptext.c:743
 msgid "Order of printing pages"
 msgstr "Trefn y tudalennau argraffu"
 
-#: ../../build/app/help/tooltiptext.c:743
 #: ../../build/app/help/tooltiptext.c:744
 #: ../../build/app/help/tooltiptext.c:745
+#: ../../build/app/help/tooltiptext.c:746
 msgid ""
 "Origin of the print grid.  This is useful if you want to reprint a set of "
 "pages"
@@ -3967,67 +3995,67 @@ msgstr ""
 "Tarddiad y grid argraffu. Mae hyn yn ddefnyddiol os ydych chi am ailargraffu "
 "set o dudalennau"
 
-#: ../../build/app/help/tooltiptext.c:746
+#: ../../build/app/help/tooltiptext.c:747
 msgid "Scaled page height (Scale times physical page height)"
 msgstr ""
 "Uchder tudalen ar raddfa (Amseroedd graddfa uchder corfforol y dudalen)"
 
-#: ../../build/app/help/tooltiptext.c:747
+#: ../../build/app/help/tooltiptext.c:748
 msgid "Scaled page width (Scale times physical page width)"
 msgstr "Lled tudalen ar raddfa (Graddfa amseroedd lled tudalen gorfforol)"
 
-#: ../../build/app/help/tooltiptext.c:748
+#: ../../build/app/help/tooltiptext.c:749
 msgid "Ignore unprintable page margins?"
 msgstr "Anwybyddu ymylon tudalennau na ellir eu hargraffu?"
 
-#: ../../build/app/help/tooltiptext.c:749
+#: ../../build/app/help/tooltiptext.c:750
 msgid "Print Registration Marks at 1:1?"
 msgstr "Argraffu Marciau Cofrestru yn 1:1?"
 
-#: ../../build/app/help/tooltiptext.c:750
+#: ../../build/app/help/tooltiptext.c:751
 msgid "Resets the origin and angle to 0"
 msgstr "Ailosod y tarddiad a'r ongl i 0"
 
-#: ../../build/app/help/tooltiptext.c:751
+#: ../../build/app/help/tooltiptext.c:752
 msgid "Print Roadbed Outline?"
 msgstr "Argraffu Amlinelliad Gwely Ffordd?"
 
-#: ../../build/app/help/tooltiptext.c:752
+#: ../../build/app/help/tooltiptext.c:753
 msgid "Print Roadbed Outline"
 msgstr "Argraffu Amlinelliad Gwely Ffordd"
 
-#: ../../build/app/help/tooltiptext.c:753
+#: ../../build/app/help/tooltiptext.c:754
 msgid "Print Rulers at the layout edge only, or on all page edges, or nowhere?"
 msgstr ""
 "Argraffu Rheolwyr ar ymyl y cynllun yn unig, neu ar bob ymyl tudalen, neu yn "
 "unman?"
 
-#: ../../build/app/help/tooltiptext.c:754
+#: ../../build/app/help/tooltiptext.c:755
 msgid "Controls the reduction (scale) of the printout"
 msgstr "Mae'n rheoli gostyngiad (graddfa) yr allbrint"
 
-#: ../../build/app/help/tooltiptext.c:756
+#: ../../build/app/help/tooltiptext.c:757
 msgid "Sets scale, origin and angle for a one page printout of the layout"
 msgstr ""
 "Yn gosod graddfa, tarddiad ac ongl ar gyfer allbrint un dudalen o'r cynllun"
 
-#: ../../build/app/help/tooltiptext.c:757
+#: ../../build/app/help/tooltiptext.c:758
 msgid "Print Title, Date, Author and other information at bottom of page?"
 msgstr "Argraffu Teitl, Dyddiad, Awdur a gwybodaeth arall ar waelod y dudalen?"
 
-#: ../../build/app/help/tooltiptext.c:758
+#: ../../build/app/help/tooltiptext.c:759
 msgid "Printer Abort Window"
 msgstr "Ffenestr Erthylu Argraffydd"
 
-#: ../../build/app/help/tooltiptext.c:759
+#: ../../build/app/help/tooltiptext.c:760
 msgid "Print to filename"
 msgstr "Argraffu i enw ffeil"
 
-#: ../../build/app/help/tooltiptext.c:760
+#: ../../build/app/help/tooltiptext.c:761
 msgid "Specify Postscript font alias mapping"
 msgstr "Nodwch fapio alias ffont Ôl-nodyn"
 
-#: ../../build/app/help/tooltiptext.c:761
+#: ../../build/app/help/tooltiptext.c:762
 msgid ""
 "Displays the Print Setup window to change printers, orientation, paper size, "
 "etc."
@@ -4035,354 +4063,350 @@ msgstr ""
 "Yn arddangos y ffenestr Gosod Print i newid argraffwyr, cyfeiriadedd, maint "
 "papur, ac ati."
 
-#: ../../build/app/help/tooltiptext.c:762
+#: ../../build/app/help/tooltiptext.c:763
 msgid "Closes this dialog"
 msgstr "Yn cau'r ymgom hon"
 
-#: ../../build/app/help/tooltiptext.c:763
+#: ../../build/app/help/tooltiptext.c:764
 msgid "Page orientation"
 msgstr "Cyfeiriadedd tudalen"
 
-#: ../../build/app/help/tooltiptext.c:764
+#: ../../build/app/help/tooltiptext.c:765
 msgid "Unprintable margins"
 msgstr "Ymylon na ellir ei argraffu"
 
-#: ../../build/app/help/tooltiptext.c:765
+#: ../../build/app/help/tooltiptext.c:766
 msgid "Updates and closes this dialog"
 msgstr "Yn diweddaru ac yn cau'r ymgom hon"
 
-#: ../../build/app/help/tooltiptext.c:766
+#: ../../build/app/help/tooltiptext.c:767
 msgid "Choose paper size"
 msgstr "Dewiswch faint papur"
 
-#: ../../build/app/help/tooltiptext.c:767
+#: ../../build/app/help/tooltiptext.c:768
 msgid "Choose printer"
 msgstr "Dewiswch argraffydd"
 
-#: ../../build/app/help/tooltiptext.c:768
+#: ../../build/app/help/tooltiptext.c:769
 msgid "Print test page"
 msgstr "Argraffu tudalen prawf"
 
-#: ../../build/app/help/tooltiptext.c:769
+#: ../../build/app/help/tooltiptext.c:770
 msgid "Toggle the shown status of the selected parameter file"
 msgstr "Toglo statws a ddangosir y ffeil baramedr a ddewiswyd"
 
-#: ../../build/app/help/tooltiptext.c:770
+#: ../../build/app/help/tooltiptext.c:771
 msgid "Find extra parameter files from the filesystem"
 msgstr "Dewch o hyd i ffeiliau paramedr ychwanegol o'r system ffeiliau"
 
-#: ../../build/app/help/tooltiptext.c:771
+#: ../../build/app/help/tooltiptext.c:772
 #, fuzzy
 msgid "Bookmark parameter files"
 msgstr "Dewiswch ffeiliau paramedr"
 
-#: ../../build/app/help/tooltiptext.c:772
+#: ../../build/app/help/tooltiptext.c:773
 msgid "Find parameter files from the system library"
 msgstr "Dewch o hyd i ffeiliau paramedr o lyfrgell y system"
 
-#: ../../build/app/help/tooltiptext.c:773
+#: ../../build/app/help/tooltiptext.c:774
 msgid "List of loaded, shown or hidden parameter files"
 msgstr "Rhestr o ffeiliau paramedr wedi'u llwytho, eu dangos neu eu cuddio"
 
-#: ../../build/app/help/tooltiptext.c:774
+#: ../../build/app/help/tooltiptext.c:775
 msgid "Show parameter files by names or descriptions"
 msgstr "Dangos ffeiliau paramedr yn ôl enwau neu ddisgrifiadau"
 
-#: ../../build/app/help/tooltiptext.c:775
+#: ../../build/app/help/tooltiptext.c:776
 msgid "Update parameter file list"
 msgstr "Diweddaru rhestr ffeiliau paramedr"
 
-#: ../../build/app/help/tooltiptext.c:776
+#: ../../build/app/help/tooltiptext.c:777
 msgid "Reload parameter file from list"
 msgstr "Ail-lwytho ffeil paramedr o'r rhestr"
 
-#: ../../build/app/help/tooltiptext.c:777
+#: ../../build/app/help/tooltiptext.c:778
 msgid "Select all parameter files shown"
 msgstr "Dewiswch yr holl ffeiliau paramedr a ddangosir"
 
-#: ../../build/app/help/tooltiptext.c:778
+#: ../../build/app/help/tooltiptext.c:779
 #, fuzzy
 msgid "Remove parameter files from active list"
 msgstr "Ail-lwytho ffeil paramedr o'r rhestr"
 
-#: ../../build/app/help/tooltiptext.c:779
+#: ../../build/app/help/tooltiptext.c:780
 msgid "Profile of specified path"
 msgstr "Proffil llwybr penodol"
 
-#: ../../build/app/help/tooltiptext.c:780
+#: ../../build/app/help/tooltiptext.c:781
 msgid "Clear the profile"
 msgstr "Cliriwch y proffil"
 
-#: ../../build/app/help/tooltiptext.c:782
+#: ../../build/app/help/tooltiptext.c:783
 msgid "Print the profile"
 msgstr "Argraffwch y proffil"
 
-#: ../../build/app/help/tooltiptext.c:783
+#: ../../build/app/help/tooltiptext.c:784
 msgid "Exit the program"
 msgstr "Ymadael â'r rhaglen"
 
-#: ../../build/app/help/tooltiptext.c:784
+#: ../../build/app/help/tooltiptext.c:785
 msgid "End a message"
 msgstr "Gorffennwch neges"
 
-#: ../../build/app/help/tooltiptext.c:785
+#: ../../build/app/help/tooltiptext.c:786
 msgid "Insert a message"
 msgstr "Mewnosod neges"
 
-#: ../../build/app/help/tooltiptext.c:786
+#: ../../build/app/help/tooltiptext.c:787
 msgid "Stop recording"
 msgstr "Stopiwch recordio"
 
-#: ../../build/app/help/tooltiptext.c:787
+#: ../../build/app/help/tooltiptext.c:788
 msgid "Message body"
 msgstr "Corff neges"
 
-#: ../../build/app/help/tooltiptext.c:788
+#: ../../build/app/help/tooltiptext.c:789
 msgid "Possible turnouts"
 msgstr "Pwyntiau posib"
 
-#: ../../build/app/help/tooltiptext.c:790
+#: ../../build/app/help/tooltiptext.c:791
 msgid "Skip this turnout"
 msgstr "Hepgor y pwynt hwn"
 
-#: ../../build/app/help/tooltiptext.c:791
+#: ../../build/app/help/tooltiptext.c:792
 msgid "Description of Object"
 msgstr "Disgrifiad o'r Gwrthrych"
 
-#: ../../build/app/help/tooltiptext.c:792
+#: ../../build/app/help/tooltiptext.c:793
 msgid "Manufacturer of Object"
 msgstr "Gwneuthurwr Gwrthrych"
 
-#: ../../build/app/help/tooltiptext.c:794
+#: ../../build/app/help/tooltiptext.c:795
 #, fuzzy
 msgid "Part Number of Object"
 msgstr "Rhan Nifer y Gwrthrych"
 
-#: ../../build/app/help/tooltiptext.c:795
+#: ../../build/app/help/tooltiptext.c:796
 msgid "Change track dimensions to new scale"
 msgstr "Newid dimensiynau'r trac i raddfa newydd"
 
-#: ../../build/app/help/tooltiptext.c:796
+#: ../../build/app/help/tooltiptext.c:797
 msgid "Original Gauge of the selected objects"
 msgstr "Mesurydd gwreiddiol y gwrthrychau a ddewiswyd"
 
-#: ../../build/app/help/tooltiptext.c:797
+#: ../../build/app/help/tooltiptext.c:798
 msgid "Original Scale of the selected objects"
 msgstr "Graddfa Wreiddiol y gwrthrychau a ddewiswyd"
 
-#: ../../build/app/help/tooltiptext.c:799
+#: ../../build/app/help/tooltiptext.c:800
 msgid "Change size by this amount"
 msgstr "Newid maint yn ôl y swm hwn"
 
-#: ../../build/app/help/tooltiptext.c:800
+#: ../../build/app/help/tooltiptext.c:801
 msgid "New Gauge of the selected objects"
 msgstr "Mesurydd newydd o'r gwrthrychau a ddewiswyd"
 
-#: ../../build/app/help/tooltiptext.c:801
+#: ../../build/app/help/tooltiptext.c:802
 msgid "New Scale of the selected objects"
 msgstr "Graddfa Newydd y gwrthrychau a ddewiswyd"
 
-#: ../../build/app/help/tooltiptext.c:802
+#: ../../build/app/help/tooltiptext.c:803
 msgid "Rescale by Scale Conversion or by Ratio"
 msgstr "Ail-raddfa yn ôl Trosi Graddfa neu yn ôl Cymhareb"
 
-#: ../../build/app/help/tooltiptext.c:803
-msgid "Revert to last saved state of layout plan"
-msgstr "Dychwelwch i'r cynllun cynllun cyflwr olaf a arbedwyd"
-
 #: ../../build/app/help/tooltiptext.c:804
+msgid "Load the layout file again, as it is on disk now"
+msgstr ""
+
+#: ../../build/app/help/tooltiptext.c:805
 msgid "Border rulers, room boundaries and table edges"
 msgstr "Rheolwyr ffiniau, ffiniau ystafelloedd ac ymylon bwrdd"
 
-#: ../../build/app/help/tooltiptext.c:805
+#: ../../build/app/help/tooltiptext.c:806
 msgid "Primary Axis of grid rotation"
 msgstr "Echel Cynradd cylchdroi'r grid"
 
-#: ../../build/app/help/tooltiptext.c:806
+#: ../../build/app/help/tooltiptext.c:807
 msgid "Secondary Axis of grid rotation"
 msgstr "Echel Eilaidd cylchdroi'r grid"
 
-#: ../../build/app/help/tooltiptext.c:807
+#: ../../build/app/help/tooltiptext.c:808
 msgid "Color of Exceptional tracks"
 msgstr "Lliw y traciau eithriadol"
 
-#: ../../build/app/help/tooltiptext.c:808
+#: ../../build/app/help/tooltiptext.c:809
 msgid "X and Y position markers"
 msgstr "X a Y marcwyr safle"
 
-#: ../../build/app/help/tooltiptext.c:809
+#: ../../build/app/help/tooltiptext.c:810
 msgid "Unselected tracks"
 msgstr "Traciau heb eu dethol"
 
-#: ../../build/app/help/tooltiptext.c:810
+#: ../../build/app/help/tooltiptext.c:811
 msgid "Updates the colors"
 msgstr "Yn diweddaru'r lliwiau"
 
-#: ../../build/app/help/tooltiptext.c:811
+#: ../../build/app/help/tooltiptext.c:812
 msgid "Color of tracks on the Profile path"
 msgstr "Lliw y traciau ar y llwybr Proffil"
 
-#: ../../build/app/help/tooltiptext.c:812
+#: ../../build/app/help/tooltiptext.c:813
 msgid "Selected tracks"
 msgstr "Traciau dethol"
 
-#: ../../build/app/help/tooltiptext.c:813
+#: ../../build/app/help/tooltiptext.c:814
 msgid "Snap Grid Line and Division"
 msgstr "Llinell a Rhaniad Grid Snap"
 
-#: ../../build/app/help/tooltiptext.c:814
+#: ../../build/app/help/tooltiptext.c:815
 msgid "Color of track ties"
 msgstr "Lliw y rhai sy'n cysgu"
 
-#: ../../build/app/help/tooltiptext.c:815
+#: ../../build/app/help/tooltiptext.c:816
 msgid "Rotate object(s) by specified amount"
 msgstr "Cylchdroi gwrthrych (ion) yn ôl swm penodol"
 
-#: ../../build/app/help/tooltiptext.c:816
+#: ../../build/app/help/tooltiptext.c:817
 msgid "Angle in degrees"
 msgstr "Ongl mewn graddau"
 
-#: ../../build/app/help/tooltiptext.c:817
+#: ../../build/app/help/tooltiptext.c:818
 #, fuzzy
 msgid "Sort by Condition"
 msgstr "Cyflwr"
 
-#: ../../build/app/help/tooltiptext.c:818
+#: ../../build/app/help/tooltiptext.c:819
 #, fuzzy
 msgid "Sort by Current Price"
 msgstr "Pris Cyfredol"
 
-#: ../../build/app/help/tooltiptext.c:819
+#: ../../build/app/help/tooltiptext.c:820
 #, fuzzy
 msgid "Sort by Description"
 msgstr "Symud Disgrifiad"
 
-#: ../../build/app/help/tooltiptext.c:820
+#: ../../build/app/help/tooltiptext.c:821
 #, fuzzy
 msgid "Sort by Index"
 msgstr "Dewiswch yn ôl Mynegai"
 
-#: ../../build/app/help/tooltiptext.c:821
+#: ../../build/app/help/tooltiptext.c:822
 #, fuzzy
 msgid "Sort by Manufacturer"
 msgstr "Gwneuthurwr"
 
-#: ../../build/app/help/tooltiptext.c:822
+#: ../../build/app/help/tooltiptext.c:823
 #, fuzzy
 msgid "Sort by Part Number"
 msgstr "Rhan rhif"
 
-#: ../../build/app/help/tooltiptext.c:823
+#: ../../build/app/help/tooltiptext.c:824
 #, fuzzy
 msgid "Sort by Purchase Date"
 msgstr "Dyddiad Prynu"
 
-#: ../../build/app/help/tooltiptext.c:824
+#: ../../build/app/help/tooltiptext.c:825
 #, fuzzy
 msgid "Sort by Purchase Price"
 msgstr "Pris Prynu"
 
-#: ../../build/app/help/tooltiptext.c:825
+#: ../../build/app/help/tooltiptext.c:826
 #, fuzzy
 msgid "Sort by Reporting Mark"
 msgstr "Marc Adrodd"
 
-#: ../../build/app/help/tooltiptext.c:826
+#: ../../build/app/help/tooltiptext.c:827
 msgid "Sort by Road Name"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:827
+#: ../../build/app/help/tooltiptext.c:828
 #, fuzzy
 msgid "Sort by Scale"
 msgstr "Graddfa Argraffu"
 
-#: ../../build/app/help/tooltiptext.c:828
+#: ../../build/app/help/tooltiptext.c:829
 #, fuzzy
 msgid "Sort by Service Date"
 msgstr "Dyddiad Gwasanaeth"
 
-#: ../../build/app/help/tooltiptext.c:829
+#: ../../build/app/help/tooltiptext.c:830
 #, fuzzy
 msgid "Sort by Type"
 msgstr "Trefnu yn ôl"
 
-#: ../../build/app/help/tooltiptext.c:830
+#: ../../build/app/help/tooltiptext.c:831
 msgid "Save layout"
 msgstr "Cadw cynllun"
 
-#: ../../build/app/help/tooltiptext.c:831
+#: ../../build/app/help/tooltiptext.c:832
 msgid "Save layout under a new name "
 msgstr "Cadw cynllun o dan enw newydd"
 
-#: ../../build/app/help/tooltiptext.c:832
+#: ../../build/app/help/tooltiptext.c:833
 msgid "Add selected entries into parameter file list"
 msgstr "Ychwanegwch gofnodion dethol i restr ffeiliau paramedr"
 
-#: ../../build/app/help/tooltiptext.c:833
+#: ../../build/app/help/tooltiptext.c:834
 msgid "Remove the current filter and show all files"
 msgstr "Tynnwch yr hidlydd cyfredol a dangoswch yr holl ffeiliau"
 
-#: ../../build/app/help/tooltiptext.c:834
+#: ../../build/app/help/tooltiptext.c:835
 msgid "Reload the system library contents for finding"
 msgstr "Ail-lwytho cynnwys llyfrgell y system i ddod o hyd iddo"
 
-#: ../../build/app/help/tooltiptext.c:835
+#: ../../build/app/help/tooltiptext.c:836
 msgid "Find matching file descriptions"
 msgstr "Dewch o hyd i ddisgrifiadau ffeiliau sy'n cyfateb"
 
-#: ../../build/app/help/tooltiptext.c:836
+#: ../../build/app/help/tooltiptext.c:837
 msgid "Select how well the definitions must fit the current layout scale"
 msgstr ""
 "Dewiswch pa mor dda y mae'n rhaid i'r diffiniadau gyd-fynd â'r raddfa "
 "gynllun gyfredol"
 
-#: ../../build/app/help/tooltiptext.c:837
+#: ../../build/app/help/tooltiptext.c:838
 msgid "Search results"
 msgstr "Canlyniadau chwilio"
 
-#: ../../build/app/help/tooltiptext.c:838
+#: ../../build/app/help/tooltiptext.c:839
 msgid "Show descriptions or filenames in results"
 msgstr "Dangos disgrifiadau neu enwau ffeiliau mewn canlyniadau"
 
-#: ../../build/app/help/tooltiptext.c:839
+#: ../../build/app/help/tooltiptext.c:840
 msgid "Enter one or more words as search terms"
 msgstr "Rhowch un neu fwy o eiriau fel termau chwilio"
 
-#: ../../build/app/help/tooltiptext.c:840
+#: ../../build/app/help/tooltiptext.c:841
 msgid "Select All found entries"
 msgstr "Dewiswch Pob cofnod a ddarganfuwyd"
 
-#: ../../build/app/help/tooltiptext.c:841
+#: ../../build/app/help/tooltiptext.c:842
 msgid "Printer Setup"
 msgstr "Gosod Argraffydd"
 
-#: ../../build/app/help/tooltiptext.c:842
+#: ../../build/app/help/tooltiptext.c:843
 msgid "Make the commands sticky"
 msgstr "Make the commands sticky"
 
-#: ../../build/app/help/tooltiptext.c:843
+#: ../../build/app/help/tooltiptext.c:844
 msgid "Choose commands to be sticky"
 msgstr "Dewiswch orchmynion i fod yn ludiog"
 
-#: ../../build/app/help/tooltiptext.c:844
+#: ../../build/app/help/tooltiptext.c:845
 msgid "Diagram of the selected structure"
 msgstr "Diagram o'r strwythur a ddewiswyd"
 
-#: ../../build/app/help/tooltiptext.c:845
+#: ../../build/app/help/tooltiptext.c:846
 msgid "Hide Selection window when placing Structure"
 msgstr "Cuddio ffenestr Dewis wrth osod Strwythur"
 
-#: ../../build/app/help/tooltiptext.c:846
+#: ../../build/app/help/tooltiptext.c:847
 msgid "List of available structure"
 msgstr "Rhestr o'r strwythurau sydd ar gael"
 
-#: ../../build/app/help/tooltiptext.c:847
+#: ../../build/app/help/tooltiptext.c:848
 msgid "Complete structure placement"
 msgstr "Lleoliad strwythur cyflawn"
-
-#: ../../build/app/help/tooltiptext.c:848
-msgid "Choose a Pier number"
-msgstr "Dewiswch rif Pier"
 
 #: ../../build/app/help/tooltiptext.c:849
 msgid "Drawing scale and size"
@@ -9543,7 +9567,7 @@ msgstr "Disgrifiwch"
 
 #. i18n: /home/martin/xtrackcad/src/gtk3/app/lib/xtrkcad.xtq:439
 #: ../../build/app/i18n/custmsg.h:1196 ../bin/cars/dcar.c:225
-#: ../bin/cselect.c:3895 ../wlib/gtk3lib/ui/cmdopt.ui:109
+#: ../bin/cselect.c:3896 ../wlib/gtk3lib/ui/cmdopt.ui:109
 #: ../wlib/gtk3lib/ui/layer.ui:288
 msgid "Select"
 msgstr "Dewiswch"
@@ -9767,14 +9791,14 @@ msgid "Modifying Poly-Shapes"
 msgstr "Addasu Siapiau Poly"
 
 #. i18n: /home/martin/xtrackcad/src/gtk3/app/lib/xtrkcad.xtq:484
-#: ../../build/app/i18n/custmsg.h:1286 ../bin/cselect.c:4074 ../bin/menu.c:220
-#: ../bin/menu.c:1322
+#: ../../build/app/i18n/custmsg.h:1286 ../bin/cselect.c:4075 ../bin/menu.c:220
+#: ../bin/menu.c:1306
 msgid "Rotate"
 msgstr "Cylchdroi"
 
 #. i18n: /home/martin/xtrackcad/src/gtk3/app/lib/xtrkcad.xtq:485
 #: ../../build/app/i18n/custmsg.h:1288 ../bin/cars/careditdlg.c:255
-#: ../bin/cselect.c:4077 ../wlib/gtk3lib/ui/carpart.ui:703
+#: ../bin/cselect.c:4078 ../wlib/gtk3lib/ui/carpart.ui:703
 msgid "Flip"
 msgstr "Gwrthdroi"
 
@@ -9928,6 +9952,16 @@ msgstr "Diwedd y Chwarae. Taro Cam i adael\n"
 msgid "Part #"
 msgstr "Rhan"
 
+#: ../bin/appmainwindow/infobar.c:34
+#, fuzzy
+msgid "Zoom: "
+msgstr "Chwyddo i mewn"
+
+#: ../bin/appmainwindow/infobar.c:36
+#, fuzzy
+msgid "Scale: "
+msgstr "Graddfa"
+
 #: ../bin/appmainwindow/toolbar.c:228
 #, fuzzy
 msgid "Toolbar Options"
@@ -9944,17 +9978,17 @@ msgstr "Cyfluniad bar offer"
 #: ../bin/cars/carinvdlg.c:1336 ../bin/cblock.c:552 ../bin/cswitchmotor.c:546
 #: ../bin/dbench.c:129 ../bin/directory.c:44 ../bin/directory.c:79
 #: ../bin/directory.c:87 ../bin/directory.c:118 ../bin/directory.c:130
-#: ../bin/dxfimport.c:473 ../bin/dxfoutput.c:206 ../bin/fileio.c:399
-#: ../bin/fileio.c:606 ../bin/fileio.c:670 ../bin/fileio.c:1024
-#: ../bin/fileio.c:1030 ../bin/fileio.c:1123 ../bin/fileio.c:1136
-#: ../bin/fileio.c:1682 ../bin/fileio.c:1731 ../bin/fileio.c:1784
-#: ../bin/getargs.c:97 ../bin/macro.c:214 ../bin/macro.c:1129
-#: ../bin/macro.c:1309 ../bin/macro.c:1329 ../bin/macro.c:1636
-#: ../bin/macro.c:2540 ../bin/paramfile.c:274 ../bin/paramfilelist.c:484
-#: ../bin/track.c:1238 ../bin/track.c:1483 ../bin/track.c:1505
-#: ../bin/track.c:1967 ../bin/track.c:2174 ../bin/track.c:2184
-#: ../bin/track.c:2189 ../bin/track.c:2204 ../bin/track.c:2231
-#: ../bin/track.c:2290
+#: ../bin/dxfimport.c:473 ../bin/dxfoutput.c:206 ../bin/fileio.c:485
+#: ../bin/fileio.c:692 ../bin/fileio.c:756 ../bin/fileio.c:1112
+#: ../bin/fileio.c:1118 ../bin/fileio.c:1211 ../bin/fileio.c:1224
+#: ../bin/fileio.c:1813 ../bin/fileio.c:1862 ../bin/fileio.c:1915
+#: ../bin/getargs.c:97 ../bin/lprintf.c:96 ../bin/macro.c:214
+#: ../bin/macro.c:1129 ../bin/macro.c:1309 ../bin/macro.c:1329
+#: ../bin/macro.c:1636 ../bin/macro.c:2543 ../bin/paramfile.c:274
+#: ../bin/paramfilelist.c:484 ../bin/track.c:1238 ../bin/track.c:1483
+#: ../bin/track.c:1505 ../bin/track.c:1967 ../bin/track.c:2174
+#: ../bin/track.c:2184 ../bin/track.c:2189 ../bin/track.c:2204
+#: ../bin/track.c:2231 ../bin/track.c:2290
 msgid "Continue"
 msgstr "Parhewch"
 
@@ -10069,12 +10103,13 @@ msgid "Undecorated"
 msgstr "Heb addurn"
 
 #: ../bin/cars/careditdlg.c:558 ../bin/cars/careditdlg.c:564
-#: ../bin/cgroup.c:1799 ../bin/paramfilelist.c:484
+#: ../bin/cgroup.c:1845 ../bin/paramfilelist.c:484
 msgid "Custom"
 msgstr "Wedi'i addasu"
 
 #: ../bin/cars/careditdlg.c:569 ../bin/cars/careditdlg.c:576
-#: ../bin/cars/tabstring.c:62 ../bin/cars/tabstring.c:63
+#: ../bin/cars/tabstring.c:62 ../bin/cars/tabstring.c:63 ../bin/scale.c:136
+#: ../bin/scale.c:1136
 msgid "Unknown"
 msgstr "Anhysbys"
 
@@ -10112,7 +10147,7 @@ msgstr "Newydd %s Car Graddfa"
 
 #: ../bin/cars/careditdlg.c:1181 ../bin/cars/careditdlg.c:1197
 #: ../bin/cars/careditdlg.c:1205 ../bin/cars/careditdlg.c:1216
-#: ../bin/cars/careditdlg.c:3096
+#: ../bin/cars/careditdlg.c:3100
 msgid "Add"
 msgstr "Ychwanegu"
 
@@ -10252,12 +10287,12 @@ msgstr ""
 "werth newydd"
 
 #: ../bin/cars/careditdlg.c:2571 ../bin/cars/careditdlg.c:2648
-#: ../bin/cars/careditdlg.c:2875 ../bin/cars/careditdlg.c:2884
-#: ../bin/cars/careditdlg.c:2891 ../bin/cars/carinvdlg.c:299
-#: ../bin/cars/carinvdlg.c:1234 ../bin/ccornu.c:2956 ../bin/ccornu.c:3179
-#: ../bin/cdraw.c:132 ../bin/cgroup.c:1126 ../bin/command.c:485
+#: ../bin/cars/careditdlg.c:2879 ../bin/cars/careditdlg.c:2888
+#: ../bin/cars/careditdlg.c:2895 ../bin/cars/carinvdlg.c:299
+#: ../bin/cars/carinvdlg.c:1234 ../bin/ccornu.c:2916 ../bin/ccornu.c:3139
+#: ../bin/cdraw.c:132 ../bin/cgroup.c:1156 ../bin/command.c:485
 #: ../bin/command.c:492 ../bin/command.c:552 ../bin/cpull.c:672
-#: ../bin/csignal.c:726 ../bin/ctodesgn.c:2744 ../bin/ctodesgn.c:3344
+#: ../bin/csignal.c:726 ../bin/ctodesgn.c:2778 ../bin/ctodesgn.c:3378
 #: ../bin/ctrain.c:2611 ../bin/dcontmgm.c:172 ../bin/dcustmgm.c:185
 #: ../bin/dlayergroupui.c:308 ../bin/track.c:1985 ../bin/track.c:2089
 #: ../bin/track.c:2107
@@ -10265,58 +10300,58 @@ msgid "No"
 msgstr "na"
 
 #: ../bin/cars/careditdlg.c:2571 ../bin/cars/careditdlg.c:2648
-#: ../bin/cars/careditdlg.c:2875 ../bin/cars/careditdlg.c:2884
-#: ../bin/cars/careditdlg.c:2891 ../bin/cars/carinvdlg.c:299
-#: ../bin/cars/carinvdlg.c:1234 ../bin/ccornu.c:2955 ../bin/ccornu.c:3178
-#: ../bin/cdraw.c:132 ../bin/cgroup.c:1126 ../bin/command.c:485
+#: ../bin/cars/careditdlg.c:2879 ../bin/cars/careditdlg.c:2888
+#: ../bin/cars/careditdlg.c:2895 ../bin/cars/carinvdlg.c:299
+#: ../bin/cars/carinvdlg.c:1234 ../bin/ccornu.c:2915 ../bin/ccornu.c:3138
+#: ../bin/cdraw.c:132 ../bin/cgroup.c:1156 ../bin/command.c:485
 #: ../bin/command.c:492 ../bin/command.c:552 ../bin/cpull.c:671
-#: ../bin/csignal.c:726 ../bin/ctodesgn.c:2744 ../bin/ctodesgn.c:3344
+#: ../bin/csignal.c:726 ../bin/ctodesgn.c:2778 ../bin/ctodesgn.c:3378
 #: ../bin/ctrain.c:2611 ../bin/dcontmgm.c:171 ../bin/dcustmgm.c:185
 #: ../bin/dlayergroupui.c:308 ../bin/track.c:1985 ../bin/track.c:2089
 #: ../bin/track.c:2107
 msgid "Yes"
 msgstr "ie"
 
-#: ../bin/cars/careditdlg.c:3006
+#: ../bin/cars/careditdlg.c:3010
 #, c-format
 msgid "Added %ld new Cars"
 msgstr "Wedi adio %ld ceir newydd"
 
-#: ../bin/cars/careditdlg.c:3008
+#: ../bin/cars/careditdlg.c:3012
 msgid "Added new Car"
 msgstr "Ychwanegwyd car newydd"
 
-#: ../bin/cars/careditdlg.c:3011
+#: ../bin/cars/careditdlg.c:3015
 msgid "Updated Car"
 msgstr "Car wedi'i ddiweddaru"
 
-#: ../bin/cars/careditdlg.c:3014
+#: ../bin/cars/careditdlg.c:3018
 msgid " and Part"
 msgstr "A rhan"
 
-#: ../bin/cars/careditdlg.c:3021
+#: ../bin/cars/careditdlg.c:3025
 #, c-format
 msgid "%s Part: %s %s %s %s %s %s"
 msgstr "%s Rhan: %s %s %s %s %s %s"
 
-#: ../bin/cars/careditdlg.c:3022 ../bin/cars/careditdlg.c:3027
+#: ../bin/cars/careditdlg.c:3026 ../bin/cars/careditdlg.c:3031
 msgid "Added new"
 msgstr "Ychwanegwyd newydd"
 
-#: ../bin/cars/careditdlg.c:3022 ../bin/cars/careditdlg.c:3027
+#: ../bin/cars/careditdlg.c:3026 ../bin/cars/careditdlg.c:3031
 msgid "Updated"
 msgstr "Wedi'i ddiweddaru"
 
-#: ../bin/cars/careditdlg.c:3026
+#: ../bin/cars/careditdlg.c:3030
 #, c-format
 msgid "%s Prototype: %s%s."
 msgstr "%s Prototeip: %s%s."
 
-#: ../bin/cars/careditdlg.c:3028
+#: ../bin/cars/careditdlg.c:3032
 msgid ". Enter new values or press Close"
 msgstr ". Rhowch werthoedd newydd neu pwyswch Close"
 
-#: ../bin/cars/careditdlg.c:3095
+#: ../bin/cars/careditdlg.c:3099
 msgid "New Car Part"
 msgstr "Rhan Car Newydd"
 
@@ -10353,7 +10388,7 @@ msgstr "Silff"
 msgid "Shelve"
 msgstr "Silff"
 
-#: ../bin/cars/carinvdlg.c:554 ../bin/menu.c:1326
+#: ../bin/cars/carinvdlg.c:554 ../bin/menu.c:1310
 #: ../wlib/gtk3lib/ui/contmgm.ui:144 ../wlib/gtk3lib/ui/custmgm.ui:152
 #: ../wlib/gtk3lib/ui/layergroup.ui:180 ../wlib/gtk3lib/ui/managenotes.ui:498
 msgid "Delete"
@@ -10414,8 +10449,8 @@ msgstr "MSG_RADIUS_GTR_0\tRhaid i radiws fod yn fwy na 0."
 msgid "Import Cars"
 msgstr "Mewnforio Ceir"
 
-#: ../bin/cars/carinvdlg.c:1296 ../bin/ccornu.c:3122 ../bin/ccornu.c:3243
-#: ../bin/cturnout.c:380 ../bin/paramfilelist.c:116
+#: ../bin/cars/carinvdlg.c:1296 ../bin/ccornu.c:3082 ../bin/ccornu.c:3203
+#: ../bin/cturnout.c:380 ../bin/paramfilelist.c:75 ../bin/paramfilelist.c:116
 msgid "OK"
 msgstr "Iawn"
 
@@ -10430,6 +10465,11 @@ msgstr "Gwerthoedd ar wahân coma (*.csv)|*.csv"
 #: ../bin/cars/carinvdlg.c:1407
 msgid "List Cars"
 msgstr "Rhestrwch geir"
+
+#: ../bin/cars/carinvdlg.c:1408
+#, fuzzy
+msgid "Text (*.txt)|*.txt"
+msgstr "%s Mewnforio ffeiliau (*.xti)|*.xti"
 
 #: ../bin/cars/carinvdlg.c:1554 ../bin/cdescribe.c:516 ../bin/dcustmgm.c:473
 #: ../bin/dlayer.c:2572 ../bin/dprmfile.c:446 ../bin/filenoteui.c:258
@@ -10466,146 +10506,180 @@ msgstr "Cerbyd Lluosog"
 msgid "Other"
 msgstr "Arall"
 
-#: ../bin/cbezier.c:621
+#: ../bin/cbezier.c:620
 msgid "Select End-Point - Ctrl unlocks end-point"
 msgstr "Dewiswch ddiweddbwynt; +\"ctrl\" yn datgloi pwynt diwedd"
 
-#: ../bin/cbezier.c:623
+#: ../bin/cbezier.c:622
 msgid "Select End-Point"
 msgstr "Dewiswch ddiweddbwynt"
 
-#: ../bin/cbezier.c:655
+#: ../bin/cbezier.c:654
 msgid "Not close enough to any valid, selectable point, reselect"
 msgstr "Ddim yn ddigon agos at unrhyw bwynt dilys i ddewis, ail-ddewis"
 
-#: ../bin/cbezier.c:661
+#: ../bin/cbezier.c:660
 #, c-format
 msgid "Drag point %d to new location and release it"
 msgstr "Pwynt llusgo%di leoliad newydd a'i ryddhau"
 
-#: ../bin/cbezier.c:671 ../bin/cbezier.c:771 ../bin/cbezier.c:774
+#: ../bin/cbezier.c:670 ../bin/cbezier.c:770 ../bin/cbezier.c:773
 msgid "Pick any circle to adjust it - Enter to confirm, ESC to abort"
 msgstr "Dewiswch unrhyw gylch i'w addasu - ENTER i gadarnhau, ESC i erthylu."
 
-#: ../bin/cbezier.c:697
+#: ../bin/cbezier.c:696
 msgid "Bezier Curve Invalid has identical end points Change End Point"
 msgstr ""
 "Mae gan gromlin Bezier annilys bwyntiau gorffen union yr un fath. Newid "
 "pwynt diwedd"
 
-#: ../bin/cbezier.c:700
+#: ../bin/cbezier.c:699
 #, c-format
 msgid "Bezier Curve Invalid has %s Change End Point"
 msgstr "Mae gan gromlin Bezier Annilys %s Newid pwynt diwedd"
 
-#: ../bin/cbezier.c:704
+#: ../bin/cbezier.c:700 ../bin/cbezier.c:763 ../bin/cbezier.c:791
+msgid "Cusp"
+msgstr ""
+
+#: ../bin/cbezier.c:700 ../bin/cbezier.c:763 ../bin/cbezier.c:791
+msgid "Loop"
+msgstr ""
+
+#: ../bin/cbezier.c:703
 msgid "Bezier Curve Invalid has three co-incident points"
 msgstr "Mae gan gromlin Bezier Annilys dri phwynt cyd-ddigwyddiad"
 
-#: ../bin/cbezier.c:706
+#: ../bin/cbezier.c:705
 msgid "Bezier is Straight Line"
 msgstr "Mae cromlin Bezier yn llinell syth"
 
-#: ../bin/cbezier.c:709
+#: ../bin/cbezier.c:708
 #, c-format
 msgid "Bezier %s : Min Radius=%s Length=%s fx=%0.3f fy=%0.3f cusp=%0.3f"
 msgstr "Bezier %s : Radiws lleiaf=%s Hyd=%s fx=%0.3f fy=%0.3f cusp=%0.3f"
 
-#: ../bin/cbezier.c:714
+#: ../bin/cbezier.c:709 ../bin/cbezier.c:713 ../bin/cbezier.c:885
+#: ../bin/tbezier.c:428
+msgid "Line"
+msgstr "Linell"
+
+#: ../bin/cbezier.c:709 ../bin/cbezier.c:713 ../bin/cbezier.c:885
+#: ../bin/fileio.c:692 ../bin/reports.c:184 ../bin/reports.c:669
+#: ../bin/reports.c:2408 ../bin/reports.c:2608 ../bin/reports.c:3019
+#: ../bin/reports.c:3020 ../bin/tbezier.c:428 ../wlib/gtk3lib/ui/layer.ui:548
+#: ../wlib/gtk3lib/ui/reports.ui:119 ../wlib/gtk3lib/ui/reportsshort.ui:164
+#: ../wlib/gtk3lib/ui/rgbcolor.ui:53
+msgid "Track"
+msgstr "Trac"
+
+#: ../bin/cbezier.c:713
 #, c-format
 msgid "Bezier %s : Min Radius=%s Length=%s"
 msgstr "Bezier %s : Radiws lleiaf=%s Hyd=%s"
 
-#: ../bin/cbezier.c:739
+#: ../bin/cbezier.c:738
 msgid "No unconnected End Point to lock to"
 msgstr "Dim pwynt terfyn digyswllt i gloi iddo"
 
-#: ../bin/cbezier.c:760
+#: ../bin/cbezier.c:759
 msgid "Bezier curve invalid has identical end points Change End Point"
 msgstr ""
 "Mae gan gromlin Bezier annilys bwyntiau terfyn union yr un fath. Newid pwynt "
 "diwedd."
 
-#: ../bin/cbezier.c:763
+#: ../bin/cbezier.c:762
 #, c-format
 msgid "Bezier curve invalid has %s Change End Point"
 msgstr "Mae gan gromlin Bezier annilys. Wedi %s. Newid pwynt diwedd."
 
-#: ../bin/cbezier.c:767
+#: ../bin/cbezier.c:766
 msgid "Bezier curve invalid has three co-incident points"
 msgstr "Mae cromlin Bezier yn annilys, mae ganddo dri phwynt cyd-ddigwyddiad."
 
-#: ../bin/cbezier.c:769
+#: ../bin/cbezier.c:768
 msgid "Bezier curve is straight line"
 msgstr "Mae cromlin Bezier yn llinell syth."
 
-#: ../bin/cbezier.c:785 ../bin/cbezier.c:799
+#: ../bin/cbezier.c:784 ../bin/cbezier.c:798
 msgid "Invalid Bezier Track - end points are identical"
 msgstr "Trac Bezier annilys. Mae'r pwyntiau gorffen yn union yr un fath."
 
-#: ../bin/cbezier.c:792
+#: ../bin/cbezier.c:791
 #, c-format
 msgid "Invalid Bezier Curve has a %s - Adjust"
 msgstr "Mae gan gromlin Bezier annilys %s - Addasu"
 
-#: ../bin/cbezier.c:796
+#: ../bin/cbezier.c:795
 msgid "Invalid Bezier Curve has three coincident points - Adjust"
 msgstr "Mae gan gromlin Bezier annilys dri phwynt cyd-ddigwyddiad. Addasu."
 
-#: ../bin/cbezier.c:804
+#: ../bin/cbezier.c:803
 msgid "Create Bezier"
 msgstr "Creu Bezier"
 
-#: ../bin/cbezier.c:886
+#: ../bin/cbezier.c:885
 #, c-format
 msgid "%s picked - now select a Point"
 msgstr "%s wedi'i ddewis - nawr dewis Pwynt"
 
-#: ../bin/cbezier.c:925 ../bin/ccornu.c:2082
+#: ../bin/cbezier.c:924 ../bin/ccornu.c:2042
 msgid "No changes made"
 msgstr "Ni wnaed unrhyw newidiadau"
 
-#: ../bin/cbezier.c:929
+#: ../bin/cbezier.c:928
 msgid "Modify Bezier"
 msgstr "Addasu Bezier"
 
-#: ../bin/cbezier.c:943
+#: ../bin/cbezier.c:942
 msgid "Modify Bezier Complete"
 msgstr "Addasu Bezier yn gyflawn"
 
-#: ../bin/cbezier.c:947
+#: ../bin/cbezier.c:946
 msgid "Modify Bezier Cancelled"
 msgstr "Addasu Bezier wedi'i ganslo"
 
-#: ../bin/cbezier.c:1080 ../bin/cbezier.c:1181
+#: ../bin/cbezier.c:1079 ../bin/cbezier.c:1180
 #, c-format
 msgid "Place 1st endpoint of Bezier - snap to %s"
 msgstr "Rhowch ddiweddbwynt 1af Bezier - Cadwch at %s"
 
-#: ../bin/cbezier.c:1100 ../bin/ccornu.c:2450 ../bin/ccurve.c:211
+#: ../bin/cbezier.c:1080 ../bin/cbezier.c:1181 ../bin/cbezier.c:1186
+#: ../bin/cbezier.c:1228
+#, fuzzy
+msgid "line"
+msgstr "Amlinelliad"
+
+#: ../bin/cbezier.c:1080 ../bin/cbezier.c:1181 ../bin/cbezier.c:1186
+#: ../bin/cbezier.c:1228
+#, fuzzy
+msgid "unconnected track"
+msgstr "Traciau heb eu dethol"
+
+#: ../bin/cbezier.c:1099 ../bin/ccornu.c:2410 ../bin/ccurve.c:211
 #: ../bin/cstraigh.c:94
 msgid "Track is different gauge"
 msgstr "Mae trac yn fesurydd gwahanol"
 
-#: ../bin/cbezier.c:1121
+#: ../bin/cbezier.c:1120
 msgid "Drag end of first control arm"
 msgstr "Llusgwch ddiwedd y fraich reoli gyntaf"
 
-#: ../bin/cbezier.c:1129
+#: ../bin/cbezier.c:1128
 msgid "Drag end of second control arm"
 msgstr "Llusgwch ddiwedd yr ail fraich reoli"
 
-#: ../bin/cbezier.c:1186 ../bin/cbezier.c:1228
+#: ../bin/cbezier.c:1185 ../bin/cbezier.c:1227
 #, c-format
 msgid "Select other end of Bezier - snap to %s end"
 msgstr "Dewiswch ben arall Bezier - cadwch at %s pen"
 
-#: ../bin/cbezier.c:1223
+#: ../bin/cbezier.c:1222
 msgid "Control Arm 1 is too short, try again"
 msgstr "Mae braich reoli 1 yn rhy fyr. Ceisio eto."
 
 #: ../bin/cblock.c:109 ../bin/cblock.c:121 ../bin/cblock.c:168
-#: ../bin/ccontrol.c:151 ../bin/ccontrol.c:399 ../bin/compound.c:744
+#: ../bin/ccontrol.c:151 ../bin/ccontrol.c:399 ../bin/compound.c:761
 #: ../bin/csensor.c:143 ../bin/csensor.c:364 ../bin/csignal.c:220
 #: ../bin/csignal.c:482 ../bin/cswitchmotor.c:280 ../bin/dlayer.c:752
 #: ../bin/jsonnoteui.c:132 ../bin/reports.c:884 ../bin/reports.c:977
@@ -10624,14 +10698,14 @@ msgstr "Sgript"
 msgid "Segments"
 msgstr "Segmentau"
 
-#: ../bin/cblock.c:171 ../bin/cdraw.c:560 ../bin/compound.c:719
-#: ../bin/tbezier.c:270 ../bin/tcornu.c:299 ../bin/tcurve.c:441
+#: ../bin/cblock.c:171 ../bin/cdraw.c:560 ../bin/compound.c:736
+#: ../bin/tbezier.c:270 ../bin/tcornu.c:286 ../bin/tcurve.c:441
 #: ../bin/tease.c:499 ../bin/tstraigh.c:85
 msgid "End Pt 1: X,Y"
 msgstr "Diwedd Rhan 1: X,Y"
 
-#: ../bin/cblock.c:172 ../bin/cdraw.c:561 ../bin/compound.c:724
-#: ../bin/tbezier.c:277 ../bin/tcornu.c:304 ../bin/tcurve.c:443
+#: ../bin/cblock.c:172 ../bin/cdraw.c:561 ../bin/compound.c:741
+#: ../bin/tbezier.c:277 ../bin/tcornu.c:291 ../bin/tcurve.c:443
 #: ../bin/tease.c:501 ../bin/tstraigh.c:87
 msgid "End Pt 2: X,Y"
 msgstr "Diwedd Rhan 2: X,Y"
@@ -10758,16 +10832,16 @@ msgstr "%s Trac Hyblyg"
 msgid " FLEX "
 msgstr "FLEX"
 
-#: ../bin/ccornu.c:970 ../bin/cdescribe.c:73 ../bin/cjoin.c:1026
+#: ../bin/ccornu.c:930 ../bin/cdescribe.c:73 ../bin/cjoin.c:1026
 msgid "First"
 msgstr "Yn gyntaf"
 
-#: ../bin/ccornu.c:977 ../bin/cjoin.c:1033
+#: ../bin/ccornu.c:937 ../bin/cjoin.c:1033
 msgid "Second"
 msgstr "Ail"
 
-#: ../bin/ccornu.c:1053 ../bin/ccornu.c:2141 ../bin/ccornu.c:2173
-#: ../bin/tcornu.c:858 ../bin/tcornu.c:1368
+#: ../bin/ccornu.c:1013 ../bin/ccornu.c:2101 ../bin/ccornu.c:2133
+#: ../bin/tcornu.c:859 ../bin/tcornu.c:1406
 #, c-format
 msgid ""
 "Cornu Create Failed for p1[%0.3f,%0.3f] p2[%0.3f,%0.3f], c1[%0.3f,%0.3f] "
@@ -10776,61 +10850,70 @@ msgstr ""
 "Methodd creu Cornu p1[%0.3f,%0.3f] p2[%0.3f,%0.3f], c1[%0.3f,%0.3f] c2[%0.3f,"
 "%0.3f], a1=%0.3f a2=%0.3f, r1=%s r2=%s"
 
-#: ../bin/ccornu.c:1140
+#: ../bin/ccornu.c:1100
 msgid "Select Point, or Add Point"
 msgstr "Dewis pwynt neu ychwanegu pwynt"
 
-#: ../bin/ccornu.c:1331
+#: ../bin/ccornu.c:1281
+msgid "Pin Point Added"
+msgstr ""
+
+#: ../bin/ccornu.c:1284
+#, fuzzy
+msgid "Add Point Is Not on Track"
+msgstr "Pwyntiwch ddim ar drac 1"
+
+#: ../bin/ccornu.c:1291
 msgid "Not close enough to track or point, reselect"
 msgstr "Ddim yn ddigon agos i dracio na phwyntio, ail-ddewis"
 
-#: ../bin/ccornu.c:1336
+#: ../bin/ccornu.c:1296
 msgid "Drag out end of Cornu"
 msgstr "Llusgwch ddiwedd Cornu"
 
-#: ../bin/ccornu.c:1338
+#: ../bin/ccornu.c:1298
 msgid "Drag along end of track"
 msgstr "Llusgwch ar hyd diwedd y trac"
 
-#: ../bin/ccornu.c:1340
+#: ../bin/ccornu.c:1300
 msgid "Drag to move"
 msgstr "Llusgwch i symud"
 
-#: ../bin/ccornu.c:1343
+#: ../bin/ccornu.c:1303
 msgid "Drag point to new location, Delete to remove"
 msgstr "Llusgwch i leoliad newydd, Dileu i gael gwared"
 
-#: ../bin/ccornu.c:1346
+#: ../bin/ccornu.c:1306
 msgid "Drag to change end radius"
 msgstr "Llusgwch i newid radiws diwedd"
 
-#: ../bin/ccornu.c:1348
+#: ../bin/ccornu.c:1308
 msgid "Drag to change end angle"
 msgstr "Llusgwch i newid ongl ddiwedd"
 
-#: ../bin/ccornu.c:1366
+#: ../bin/ccornu.c:1326
 msgid "Pick any circle to adjust or add - Enter to accept, Esc to cancel"
 msgstr ""
 "Dewiswch unrhyw gylch i'w addasu neu ei ychwanegu - Rhowch i dderbyn, Esc i "
 "ganslo"
 
-#: ../bin/ccornu.c:1378
+#: ../bin/ccornu.c:1338
 msgid "Track can't be split"
 msgstr "Ni ellir rhannu trac"
 
-#: ../bin/ccornu.c:1448
+#: ../bin/ccornu.c:1408
 msgid "Too close to other end of selected Track"
 msgstr "Yn rhy agos at ben arall y trac a ddewiswyd"
 
-#: ../bin/ccornu.c:1458
+#: ../bin/ccornu.c:1418
 msgid "Can't move end inside a turnout"
 msgstr "Can not move end within railway point"
 
-#: ../bin/ccornu.c:1613
+#: ../bin/ccornu.c:1573
 msgid "Can't extend connected Bezier or Cornu"
 msgstr "Ni all ymestyn Bezier neu Cornu cysylltiedig"
 
-#: ../bin/ccornu.c:1691
+#: ../bin/ccornu.c:1651
 #, c-format
 msgid ""
 "Cornu : Min Radius=%s MaxRateofCurveChange/Scale=%s Length=%s Winding Arc=%s"
@@ -10838,168 +10921,182 @@ msgstr ""
 "Cornu : Radiws lleiaf=%s CyfraddNewidUchafCrymedd/Graddfa=%s Hyd=%s Arc "
 "Troellog=%s"
 
-#: ../bin/ccornu.c:1715 ../bin/ccornu.c:2429
+#: ../bin/ccornu.c:1675 ../bin/ccornu.c:2389
 msgid "Helix Already Connected"
 msgstr "Helix eisoes wedi'i gysylltu"
 
-#: ../bin/ccornu.c:1731
+#: ../bin/ccornu.c:1691
 msgid "No Valid end point on that track"
 msgstr "Dim pwynt gorffen dilys ar y trac hwnnw"
 
-#: ../bin/ccornu.c:1736
+#: ../bin/ccornu.c:1696
 msgid "Track is different scale"
 msgstr "Mae trac ar raddfa wahanol"
 
-#: ../bin/ccornu.c:1821
+#: ../bin/ccornu.c:1781
 msgid "Cornu has too complex shape - adjust end pts"
 msgstr "Mae gan Cornu siâp rhy gymhleth - newid pwyntiau gorffen"
 
-#: ../bin/ccornu.c:1836
+#: ../bin/ccornu.c:1796
 #, c-format
 msgid "Cornu point %d too close to other end of connect track - reposition it"
 msgstr "Pwynt Cornu%d yn rhy agos at ben arall y trac cysylltu - ei ail-leoli"
 
-#: ../bin/ccornu.c:1842
+#: ../bin/ccornu.c:1802
 msgid "Create Cornu"
 msgstr "Creu Cornu"
 
-#: ../bin/ccornu.c:2034
+#: ../bin/ccornu.c:1949 ../bin/ccornu.c:1980
+msgid "Cornu loop detected"
+msgstr ""
+
+#: ../bin/ccornu.c:1994
 msgid "Now Select or Add (+Shift) a Point"
 msgstr "Nawr Dewiswch neu Ychwanegu (+ Shift) Pwynt"
 
-#: ../bin/ccornu.c:2099
+#: ../bin/ccornu.c:2059
 #, c-format
 msgid "Cornu end %d too close to other end of connect track - reposition it"
 msgstr "Pen Cornu %d yn rhy agos at ben arall y trac cysylltu - ei ail-leoli"
 
-#: ../bin/ccornu.c:2121
+#: ../bin/ccornu.c:2081
 #, c-format
 msgid "Cornu Extension Create Failed for end %d"
 msgstr "Estyniad Cornu creu methwyd ar gyfer diwedd %d"
 
-#: ../bin/ccornu.c:2220
+#: ../bin/ccornu.c:2180
 #, c-format
 msgid "Connected Track End Adjust for end %d failed"
 msgstr "Methodd addasiad trac cysylltiedig ar gyfer diwedd %d "
 
-#: ../bin/ccornu.c:2231
+#: ../bin/ccornu.c:2191
 msgid "Modify Cornu Cancelled"
 msgstr "Addasu Cornu wedi'i ganslo"
 
-#: ../bin/ccornu.c:2401
+#: ../bin/ccornu.c:2361
 msgid "Left click - Start Cornu track"
 msgstr "Cliciwch ar y chwith - dechreuwch Trac Cornu"
 
-#: ../bin/ccornu.c:2403
+#: ../bin/ccornu.c:2363
 msgid "Left click - Place Flextrack"
 msgstr "Cliciwch ar y chwith - rhowch drac hyblyg"
 
-#: ../bin/ccornu.c:2406
+#: ../bin/ccornu.c:2366
 msgid "Left click - join with Cornu track"
 msgstr "Cliciwch ar y chwith - ymunwch â thrac Cornu"
 
-#: ../bin/ccornu.c:2409
+#: ../bin/ccornu.c:2369
 msgid "Left click - join with Cornu track, Shift Left click - move to join"
 msgstr ""
 "Cliciwch ar y chwith - ymunwch â thrac Cornu, Shift Chwith cliciwch - "
 "symudwch i ymuno"
 
-#: ../bin/ccornu.c:2445
+#: ../bin/ccornu.c:2405
 msgid "No valid open endpoint on that track"
 msgstr "Dim pwynt gorffen agored dilys ar y trac hwnnw"
 
-#: ../bin/ccornu.c:2475 ../bin/ccornu.c:2486
+#: ../bin/ccornu.c:2435 ../bin/ccornu.c:2446
 msgid "Drag arm in the direction of track"
 msgstr "Llusgwch fraich i gyfeiriad y trac"
 
-#: ../bin/ccornu.c:2491
+#: ../bin/ccornu.c:2451
 msgid "No Unconnected Track End there"
 msgstr "Nid oes pen trac digyswllt yno"
 
-#: ../bin/ccornu.c:2502 ../bin/ccornu.c:2527
+#: ../bin/ccornu.c:2462 ../bin/ccornu.c:2487
 msgid "No Valid Track End there"
 msgstr "Dim diwedd trac dilys yno"
 
-#: ../bin/ccornu.c:2515
+#: ../bin/ccornu.c:2475
 msgid "Locked - Move 1st end point of Cornu track along track 1"
 msgstr "Wedi'i gloi. Symud pwynt diwedd 1af trac Cornu ar hyd trac 1"
 
-#: ../bin/ccornu.c:2539
+#: ../bin/ccornu.c:2499
 msgid "Locked - Move 2nd end point of Cornu track along track 2"
 msgstr "Wedi'i gloi. Symud 2il bwynt diwedd trac Cornu ar hyd trac 2"
 
-#: ../bin/ccornu.c:2627
+#: ../bin/ccornu.c:2563
+#, fuzzy
+msgid "Place 1st end point of Cornu track"
+msgstr "Rhowch ddiweddbwynt 1af Bezier - Cadwch at %s"
+
+#: ../bin/ccornu.c:2567
+#, fuzzy
+msgid "Place 1st end point of Cornu track on unconnected end-point"
+msgstr "Rhowch ddiweddbwynt 1af y trac syth, snap i'r pwynt terfyn digyswllt"
+
+#: ../bin/ccornu.c:2587
 msgid "Track can't be split - so locked to endpoint"
 msgstr "Ni ellir rhannu'r trac - felly wedi'i gloi i'r pwynt olaf"
 
-#: ../bin/ccornu.c:2632
+#: ../bin/ccornu.c:2592
 msgid "Point not on track 1"
 msgstr "Pwyntiwch ddim ar drac 1"
 
-#: ../bin/ccornu.c:2673
+#: ../bin/ccornu.c:2633
 msgid "Pick other end of Cornu"
 msgstr "Dewiswch ben arall Cornu"
 
-#: ../bin/ccornu.c:2676
+#: ../bin/ccornu.c:2636
 msgid ""
 "Select flextrack ends or anchors and drag, Enter to approve, Esc to Cancel"
 msgstr ""
 "Dewiswch draciau neu angorau trac hyblyg a'u llusgo. Rhowch i mewn i "
 "gymeradwyo. Esc i Ganslo"
 
-#: ../bin/ccornu.c:2683
+#: ../bin/ccornu.c:2643
 msgid "Put other end of Cornu on a track with an unconnected end point"
 msgstr "Rhowch ben arall Cornu ar drac gyda man gorffen digyswllt"
 
-#: ../bin/ccornu.c:2944 ../bin/ccornu.c:3168
+#: ../bin/ccornu.c:2904 ../bin/ccornu.c:3128
 msgid "Not on a Track"
 msgstr "Ddim ar drac"
 
-#: ../bin/ccornu.c:2952
+#: ../bin/ccornu.c:2912
 msgid "Select a Track To Convert"
 msgstr "Dewiswch drac i'w drosi"
 
-#: ../bin/ccornu.c:2955
+#: ../bin/ccornu.c:2915
 msgid "Convert all Selected Tracks to Cornu Tracks?"
 msgstr "Trosi pob trac a ddewiswyd yn draciau Cornu?"
 
-#: ../bin/ccornu.c:2961
+#: ../bin/ccornu.c:2921
 msgid "Convert Cornu"
 msgstr "Trosi Cornu"
 
-#: ../bin/ccornu.c:3122
+#: ../bin/ccornu.c:3082
 #, c-format
 msgid "Tracks Counts: %d converted %d unconvertible %d created %d deleted"
 msgstr ""
 "Traciau'n Cyfrif: %d wedi'i drosi %d yn anghildroadwy%d wedi'i greu %d "
 "wedi'i ddileu"
 
-#: ../bin/ccornu.c:3175
+#: ../bin/ccornu.c:3135
 msgid "Select a Cornu or Bezier Track To Convert to Fixed"
 msgstr "Dewiswch drac Cornu neu Bezier i'w drawsnewid yn sefydlog"
 
-#: ../bin/ccornu.c:3178
+#: ../bin/ccornu.c:3138
 msgid "Convert all Selected Tracks to Fixed Tracks?"
 msgstr "Trosi'r holl draciau a ddewiswyd yn draciau sefydlog?"
 
-#: ../bin/ccornu.c:3189
+#: ../bin/ccornu.c:3149
 msgid "Convert Bezier and Cornu"
 msgstr "Trosi Bezier a Cornu"
 
-#: ../bin/ccornu.c:3242
+#: ../bin/ccornu.c:3202
 #, c-format
 msgid "Tracks Counts: %d converted %d unconvertible %d deleted"
 msgstr "Traciau'n Cyfrif: %d wedi'i drosi %d yn anghildroadwy %d wedi'i ddileu"
 
-#: ../bin/ccornu.c:3264
+#: ../bin/ccornu.c:3224
 msgid "Convert"
 msgstr "Trosi"
 
-#: ../bin/ccornu.c:3265
+#: ../bin/ccornu.c:3225
 msgid "Convert To Cornu"
 msgstr "Trosi i Cornu"
 
-#: ../bin/ccornu.c:3268
+#: ../bin/ccornu.c:3228
 msgid "Convert From Cornu"
 msgstr "Trosi o Cornu"
 
@@ -11097,6 +11194,12 @@ msgstr "Dechreuwch dan glo: Llusgwch hyd cord=%s ongl=%0.3f"
 msgid "Drag out chord length=%s angle=%0.3f"
 msgstr "Llusgwch hyd cord=%s ongl=%0.3f"
 
+#: ../bin/ccurve.c:399 ../bin/ccurve.c:416 ../bin/ccurve.c:616
+#: ../bin/ccurve.c:636 ../bin/ccurve.c:649 ../bin/ccurve.c:662
+#: ../bin/tcurve.c:1393 ../bin/tcurve.c:1426
+msgid "Curved "
+msgstr "Yn grwm"
+
 #: ../bin/ccurve.c:451 ../bin/cjoin.c:687
 msgid "Desired Radius"
 msgstr "Radiws Dymunol"
@@ -11136,8 +11239,8 @@ msgstr "Troi"
 msgid "Angular Separation"
 msgstr "Gwahaniad Ongl"
 
-#: ../bin/ccurve.c:749 ../bin/celev.c:47 ../bin/compound.c:739
-#: ../bin/tbezier.c:284 ../bin/tcornu.c:313 ../bin/tcurve.c:453
+#: ../bin/ccurve.c:749 ../bin/celev.c:47 ../bin/compound.c:756
+#: ../bin/tbezier.c:284 ../bin/tcornu.c:300 ../bin/tcurve.c:453
 #: ../bin/tease.c:509 ../bin/tstraigh.c:91 ../wlib/gtk3lib/ui/elev.ui:168
 msgid "Grade"
 msgstr "Llethr"
@@ -11249,6 +11352,7 @@ msgid "Middle"
 msgstr "Canol"
 
 #: ../bin/cdescribe.c:418 ../bin/tcurve.c:454 ../bin/tease.c:510
+#: ../wlib/gtk3lib/ui/layer.ui:163
 msgid "Lock"
 msgstr "Clo"
 
@@ -11298,7 +11402,7 @@ msgstr "CCW Ongle"
 msgid "CW Angle"
 msgstr "CW Ongle"
 
-#: ../bin/cdraw.c:572 ../bin/compound.c:742 ../bin/tstraigh.c:92
+#: ../bin/cdraw.c:572 ../bin/compound.c:759 ../bin/tstraigh.c:92
 msgid "Pivot"
 msgstr "Phwysbwynt"
 
@@ -11366,7 +11470,7 @@ msgstr "Tarddiad cylchdro: X,Y"
 msgid "Rotate By"
 msgstr "Cylchdroi Erbyn"
 
-#: ../bin/cdraw.c:1136 ../bin/cmodify.c:384 ../bin/compound.c:856
+#: ../bin/cdraw.c:1136 ../bin/cmodify.c:384 ../bin/compound.c:873
 #: ../bin/ctrain.c:236
 msgid "Change Track"
 msgstr "Newid trac"
@@ -11420,249 +11524,263 @@ msgstr "Polygon"
 msgid "%s(%d) Layer=%u"
 msgstr "%s(%d) Haen=%d"
 
-#: ../bin/cdraw.c:1489 ../bin/compound.c:1170 ../bin/tbezier.c:506
+#: ../bin/cdraw.c:1489 ../bin/compound.c:1195 ../bin/tbezier.c:506
 #: ../wlib/gtk3lib/ui/display.ui:419
 msgid "Solid"
 msgstr "Solet"
 
-#: ../bin/cdraw.c:1490 ../bin/compound.c:1171 ../bin/tbezier.c:507
+#: ../bin/cdraw.c:1490 ../bin/compound.c:1196 ../bin/tbezier.c:507
 #: ../wlib/gtk3lib/ui/display.ui:193
 msgid "Dash"
 msgstr "Dash"
 
-#: ../bin/cdraw.c:1491 ../bin/compound.c:1172 ../bin/tbezier.c:508
+#: ../bin/cdraw.c:1491 ../bin/compound.c:1197 ../bin/tbezier.c:508
 msgid "Dot"
 msgstr "Dot"
 
-#: ../bin/cdraw.c:1492 ../bin/compound.c:1173 ../bin/tbezier.c:509
+#: ../bin/cdraw.c:1492 ../bin/compound.c:1198 ../bin/tbezier.c:509
 msgid "DashDot"
 msgstr "DashDot"
 
-#: ../bin/cdraw.c:1493 ../bin/compound.c:1175 ../bin/tbezier.c:510
+#: ../bin/cdraw.c:1493 ../bin/compound.c:1200 ../bin/tbezier.c:510
 msgid "DashDotDot"
 msgstr "DashDotDot"
 
-#: ../bin/cdraw.c:1494 ../bin/compound.c:1177 ../bin/tbezier.c:511
+#: ../bin/cdraw.c:1494 ../bin/compound.c:1202 ../bin/tbezier.c:511
 msgid "CenterDot"
 msgstr "CenterDot"
 
-#: ../bin/cdraw.c:1495 ../bin/compound.c:1179 ../bin/tbezier.c:512
+#: ../bin/cdraw.c:1495 ../bin/compound.c:1204 ../bin/tbezier.c:512
 msgid "PhantomDot"
 msgstr "PhantomDot"
 
-#: ../bin/cdraw.c:1500 ../bin/cdraw.c:3316
+#: ../bin/cdraw.c:1500 ../bin/cdraw.c:3353
 msgid "Tiny"
 msgstr "Tiny"
 
-#: ../bin/cdraw.c:1501 ../bin/cdraw.c:3317
+#: ../bin/cdraw.c:1501 ../bin/cdraw.c:3354
 msgid "Small"
 msgstr "Bach"
 
-#: ../bin/cdraw.c:1502 ../bin/cdraw.c:3318
+#: ../bin/cdraw.c:1502 ../bin/cdraw.c:3355
 msgid "Medium"
 msgstr "Canolig"
 
-#: ../bin/cdraw.c:1503 ../bin/cdraw.c:3319
+#: ../bin/cdraw.c:1503 ../bin/cdraw.c:3356
 msgid "Large"
 msgstr "Mawr"
 
-#: ../bin/cdraw.c:1701 ../wlib/gtk3lib/ui/appwindow.ui:1401
+#: ../bin/cdraw.c:1704 ../wlib/gtk3lib/ui/appwindow.ui:1409
 msgid "Seg Lth"
 msgstr "Hyd Seg"
 
-#: ../bin/cdraw.c:1702 ../wlib/gtk3lib/ui/appwindow.ui:1425
+#: ../bin/cdraw.c:1705 ../wlib/gtk3lib/ui/appwindow.ui:1433
 msgid "Reg Ang"
 msgstr ""
 
-#: ../bin/cdraw.c:3246
+#: ../bin/cdraw.c:1764 ../bin/drawgeom.c:2109
+msgid "Text can only be modified with Property command"
+msgstr ""
+
+#: ../bin/cdraw.c:3283
 msgid "Drag to create Table Edge"
 msgstr "Llusgwch i greu ymyl bwrdd"
 
-#: ../bin/cdraw.c:3536
+#: ../bin/cdraw.c:3573
 msgid "Draw Line"
 msgstr "Tynnu Llinell"
 
-#: ../bin/cdraw.c:3537
+#: ../bin/cdraw.c:3574
 msgid "Draw Dimension Line"
 msgstr "Tynnu Llinell Dimensiwn"
 
-#: ../bin/cdraw.c:3538
+#: ../bin/cdraw.c:3575
 msgid "Draw Benchwork"
 msgstr "Tynnu Baseboard"
 
-#: ../bin/cdraw.c:3539
+#: ../bin/cdraw.c:3576
 msgid "Draw Table Edge"
 msgstr "Tynnwch ymyl bwrdd"
 
-#: ../bin/cdraw.c:3542
+#: ../bin/cdraw.c:3579
 msgid "Draw Curve from End"
 msgstr "Tynnwch y gromlin o'r diwedd"
 
-#: ../bin/cdraw.c:3543
+#: ../bin/cdraw.c:3580
 msgid "Draw Curve from Tangent"
 msgstr "Tynnwch y gromlin o'r tangiad"
 
-#: ../bin/cdraw.c:3544
+#: ../bin/cdraw.c:3581
 msgid "Draw Curve from Center"
 msgstr "Tynnwch y gromlin o'r canol"
 
-#: ../bin/cdraw.c:3545
+#: ../bin/cdraw.c:3582
 msgid "Draw Curve from Chord"
 msgstr "Tynnwch gromlin o'r cord"
 
-#: ../bin/cdraw.c:3546
+#: ../bin/cdraw.c:3583
 msgid "Draw Bezier"
 msgstr "Tynnwch gromlin Bezier"
 
-#: ../bin/cdraw.c:3549
+#: ../bin/cdraw.c:3586
 msgid "Draw Circle from Center"
 msgstr "Tynnwch gylch o'r canol"
 
-#: ../bin/cdraw.c:3550
+#: ../bin/cdraw.c:3587
 msgid "Draw Circle from Tangent"
 msgstr "Tynnwch gylch o Tangent"
 
-#: ../bin/cdraw.c:3551
+#: ../bin/cdraw.c:3588
 msgid "Draw Filled Circle from Center"
 msgstr "Tynnwch gylch wedi'i lenwi o'r canol"
 
-#: ../bin/cdraw.c:3552
+#: ../bin/cdraw.c:3589
 msgid "Draw Filled Circle from Tangent"
 msgstr "Tynnwch gylch wedi'i lenwi o tangiad"
 
-#: ../bin/cdraw.c:3555
+#: ../bin/cdraw.c:3592
 msgid "Draw Box"
 msgstr "Blwch tynnu llun"
 
-#: ../bin/cdraw.c:3556
+#: ../bin/cdraw.c:3593
 msgid "Draw Filled Box"
 msgstr "Tynnu blwch wedi'i lenwi"
 
-#: ../bin/cdraw.c:3557
+#: ../bin/cdraw.c:3594
 msgid "Draw Polygon"
 msgstr "Tynnu polygon"
 
-#: ../bin/cdraw.c:3558
+#: ../bin/cdraw.c:3595
 msgid "Draw Filled Polygon"
 msgstr "Tynnu polygon wedi'i lenwi"
 
-#: ../bin/cdraw.c:3559
+#: ../bin/cdraw.c:3596
 msgid "Draw PolyLine"
 msgstr "Tynnu polyline"
 
-#: ../bin/cdraw.c:3571
+#: ../bin/cdraw.c:3608
 msgid "Draw Straight Objects"
 msgstr "Tynnwch luniau syth"
 
-#: ../bin/cdraw.c:3571
+#: ../bin/cdraw.c:3608
 msgid "Straight Objects"
 msgstr "Gwrthrychau syth"
 
-#: ../bin/cdraw.c:3572
+#: ../bin/cdraw.c:3609
 msgid "Curved Lines"
 msgstr "Llinellau Crwm"
 
-#: ../bin/cdraw.c:3572
+#: ../bin/cdraw.c:3609
 msgid "Draw Curved Lines"
 msgstr "Tynnwch linellau crwm"
 
-#: ../bin/cdraw.c:3573
+#: ../bin/cdraw.c:3610
 msgid "Circle Lines"
 msgstr "Llinellau Cylch"
 
-#: ../bin/cdraw.c:3573
+#: ../bin/cdraw.c:3610
 msgid "Draw Circles"
 msgstr "Tynnu cylchoedd"
 
-#: ../bin/cdraw.c:3574
+#: ../bin/cdraw.c:3611
 msgid "Draw Shapes"
 msgstr "Tynnu siapiau"
 
-#: ../bin/cdraw.c:3574
+#: ../bin/cdraw.c:3611
 msgid "Shapes"
 msgstr "Siapiau"
 
-#: ../bin/cdraw.c:3898
+#: ../bin/cdraw.c:3833
+#, fuzzy
+msgid "Origin Mode"
+msgstr "Modd Tarddiad - 'o'"
+
+#: ../bin/cdraw.c:3836
+#, fuzzy
+msgid "Points Mode"
+msgstr "modd pwyntiau - 'p'"
+
+#: ../bin/cdraw.c:3935
 msgid "Close Polygon - 'g'"
 msgstr "Polygon agos - 'g'"
 
-#: ../bin/cdraw.c:3900
+#: ../bin/cdraw.c:3937
 msgid "Make PolyLine - 'l'"
 msgstr "Gwneud polyline - 'l'"
 
-#: ../bin/cdraw.c:3902
+#: ../bin/cdraw.c:3939
 msgid "Fill Polygon - 'f'"
 msgstr "Llenwch polyline - 'f'"
 
-#: ../bin/cdraw.c:3904
+#: ../bin/cdraw.c:3941
 msgid "Empty Polygon - 'u'"
 msgstr "Polyline gwag - 'u'"
 
-#: ../bin/cdraw.c:3907
+#: ../bin/cdraw.c:3944
 msgid "Points Mode - 'p'"
 msgstr "modd pwyntiau - 'p'"
 
-#: ../bin/cdraw.c:3910
+#: ../bin/cdraw.c:3947
 msgid "Delete Selected Point - 'Del'"
 msgstr "Dileu pwynt a ddewiswyd - 'Del'"
 
-#: ../bin/cdraw.c:3911
+#: ../bin/cdraw.c:3948
 msgid "Vertex Point - 'v'"
 msgstr "pwynt fertig - 'v'"
 
-#: ../bin/cdraw.c:3913
+#: ../bin/cdraw.c:3950
 msgid "Round Corner - 'r'"
 msgstr "Cornel gron - 'r'"
 
-#: ../bin/cdraw.c:3915
+#: ../bin/cdraw.c:3952
 msgid "Smooth Corner - 's'"
 msgstr "Cornel esmwyth - 's'"
 
-#: ../bin/cdraw.c:3918 ../bin/cselect.c:4001
+#: ../bin/cdraw.c:3955 ../bin/cselect.c:4002
 msgid "LineType..."
 msgstr "Math o linell ..."
 
-#: ../bin/cdraw.c:3919 ../bin/cselect.c:4002
+#: ../bin/cdraw.c:3956 ../bin/cselect.c:4003
 msgid "Solid Line"
 msgstr "Llinell solet"
 
-#: ../bin/cdraw.c:3921 ../bin/cselect.c:4004
+#: ../bin/cdraw.c:3958 ../bin/cselect.c:4005
 msgid "Dashed Line"
 msgstr "Llinell wedi'i chwalu"
 
-#: ../bin/cdraw.c:3923 ../bin/cselect.c:4006
+#: ../bin/cdraw.c:3960 ../bin/cselect.c:4007
 msgid "Dotted Line"
 msgstr "Llinell doredig"
 
-#: ../bin/cdraw.c:3925
+#: ../bin/cdraw.c:3962
 msgid "Dash-Dot Line"
 msgstr "Llinell Dash-Dot"
 
-#: ../bin/cdraw.c:3927
+#: ../bin/cdraw.c:3964
 msgid "Dash-Dot-Dot Line"
 msgstr "Llinell Dash-Dot-Dot"
 
-#: ../bin/cdraw.c:3929
+#: ../bin/cdraw.c:3966
 msgid "Center-Dot Line"
 msgstr "Llinell Center-Dot"
 
-#: ../bin/cdraw.c:3931
+#: ../bin/cdraw.c:3968
 msgid "Phantom-Dot Line"
 msgstr "Llinell ffantasi"
 
-#: ../bin/cdraw.c:3934
+#: ../bin/cdraw.c:3971
 msgid "Origin Mode - 'o'"
 msgstr "Modd Tarddiad - 'o'"
 
-#: ../bin/cdraw.c:3936
+#: ../bin/cdraw.c:3973
 msgid "Reset Origin - '0'"
 msgstr "Ailosod tarddiad - '0'"
 
-#: ../bin/cdraw.c:3938
+#: ../bin/cdraw.c:3975
 msgid "Origin to Selected - 'l'"
 msgstr "Tarddiad wedi'i ddewis - 'l'"
 
-#: ../bin/cdraw.c:3940
+#: ../bin/cdraw.c:3977
 msgid "Origin to Middle - 'm'"
 msgstr "Tarddiad i'r canol - 'm'"
 
@@ -11772,28 +11890,33 @@ msgstr "Hollt Trac!"
 msgid "Point selected!"
 msgstr "Pwynt wedi'i ddewis!"
 
-#: ../bin/cgroup.c:645
+#: ../bin/cgroup.c:298 ../bin/cgroup.c:315
+#, fuzzy, c-format
+msgid "Invalid segInx1 %d"
+msgstr "Diwrnod Annilys"
+
+#: ../bin/cgroup.c:668
 msgid "Ungroup Object"
 msgstr "Gwrthrych grwp"
 
-#: ../bin/cgroup.c:658
+#: ../bin/cgroup.c:681
 #, c-format
 msgid "%d objects ungrouped"
 msgstr "%d gwrthrychau heb eu grwpio"
 
-#: ../bin/cgroup.c:660
+#: ../bin/cgroup.c:683
 msgid "No objects ungrouped"
 msgstr "Dim gwrthrychau heb eu grwpio"
 
-#: ../bin/cgroup.c:1286
+#: ../bin/cgroup.c:1326
 msgid "No endpts"
 msgstr "Dim pwyntiau diwedd"
 
-#: ../bin/cgroup.c:1711 ../bin/cgroup.c:1777
+#: ../bin/cgroup.c:1754 ../bin/cgroup.c:1823
 msgid "Group Tracks"
 msgstr "Traciau grŵp"
 
-#: ../bin/cgroup.c:1851
+#: ../bin/cgroup.c:1897
 msgid "Group Objects"
 msgstr "Gwrthrychau grŵp"
 
@@ -11912,7 +12035,7 @@ msgstr "Y tu hwnt i ddiwedd y trac 1af"
 msgid "First Track Type not supported for non-Cornu Join"
 msgstr "Math o drac cyntaf heb ei gefnogi ar gyfer Ymuno nad yw'n Cornu"
 
-#: ../bin/cjoin.c:1296
+#: ../bin/cjoin.c:1296 ../bin/cmodify.c:625 ../bin/cmodify.c:694
 msgid "First "
 msgstr "Yn gyntaf"
 
@@ -11929,7 +12052,7 @@ msgstr "Ail"
 msgid "Connecting "
 msgstr "Cysylltu"
 
-#: ../bin/cjoin.c:1445 ../wlib/gtk3lib/ui/appwindow.ui:580
+#: ../bin/cjoin.c:1445 ../wlib/gtk3lib/ui/appwindow.ui:588
 msgid "Select 2nd track"
 msgstr "Dewiswch 2il drac"
 
@@ -11957,6 +12080,10 @@ msgstr ""
 "Dewiswch drac i'w addasu, Chwith-gliciwch hyd newid, De-gliciwch i ychwanegu "
 "trac hyblyg"
 
+#: ../bin/cmodify.c:326
+msgid "Not on object, or Ruler, or Protractor"
+msgstr ""
+
 #: ../bin/cmodify.c:526
 msgid "Modify Track"
 msgstr "Addasu trac"
@@ -11973,6 +12100,11 @@ msgstr "Dim trac i ymestyn"
 msgid "No track selected"
 msgstr "Dim trac wedi'i ddewis"
 
+#: ../bin/cmodify.c:639 ../bin/cmodify.c:706
+#, fuzzy
+msgid "Extending "
+msgstr "Ymestyn"
+
 #: ../bin/cmodify.c:725
 #, c-format
 msgid "Curve Track: Radius=%s Length=%s Angle=%0.3f"
@@ -11982,21 +12114,21 @@ msgstr "Trac cromlin: Radiws=%s Hyd=%s Ongl=%0.3f"
 msgid "Extend Track"
 msgstr "Ymestyn trac"
 
-#: ../bin/cmodify.c:883
+#: ../bin/cmodify.c:890
 msgid "Modify"
 msgstr "Addasu"
 
-#: ../bin/cmodify.c:896 ../bin/cselect.c:3931 ../bin/cselect.c:3953
-#: ../bin/menu.c:1262 ../bin/menu.c:1264
+#: ../bin/cmodify.c:903 ../bin/cselect.c:3932 ../bin/cselect.c:3954
+#: ../bin/menu.c:1246 ../bin/menu.c:1248
 msgid "Zoom In"
 msgstr "Chwyddo Mewn"
 
-#: ../bin/cmodify.c:897 ../bin/cselect.c:3936 ../bin/cselect.c:3954
-#: ../bin/menu.c:1266 ../bin/menu.c:1268
+#: ../bin/cmodify.c:904 ../bin/cselect.c:3937 ../bin/cselect.c:3955
+#: ../bin/menu.c:1250 ../bin/menu.c:1252
 msgid "Zoom Out"
 msgstr "Chwyddo allan"
 
-#: ../bin/cmodify.c:898
+#: ../bin/cmodify.c:905
 msgid "Pan center - 'c'"
 msgstr "Canolfan sosban - 'c'"
 
@@ -12026,41 +12158,41 @@ msgstr ""
 "Bydd canslo'r gorchymyn cyfredol yn dadwneud y newidiadau\n"
 "rydych chi'n ei wneud ar hyn o bryd. Ydych chi am ddiweddaru?"
 
-#: ../bin/compound.c:721 ../bin/compound.c:726 ../bin/compound.c:731
-#: ../bin/compound.c:736 ../bin/tbezier.c:273 ../bin/tbezier.c:280
-#: ../bin/tcornu.c:302 ../bin/tcornu.c:307
+#: ../bin/compound.c:738 ../bin/compound.c:743 ../bin/compound.c:748
+#: ../bin/compound.c:753 ../bin/tbezier.c:273 ../bin/tbezier.c:280
+#: ../bin/tcornu.c:289 ../bin/tcornu.c:294
 msgid "Center X,Y"
 msgstr "Canolfan X,Y"
 
-#: ../bin/compound.c:723 ../bin/tbezier.c:274 ../bin/tcornu.c:303
+#: ../bin/compound.c:740 ../bin/tbezier.c:274 ../bin/tcornu.c:290
 msgid "Z1"
 msgstr "Z1"
 
-#: ../bin/compound.c:728 ../bin/tbezier.c:281 ../bin/tcornu.c:308
+#: ../bin/compound.c:745 ../bin/tbezier.c:281 ../bin/tcornu.c:295
 msgid "Z2"
 msgstr "Z2"
 
-#: ../bin/compound.c:729
+#: ../bin/compound.c:746
 msgid "End Pt 3: X,Y"
 msgstr "Pwynt Diwedd 3: X,Y"
 
-#: ../bin/compound.c:733
+#: ../bin/compound.c:750
 msgid "Z3"
 msgstr "Z3"
 
-#: ../bin/compound.c:734
+#: ../bin/compound.c:751
 msgid "End Pt 4: X,Y"
 msgstr "Pwynt Diwedd 4: X,Y"
 
-#: ../bin/compound.c:738
+#: ../bin/compound.c:755
 msgid "Z4"
 msgstr "Z4"
 
-#: ../bin/compound.c:740 ../bin/tease.c:503
+#: ../bin/compound.c:757 ../bin/tease.c:503
 msgid "Origin: X,Y"
 msgstr "Tarddiad"
 
-#: ../bin/compound.c:745 ../bin/cstruct.c:73 ../bin/dcustmgm.c:52
+#: ../bin/compound.c:762 ../bin/cstruct.c:73 ../bin/dcustmgm.c:52
 #: ../wlib/gtk3lib/ui/carinv.ui:69 ../wlib/gtk3lib/ui/carinv.ui:385
 #: ../wlib/gtk3lib/ui/custmgm.ui:85 ../wlib/gtk3lib/ui/display.ui:745
 #: ../wlib/gtk3lib/ui/display.ui:810 ../wlib/gtk3lib/ui/display.ui:874
@@ -12069,30 +12201,43 @@ msgstr "Tarddiad"
 msgid "Part No"
 msgstr "Rhif Rhan"
 
-#: ../bin/compound.c:746
+#: ../bin/compound.c:763
 msgid "LineType"
 msgstr "Math o linell"
 
-#: ../bin/compound.c:747
+#: ../bin/compound.c:764
 msgid "# Segments"
 msgstr "# Segmentau"
 
-#: ../bin/compound.c:1039 ../bin/cstruct.c:1145 ../bin/cstruct.c:1365
+#: ../bin/compound.c:1064 ../bin/cstruct.c:1155 ../bin/cstruct.c:1375
 msgid "Structure"
 msgstr "Strwythur"
 
-#: ../bin/compound.c:1041
+#: ../bin/compound.c:1066
 msgid "Sectional Track"
 msgstr "Trac Adrannol"
 
-#: ../bin/compound.c:1041 ../bin/cswitchmotor.c:284 ../bin/cturnout.c:1033
+#: ../bin/compound.c:1066 ../bin/cswitchmotor.c:284 ../bin/cturnout.c:1044
 msgid "Turnout"
 msgstr "Pwynt rheilffordd"
 
-#: ../bin/compound.c:1045
+#: ../bin/compound.c:1070
 #, c-format
 msgid "%s (%d) Layer= %d %s"
 msgstr "%s (%d) Haen= %d %s"
+
+#: ../bin/compound.c:1677
+msgid "Turnout defn without EndPoints"
+msgstr ""
+
+#: ../bin/compound.c:1682
+#, fuzzy
+msgid "Turnout defn without a Path"
+msgstr "Pwynt %d Llwybr: %s"
+
+#: ../bin/compound.c:1738 ../bin/cstruct.c:335 ../bin/cturnout.c:467
+msgid "Unknown special case"
+msgstr "Achos arbennig anhysbys"
 
 #: ../bin/cparalle.c:178
 msgid " Track/Line doesn't support parallel"
@@ -12220,7 +12365,7 @@ msgstr "Y"
 msgid "Setup"
 msgstr "Sefydlu"
 
-#: ../bin/cprint.c:162 ../bin/cselect.c:3942 ../bin/menu.c:1308
+#: ../bin/cprint.c:162 ../bin/cselect.c:3943 ../bin/menu.c:1292
 #: ../wlib/gtk3lib/ui/print.ui:808
 msgid "Select All"
 msgstr "Dewiswch y cyfan"
@@ -12382,6 +12527,26 @@ msgstr "Cysylltu dau drac"
 msgid "Connect All Selected - 'S'"
 msgstr "Cysylltu Pob Dewis - 'S'"
 
+#: ../bin/cruler.c:132
+#, fuzzy
+msgid "Drag out base line"
+msgstr "Llusgwch i ongl osod"
+
+#: ../bin/cruler.c:137
+#, fuzzy
+msgid "Drag Angle"
+msgstr "Ongl y Trac"
+
+#: ../bin/cruler.c:170
+#, fuzzy, c-format
+msgid "Base Angle %0.3f"
+msgstr "Ongle %0.3f"
+
+#: ../bin/cruler.c:173 ../bin/cruler.c:234
+#, fuzzy, c-format
+msgid "Base Angle %0.3f, Relative Angle %0.3f"
+msgstr "Hyd = %0.3f Ongle = %0.3f"
+
 #: ../bin/cruler.c:410
 msgid "Measurement"
 msgstr "Mesur"
@@ -12390,324 +12555,332 @@ msgstr "Mesur"
 msgid "Protractor"
 msgstr "Gwrthdystiwr"
 
-#: ../bin/cselect.c:714
+#: ../bin/cselect.c:715
 msgid "Change Track Width"
 msgstr "Newid lled y trac"
 
-#: ../bin/cselect.c:740
+#: ../bin/cselect.c:741
 msgid "Change Line Type"
 msgstr "Newid math llinell"
 
-#: ../bin/cselect.c:770
+#: ../bin/cselect.c:771
 msgid "Delete only works in Select Mode"
 msgstr "Dileu dim ond gweithio yn y Modd Dewis"
 
-#: ../bin/cselect.c:788
+#: ../bin/cselect.c:789
 msgid "Delete Tracks"
 msgstr "Dileu traciau"
 
-#: ../bin/cselect.c:896
+#: ../bin/cselect.c:897
 msgid "Hide Tracks (Tunnel)"
 msgstr "Cuddio Traciau (Twnnel)"
 
-#: ../bin/cselect.c:916
+#: ../bin/cselect.c:917
 msgid "Bridge Tracks "
 msgstr "Traciau pont"
 
-#: ../bin/cselect.c:934
+#: ../bin/cselect.c:935
 #, fuzzy
 msgid "Roadbed Tracks "
 msgstr "Cylchdroi Traciau"
 
-#: ../bin/cselect.c:952
+#: ../bin/cselect.c:953
 msgid "Ties Tracks "
 msgstr "Traciau cysgwyr"
 
-#: ../bin/cselect.c:990 ../bin/menu.c:1487
+#: ../bin/cselect.c:991 ../bin/menu.c:1471
 msgid "Move To Current Layer"
 msgstr "Symud i'r Haen Bresennol"
 
-#: ../bin/cselect.c:1096 ../bin/menu.c:1703
+#: ../bin/cselect.c:1097 ../bin/menu.c:1687
 msgid "Clear Elevations"
 msgstr "Drychiadau Clir"
 
-#: ../bin/cselect.c:1142
+#: ../bin/cselect.c:1143
 msgid "Add Elevations"
 msgstr "Ychwanegu Drychiadau"
 
-#: ../bin/cselect.c:1554
+#: ../bin/cselect.c:1555
 msgid "Cornu too tight - it was deleted"
 msgstr "Cornu yn rhy dynn, cafodd ei ddileu"
 
-#: ../bin/cselect.c:1609
+#: ../bin/cselect.c:1610
 msgid "Move To Join"
 msgstr "Symud i Ymuno"
 
-#: ../bin/cselect.c:1838
+#: ../bin/cselect.c:1839
 msgid "Drag to move selected tracks - Shift+Ctrl+Arrow micro-steps the move"
 msgstr ""
 "Llusgwch i symud traciau dethol - mae Shift + Ctrl + Arrow yn cam-symud y "
 "symud"
 
-#: ../bin/cselect.c:1859 ../bin/cselect.c:1996 ../bin/cselect.c:2421
+#: ../bin/cselect.c:1860 ../bin/cselect.c:1997 ../bin/cselect.c:2422
 msgid "Move Tracks"
 msgstr "Symud Traciau"
 
-#: ../bin/cselect.c:2046
+#: ../bin/cselect.c:2047
 msgid "Align: Click on a selected object to be aligned"
 msgstr "Alinio: Cliciwch ar wrthrych a ddewiswyd i'w alinio"
 
-#: ../bin/cselect.c:2084
+#: ../bin/cselect.c:2085
 msgid "Drag to rotate selected tracks, Shift+RightClick for QuickRotate Menu"
 msgstr ""
 "Llusgwch i gylchdroi traciau dethol, Shift + De-gliciwch ar gyfer Dewislen "
 "Cylchdroi Cyflym"
 
-#: ../bin/cselect.c:2100 ../bin/cselect.c:2503 ../bin/cselect.c:2530
+#: ../bin/cselect.c:2101 ../bin/cselect.c:2504 ../bin/cselect.c:2531
 msgid "Rotate Tracks"
 msgstr "Cylchdroi Traciau"
 
-#: ../bin/cselect.c:2115
+#: ../bin/cselect.c:2116
 msgid "Center of Rotation snapped to Turntable center"
 msgstr "Canolfan Cylchdroi yn sownd i ganolfan Turntable"
 
-#: ../bin/cselect.c:2164 ../bin/cselect.c:2201
+#: ../bin/cselect.c:2165 ../bin/cselect.c:2202
 #, c-format
 msgid "Angle %0.3f"
 msgstr "Ongle %0.3f"
 
-#: ../bin/cselect.c:2270
+#: ../bin/cselect.c:2271
 #, c-format
 msgid "Angle %0.3f %s"
 msgstr "Ongle %0.3f %s"
 
-#: ../bin/cselect.c:2275
+#: ../bin/cselect.c:2272
+msgid "Clockwise"
+msgstr ""
+
+#: ../bin/cselect.c:2272
+msgid "Counter-Clockwise"
+msgstr ""
+
+#: ../bin/cselect.c:2276
 msgid "Origin Set. Drag away to set start angle"
 msgstr "Tarddiad wedi'i osod. Llusgwch i ffwrdd i osod ongl gychwyn"
 
-#: ../bin/cselect.c:2290
+#: ../bin/cselect.c:2291
 msgid "Align: Click on the 2nd unselected object"
 msgstr "Alinio: Cliciwch ar yr 2il wrthrych nas dewiswyd"
 
-#: ../bin/cselect.c:2433
+#: ../bin/cselect.c:2434
 msgid "In module layer:"
 msgstr "Yn haen y modiwl:"
 
-#: ../bin/cselect.c:2445
+#: ../bin/cselect.c:2446
 msgid "Frozen Layer:"
 msgstr "Haen wedi'i rewi"
 
-#: ../bin/cselect.c:2449
+#: ../bin/cselect.c:2450
 msgid "Not found"
 msgstr "Heb ei ddarganfod"
 
-#: ../bin/cselect.c:2489
+#: ../bin/cselect.c:2490
 msgid "Multiple Selected"
 msgstr "Dewis Lluosog"
 
-#: ../bin/cselect.c:2543 ../bin/cselect.c:3029
+#: ../bin/cselect.c:2544 ../bin/cselect.c:3030
 msgid "Flip Tracks"
 msgstr "Cefn Traciau"
 
-#: ../bin/cselect.c:2555
+#: ../bin/cselect.c:2556
 msgid "Toggle Detail"
 msgstr "Toglo Manylion"
 
-#: ../bin/cselect.c:2571
+#: ../bin/cselect.c:2572
 msgid "Toggle Label"
 msgstr "Label Ymlaen / Diffodd"
 
-#: ../bin/cselect.c:2770
+#: ../bin/cselect.c:2771
 msgid "Elevation description"
 msgstr "Disgrifiad drychiad"
 
-#: ../bin/cselect.c:2777
+#: ../bin/cselect.c:2778
 msgid "Hidden description - 's' to Show, 'd' Details"
 msgstr "Disgrifiad cudd - 's' i'w Ddangos, 'd' Manylion"
 
-#: ../bin/cselect.c:2780
+#: ../bin/cselect.c:2781
 msgid "Shown description - 'h' to Hide"
 msgstr "Disgrifiad wedi'i ddangos - 'h' i'w Cuddio"
 
-#: ../bin/cselect.c:2788
+#: ../bin/cselect.c:2789
 msgid "Select and drag a description"
 msgstr "Dewis a llusgo disgrifiad"
 
-#: ../bin/cselect.c:2834
+#: ../bin/cselect.c:2835
 msgid "Hidden Label - Drag to reveal"
 msgstr "Label Cudd - Llusgwch i ddatgelu"
 
-#: ../bin/cselect.c:2836
+#: ../bin/cselect.c:2837
 msgid "Drag label"
 msgstr "Llusgwch label"
 
-#: ../bin/cselect.c:2846
+#: ../bin/cselect.c:2847
 msgid "Move Label"
 msgstr "Symud label"
 
-#: ../bin/cselect.c:2890
+#: ../bin/cselect.c:2891
 msgid "To Hide, use Context Menu"
 msgstr "I Guddio, defnyddiwch Ddewislen Cyd-destun"
 
-#: ../bin/cselect.c:2928 ../bin/cselect.c:3982
+#: ../bin/cselect.c:2929 ../bin/cselect.c:3983
 msgid "Show/Hide Description"
 msgstr "Dangos / Cuddio Disgrifiad"
 
-#: ../bin/cselect.c:2931
+#: ../bin/cselect.c:2932
 msgid "Toggle Detailed Description"
 msgstr "Toglo disgrifiad manwl"
 
-#: ../bin/cselect.c:3015
+#: ../bin/cselect.c:3016
 msgid "Drag to mark mirror line"
 msgstr "Llusgwch i dynnu llinell ddrych"
 
-#: ../bin/cselect.c:3026
+#: ../bin/cselect.c:3027
 #, c-format
 msgid "Angle %0.2f"
 msgstr "Ongle %0.2f"
 
-#: ../bin/cselect.c:3232 ../bin/cselect.c:3472
+#: ../bin/cselect.c:3233 ../bin/cselect.c:3473
 msgid "Track is in Frozen Layer"
 msgstr "Mae'r trac mewn haen wedi'i rewi"
 
-#: ../bin/cselect.c:3443
+#: ../bin/cselect.c:3444
 msgid "Select track"
 msgstr "Dewiswch Trac"
 
-#: ../bin/cselect.c:3921 ../bin/cselect.c:3950 ../bin/menu.c:1257
+#: ../bin/cselect.c:3922 ../bin/cselect.c:3951 ../bin/menu.c:1241
 msgid "Undo"
 msgstr "Dadwneud"
 
-#: ../bin/cselect.c:3922 ../bin/cselect.c:3951 ../bin/menu.c:1259
+#: ../bin/cselect.c:3923 ../bin/cselect.c:3952 ../bin/menu.c:1243
 msgid "Redo"
 msgstr "Ail-wneud"
 
-#: ../bin/cselect.c:3932 ../bin/cselect.c:3955 ../bin/draw.c:2079
+#: ../bin/cselect.c:3933 ../bin/cselect.c:3956 ../bin/draw.c:2079
 msgid "Zoom to extents - 'e'"
 msgstr "Chwyddo i raddau - 'e'"
 
-#: ../bin/cselect.c:3934 ../bin/draw.c:2101 ../bin/menu.c:1534
+#: ../bin/cselect.c:3935 ../bin/draw.c:2101 ../bin/menu.c:1518
 #: ../wlib/gtk3lib/ui/toolbar.ui:110
 msgid "_Zoom"
 msgstr "_Chwyddo"
 
-#: ../bin/cselect.c:3937 ../bin/draw.c:2099
+#: ../bin/cselect.c:3938 ../bin/draw.c:2099
 msgid "Pan to Origin - 'o'/'0'"
 msgstr "Wedi'i osod i darddiad - 'o'/'0'"
 
-#: ../bin/cselect.c:3939 ../bin/cselect.c:3959
+#: ../bin/cselect.c:3940 ../bin/cselect.c:3960
 msgid "Pan Center Here - 'c'"
 msgstr "Gosod canol yma - 'c'"
 
-#: ../bin/cselect.c:3944 ../bin/menu.c:1311 ../bin/menu.c:1495
+#: ../bin/cselect.c:3945 ../bin/menu.c:1295 ../bin/menu.c:1479
 msgid "Select Current Layer"
 msgstr "Dewiswch haen gyfredol"
 
-#: ../bin/cselect.c:3957
+#: ../bin/cselect.c:3958
 msgid "Zoom to selected - 's'"
 msgstr "Chwyddo i ddethol - 's'"
 
-#: ../bin/cselect.c:3963 ../bin/menu.c:1313
+#: ../bin/cselect.c:3964 ../bin/menu.c:1297
 msgid "Deselect All"
 msgstr "Dad-ddewiswch bawb"
 
-#: ../bin/cselect.c:3966
+#: ../bin/cselect.c:3967
 msgid "Properties -'?'"
 msgstr "Priodweddau -'?'"
 
-#: ../bin/cselect.c:3968
+#: ../bin/cselect.c:3969
 msgid "Modify/Activate Track"
 msgstr "Addasu / Ysgogi trac"
 
-#: ../bin/cselect.c:3971 ../bin/menu.c:1299
+#: ../bin/cselect.c:3972 ../bin/menu.c:1283
 msgid "Cut"
 msgstr "Torri"
 
-#: ../bin/cselect.c:3972 ../bin/menu.c:1301
+#: ../bin/cselect.c:3973 ../bin/menu.c:1285
 msgid "Copy"
 msgstr "Copi"
 
-#: ../bin/cselect.c:3973 ../bin/fileio.c:1781 ../bin/menu.c:1303
+#: ../bin/cselect.c:3974 ../bin/fileio.c:1912 ../bin/menu.c:1287
 msgid "Paste"
 msgstr "Gludo"
 
-#: ../bin/cselect.c:3974 ../bin/menu.c:1305
+#: ../bin/cselect.c:3975 ../bin/menu.c:1289
 msgid "Clone"
 msgstr "Clôn"
 
-#: ../bin/cselect.c:3976
+#: ../bin/cselect.c:3977
 msgid "Rotate..."
 msgstr "Cylchdroi .."
 
-#: ../bin/cselect.c:3978
+#: ../bin/cselect.c:3979
 msgid "Align"
 msgstr "Alinio"
 
-#: ../bin/cselect.c:3984 ../bin/menu.c:1513
+#: ../bin/cselect.c:3985 ../bin/menu.c:1497
 msgid "Ties/NoTies"
 msgstr "Cwsgwyr / Dim Cysgu"
 
-#: ../bin/cselect.c:3986
+#: ../bin/cselect.c:3987
 msgid "Hide/NoHide"
 msgstr "Cuddio / Sioe"
 
-#: ../bin/cselect.c:3988
+#: ../bin/cselect.c:3989
 msgid "Bridge/NoBridge"
 msgstr "Pont / Dim Pont"
 
-#: ../bin/cselect.c:3990
+#: ../bin/cselect.c:3991
 msgid "Roadbed/NoRoadbed"
 msgstr ""
 
-#: ../bin/cselect.c:3992
+#: ../bin/cselect.c:3993
 msgid "NoTies/Ties"
 msgstr "Cwsgwyr / Dim Cysgu"
 
-#: ../bin/cselect.c:3994
+#: ../bin/cselect.c:3995
 msgid "Thickness..."
 msgstr "Trwch..."
 
-#: ../bin/cselect.c:3995 ../bin/menu.c:1521
+#: ../bin/cselect.c:3996 ../bin/menu.c:1505
 msgid "Thin Tracks"
 msgstr "Traciau tenau"
 
-#: ../bin/cselect.c:3997 ../bin/menu.c:1523
+#: ../bin/cselect.c:3998 ../bin/menu.c:1507
 msgid "Medium Tracks"
 msgstr "Traciau canolig"
 
-#: ../bin/cselect.c:3999 ../bin/menu.c:1525
+#: ../bin/cselect.c:4000 ../bin/menu.c:1509
 msgid "Thick Tracks"
 msgstr "Traciau trwchus"
 
-#: ../bin/cselect.c:4008
+#: ../bin/cselect.c:4009
 msgid "Dash-Dotted Line"
 msgstr "Llinell doredig dot"
 
-#: ../bin/cselect.c:4010
+#: ../bin/cselect.c:4011
 msgid "Dash-Dot-Dotted Line"
 msgstr "Llinell doredig Dash-Dot"
 
-#: ../bin/cselect.c:4013
+#: ../bin/cselect.c:4014
 msgid "Move To Front"
 msgstr "Symud i'r blaen"
 
-#: ../bin/cselect.c:4014
+#: ../bin/cselect.c:4015
 msgid "Move To Back"
 msgstr "Symud yn ôl"
 
-#: ../bin/cselect.c:4016
+#: ../bin/cselect.c:4017
 msgid "Group"
 msgstr "Grŵp"
 
-#: ../bin/cselect.c:4017
+#: ../bin/cselect.c:4018
 msgid "UnGroup"
 msgstr "Di-grŵp"
 
-#: ../bin/cselect.c:4063
+#: ../bin/cselect.c:4064
 msgid "Move Description"
 msgstr "Symud Disgrifiad"
 
-#: ../bin/cselect.c:4071 ../bin/menu.c:245 ../bin/menu.c:1320
+#: ../bin/cselect.c:4072 ../bin/menu.c:245 ../bin/menu.c:1304
 msgid "Move"
 msgstr "Symud"
 
@@ -12769,7 +12942,7 @@ msgstr "Golygu Agwedd"
 msgid "Add aspect"
 msgstr "Ychwanegu Agwedd"
 
-#: ../bin/csignal.c:681 ../bin/jsonnoteui.c:441 ../bin/menu.c:1212
+#: ../bin/csignal.c:681 ../bin/jsonnoteui.c:441 ../bin/menu.c:1196
 #: ../wlib/gtk3lib/ui/carinv.ui:561 ../wlib/gtk3lib/ui/jsonNote.ui:309
 msgid "_Add"
 msgstr "_Ychwanegu"
@@ -12826,6 +12999,7 @@ msgid "No Track to Split"
 msgstr "Dim Trac i'w Hollti"
 
 #: ../bin/csplit.c:206 ../bin/dbench.c:53 ../bin/dbench.c:65
+#: ../wlib/gtk3lib/ui/printMargin.ui:66
 #: ../wlib/gtk3lib/ui/turnout-designer.ui:735
 #: ../wlib/gtk3lib/ui/turnout-designer.ui:936
 #: ../wlib/gtk3lib/ui/turnout-designer.ui:1193
@@ -12834,6 +13008,7 @@ msgid "Left"
 msgstr "Chwith"
 
 #: ../bin/csplit.c:208 ../bin/dbench.c:54 ../bin/dbench.c:64
+#: ../wlib/gtk3lib/ui/printMargin.ui:95
 #: ../wlib/gtk3lib/ui/turnout-designer.ui:749
 #: ../wlib/gtk3lib/ui/turnout-designer.ui:964
 #: ../wlib/gtk3lib/ui/turnout-designer.ui:1221
@@ -12845,11 +13020,11 @@ msgstr "Reit"
 msgid "Both"
 msgstr "Y ddau"
 
-#: ../bin/csplit.c:215
+#: ../bin/csplit.c:215 ../wlib/gtk3lib/ui/printMargin.ui:43
 msgid "Top"
 msgstr "Uchaf"
 
-#: ../bin/csplit.c:217
+#: ../bin/csplit.c:217 ../wlib/gtk3lib/ui/printMargin.ui:118
 msgid "Bottom"
 msgstr "Gwaelod"
 
@@ -12910,6 +13085,10 @@ msgstr "Llusgwch i osod 2il bwynt gorffen"
 msgid "Straight Track Length=%s Angle=%0.3f"
 msgstr "Hyd Trac Syth=%s Ongle=%0.3f"
 
+#: ../bin/cstraigh.c:172 ../bin/tstraigh.c:839
+msgid "Straight "
+msgstr "Syth"
+
 #: ../bin/cstraigh.c:203 ../bin/tstraigh.c:244
 msgid "Straight Track"
 msgstr "Trac Syth"
@@ -12918,46 +13097,52 @@ msgstr "Trac Syth"
 msgid "Hide"
 msgstr "Cuddio"
 
-#: ../bin/cstruct.c:539 ../bin/cstruct.c:567
+#: ../bin/cstruct.c:146
+#, fuzzy
+msgid "Custom Structures"
+msgstr "Strwythurau"
+
+#: ../bin/cstruct.c:549 ../bin/cstruct.c:577
+#: ../wlib/gtk3lib/ui/appwindow.ui:1608
 msgid "Pier Number"
 msgstr "Rhif y Pier"
 
-#: ../bin/cstruct.c:680
+#: ../bin/cstruct.c:690
 #, c-format
 msgid "%d:1"
 msgstr ""
 
-#: ../bin/cstruct.c:838
+#: ../bin/cstruct.c:848
 msgid "Place Structure"
 msgstr "Strwythur Lle"
 
-#: ../bin/cstruct.c:896 ../bin/cstruct.c:931 ../bin/cturnout.c:2890
-#: ../bin/cturnout.c:2924
+#: ../bin/cstruct.c:906 ../bin/cstruct.c:941 ../bin/cturnout.c:2934
+#: ../bin/cturnout.c:2968
 msgid "The part being placed is no longer available"
 msgstr ""
 
-#: ../bin/cstruct.c:929 ../bin/cturnout.c:2922
+#: ../bin/cstruct.c:939 ../bin/cturnout.c:2966
 msgid "The part being placed doesn't fit the layout scale"
 msgstr ""
 
-#: ../bin/cstruct.c:965 ../bin/cstruct.c:1018
+#: ../bin/cstruct.c:975 ../bin/cstruct.c:1028
 msgid "+Alt for Magnetic Snap"
 msgstr "+Alt ar gyfer Snap Magnetig"
 
-#: ../bin/cstruct.c:967 ../bin/cstruct.c:1020
+#: ../bin/cstruct.c:977 ../bin/cstruct.c:1030
 msgid "+Alt to inhibit Magnetic Snap"
 msgstr "+Alt i atal Snap Magnetig"
 
-#: ../bin/cstruct.c:1002
+#: ../bin/cstruct.c:1012
 msgid "Drag to place"
 msgstr "Llusgwch i'w le"
 
-#: ../bin/cstruct.c:1035
+#: ../bin/cstruct.c:1045
 msgid "Drag to rotate"
 msgstr "Llusgwch i gylchdroi"
 
-#: ../bin/cstruct.c:1067 ../bin/cstruct.c:1342 ../bin/cturnout.c:2983
-#: ../bin/cturnout.c:3030 ../bin/cturnout.c:3173 ../bin/cturnout.c:3324
+#: ../bin/cstruct.c:1077 ../bin/cstruct.c:1352 ../bin/cturnout.c:3027
+#: ../bin/cturnout.c:3074 ../bin/cturnout.c:3217 ../bin/cturnout.c:3368
 msgid ""
 "Left-Drag to place, Ctrl+Left-Drag or Right-Drag to Rotate, Space or Enter "
 "to accept, Esc to Cancel"
@@ -12965,11 +13150,11 @@ msgstr ""
 "Llusg-Chwith i'w gosod, Ctrl + Llusg Chwith neu Llusgwch Dde i Gylchdroi, "
 "Gofod neu Fynd i dderbyn, Esc i Ganslo"
 
-#: ../bin/cstruct.c:1167
+#: ../bin/cstruct.c:1177
 msgid "Select Structure and then drag to place"
 msgstr "Dewiswch Strwythur ac yna llusgwch i'w le"
 
-#: ../bin/cstruct.c:1209
+#: ../bin/cstruct.c:1219
 msgid ""
 "Left drag to move, right drag to rotate, or press Return or click Ok to "
 "finalize"
@@ -12977,7 +13162,7 @@ msgstr ""
 "Llusgwch chwith i symud, llusgwch y dde i gylchdroi, neu pwyswch Return neu "
 "cliciwch Ok i gwblhau"
 
-#: ../bin/cstruct.c:1304 ../bin/cturnout.c:3289
+#: ../bin/cstruct.c:1314 ../bin/cturnout.c:3333
 #, c-format
 msgid "Place %s and draw into position"
 msgstr "LLe %s a thynnu i'w safle"
@@ -13053,6 +13238,10 @@ msgstr "Creu Testun"
 msgid "Failed to create text - please try again"
 msgstr ""
 
+#: ../bin/ctext.c:224
+msgid "Maximum length for text reached. - ignored"
+msgstr ""
+
 #: ../bin/ctext.c:292
 msgid "Fonts..."
 msgstr "Ffontiau..."
@@ -13061,7 +13250,7 @@ msgstr "Ffontiau..."
 msgid "Degrees"
 msgstr "Graddau"
 
-#: ../bin/ctodesgn.c:132 ../bin/ctodesgn.c:2550
+#: ../bin/ctodesgn.c:132 ../bin/ctodesgn.c:2572
 #: ../wlib/gtk3lib/ui/turnout-designer.ui:2638
 msgid "Frog #"
 msgstr "Broga #"
@@ -13120,7 +13309,7 @@ msgstr "Hyd Allanol"
 msgid "Inner Length"
 msgstr "Hyd Mewnol"
 
-#: ../bin/ctodesgn.c:184 ../bin/tcornu.c:301
+#: ../bin/ctodesgn.c:184 ../bin/tcornu.c:288
 msgid "Radius "
 msgstr "Radiws "
 
@@ -13155,7 +13344,7 @@ msgstr "Hyd y Ganolfan"
 msgid " Length"
 msgstr "Hyd"
 
-#: ../bin/ctodesgn.c:267 ../bin/ctodesgn.c:3053
+#: ../bin/ctodesgn.c:267 ../bin/ctodesgn.c:3087
 #: ../wlib/gtk3lib/ui/turnout-designer.ui:2432
 msgid "Left Description"
 msgstr "Disgrifiad Chwith"
@@ -13236,25 +13425,25 @@ msgstr "Adran Syth"
 msgid "Curved Section"
 msgstr "Adran Grom"
 
-#: ../bin/ctodesgn.c:2534
+#: ../bin/ctodesgn.c:2556
 #, c-format
 msgid "%s Designer"
 msgstr "%s Dylunydd"
 
-#: ../bin/ctodesgn.c:2538
+#: ../bin/ctodesgn.c:2560
 #, c-format
 msgid "%s %d x %d (of %d x %d)"
 msgstr "%s %d x %d (o %d x %d)"
 
-#: ../bin/ctodesgn.c:2538
+#: ../bin/ctodesgn.c:2560 ../wlib/gtk3lib/ui/printMargin.ui:78
 msgid "Page"
 msgstr "Tudalen"
 
-#: ../bin/ctodesgn.c:2962 ../wlib/gtk3lib/ui/turnout-designer.ui:10
+#: ../bin/ctodesgn.c:2996 ../wlib/gtk3lib/ui/turnout-designer.ui:10
 msgid "Turnout Designer"
 msgstr "Dylunydd Pwynt"
 
-#: ../bin/ctodesgn.c:2980
+#: ../bin/ctodesgn.c:3014
 #, c-format
 msgid "%s %s Designer"
 msgstr "%s %s Dylunydd"
@@ -13325,6 +13514,15 @@ msgstr "Rheoli Trên %d"
 msgid "Train Control"
 msgstr "Rheoli Trên"
 
+#: ../bin/ctrain.c:1639
+msgid "uncoupleCars - not coupled"
+msgstr ""
+
+#: ../bin/ctrain.c:1686 ../bin/ctrain.c:1697
+#, fuzzy
+msgid "Car coupling loop"
+msgstr "Cyflymder Cyplu Uchaf"
+
 #: ../bin/ctrain.c:3199
 #, fuzzy
 msgid "Run Trains..."
@@ -13358,6 +13556,16 @@ msgstr "Tynnwch y Car"
 msgid "Remove Train"
 msgstr "Tynnwch y Trên"
 
+#: ../bin/cturnout.c:177
+#, fuzzy
+msgid "Custom Turnouts"
+msgstr "Pwrpasol Trofwrdd"
+
+#: ../bin/cturnout.c:353
+#, fuzzy, c-format
+msgid "Too many segments %d in Turnout definition %s"
+msgstr "Creu diffiniad pwynt newydd"
+
 #: ../bin/cturnout.c:399 ../bin/cturnout.c:404
 #, c-format
 msgid "CheckPath: Turnout path[%d] %d is not a track segment"
@@ -13370,61 +13578,57 @@ msgid ""
 msgstr ""
 "Llwybr Talu: Llwybr pwynt[%d] %d-%d heb gysylltiad: %0.3f P0(%f,%f) P1(%f,%f)"
 
-#: ../bin/cturnout.c:467
-msgid "Unknown special case"
-msgstr "Achos arbennig anhysbys"
-
 #: ../bin/cturnout.c:607
 msgid "Connect Adjustable Tracks"
 msgstr "Cysylltu traciau addasadwy"
 
-#: ../bin/cturnout.c:1075
+#: ../bin/cturnout.c:1086
 msgid "splitTurnout: can't find segment"
 msgstr "Methu dod o hyd i segment"
 
-#: ../bin/cturnout.c:1535 ../bin/track.c:2573 ../bin/track.c:2695
+#: ../bin/cturnout.c:1575 ../bin/track.c:2573 ../bin/track.c:2695
 #: ../bin/tstraigh.c:832
 msgid "Drag to change track length"
 msgstr "Llusgwch i newid hyd trac"
 
-#: ../bin/cturnout.c:1548
+#: ../bin/cturnout.c:1588
 #, c-format
 msgid "Length=%s"
 msgstr "Hyd=%s"
 
-#: ../bin/cturnout.c:1901
+#: ../bin/cturnout.c:1941
 #, c-format
 msgid "Turnout %d Path: %s"
 msgstr "Pwynt %d Llwybr: %s"
 
-#: ../bin/cturnout.c:2505
+#: ../bin/cturnout.c:2549
 #, c-format
 msgid "%d connections, max distance %0.3f (%s)"
 msgstr "%d cysylltiadau, pellter mwyaf %0.3f (%s)"
 
-#: ../bin/cturnout.c:2510
+#: ../bin/cturnout.c:2554
 #, c-format
 msgid "0 connections (%s)"
 msgstr "0 cysylltiadau (%s)"
 
-#: ../bin/cturnout.c:2547
+#: ../bin/cturnout.c:2591
 msgid "Place New Turnout"
 msgstr "Rhowch bwynt newydd"
 
-#: ../bin/cturnout.c:3020
+#: ../bin/cturnout.c:3064
 #, c-format
 msgid "Angle = %0.3f (%s)"
 msgstr "Ongle = %0.3f (%s)"
 
-#: ../bin/cturnout.c:3120
+#: ../bin/cturnout.c:3164
 msgid "Add Fixed-Track"
 msgstr ""
 
-#: ../bin/cturnout.c:3139
+#: ../bin/cturnout.c:3183
 msgid "Pick turnout and active End Point, then place on the layout"
 msgstr "Dewis pwynt a diweddbwynt gweithredol, yna ei roi ar y cynllun"
 
-#: ../bin/cturnout.c:3351
+#: ../bin/cturnout.c:3395
 #, fuzzy
 msgid "Fixed-Track"
 msgstr "Ymestyn trac"
@@ -13449,6 +13653,10 @@ msgstr "Trofwrdd"
 #: ../bin/cturntbl.c:627
 msgid "Drag to create stall track"
 msgstr "Llusgwch i greu trac stondinau"
+
+#: ../bin/cturntbl.c:639
+msgid "Stall "
+msgstr ""
 
 #: ../bin/cturntbl.c:687
 msgid "Connect Turntable Tracks"
@@ -13664,8 +13872,9 @@ msgstr "Allforio i BitMap"
 msgid "_Ok"
 msgstr "Iawn"
 
-#: ../bin/dbitmap.c:478 ../bin/menu.c:335 ../bin/misc.c:574
-#: ../wlib/gtk3lib/ui/block.ui:12 ../wlib/gtk3lib/ui/blockedit.ui:12
+#: ../bin/dbitmap.c:478 ../bin/fileio.c:1354 ../bin/fileio.c:1361
+#: ../bin/misc.c:574 ../wlib/gtk3lib/ui/block.ui:12
+#: ../wlib/gtk3lib/ui/blockedit.ui:12
 msgid "_Cancel"
 msgstr "_Canslo"
 
@@ -13730,6 +13939,7 @@ msgstr "Rheoli elfennau rheoli cynllun"
 
 #: ../bin/dcustmgm.c:52 ../bin/dlayer.c:796 ../wlib/gtk3lib/ui/carinv.ui:57
 #: ../wlib/gtk3lib/ui/carinv.ui:361 ../wlib/gtk3lib/ui/custmgm.ui:72
+#: ../wlib/gtk3lib/ui/layer.ui:359
 msgid "Scale"
 msgstr "Graddfa"
 
@@ -13853,7 +14063,7 @@ msgstr "Rhewedig"
 msgid "On Map"
 msgstr "Ar y Map"
 
-#: ../bin/dlayer.c:779
+#: ../bin/dlayer.c:779 ../wlib/gtk3lib/ui/layer.ui:191
 msgid "Module"
 msgstr "Modiwl"
 
@@ -13861,7 +14071,7 @@ msgstr "Modiwl"
 msgid "No Button"
 msgstr "Dim Botwm"
 
-#: ../bin/dlayer.c:789
+#: ../bin/dlayer.c:789 ../wlib/gtk3lib/ui/layer.ui:241
 #, fuzzy
 msgid "Inherit"
 msgstr "Gwrthdro"
@@ -13879,7 +14089,7 @@ msgstr "Radiws Trac Lleiaf"
 msgid "  Max Track Grade (%)"
 msgstr " Gradd Trac Uchaf  (%)"
 
-#: ../bin/dlayer.c:819
+#: ../bin/dlayer.c:819 ../wlib/gtk3lib/ui/layer.ui:478
 #, fuzzy
 msgid "Tie Length"
 msgstr "Hyd bysedd traed"
@@ -13914,8 +14124,8 @@ msgstr "Dewiswch Haen:"
 msgid "Default Values"
 msgstr "Diffygion"
 
-#: ../bin/dlayer.c:856 ../wlib/gtk3lib/ui/layergroup.ui:86
-#: ../wlib/gtk3lib/ui/reportsfilter.ui:306
+#: ../bin/dlayer.c:856 ../wlib/gtk3lib/ui/layer.ui:582
+#: ../wlib/gtk3lib/ui/layergroup.ui:86 ../wlib/gtk3lib/ui/reportsfilter.ui:306
 #: ../wlib/gtk3lib/ui/selectlayers.ui:161
 #, fuzzy
 msgid "Groups"
@@ -13933,11 +14143,11 @@ msgstr "Cyfrif Gwrthrychau"
 msgid "All Layer Preferences"
 msgstr "Pob Dewis Haen"
 
-#: ../bin/dlayer.c:873 ../bin/menu.c:320 ../bin/menu.c:353
+#: ../bin/dlayer.c:873 ../bin/menu.c:320 ../bin/menu.c:337
 msgid "Load"
 msgstr "Llwyth"
 
-#: ../bin/dlayer.c:877
+#: ../bin/dlayer.c:877 ../wlib/gtk3lib/fileselector.c:454
 msgid "Save"
 msgstr "Arbed"
 
@@ -13963,10 +14173,15 @@ msgstr ""
 msgid "Show/Hide Layer"
 msgstr "Dangos / Cuddio Haen"
 
-#: ../bin/dlayer.c:2572 ../wlib/gtk3lib/ui/layergroup.ui:299
-#: ../wlib/gtk3lib/ui/reportsfilter.ui:94 ../wlib/gtk3lib/ui/selectlayers.ui:95
+#: ../bin/dlayer.c:2572 ../wlib/gtk3lib/ui/layer.ui:651
+#: ../wlib/gtk3lib/ui/layergroup.ui:299 ../wlib/gtk3lib/ui/reportsfilter.ui:94
+#: ../wlib/gtk3lib/ui/selectlayers.ui:95
 msgid "Layers"
 msgstr "Haenau"
+
+#: ../bin/dlayergroup.c:333
+msgid "(none)"
+msgstr ""
 
 #: ../bin/dlayergroupui.c:100
 #, fuzzy
@@ -14329,6 +14544,14 @@ msgstr "999.9m"
 msgid "Preferences"
 msgstr "Dewisiadau"
 
+#: ../bin/dprmfile.c:40
+msgid "Unload"
+msgstr ""
+
+#: ../bin/dprmfile.c:41
+msgid "Reload"
+msgstr ""
+
 #: ../bin/dprmfile.c:59 ../wlib/gtk3lib/ui/print.ui:522
 msgid "Content"
 msgstr ""
@@ -14361,6 +14584,11 @@ msgstr "Ffeiliau paramedr (*.xtp)|*.xtp"
 
 #: ../bin/draw.c:938 ../bin/draw.c:1455
 msgid "Macro Zoom Mode"
+msgstr "Modd Chwyddo Macro"
+
+#: ../bin/draw.c:945 ../bin/draw.c:1449
+#, fuzzy
+msgid "Minimum Macro Zoom"
 msgstr "Modd Chwyddo Macro"
 
 #: ../bin/draw.c:948 ../bin/draw.c:1445
@@ -14469,7 +14697,7 @@ msgstr "Chwyddo i 1:9 - '9'"
 msgid "Pan center here - 'c'"
 msgstr "Canolfan sosban yma - 'c'"
 
-#: ../bin/drawgeom.c:74 ../bin/drawgeom.c:90
+#: ../bin/drawgeom.c:74 ../bin/drawgeom.c:90 ../bin/drawgeom.c:986
 msgid "Create Lines"
 msgstr "Creu Llinellau"
 
@@ -14535,17 +14763,53 @@ msgstr "Dewis pwyntiau neu ddefnyddio dewislen cyd-destun"
 msgid "Length = %s, Last angle = %0.2f"
 msgstr "Hyd = %s, Ongl olaf = %0.2f"
 
+#: ../bin/drawgeom.c:1667
+msgid "Move Origin Mode: Place Origin, p for Points, Enter or Esc"
+msgstr ""
+
 #: ../bin/drawgeom.c:1750
 msgid "Point Deleted"
 msgstr "Pwynt wedi'i ddileu"
+
+#: ../bin/drawgeom.c:1888
+msgid "Move Origin Mode: Place Origin, 0-4, c or l, Enter or Esc"
+msgstr ""
+
+#: ../bin/drawgeom.c:2115
+msgid "Points Mode - Select and drag Anchor Point"
+msgstr ""
 
 #: ../bin/drawgeom.c:2205
 msgid "Not close to end of line"
 msgstr "Ddim yn agos at ddiwedd y llinell"
 
+#: ../bin/drawgeom.c:2208
+msgid ""
+"End selected, drag to move +Ctrl to lock to other edge end, +Shift lock to "
+"line"
+msgstr ""
+
+#: ../bin/drawgeom.c:2210
+msgid "End selected, drag to reposition +Shift lock to line"
+msgstr ""
+
+#: ../bin/drawgeom.c:2234
+#, fuzzy
+msgid "Drag to Change Radius"
+msgstr "Llusgwch i newid radiws diwedd"
+
 #: ../bin/drawgeom.c:2263
 msgid "Not close to ends or middle of mine, reselect"
 msgstr "Not close to ends or middle of line, reselect"
+
+#: ../bin/drawgeom.c:2267
+msgid "Drag to move end, +Ctrl to lock to other objects"
+msgstr ""
+
+#: ../bin/drawgeom.c:2269
+#, fuzzy
+msgid "Drag to change radius"
+msgstr "Llusgwch i newid radiws diwedd"
 
 #: ../bin/drawgeom.c:2315 ../bin/drawgeom.c:2564
 msgid "Drag to Move Corner Point"
@@ -14564,6 +14828,10 @@ msgstr "Hyd = %0.3f Ongle = %0.3f"
 msgid "Drag to Move Edge"
 msgstr "Llusgwch i Symud Ymyl"
 
+#: ../bin/drawgeom.c:2638
+msgid "Enter/Space to Accept, ESC to Reject"
+msgstr ""
+
 #: ../bin/dreportsfilter.c:283 ../wlib/gtk3lib/ui/reportsfilter.ui:39
 msgid "Filter Layers/Groups"
 msgstr ""
@@ -14578,7 +14846,7 @@ msgstr "Dewiswch Haen:"
 msgid "Layer 0 Track"
 msgstr "Arbed Traciau"
 
-#: ../bin/dxfimport.c:73 ../bin/fileio.c:1640
+#: ../bin/dxfimport.c:73 ../bin/fileio.c:1771
 #, fuzzy
 msgid "Import Module"
 msgstr "Modiwl Mewnforio"
@@ -14598,12 +14866,12 @@ msgstr "mewnforio"
 msgid "Import Dxf"
 msgstr "mewnforio"
 
-#: ../bin/dxfimport.c:1011 ../bin/fileio.c:1615 ../bin/fileio.c:3562
+#: ../bin/dxfimport.c:1012 ../bin/fileio.c:1746 ../bin/fileio.c:3876
 #, c-format
 msgid "Module - %s"
 msgstr "Modiwl - %s"
 
-#: ../bin/dxfimport.c:1028
+#: ../bin/dxfimport.c:1029
 #, c-format
 msgid "DXF file converted to %s"
 msgstr ""
@@ -14612,87 +14880,136 @@ msgstr ""
 msgid "Export to DXF"
 msgstr "Allforio i DXF"
 
-#: ../bin/fileio.c:293
+#: ../bin/fileio.c:309
+#, c-format
+msgid "%s scan returned %d (expected %d)"
+msgstr ""
+
+#: ../bin/fileio.c:379
 #, c-format
 msgid "putTitle: title too long: %s"
 msgstr "putTitle: teitl yn rhy hir: %s"
 
-#: ../bin/fileio.c:317
+#: ../bin/fileio.c:403
 msgid "Unnamed Trackplan"
 msgstr "Cynllun Trac Dienw"
 
-#: ../bin/fileio.c:318
+#: ../bin/fileio.c:404
 msgid " (R/O)"
 msgstr " (R/O)"
 
-#: ../bin/fileio.c:510
+#: ../bin/fileio.c:514
+#, fuzzy
+msgid "Line too long"
+msgstr "Lliw Llinell"
+
+#: ../bin/fileio.c:557
+#, fuzzy
+msgid "unknown command"
+msgstr "Dadwneud y gorchymyn olaf"
+
+#: ../bin/fileio.c:571
+msgid "ROOMSIZE: bad value"
+msgstr ""
+
+#: ../bin/fileio.c:578
+msgid "SCALE: bad value"
+msgstr ""
+
+#: ../bin/fileio.c:596
 msgid "Unknown layout file object - skip until next good object?"
 msgstr "Gwrthrych ffeil cynllun anhysbys - sgipiwch tan y gwrthrych da nesaf?"
 
-#: ../bin/fileio.c:606 ../bin/reports.c:184 ../bin/reports.c:669
-#: ../bin/reports.c:2408 ../bin/reports.c:2608 ../bin/reports.c:3019
-#: ../bin/reports.c:3020 ../wlib/gtk3lib/ui/reports.ui:119
-#: ../wlib/gtk3lib/ui/reportsshort.ui:164 ../wlib/gtk3lib/ui/rgbcolor.ui:53
-msgid "Track"
-msgstr "Trac"
-
-#: ../bin/fileio.c:607
+#: ../bin/fileio.c:693
 msgid "Not Found"
 msgstr "Heb ei ddarganfod"
 
-#: ../bin/fileio.c:770
+#: ../bin/fileio.c:858
 msgid "The layout file could not be loaded"
 msgstr ""
 
-#: ../bin/fileio.c:1193
+#: ../bin/fileio.c:1283
 msgid "Save Tracks"
 msgstr "Arbed Traciau"
 
-#: ../bin/fileio.c:1208
+#: ../bin/fileio.c:1298
 msgid "Save Tracks As"
 msgstr "Arbed Traciau Fel"
 
-#: ../bin/fileio.c:1218
+#: ../bin/fileio.c:1308
 msgid "Open Tracks"
 msgstr "Traciau Agored"
 
-#: ../bin/fileio.c:1231
+#: ../bin/fileio.c:1321
 msgid "Example Tracks"
 msgstr "Traciau Enghreifftiol"
 
-#: ../bin/fileio.c:1355 ../bin/fileio.c:1392
+#: ../bin/fileio.c:1344
+msgid "The layout has not been saved yet: nothing to revert to"
+msgstr ""
+
+#: ../bin/fileio.c:1353
+msgid "_Load from disk"
+msgstr ""
+
+#: ../bin/fileio.c:1359
+msgid ""
+"Do you want to return to the last saved state?\n"
+"\n"
+"Revert will cause all changes done since last save to be lost."
+msgstr ""
+"Ydych chi eisiau dychwelyd i'r wladwriaeth ddiwethaf a arbedwyd?\n"
+"\n"
+"Bydd dychwelyd yn achosi i'r holl newidiadau a wnaed ers yr arbediad "
+"diwethaf gael eu colli. "
+
+#: ../bin/fileio.c:1361
+msgid "_Revert"
+msgstr "_Dychwelwch"
+
+#: ../bin/fileio.c:1484 ../bin/fileio.c:1521
 #, fuzzy, c-format
 msgid "File AutoSaved as %s"
 msgstr "Ffeil Auto-Saved"
 
-#: ../bin/fileio.c:1394
+#: ../bin/fileio.c:1523
 msgid "AutoSave failed: no folder could be written"
 msgstr ""
 
-#: ../bin/fileio.c:1416
+#: ../bin/fileio.c:1545
 msgid "File AutoSaved"
 msgstr "Ffeil Auto-Saved"
 
-#: ../bin/fileio.c:1422
+#: ../bin/fileio.c:1551
 #, c-format
 msgid "%s can't be written: AutoSaved as %s"
 msgstr ""
 
-#: ../bin/fileio.c:1620 ../bin/fileio.c:1640
+#: ../bin/fileio.c:1751 ../bin/fileio.c:1771
 msgid "Import Tracks"
 msgstr "Traciau Mewnforio"
 
-#: ../bin/fileio.c:1682
+#: ../bin/fileio.c:1813
 msgid "Export"
 msgstr "Allforio"
 
-#: ../bin/fileio.c:1710
+#: ../bin/fileio.c:1841
 msgid "Export Tracks"
 msgstr "Traciau Allforio"
 
-#: ../bin/fileio.c:1731
+#: ../bin/fileio.c:1862
 msgid "Clipboard"
 msgstr "Clipfwrdd"
+
+#: ../bin/filelines.c:42
+#, c-format
+msgid "INPUT ERROR: premature EOF on %s"
+msgstr ""
+
+#: ../bin/filenoteui.c:36
+#, fuzzy
+msgid "All Files (*.*)|*.*"
+msgstr "I gyd Ffeiliau (*)|*"
 
 #: ../bin/filenoteui.c:140
 msgid "Add Document"
@@ -14701,6 +15018,10 @@ msgstr "Ychwanegu Dogfen"
 #: ../bin/filenoteui.c:164
 msgid "The file doesn't exist or cannot be read!"
 msgstr "Nid yw'r ffeil yn bodoli neu ni ellir ei darllen!"
+
+#: ../bin/filenoteui.c:197
+msgid "Document path is invalid"
+msgstr ""
 
 #: ../bin/filenoteui.c:225
 #, fuzzy
@@ -14774,6 +15095,11 @@ msgstr "Rhowch werth > %s"
 msgid "String cannot be blank"
 msgstr "Ni all llinyn fod yn wag"
 
+#: ../bin/form/checkinputs.c:320
+#, c-format
+msgid "String is too long, Max length is %u"
+msgstr ""
+
 #: ../bin/form/checkinputs.c:368
 msgid "Invalid input(s), please correct the hilighted field(s)"
 msgstr "Mewnbwn (au) annilys, cywirwch y maes (meysydd) hilighted"
@@ -14819,6 +15145,11 @@ msgstr "Diwedd disgwyliedig y Llinyn"
 msgid "Error reading stored data:"
 msgstr ""
 
+#: ../bin/getargs.c:75
+#, c-format
+msgid "INPUT ERROR: %s:%d\n"
+msgstr ""
+
 #: ../bin/getargs.c:96
 msgid ""
 "\n"
@@ -14826,6 +15157,27 @@ msgid ""
 msgstr ""
 "\n"
 "Ydych chi am barhau?"
+
+#: ../bin/getargs.c:165
+#, fuzzy
+msgid "EOL unexpected"
+msgstr "Disgwyliedig /"
+
+#: ../bin/getargs.c:172 ../bin/getargs.c:194 ../bin/getargs.c:203
+#: ../bin/getargs.c:217 ../bin/getargs.c:226
+#, c-format
+msgid "%s: expected integer"
+msgstr ""
+
+#: ../bin/getargs.c:235 ../bin/getargs.c:248 ../bin/getargs.c:254
+#, c-format
+msgid "%s: expected float"
+msgstr ""
+
+#: ../bin/getargs.c:277
+#, c-format
+msgid "%s: value too long"
+msgstr ""
 
 #: ../bin/jsonnoteui.c:124 ../bin/reports.c:3570
 #: ../wlib/gtk3lib/ui/managenotes.ui:549
@@ -15106,10 +15458,19 @@ msgstr "Ffeil Gosodiadau (*.xset)|*.xset"
 msgid "Write Settings"
 msgstr "Ysgrifennwch Gosodiadau"
 
+#: ../bin/linknoteui.c:107
+msgid "URL is invalid"
+msgstr ""
+
 #: ../bin/linknoteui.c:140
 #, fuzzy
 msgid "Update Link Note"
 msgstr "Creu nodyn testun"
+
+#: ../bin/linknoteui.c:215
+#, fuzzy, c-format
+msgid "Weblink (%d) Layer=%d %-.80s (%s)"
+msgstr "Dogfen(%d) Haed=%d %-.80s [%s]"
 
 #: ../bin/linknoteui.c:234
 #, fuzzy
@@ -15120,6 +15481,10 @@ msgstr "Diweddariad Dolen"
 #, fuzzy
 msgid "Create Weblink"
 msgstr "Creu Cyswllt"
+
+#: ../bin/lprintf.c:96
+msgid "Log"
+msgstr ""
 
 #: ../bin/macro.c:75
 msgid "Message"
@@ -15144,6 +15509,15 @@ msgstr "Atchweliad"
 #: ../bin/macro.c:1309 ../bin/macro.c:1739 ../bin/macro.c:1761
 msgid "Demo"
 msgstr "Arddangos"
+
+#: ../bin/macro.c:1432
+msgid "Esc Key Pressed"
+msgstr ""
+
+#: ../bin/macro.c:1466
+#, c-format
+msgid "Zoom Set to %.0f"
+msgstr ""
 
 #: ../bin/macro.c:1522
 #, c-format
@@ -15191,7 +15565,12 @@ msgstr "Methu dod o hyd i proc chwarae PARAMETER"
 msgid "_Next"
 msgstr "Nesaf"
 
+#: ../bin/macro.c:1898
+msgid "Expected 'DEMO \"<Demo Name>\" <File Name>'"
+msgstr ""
+
 #: ../bin/mapwindow.c:437 ../wlib/gtk3lib/ui/display.ui:1077
+#: ../wlib/gtk3lib/ui/layer.ui:110
 msgid "Map"
 msgstr "Map"
 
@@ -15200,11 +15579,11 @@ msgstr "Map"
 msgid "Raise/lower by:"
 msgstr "Ail-lunio gan:"
 
-#: ../bin/menu.c:168 ../bin/menu.c:1696
+#: ../bin/menu.c:168 ../bin/menu.c:1680
 msgid "Raise/Lower Elevations"
 msgstr "Codi / Drychiadau Is"
 
-#: ../bin/menu.c:195 ../wlib/gtk3lib/ui/appwindow.ui:1095
+#: ../bin/menu.c:195 ../wlib/gtk3lib/ui/appwindow.ui:1103
 msgid "Angle:"
 msgstr "Ongle:"
 
@@ -15276,509 +15655,494 @@ msgstr "Rhowch Ongle ..."
 msgid "examples"
 msgstr "Enghreifftiau"
 
-#: ../bin/menu.c:333
-msgid ""
-"Do you want to return to the last saved state?\n"
-"\n"
-"Revert will cause all changes done since last save to be lost."
-msgstr ""
-"Ydych chi eisiau dychwelyd i'r wladwriaeth ddiwethaf a arbedwyd?\n"
-"\n"
-"Bydd dychwelyd yn achosi i'r holl newidiadau a wnaed ers yr arbediad "
-"diwethaf gael eu colli. "
-
-#: ../bin/menu.c:335
-msgid "_Revert"
-msgstr "_Dychwelwch"
-
-#: ../bin/menu.c:415
+#: ../bin/menu.c:399
 msgid "XTrackCAD Font"
 msgstr "XTrackCAD Ffont"
 
-#: ../bin/menu.c:468
+#: ../bin/menu.c:452
 msgid "Sticky Commands"
 msgstr "Gorchmynion gludiog"
 
-#: ../bin/menu.c:490
+#: ../bin/menu.c:474
 msgid "Test Mallocs"
 msgstr "Prawf Mallocs"
 
-#: ../bin/menu.c:511
+#: ../bin/menu.c:495
 msgid "Debug"
 msgstr "Debug"
 
-#: ../bin/menu.c:593
+#: ../bin/menu.c:577
 msgid "No Messages"
 msgstr "Dim Negeseuon"
 
-#: ../bin/menu.c:623
+#: ../bin/menu.c:607
 #, c-format
 msgid "No help for %s"
 msgstr "Dim help ar gyfer %s"
 
-#: ../bin/menu.c:651
+#: ../bin/menu.c:635
 msgid "No Help"
 msgstr "Dim Cymorth"
 
-#: ../bin/menu.c:1209 ../wlib/gtk3lib/ui/toolbar.ui:65
+#: ../bin/menu.c:1193 ../wlib/gtk3lib/ui/toolbar.ui:65
 msgid "_File"
 msgstr "_Ffile"
 
-#: ../bin/menu.c:1210 ../wlib/gtk3lib/ui/carinv.ui:573
+#: ../bin/menu.c:1194 ../wlib/gtk3lib/ui/carinv.ui:573
 msgid "_Edit"
 msgstr "_Golygu"
 
-#: ../bin/menu.c:1211
+#: ../bin/menu.c:1195
 msgid "_View"
 msgstr "G_weld"
 
-#: ../bin/menu.c:1213
+#: ../bin/menu.c:1197
 msgid "_Change"
 msgstr "_Newid"
 
-#: ../bin/menu.c:1214
+#: ../bin/menu.c:1198
 msgid "_Draw"
 msgstr "_Tynnu"
 
-#: ../bin/menu.c:1215
+#: ../bin/menu.c:1199
 msgid "_Manage"
 msgstr "_Rheoli"
 
-#: ../bin/menu.c:1216
+#: ../bin/menu.c:1200
 #, fuzzy
 msgid "_Reports"
 msgstr "Marciau Cynrychiolwyr"
 
-#: ../bin/menu.c:1217
+#: ../bin/menu.c:1201
 msgid "_Options"
 msgstr "_Opsiynau"
 
-#: ../bin/menu.c:1218
+#: ../bin/menu.c:1202
 msgid "Mac_ro"
 msgstr ""
 
-#: ../bin/menu.c:1219 ../wlib/gtk3lib/ui/block.ui:19
+#: ../bin/menu.c:1203 ../wlib/gtk3lib/ui/block.ui:19
 #: ../wlib/gtk3lib/ui/blockedit.ui:19
 msgid "_Help"
 msgstr "_Helpu"
 
-#: ../bin/menu.c:1255
+#: ../bin/menu.c:1239
 msgid "Context Commands"
 msgstr "Gorchmynion Cyd-destun"
 
-#: ../bin/menu.c:1256
+#: ../bin/menu.c:1240
 msgid "Shift Context Commands"
 msgstr "Gorchmynion Cyd-destun Sifft"
 
-#: ../bin/menu.c:1270 ../bin/menu.c:1272
+#: ../bin/menu.c:1254 ../bin/menu.c:1256
 msgid "Zoom Extents"
 msgstr "Maint Chwyddo"
 
-#: ../bin/menu.c:1277 ../bin/menu.c:1279 ../bin/menu.c:1566
+#: ../bin/menu.c:1261 ../bin/menu.c:1263 ../bin/menu.c:1550
 msgid "Enable SnapGrid"
 msgstr "Galluogi Snap-Grid"
 
-#: ../bin/menu.c:1281 ../bin/menu.c:1283 ../bin/menu.c:1571
+#: ../bin/menu.c:1265 ../bin/menu.c:1267 ../bin/menu.c:1555
 msgid "Show SnapGrid"
 msgstr "Dangos SnapGrid"
 
-#: ../bin/menu.c:1285 ../bin/menu.c:1287 ../bin/menu.c:1583
+#: ../bin/menu.c:1269 ../bin/menu.c:1271 ../bin/menu.c:1567
 msgid "Enable Magnetic Snap"
 msgstr "Enable Magnetic Snap"
 
-#: ../bin/menu.c:1289 ../bin/menu.c:1291 ../bin/menu.c:1588
+#: ../bin/menu.c:1273 ../bin/menu.c:1275 ../bin/menu.c:1572
 msgid "Show/Hide Map"
 msgstr "Dangos / Cuddio Map"
 
-#: ../bin/menu.c:1315 ../bin/menu.c:1317
+#: ../bin/menu.c:1299 ../bin/menu.c:1301
 msgid "Select Track Index..."
 msgstr "Dewiswch Mynegai Trac..."
 
-#: ../bin/menu.c:1329 ../bin/menu.c:1330 ../wlib/gtk3lib/ui/managenotes.ui:485
+#: ../bin/menu.c:1313 ../bin/menu.c:1314 ../wlib/gtk3lib/ui/managenotes.ui:485
 msgid "Add..."
 msgstr "Ychwanegu ..."
 
-#: ../bin/menu.c:1333 ../bin/menu.c:1334
+#: ../bin/menu.c:1317 ../bin/menu.c:1318
 msgid "More..."
 msgstr "Mwy ..."
 
-#: ../bin/menu.c:1339
+#: ../bin/menu.c:1323
 msgid "_New ..."
 msgstr "_Newydd"
 
-#: ../bin/menu.c:1341
+#: ../bin/menu.c:1325
 msgid "_Open ..."
 msgstr "_Agor"
 
-#: ../bin/menu.c:1345
+#: ../bin/menu.c:1329
 #, fuzzy
 msgid "Recent files"
 msgstr "Negeseuon Diweddar"
 
-#: ../bin/menu.c:1356 ../bin/misc.c:574
+#: ../bin/menu.c:1340 ../bin/misc.c:574
 msgid "_Save"
 msgstr "_Arbedwch"
 
-#: ../bin/menu.c:1358
+#: ../bin/menu.c:1342
 msgid "Save _As ..."
 msgstr "Arbed _Fel"
 
-#: ../bin/menu.c:1360
+#: ../bin/menu.c:1344
 msgid "Revert"
 msgstr "Dychwelwch"
 
-#: ../bin/menu.c:1373
+#: ../bin/menu.c:1357
 msgid "P_rint Setup ..."
 msgstr "_Gosodiad Argraffu"
 
-#: ../bin/menu.c:1383
+#: ../bin/menu.c:1367
 msgid "_Import"
 msgstr "_Mewnforio"
 
-#: ../bin/menu.c:1384
+#: ../bin/menu.c:1368
 msgid "_XTrackCAD Import (xti) ..."
 msgstr ""
 
-#: ../bin/menu.c:1388
+#: ../bin/menu.c:1372
 msgid "XTrackCAD _Module (xti) ..."
 msgstr ""
 
-#: ../bin/menu.c:1392
+#: ../bin/menu.c:1376
 msgid "_Drawing Interchange Format (dxf) ..."
 msgstr ""
 
-#: ../bin/menu.c:1396
+#: ../bin/menu.c:1380
 msgid "E_xport"
 msgstr "Allforio"
 
-#: ../bin/menu.c:1397
+#: ../bin/menu.c:1381
 #, fuzzy
 msgid "_XTrackCAD Export (xti)..."
 msgstr "XTrackCAD Ffont"
 
-#: ../bin/menu.c:1400
+#: ../bin/menu.c:1384
 msgid "_Bitmap (jpg, png)..."
 msgstr ""
 
-#: ../bin/menu.c:1404
+#: ../bin/menu.c:1388
 #, fuzzy
 msgid "_Drawing Interchange Format (dxf)..."
 msgstr "Ffeiliau Fformat Cyfnewid Data (*.dxf)|*.dxf"
 
-#: ../bin/menu.c:1409
+#: ../bin/menu.c:1393
 #, fuzzy
 msgid "_Scalable Vector Graphics (svg)..."
 msgstr "Ffeiliau Fformat Graffeg Fector Scalable (*.svg)|*.svg"
 
-#: ../bin/menu.c:1418
+#: ../bin/menu.c:1402
 msgid "Filter Layers/Groups for Print/Export..."
 msgstr ""
 
-#: ../bin/menu.c:1423
+#: ../bin/menu.c:1407
 msgid "Parameter _Files ..."
 msgstr "_Ffeiliau Paramedr ..."
 
-#: ../bin/menu.c:1425
+#: ../bin/menu.c:1409
 msgid "No_tes ..."
 msgstr "Nodiadau"
 
-#: ../bin/menu.c:1432
+#: ../bin/menu.c:1416
 msgid "E_xit"
 msgstr "Allanfa"
 
-#: ../bin/menu.c:1471 ../wlib/gtk3lib/ui/toolbar.ui:125
+#: ../bin/menu.c:1455 ../wlib/gtk3lib/ui/toolbar.ui:125
 msgid "_Undo"
 msgstr "Dadwneud"
 
-#: ../bin/menu.c:1473
+#: ../bin/menu.c:1457
 msgid "R_edo"
 msgstr "Ail-wneud"
 
-#: ../bin/menu.c:1476
+#: ../bin/menu.c:1460
 msgid "Cu_t"
 msgstr "Torri"
 
-#: ../bin/menu.c:1478
+#: ../bin/menu.c:1462
 msgid "_Copy"
 msgstr "Copi"
 
-#: ../bin/menu.c:1480
+#: ../bin/menu.c:1464
 msgid "_Paste"
 msgstr "Gludo"
 
-#: ../bin/menu.c:1482
+#: ../bin/menu.c:1466
 msgid "C_lone"
 msgstr "Clôn"
 
-#: ../bin/menu.c:1484 ../wlib/gtk3lib/ui/jsonNote.ui:324
+#: ../bin/menu.c:1468 ../wlib/gtk3lib/ui/jsonNote.ui:324
 msgid "De_lete"
 msgstr "Dileu"
 
-#: ../bin/menu.c:1492 ../wlib/gtk3lib/ui/prmfile.ui:137
+#: ../bin/menu.c:1476 ../wlib/gtk3lib/ui/prmfile.ui:137
 msgid "Select _All"
 msgstr "Dewiswch Bawb"
 
-#: ../bin/menu.c:1497
+#: ../bin/menu.c:1481
 #, fuzzy
 msgid "Select Layers/Groups ..."
 msgstr "Dewiswch Haen:"
 
-#: ../bin/menu.c:1498
+#: ../bin/menu.c:1482
 msgid "Select By Index"
 msgstr "Dewiswch yn ôl Mynegai"
 
-#: ../bin/menu.c:1500
+#: ../bin/menu.c:1484
 msgid "_Deselect All"
 msgstr "Dad-ddewis Pawb"
 
-#: ../bin/menu.c:1502 ../wlib/gtk3lib/ui/toolbar.ui:334
+#: ../bin/menu.c:1486 ../wlib/gtk3lib/ui/toolbar.ui:334
 msgid "_Invert Selection"
 msgstr "Dewis Gwrthdro"
 
-#: ../bin/menu.c:1505
+#: ../bin/menu.c:1489
 msgid "Select Stranded Track"
 msgstr "Dewiswch Trac sownd"
 
-#: ../bin/menu.c:1507
+#: ../bin/menu.c:1491
 msgid "Tu_nnel"
 msgstr "Twnnel"
 
-#: ../bin/menu.c:1509
+#: ../bin/menu.c:1493
 msgid "B_ridge"
 msgstr "Pont"
 
-#: ../bin/menu.c:1511
+#: ../bin/menu.c:1495
 #, fuzzy
 msgid "_Roadbed"
 msgstr "Ffordd"
 
-#: ../bin/menu.c:1515
+#: ../bin/menu.c:1499
 msgid "Move to _Front"
 msgstr "Symud i'r Blaen"
 
-#: ../bin/menu.c:1517
+#: ../bin/menu.c:1501
 msgid "Move to _Back"
 msgstr "Symud Yn Ôl"
 
-#: ../bin/menu.c:1532
+#: ../bin/menu.c:1516
 msgid "Zoom _In"
 msgstr "Chwyddo i mewn"
 
-#: ../bin/menu.c:1535
+#: ../bin/menu.c:1519
 msgid "Zoom _Out"
 msgstr "Chwyddo allan"
 
-#: ../bin/menu.c:1538
+#: ../bin/menu.c:1522
 msgid "Zoom _Extents"
 msgstr "Maint Chwyddo"
 
-#: ../bin/menu.c:1549
+#: ../bin/menu.c:1533
 msgid "_Redraw"
 msgstr "Ail-lunio"
 
-#: ../bin/menu.c:1551
+#: ../bin/menu.c:1535
 msgid "Redraw All"
 msgstr "Ail-lunio Pawb"
 
-#: ../bin/menu.c:1595
+#: ../bin/menu.c:1579
 #, fuzzy
 msgid "_Toolbar Options..."
 msgstr "Cyfluniad bar offer"
 
-#: ../bin/menu.c:1647 ../bin/menu.c:1648
+#: ../bin/menu.c:1631 ../bin/menu.c:1632
 msgid "Control Element"
 msgstr "Elfen Reoli"
 
-#: ../bin/menu.c:1680
+#: ../bin/menu.c:1664
 msgid "Change Scale"
 msgstr "Graddfa Newid"
 
-#: ../bin/menu.c:1706
+#: ../bin/menu.c:1690
 msgid "Recompute Elevations"
 msgstr "Ailgyfrifo Drychiadau"
 
-#: ../bin/menu.c:1724
+#: ../bin/menu.c:1708
 #, fuzzy
 msgid "L_ayout..."
 msgstr "Cynllun ..."
 
-#: ../bin/menu.c:1726
+#: ../bin/menu.c:1710
 #, fuzzy
 msgid "_Display..."
 msgstr "Arddangos ..."
 
-#: ../bin/menu.c:1728
+#: ../bin/menu.c:1712
 #, fuzzy
 msgid "Co_mmand..."
 msgstr "Gorchymyn ..."
 
-#: ../bin/menu.c:1730
+#: ../bin/menu.c:1714
 #, fuzzy
 msgid "_Easements..."
 msgstr "Rhwyddinebau ..."
 
-#: ../bin/menu.c:1733
+#: ../bin/menu.c:1717
 #, fuzzy
 msgid "_Fonts..."
 msgstr "Ffontiau ..."
 
-#: ../bin/menu.c:1735
+#: ../bin/menu.c:1719
 #, fuzzy
 msgid "Stic_ky..."
 msgstr "Gludiog ..."
 
-#: ../bin/menu.c:1740
+#: ../bin/menu.c:1724
 #, fuzzy
 msgid "_Debug..."
 msgstr "Debug"
 
-#: ../bin/menu.c:1743
+#: ../bin/menu.c:1727
 #, fuzzy
 msgid "_Preferences..."
 msgstr "Dewisiadau ..."
 
-#: ../bin/menu.c:1745
+#: ../bin/menu.c:1729
 #, fuzzy
 msgid "_Colors..."
 msgstr "Lliwiau ..."
 
-#: ../bin/menu.c:1751
+#: ../bin/menu.c:1735
 msgid "_Record ..."
 msgstr "Cofnod ..."
 
-#: ../bin/menu.c:1753
+#: ../bin/menu.c:1737
 msgid "_Play Back ..."
 msgstr "Ailchwarae ..."
 
-#: ../bin/menu.c:1766
+#: ../bin/menu.c:1750
 msgid "Recent Messages"
 msgstr "Negeseuon Diweddar"
 
-#: ../bin/menu.c:1770
+#: ../bin/menu.c:1754
 msgid "Collect Problem Info..."
 msgstr ""
 
-#: ../bin/menu.c:1775
+#: ../bin/menu.c:1759
 msgid "Tip of the Day..."
 msgstr "Blaen y Dydd ..."
 
-#: ../bin/menu.c:1777
+#: ../bin/menu.c:1761
 msgid "_Demos"
 msgstr "Demos"
 
-#: ../bin/menu.c:1778
+#: ../bin/menu.c:1762
 msgid "Examples..."
 msgstr "Enghreifftiau ..."
 
-#: ../bin/menu.c:1782 ../bin/smalldlg.c:251
+#: ../bin/menu.c:1766 ../bin/smalldlg.c:251
 msgid "About"
 msgstr "Ynghylch"
 
-#: ../bin/menu.c:1795
+#: ../bin/menu.c:1779
 msgid "Tur_nout Designer..."
 msgstr "Dylunydd Pwynt"
 
-#: ../bin/menu.c:1798
+#: ../bin/menu.c:1782
 #, fuzzy
 msgid "Layout _Control Elements..."
 msgstr "Elfennau Rheoli Cynllun"
 
-#: ../bin/menu.c:1800
+#: ../bin/menu.c:1784
 #, fuzzy
 msgid "_Group..."
 msgstr "Grŵp"
 
-#: ../bin/menu.c:1802
+#: ../bin/menu.c:1786
 msgid "_Ungroup"
 msgstr "Di-grŵp"
 
-#: ../bin/menu.c:1806
+#: ../bin/menu.c:1790
 msgid "Custom defined parts..."
 msgstr "Rhannau wedi'u diffinio'n benodol"
 
-#: ../bin/menu.c:1809
+#: ../bin/menu.c:1793
 msgid "Update Turnouts and Structures"
 msgstr "Diweddaru pwyntiau a strwythurau"
 
-#: ../bin/menu.c:1812
+#: ../bin/menu.c:1796
 #, fuzzy
 msgid "Car Inventory..."
 msgstr "Rhestr Car"
 
-#: ../bin/menu.c:1818
+#: ../bin/menu.c:1802
 #, fuzzy
 msgid "Layers..."
 msgstr "Haenau ..."
 
-#: ../bin/menu.c:1820
+#: ../bin/menu.c:1804
 #, fuzzy
 msgid "Layer Groups..."
 msgstr "Haenau ..."
 
-#: ../bin/menu.c:1822
+#: ../bin/menu.c:1806
 #, fuzzy
 msgid "Notes..."
 msgstr "Nodiadau"
 
-#: ../bin/menu.c:1826
+#: ../bin/menu.c:1810
 #, fuzzy
 msgid "Parts _List..."
 msgstr "Rhestr Rhannau ..."
 
-#: ../bin/menu.c:1829
+#: ../bin/menu.c:1813
 msgid "Price List..."
 msgstr "Rhestr pris ..."
 
-#: ../bin/menu.c:1833
+#: ../bin/menu.c:1817
 #, fuzzy
 msgid "_Unconnected Endpoints ..."
 msgstr "Tynnu Pwyntiau Diwedd Heb eu Cysylltu"
 
-#: ../bin/menu.c:1836
+#: ../bin/menu.c:1820
 #, fuzzy
 msgid "_Turnout Density ..."
 msgstr "Dylunydd Pwynt"
 
-#: ../bin/menu.c:1839
+#: ../bin/menu.c:1823
 #, fuzzy
 msgid "Track _Lengths ..."
 msgstr "Hyd Trac Lleiaf"
 
-#: ../bin/menu.c:1842
+#: ../bin/menu.c:1826
 #, fuzzy
 msgid "_Curve Stats ..."
 msgstr "Traciau crwm"
 
-#: ../bin/menu.c:1845
+#: ../bin/menu.c:1829
 msgid "_Equipment Suitability ..."
 msgstr ""
 
-#: ../bin/menu.c:1848
+#: ../bin/menu.c:1832
 #, fuzzy
 msgid "_Gaps ..."
 msgstr "_Agor"
 
-#: ../bin/menu.c:1851
+#: ../bin/menu.c:1835
 #, fuzzy
 msgid "_Kinked Joints ..."
 msgstr "Ffontiau ..."
 
-#: ../bin/menu.c:1854
+#: ../bin/menu.c:1838
 #, fuzzy
 msgid "_Short Tracks ..."
 msgstr "Traciau Mewnforio"
 
-#: ../bin/menu.c:1857
+#: ../bin/menu.c:1841
 #, fuzzy
 msgid "Track Cle_arance ..."
 msgstr "Hyd Trac Lleiaf"
 
-#: ../bin/menu.c:1860
+#: ../bin/menu.c:1844
 #, fuzzy
 msgid "_Notes ..."
 msgstr "Nodiadau"
 
-#: ../bin/menu.c:1889 ../bin/menu.c:1890
+#: ../bin/menu.c:1873 ../bin/menu.c:1874
 msgid "Import/Export"
 msgstr "Mewnforio / Allforio"
 
@@ -15852,6 +16216,11 @@ msgstr "Anwybyddu Checkpoint a ddewiswyd\n"
 msgid "Option -v is obsolete and has no effect\n"
 msgstr ""
 
+#: ../bin/misc.c:858
+#, fuzzy, c-format
+msgid "Missing parameter for %s"
+msgstr "Darllen Ffeiliau Paramedr"
+
 #: ../bin/misc.c:902
 #, c-format
 msgid "Unnamed Trackplan - %s(%s)"
@@ -15860,6 +16229,11 @@ msgstr "Cynllun dienw - %s(%s)"
 #: ../bin/misc.c:958
 msgid "Initializing commands"
 msgstr "Cychwyn Gorchmynion"
+
+#: ../bin/misc.c:961
+#, fuzzy
+msgid "Scale Init..."
+msgstr "Dewiswch ..."
 
 #: ../bin/misc.c:972
 msgid "Initializing menus"
@@ -15878,6 +16252,10 @@ msgstr "Daeth y Cychwyn i ben"
 msgid "Parameter"
 msgstr "Paramedr"
 
+#: ../bin/paramfile.c:304
+msgid "INCLUDE - no file name"
+msgstr ""
+
 #: ../bin/paramfile.c:374
 msgid "Unknown param file line - skip until next good object?"
 msgstr "Llinell ffeiliau param anhysbys - sgipiwch tan y gwrthrych da nesaf?"
@@ -15892,10 +16270,23 @@ msgstr ""
 "ddileu neu ei symud. Mae'r ffeil yn cael ei thynnu o'r rhestr ffeiliau "
 "paramedr gweithredol."
 
+#: ../bin/paramfilelist.c:116
+msgid "xtrkcad.upd : invalid Update Time"
+msgstr ""
+
 #: ../bin/paramfilelist.c:129
 #, c-format
 msgid "Updating %s"
 msgstr "Diweddaru %s"
+
+#: ../bin/paramfilelist.c:236
+#, fuzzy, c-format
+msgid "Parameters for %s"
+msgstr "Paramedr"
+
+#: ../bin/paramfilesearch_ui.c:57
+msgid "Enter at least one search word"
+msgstr ""
 
 #: ../bin/paramfilesearch_ui.c:204
 #, c-format
@@ -15991,7 +16382,7 @@ msgstr ""
 msgid "Data for Problem Report"
 msgstr ""
 
-#: ../bin/problemrepui.c:58
+#: ../bin/problemrepui.c:58 ../bin/smalldlg.c:253
 msgid "Close"
 msgstr "Caewch"
 
@@ -16438,7 +16829,7 @@ msgstr ""
 msgid "No tracks closer than the clearance."
 msgstr ""
 
-#: ../bin/reports.c:3021
+#: ../bin/reports.c:3021 ../wlib/gtk3lib/ui/layer.ui:496
 msgid "Spacing"
 msgstr "Bylchau"
 
@@ -16491,18 +16882,42 @@ msgstr "Ni ddarganfuwyd gemau."
 msgid "%d note(s) found"
 msgstr "Heb ei ddarganfod"
 
-#: ../bin/scale.c:301
+#: ../bin/scale.c:302
 #, c-format
 msgid ""
 "Invalid Scale: playback aborted\n"
 "  SCALE %s"
 msgstr ""
 
-#: ../bin/scale.c:921
+#: ../bin/scale.c:584
+#, c-format
+msgid "Standard (%.1fmm)"
+msgstr ""
+
+#: ../bin/scale.c:690
+#, c-format
+msgid "Invalid SCALEFIT type %s"
+msgstr ""
+
+#: ../bin/scale.c:698
+#, c-format
+msgid "Invalid SCALEFIT result %s"
+msgstr ""
+
+#: ../bin/scale.c:922
 msgid "Rescale Tracks"
 msgstr "Traciau Ail-lunio"
 
-#: ../bin/scale.c:1168
+#: ../bin/scale.c:1131
+#, fuzzy
+msgid "Multi-Scale"
+msgstr "Graddfa"
+
+#: ../bin/scale.c:1145
+msgid "Multi-Gauge"
+msgstr ""
+
+#: ../bin/scale.c:1174
 #, c-format
 msgid "%ld Objects to be rescaled"
 msgstr ""
@@ -16565,24 +16980,24 @@ msgstr "Bezier Trac"
 msgid "Bezier Line"
 msgstr "Llinell Bezier"
 
-#: ../bin/tcornu.c:229
+#: ../bin/tcornu.c:216
 #, c-format
 msgid "Cornu: L %s A %0.3f L %s MinR %s"
 msgstr "Cornu: L %s A %0.3f L %s MinR %s"
 
-#: ../bin/tcornu.c:309
+#: ../bin/tcornu.c:296
 msgid "Minimum Radius"
 msgstr "Radiws Lleiaf"
 
-#: ../bin/tcornu.c:310
+#: ../bin/tcornu.c:297
 msgid "Max Rate Of Curve Change/Scale"
 msgstr "Cyfradd Uchaf Newid/Graddfa Cromlin"
 
-#: ../bin/tcornu.c:311
+#: ../bin/tcornu.c:298
 msgid "Total Winding Angle"
 msgstr "Cyfanswm Ongl Dirwyn"
 
-#: ../bin/tcornu.c:456
+#: ../bin/tcornu.c:443
 #, c-format
 msgid ""
 "Cornu Track(%d): Layer=%u MinRadius=%s Length=%s EP=[%0.3f,%0.3f] [%0.3f,"
@@ -16590,9 +17005,14 @@ msgid ""
 msgstr ""
 "Cornu Trac(%d): Hean=%u MinRadiws=%s Hyd=%s EP=[%0.3f,%0.3f] [%0.3f,%0.3f]"
 
-#: ../bin/tcornu.c:513
+#: ../bin/tcornu.c:500
 msgid "Cornu Track"
 msgstr "Cornu Trac"
+
+#: ../bin/tcornu.c:1580
+#, fuzzy
+msgid "Create Cornu Failed"
+msgstr "Creu Cornu"
 
 #: ../bin/tcurve.c:301
 #, c-format
@@ -16648,10 +17068,6 @@ msgstr "Cyfuno Cromliniau"
 #: ../bin/tcurve.c:1357
 msgid "Drag to change angle or create tangent"
 msgstr "Llusgwch i newid ongl neu greu tangiad"
-
-#: ../bin/tcurve.c:1393 ../bin/tcurve.c:1426
-msgid "Curved "
-msgstr "Yn grwm"
 
 #: ../bin/tcurve.c:1399
 msgid "Tangent "
@@ -16722,6 +17138,11 @@ msgstr "Nid oes unrhyw ddarnau trac na strwythur yn bresennol yn y cynllun"
 msgid "No track or structure pieces are selected"
 msgstr "Ni ddewisir unrhyw ddarnau trac na strwythur"
 
+#: ../bin/track.c:812
+#, c-format
+msgid "Incorrect number of End Points for track, read %d, expected %d.\n"
+msgstr ""
+
 #: ../bin/track.c:1645
 msgid "Move Objects Above"
 msgstr "Symud gwrthrychau uwchben"
@@ -16785,6 +17206,16 @@ msgstr "Nodyn newydd"
 msgid "Add notes"
 msgstr "Ychwanegu nodiadau"
 
+#: ../bin/trkseg.c:1280
+#, c-format
+msgid "Invalid segment version number, maximum is %d"
+msgstr ""
+
+#: ../bin/trkseg.c:1521
+#, c-format
+msgid "Unknown segment type: %c"
+msgstr ""
+
 #: ../bin/tstraigh.c:90
 msgid "Track Angle"
 msgstr "Ongl y Trac"
@@ -16801,55 +17232,161 @@ msgstr ""
 msgid "Extending Straight Track"
 msgstr "Ymestyn Trac Syth"
 
-#: ../bin/tstraigh.c:839
-msgid "Straight "
-msgstr "Syth"
+#: ../wlib/gtk3lib/bitmap.c:151
+msgid "WriteBitMap: invalid file format!"
+msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:266
+#: ../wlib/gtk3lib/bitmap.c:182
+msgid "WriteBitMap: pixbuf_get failed"
+msgstr ""
+
+#: ../wlib/gtk3lib/bitmap.c:193
+msgid "WriteBitMap: pixbuf_save failed"
+msgstr ""
+
+#: ../wlib/gtk3lib/bitmap.c:223 ../wlib/gtk3lib/bitmap.c:228
+msgid "image_ surface_create failed"
+msgstr ""
+
+#: ../wlib/gtk3lib/browserhelp.c:28
+#, c-format
+msgid ""
+"Help Error - help information cannot be found.\n"
+"The help information you requested cannot be shown.\n"
+"Usually this is an installation problem. Make sure that a default browser is "
+"configured and that XTrackCAD and the included HTML files are installed "
+"properly.\n"
+"The expected location of the files is %s.\n"
+"Also make sure that the user has sufficient access rights to read these "
+"files."
+msgstr ""
+
+#: ../wlib/gtk3lib/button.c:494
+#, fuzzy
+msgid "More options"
+msgstr "Camau Llygoden"
+
+#: ../wlib/gtk3lib/combobox.c:558
+#, fuzzy
+msgid "Add new"
+msgstr "Ychwanegwyd newydd"
+
+#: ../wlib/gtk3lib/fileselector.c:129
+msgid "Supported Image Formats"
+msgstr ""
+
+#: ../wlib/gtk3lib/fileselector.c:133
+#, fuzzy
+msgid "All files"
+msgstr "Pob Ffeil (*)"
+
+#: ../wlib/gtk3lib/fileselector.c:454
+#, fuzzy
+msgid "Open"
+msgstr "Ar agor .."
+
+#: ../wlib/gtk3lib/font.c:291
+msgid "Font Select"
+msgstr "Ffont dewis"
+
+#: ../wlib/gtk3lib/help.c:78
+msgid "_Contents"
+msgstr "Cynnwys"
+
+#: ../wlib/gtk3lib/help.c:80
+msgid "Co_mmand Context help"
+msgstr "Cymorth Cyd-destun Gorchymyn"
+
+#: ../wlib/gtk3lib/notice.c:75
+msgid "Information"
+msgstr "Gwybodaeth"
+
+#: ../wlib/gtk3lib/notice.c:80
+msgid "Warning"
+msgstr "Rhybudd"
+
+#: ../wlib/gtk3lib/notice.c:85
+msgid "Error"
+msgstr "Gwall"
+
+#: ../wlib/gtk3lib/notice.c:90
+#, fuzzy
+msgid "Invalid call"
+msgstr "Diwrnod Annilys"
+
+#: ../wlib/gtk3lib/notice.c:180
+msgid "Notice"
+msgstr ""
+
+#: ../wlib/gtk3lib/print.c:853
+#, fuzzy
+msgid "print error"
+msgstr "Archeb argraffu"
+
+#: ../wlib/gtk3lib/recentuse.c:70
+#, fuzzy
+msgid "Empty List"
+msgstr "<Empty List>"
+
+#: ../wlib/gtk3lib/recentuse.c:152
+#, fuzzy
+msgid "Empty list"
+msgstr "<Empty List>"
+
+#: ../wlib/gtk3lib/splash.c:94
+msgid "Application is starting..."
+msgstr ""
+
+#: ../wlib/gtk3lib/text.c:395
+#, c-format
+msgid "%d of %d"
+msgstr "%d i %d"
+
+#: ../wlib/gtk3lib/ui/appwindow.ui:274
 msgid "Diameter:"
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:301
+#: ../wlib/gtk3lib/ui/appwindow.ui:309
 msgid "Font size:"
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:333 ../wlib/gtk3lib/ui/appwindow.ui:880
+#: ../wlib/gtk3lib/ui/appwindow.ui:341 ../wlib/gtk3lib/ui/appwindow.ui:888
 msgid "Color:"
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:357
+#: ../wlib/gtk3lib/ui/appwindow.ui:365
 msgid "Boxed:"
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:392
+#: ../wlib/gtk3lib/ui/appwindow.ui:400
 msgid "Filled:"
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:427
+#: ../wlib/gtk3lib/ui/appwindow.ui:435
 msgid "Bg color:"
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:462 ../wlib/gtk3lib/ui/appwindow.ui:521
+#: ../wlib/gtk3lib/ui/appwindow.ui:470 ../wlib/gtk3lib/ui/appwindow.ui:529
 msgid "Separation:"
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:486
+#: ../wlib/gtk3lib/ui/appwindow.ui:494
 msgid "Radius factor:"
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:556
+#: ../wlib/gtk3lib/ui/appwindow.ui:564
 msgid "Desired radius:"
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:603
+#: ../wlib/gtk3lib/ui/appwindow.ui:611
 msgid "End Angle:"
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:627
+#: ../wlib/gtk3lib/ui/appwindow.ui:635
 msgid "End Radius:"
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:651
+#: ../wlib/gtk3lib/ui/appwindow.ui:659
 msgid ""
 "Pick on point to adjust it along track - Delete to remove, Enter to confirm, "
 "ESC to abort"
@@ -16857,51 +17394,51 @@ msgstr ""
 "Dewis pwynt i'w addasu ar hyd y trac. Dileu i dynnu. Rhowch i mewn i "
 "gadarnhau. ESC i erthylu"
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:674
+#: ../wlib/gtk3lib/ui/appwindow.ui:682
 msgid "Circle Radius:"
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:709
+#: ../wlib/gtk3lib/ui/appwindow.ui:717
 msgid "Desired Radius:"
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:744
+#: ../wlib/gtk3lib/ui/appwindow.ui:752
 msgid "Line Width:"
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:768
+#: ../wlib/gtk3lib/ui/appwindow.ui:776
 msgid "Line Color:"
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:845
+#: ../wlib/gtk3lib/ui/appwindow.ui:853
 msgid "Fill Color:"
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:953 ../wlib/gtk3lib/ui/appwindow.ui:1012
+#: ../wlib/gtk3lib/ui/appwindow.ui:961 ../wlib/gtk3lib/ui/appwindow.ui:1020
 msgid "Length: "
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:977 ../wlib/gtk3lib/ui/appwindow.ui:1036
+#: ../wlib/gtk3lib/ui/appwindow.ui:985 ../wlib/gtk3lib/ui/appwindow.ui:1044
 msgid "Angle: "
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:1071 ../wlib/gtk3lib/ui/appwindow.ui:1130
+#: ../wlib/gtk3lib/ui/appwindow.ui:1079 ../wlib/gtk3lib/ui/appwindow.ui:1138
 msgid "Radius:"
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:1165
+#: ../wlib/gtk3lib/ui/appwindow.ui:1173
 msgid "Line Length:"
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:1189
+#: ../wlib/gtk3lib/ui/appwindow.ui:1197
 msgid "Rel. Angle:"
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:1366
+#: ../wlib/gtk3lib/ui/appwindow.ui:1374
 msgid "X3"
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:1565
+#: ../wlib/gtk3lib/ui/appwindow.ui:1573
 msgid "label text"
 msgstr ""
 
@@ -17090,6 +17627,11 @@ msgstr ""
 #: ../wlib/gtk3lib/ui/custmgm.ui:139
 msgid "Move To..."
 msgstr ""
+
+#: ../wlib/gtk3lib/ui/custmgm.ui:216
+#, fuzzy
+msgid "New Car:"
+msgstr "Rhan Car Newydd"
 
 #: ../wlib/gtk3lib/ui/custmgm.ui:288
 msgid "Catalog Model"
@@ -17481,13 +18023,51 @@ msgstr "Graddfa Newydd y gwrthrychau a ddewiswyd"
 msgid "Show Layer On"
 msgstr ""
 
+#: ../wlib/gtk3lib/ui/layer.ui:124
+msgid "Canvas"
+msgstr ""
+
 #: ../wlib/gtk3lib/ui/layer.ui:143
 msgid " Object Count:"
 msgstr ""
 
+#: ../wlib/gtk3lib/ui/layer.ui:219
+msgid "Hide from toolbar"
+msgstr ""
+
+#: ../wlib/gtk3lib/ui/layer.ui:266
+#, fuzzy
+msgid "Use Layer Color"
+msgstr "Defnyddiwch Lliw"
+
+#: ../wlib/gtk3lib/ui/layer.ui:342
+#, fuzzy
+msgid "View"
+msgstr "G_weld"
+
+#: ../wlib/gtk3lib/ui/layer.ui:372
+#, fuzzy
+msgid "Gauge"
+msgstr "     Medrydd"
+
+#: ../wlib/gtk3lib/ui/layer.ui:425
+#, fuzzy
+msgid "Min. Track Radius"
+msgstr "Radiws Trac Lleiaf"
+
 #: ../wlib/gtk3lib/ui/layer.ui:449 ../wlib/gtk3lib/ui/layout.ui:536
 msgid "Max Track _Grade (%)"
 msgstr ""
+
+#: ../wlib/gtk3lib/ui/layer.ui:674
+#, fuzzy
+msgid "Change settings for layer"
+msgstr "Newid Synhwyrydd"
+
+#: ../wlib/gtk3lib/ui/layer.ui:712
+#, fuzzy
+msgid "Settings when active"
+msgstr "Gosodiadau pan fyddant yn Gyfredol"
 
 #: ../wlib/gtk3lib/ui/layergroup.ui:154
 msgid "New..."
@@ -17743,6 +18323,11 @@ msgstr ""
 #: ../wlib/gtk3lib/ui/print.ui:382
 msgid "Centerline Below Scale 1:1"
 msgstr ""
+
+#: ../wlib/gtk3lib/ui/print.ui:403
+#, fuzzy
+msgid "Roadbed _Outline"
+msgstr "Amlinelliad gwely ffordd"
 
 #: ../wlib/gtk3lib/ui/print.ui:421 ../wlib/gtk3lib/ui/structure.ui:198
 msgid "Width:"
@@ -18308,6 +18893,35 @@ msgstr ""
 msgid "_Hide window while placing track on layout"
 msgstr ""
 
+#: ../wlib/gtk3lib/unix/ixpaths.c:290
+#, fuzzy, c-format
+msgid "Cannot create %s"
+msgstr "Methu creu %s"
+
+#: ../wlib/gtk3lib/unix/ixpaths.c:291 ../wlib/gtk3lib/unix/ixpaths.c:317
+#: ../wlib/gtk3lib/win32/sysinfo.c:170 ../wlib/gtk3lib/win32/w32paths.c:174
+#: ../wlib/gtk3lib/win32/w32paths.c:187 ../wlib/gtk3lib/win32/w32paths.c:212
+#: ../wlib/gtk3lib/wpref.c:91
+msgid "Exit"
+msgstr "Allanfa"
+
+#: ../wlib/gtk3lib/unix/ixpaths.c:317 ../wlib/gtk3lib/win32/w32paths.c:212
+msgid "HOME is not set"
+msgstr "nid yw HOME wedi'i osod"
+
+#: ../wlib/gtk3lib/win32/sysinfo.c:169 ../wlib/gtk3lib/win32/w32paths.c:173
+#, fuzzy
+msgid "Cannot get user's profile directory"
+msgstr "Methu agor cyfeiriadur:%s"
+
+#: ../wlib/gtk3lib/win32/w32paths.c:186
+#, fuzzy
+msgid "Cannot create user's profile directory"
+msgstr "Methu creu cyfeiriadur: %s - %s"
+
+#~ msgid "Revert to last saved state of layout plan"
+#~ msgstr "Dychwelwch i'r cynllun cynllun cyflwr olaf a arbedwyd"
+
 #~ msgid "Select a track"
 #~ msgstr "Dewiswch drac"
 
@@ -18438,9 +19052,6 @@ msgstr ""
 
 #~ msgid "Rel Angle"
 #~ msgstr "Ongl Rel"
-
-#~ msgid "Line"
-#~ msgstr "Linell"
 
 #~ msgid "Curve End"
 #~ msgstr "Diwedd cromlin"
@@ -18615,9 +19226,6 @@ msgstr ""
 #~ msgid "%0.1fGb"
 #~ msgstr "%0.1fGb"
 
-#~ msgid "Information"
-#~ msgstr "Gwybodaeth"
-
 #~ msgid "Customize"
 #~ msgstr "Addasu"
 
@@ -18725,12 +19333,6 @@ msgstr ""
 
 #~ msgid "Title"
 #~ msgstr "Teitl"
-
-#~ msgid "Select..."
-#~ msgstr "Dewiswch ..."
-
-#~ msgid "Open..."
-#~ msgstr "Ar agor .."
 
 #~ msgid "Room Width"
 #~ msgstr "Lled Ystafell"
@@ -18903,18 +19505,6 @@ msgstr ""
 #~ msgid "TIFF files (*.tiff, *.tif)"
 #~ msgstr "TIFF ffeiliau (*.tiff, *.tif)"
 
-#~ msgid "All files (*)"
-#~ msgstr "Pob Ffeil (*)"
-
-#~ msgid "Warning"
-#~ msgstr "Rhybudd"
-
-#~ msgid "Error"
-#~ msgstr "Gwall"
-
-#~ msgid "_Contents"
-#~ msgstr "Cynnwys"
-
 #~ msgid "_Search for Help on..."
 #~ msgstr "Chwilio am help ar ..."
 
@@ -19028,23 +19618,11 @@ msgstr ""
 #~ msgid "Image files"
 #~ msgstr "Ffeiliau delwedd"
 
-#~ msgid "Font Select"
-#~ msgstr "Ffont dewis"
-
-#~ msgid "Co_mmand Context help"
-#~ msgstr "Cymorth Cyd-destun Gorchymyn"
-
 #~ msgid "Home"
 #~ msgstr "Hafan"
 
 #~ msgid "Contents"
 #~ msgstr "Cynnwys"
-
-#~ msgid "<Empty List>"
-#~ msgstr "<Empty List>"
-
-#~ msgid "%d of %d"
-#~ msgstr "%d i %d"
 
 #~ msgid ""
 #~ "The required configuration files could not be located in the expected "
@@ -19068,12 +19646,6 @@ msgstr ""
 #~ "  /usr/local/share/%s\n"
 #~ "Os nad yw hyn yn bosibl, bydd yr amgylchedd yn newid %s rhaid iddo "
 #~ "gynnwys enw'r cyfeiriadur cywir."
-
-#~ msgid "HOME is not set"
-#~ msgstr "nid yw HOME wedi'i osod"
-
-#~ msgid "Exit"
-#~ msgstr "Allanfa"
 
 #~ msgid "Image file is invalid or cannot be read."
 #~ msgstr "Mae'r ffeil ddelwedd yn annilys neu ni ellir ei darllen."

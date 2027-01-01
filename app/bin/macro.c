@@ -1429,7 +1429,7 @@ static void Playback(void)
 		} else if (strncmp(paramLine, "COMMAND ", 8) == 0) {
 			PlaybackCommand(paramLine, paramLineNum);
 		} else if (strncmp(paramLine, "RESET", 5) == 0) {
-			InfoMessage("Esc Key Pressed");
+			InfoMessage(_("Esc Key Pressed"));
 			ConfirmReset(TRUE);
 		} else if (strncmp(paramLine, "VERSION", 7) == 0) {
 			paramVersion = atol(paramLine + 8);
@@ -1463,7 +1463,7 @@ static void Playback(void)
 				zoom = scale_x;
 			}
 			mainD.scale = zoom;
-			InfoMessage("Zoom Set to %.0f", zoom);
+			InfoMessage(_("Zoom Set to %.0f"), zoom);
 			mainD.orig.x = x;
 			mainD.orig.y = y;
 			SetMainSize();
@@ -1737,7 +1737,7 @@ static wBool_t DemoDlgUpdate(paramGroup_cp pg, int inx, void *valueP)
 static void CreateDemoW(void)
 {
 	char *title = MakeWindowTitle(_("Demo"));
-	demoW = FormCreateDialog(&demoPG, title, N_("_Done"), DemoFinish, NULL, NULL,
+	demoW = FormCreateDialog(&demoPG, title, _("_Done"), DemoFinish, NULL, NULL,
 	                         FALSE, F_RESIZE, DemoDlgUpdate);
 
 	wComboBoxAddValue(demoSpeedL, _("Slowest"), I2VP(0));
@@ -1895,7 +1895,7 @@ static BOOL_T ReadDemo(char *line)
 	}
 	return TRUE;
 error:
-	InputError("Expected 'DEMO \"<Demo Name>\" <File Name>'", TRUE);
+	InputError(_("Expected 'DEMO \"<Demo Name>\" <File Name>'"), TRUE);
 	return FALSE;
 }
 

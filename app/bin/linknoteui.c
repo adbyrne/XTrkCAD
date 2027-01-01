@@ -104,7 +104,7 @@ LinkDlgUpdate(
 			printf( "URL %s is invalid\n", linkNoteData.url );
 			paramData_p p = &linkNotePLs[I_URL];
 			p->bInvalid = TRUE;
-			wTooltipSetText( p->control, "URL is invalid" );
+			wTooltipSetText( p->control, _("URL is invalid") );
 			wControlHilite( p->control, TRUE );
 			return(FALSE);
 		}
@@ -212,7 +212,7 @@ void DescribeLinkNote(track_p trk, char * str, CSIZE_T len)
 
 	DynStringMalloc(&statusLine, 80);
 	DynStringPrintf(&statusLine,
-	                "Weblink (%d) Layer=%d %-.80s (%s)",
+	                _("Weblink (%d) Layer=%d %-.80s (%s)"),
 	                GetTrkIndex(trk),
 	                GetTrkLayer(trk)+1,
 	                xx->noteData.linkData.title,

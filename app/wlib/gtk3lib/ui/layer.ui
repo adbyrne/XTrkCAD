@@ -9,7 +9,7 @@
     <property name="type-hint">dialog</property>
     <child type="action">
       <object class="GtkButton" id="id_cancel">
-        <property name="label">_Cancel</property>
+        <property name="label" translatable="yes">_Cancel</property>
         <property name="use-underline">True</property>
         <property name="visible">True</property>
       </object>
@@ -107,7 +107,7 @@
                             <property name="visible">True</property>
                             <child>
                               <object class="GtkCheckButton">
-                                <property name="label">Map</property>
+                                <property name="label" translatable="yes">Map</property>
                                 <property name="visible">True</property>
                               </object>
                             </child>
@@ -121,7 +121,7 @@
                             <property name="visible">True</property>
                             <child>
                               <object class="GtkCheckButton">
-                                <property name="label">Canvas</property>
+                                <property name="label" translatable="yes">Canvas</property>
                                 <property name="visible">True</property>
                               </object>
                             </child>
@@ -160,7 +160,7 @@
                             <property name="can-focus">True</property>
                             <property name="draw-indicator">True</property>
                             <property name="halign">start</property>
-                            <property name="label">Lock</property>
+                            <property name="label" translatable="yes">Lock</property>
                             <property name="receives-default">False</property>
                             <property name="use-stock">True</property>
                             <property name="visible">True</property>
@@ -188,7 +188,7 @@
                             <property name="draw-indicator">True</property>
                             <property name="halign">start</property>
                             <property name="image-position">right</property>
-                            <property name="label">Module</property>
+                            <property name="label" translatable="yes">Module</property>
                             <property name="receives-default">False</property>
                             <property name="use-stock">True</property>
                             <property name="visible">True</property>
@@ -216,7 +216,7 @@
                             <property name="draw-indicator">True</property>
                             <property name="halign">start</property>
                             <property name="image-position">right</property>
-                            <property name="label">Hide from toolbar</property>
+                            <property name="label" translatable="yes">Hide from toolbar</property>
                             <property name="receives-default">False</property>
                             <property name="use-stock">True</property>
                             <property name="visible">True</property>
@@ -238,7 +238,7 @@
                         <property name="visible">True</property>
                         <child>
                           <object class="GtkCheckButton">
-                            <property name="label">Inherit</property>
+                            <property name="label" translatable="yes">Inherit</property>
                             <property name="visible">True</property>
                           </object>
                           <packing>
@@ -263,7 +263,7 @@
                             <property name="visible">True</property>
                             <child>
                               <object class="GtkCheckButton" id="layerUseColor">
-                                <property name="label">Use Layer Color</property>
+                                <property name="label" translatable="yes">Use Layer Color</property>
                                 <property name="visible">True</property>
                               </object>
                               <packing>
@@ -339,7 +339,7 @@
                 <child type="tab">
                   <object class="GtkLabel">
                     <property name="can-focus">False</property>
-                    <property name="label">View</property>
+                    <property name="label" translatable="yes">View</property>
                     <property name="margin-left">6</property>
                     <property name="margin-right">6</property>
                     <property name="visible">True</property>
@@ -356,7 +356,7 @@
                     <property name="visible">True</property>
                     <child>
                       <object class="GtkLabel">
-                        <property name="label">Scale</property>
+                        <property name="label" translatable="yes">Scale</property>
                         <property name="visible">True</property>
                         <property name="xalign">0.0</property>
                       </object>
@@ -369,7 +369,7 @@
                     </child>
                     <child>
                       <object class="GtkLabel">
-                        <property name="label">Gauge</property>
+                        <property name="label" translatable="yes">Gauge</property>
                         <property name="visible">True</property>
                         <property name="xalign">0.0</property>
                       </object>
@@ -422,7 +422,7 @@
                     </child>
                     <child>
                       <object class="GtkLabel">
-                        <property name="label">Min. Track Radius</property>
+                        <property name="label" translatable="yes">Min. Track Radius</property>
                         <property name="visible">True</property>
                         <property name="xalign">0.0</property>
                       </object>
@@ -475,7 +475,7 @@
                         <property name="visible">True</property>
                         <child>
                           <object class="GtkLabel">
-                            <property name="label">Tie Length</property>
+                            <property name="label" translatable="yes">Tie Length</property>
                             <property name="visible">True</property>
                           </object>
                           <packing>
@@ -484,7 +484,7 @@
                         </child>
                         <child>
                           <object class="GtkLabel">
-                            <property name="label">Width</property>
+                            <property name="label" translatable="yes">Width</property>
                             <property name="visible">True</property>
                           </object>
                           <packing>
@@ -493,7 +493,7 @@
                         </child>
                         <child>
                           <object class="GtkLabel">
-                            <property name="label">Spacing</property>
+                            <property name="label" translatable="yes">Spacing</property>
                             <property name="visible">True</property>
                           </object>
                           <packing>
@@ -545,7 +545,7 @@
                 <child type="tab">
                   <object class="GtkLabel">
                     <property name="can-focus">False</property>
-                    <property name="label">Track</property>
+                    <property name="label" translatable="yes">Track</property>
                     <property name="margin-left">6</property>
                     <property name="margin-right">6</property>
                     <property name="visible">True</property>
@@ -579,7 +579,7 @@
                     </child>
                     <child>
                       <object class="GtkLabel">
-                        <property name="label">Groups</property>
+                        <property name="label" translatable="yes">Groups</property>
                         <property name="visible">True</property>
                       </object>
                       <packing>
@@ -648,7 +648,7 @@
                 <child type="tab">
                   <object class="GtkLabel" id="page3">
                     <property name="can-focus">False</property>
-                    <property name="label">Layers</property>
+                    <property name="label" translatable="yes">Layers</property>
                     <property name="margin-left">6</property>
                     <property name="margin-right">6</property>
                     <property name="visible">True</property>
@@ -671,7 +671,7 @@
                 <child>
                   <object class="GtkLabel">
                     <property name="halign">start</property>
-                    <property name="label">Change settings for layer</property>
+                    <property name="label" translatable="yes">Change settings for layer</property>
                     <property name="valign">center</property>
                     <property name="visible">True</property>
                   </object>
@@ -709,7 +709,7 @@
                 <property name="visible">True</property>
                 <child>
                   <object class="GtkLabel">
-                    <property name="label">Settings when active</property>
+                    <property name="label" translatable="yes">Settings when active</property>
                     <property name="visible">True</property>
                   </object>
                   <packing>

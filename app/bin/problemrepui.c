@@ -97,8 +97,8 @@ ProblemSaveLayout(void)
 		rc = wNoticeWithIcon( NT_WARNING,
 		                      _("Trackplan has to be saved first. " \
 		                        "Do you want to do so now ? "),
-		                      N_("Save Now..."),
-		                      N_("Cancel"));
+		                      _("Save Now..."),
+		                      _("Cancel"));
 
 		if (rc) {
 			DoSave(NULL);

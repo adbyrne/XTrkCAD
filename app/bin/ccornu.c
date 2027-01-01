@@ -1278,10 +1278,10 @@ EXPORT STATUS_T AdjustCornuCurve(
 				Da.selectMidPoint = closest;
 				Da.number_of_points++;
 				CreateCornuAnchor(pos,FALSE);
-				InfoMessage("Pin Point Added");
+				InfoMessage(_("Pin Point Added"));
 			} else {
 				wBeep();
-				InfoMessage("Add Point Is Not on Track");
+				InfoMessage(_("Add Point Is Not on Track"));
 				return C_CONTINUE;
 			}
 		}
@@ -1947,7 +1947,7 @@ STATUS_T CmdCornuModify (track_p trk, wAction_t action, coOrd pos,
 			Da.trk[0] = GetTrkEndTrk( prior, ep0 );
 			if ( Da.trk[0] ==  trk ) {
 				// loop
-				ErrorMessage( "Cornu loop detected" );
+				ErrorMessage( _("Cornu loop detected") );
 				return C_ERROR;
 			}
 			if (Da.trk[0]) { Da.ep[0] = GetEndPtConnectedToMe(Da.trk[0],prior); }
@@ -1978,7 +1978,7 @@ STATUS_T CmdCornuModify (track_p trk, wAction_t action, coOrd pos,
 			Da.trk[1] = GetTrkEndTrk( next, ep1 );
 			if ( Da.trk[1] ==  trk ) {
 				// loop
-				ErrorMessage( "Cornu loop detected" );
+				ErrorMessage( _("Cornu loop detected") );
 				return C_ERROR;
 			}
 			if (Da.trk[1]) { Da.ep[1] = GetEndPtConnectedToMe(Da.trk[1],next); }
@@ -2562,11 +2562,11 @@ STATUS_T CmdCornu( wAction_t action, coOrd pos )
 	case C_MOVE:
 		if (Da.state == NONE) {    //First point not created
 			if (Da.cmdType == cornuCmdCreateTrack || Da.cmdType == cornuCmdHotBar) {
-				InfoMessage("Place 1st end point of Cornu track");
+				InfoMessage(_("Place 1st end point of Cornu track"));
 			} else if (Da.cmdType == cornuJoinTrack) {
 				return C_CONTINUE;
 			} else {
-				InfoMessage("Place 1st end point of Cornu track on unconnected end-point");
+				InfoMessage(_("Place 1st end point of Cornu track on unconnected end-point"));
 			}
 			return C_CONTINUE;
 		}

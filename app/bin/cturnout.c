@@ -174,7 +174,7 @@ EXPORT turnoutInfo_t* CreateNewTurnout(
 	SetParamPaths( to, paths );
 	to->paramFileIndex = curParamFileIndex;
 	if (curParamFileIndex == PARAM_CUSTOM) {
-		to->contentsLabel = MyStrdup("Custom Turnouts");
+		to->contentsLabel = MyStrdup(_("Custom Turnouts"));
 	} else {
 		to->contentsLabel = curSubContents;
 	}
@@ -350,7 +350,7 @@ EXPORT wIndex_t CheckPaths(
 		for (int inx = 0; inx < segCnt; inx++) {
 			if (IsSegTrack(&segs[inx])) {
 				if ( inx > MAX_PATH_SEGS ) {
-					InputError("Too many segments %d in Turnout definition %s", FALSE, inx + 1,
+					InputError(_("Too many segments %d in Turnout definition %s"), FALSE, inx + 1,
 					           PutTitle(sTitle));
 					return -1;
 				}

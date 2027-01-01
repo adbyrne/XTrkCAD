@@ -1577,7 +1577,7 @@ track_p NewCornuTrack(coOrd pos[2], coOrd center[2],ANGLE_T angle[2],
 
 	if (!FixUpCornu0(solved.pos,solved.c,solved.a,solved.r, &solved)) {
 		FreeCornuSegs( &solved.arcSegs );
-		ErrorMessage("Create Cornu Failed");
+		ErrorMessage(_("Create Cornu Failed"));
 		return NULL;
 	}
 

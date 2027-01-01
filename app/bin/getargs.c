@@ -72,7 +72,7 @@ EXPORT int InputError(
 		return FALSE;
 	}
 
-	mp += sprintf( message, "INPUT ERROR: %s:%d\n",
+	mp += sprintf( message, _("INPUT ERROR: %s:%d\n"),
 	               paramFileName, paramLineNum );
 	va_start( ap, showLine );
 	mp += vsprintf( mp, msg, ap );
@@ -162,14 +162,14 @@ EXPORT BOOL_T GetArgs(
 	for ( ; sError==NULL && *format; format++ ) {
 		while (isspace((unsigned char)*cp)) { cp++; }
 		if (!*cp && strchr( "XZYzc", *format ) == NULL ) {
-			sError = "EOL unexpected";
+			sError = _("EOL unexpected");
 			break;
 		}
 		switch (*format) {
 		case '0':
 			(void)strtol( cp, &cq, 10 );
 			if (cp == cq) {
-				sError = "%s: expected integer";
+				sError = _("%s: expected integer");
 				break;
 			}
 			cp = cq;
@@ -191,7 +191,7 @@ EXPORT BOOL_T GetArgs(
 			pi = va_arg( ap, int * );
 			*pi = (int)strtol( cp, &cq, 10 );
 			if (cp == cq) {
-				sError = "%s: expected integer";
+				sError = _("%s: expected integer");
 				break;
 			}
 			cp = cq;
@@ -200,7 +200,7 @@ EXPORT BOOL_T GetArgs(
 			pf = va_arg( ap, FLOAT_T * );
 			*pf = (FLOAT_T)strtol( cp, &cq, 10 );
 			if (cp == cq) {
-				sError = "%s: expected integer";
+				sError = _("%s: expected integer");
 				break;
 			}
 			if (*cq == '.') {
@@ -214,7 +214,7 @@ EXPORT BOOL_T GetArgs(
 			pul = va_arg( ap, unsigned long * );
 			*pul = strtoul( cp, &cq, 10 );
 			if (cp == cq) {
-				sError = "%s: expected integer";
+				sError = _("%s: expected integer");
 				break;
 			}
 			cp = cq;
@@ -223,7 +223,7 @@ EXPORT BOOL_T GetArgs(
 			pl = va_arg( ap, long * );
 			*pl = strtol( cp, &cq, 10 );
 			if (cp == cq) {
-				sError = "%s: expected integer";
+				sError = _("%s: expected integer");
 				break;
 			}
 			cp = cq;
@@ -232,7 +232,7 @@ EXPORT BOOL_T GetArgs(
 			pf = va_arg( ap, FLOAT_T * );
 			*pf = strtod( cp, &cq );
 			if (cp == cq) {
-				sError = "%s: expected float";
+				sError = _("%s: expected float");
 				break;
 			}
 			cp = cq;
@@ -245,13 +245,13 @@ EXPORT BOOL_T GetArgs(
 			pp = va_arg( ap, coOrd * );
 			p.x = strtod( cp, &cq );
 			if (cp == cq) {
-				sError = "%s: expected float";
+				sError = _("%s: expected float");
 				break;
 			}
 			cp = cq;
 			p.y = strtod( cp, &cq );
 			if (cp == cq) {
-				sError = "%s: expected float";
+				sError = _("%s: expected float");
 				break;
 			}
 			cp = cq;
@@ -274,7 +274,7 @@ EXPORT BOOL_T GetArgs(
 			ps0 = ps;
 			while (*cp && !isspace((unsigned char)*cp)) {
 				if ((size_t)(ps - ps0) >= maxLen) {
-					sError = "%s: value too long";
+					sError = _("%s: value too long");
 					break;
 				}
 				*ps++ = *cp++;

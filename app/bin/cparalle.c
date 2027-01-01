@@ -326,7 +326,7 @@ EXPORT void InitCmdParallel( wMenu_p menu )
 	               IC_STICKY|IC_POPUP|IC_WANT_MOVE, ACCL_PARALLEL, I2VP(0) );
 	AddMenuButton( menu, CmdParallel, "cmdParallelLine", _("Parallel Line"),
 	               CreateToolbarIconFromResource("parallel-line.png"), LEVEL0_50,
-	               IC_STICKY|IC_POPUP|IC_WANT_MOVE, ACCL_PARALLEL, I2VP(1) );
+	               IC_STICKY|IC_POPUP|IC_WANT_MOVE, ACCL_PARALLELLINE, I2VP(1) );
 	ButtonGroupEnd();
 	FormRegister( &parTrackPG );
 	FormRegister(&parLinePG);

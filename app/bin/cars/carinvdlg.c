@@ -1230,7 +1230,7 @@ CreateItemFromCsv(tabString_t *tabs, long *dlgIndex,
 	if (dim.carLength <= 0 || dim.carWidth <= 0 || dim.coupledLength <= 0
 	    || dim.truckCenter <= 0) {
 		char buffer[ SMALL_STRING_LEN];
-		snprintf(buffer, SMALL_STRING_LEN, N_("Dimensions must be greater than 0"));
+		snprintf(buffer, SMALL_STRING_LEN, _("Dimensions must be greater than 0"));
 		int rc = NoticeMessage(MSG_CARIMP_MISSING_DIMS, _("Yes"), _("No"), buffer);
 		if (rc <= 0) {
 			return NULL;
@@ -1405,7 +1405,7 @@ static void SaveText(void * unused)
 {
 	if (carInvSaveText_fs == NULL)
 		carInvSaveText_fs = wFilSelCreate(mainW, FS_SAVE, 0, _("List Cars"),
-		                                  "Text (*.txt)|*.txt", CarInvSaveText, NULL);
+		                                  _("Text (*.txt)|*.txt"), CarInvSaveText, NULL);
 	wFilSelect(carInvSaveText_fs, GetCurrentPath(CARSPATHKEY));
 }
 

@@ -24,14 +24,15 @@
 #include "i18n.h"
 
 
-#define  HELPERRORTEXT 			"Help Error - help information cannot be found.\n" \
-								"The help information you requested cannot be shown.\n" \
-								"Usually this is an installation problem. Make sure that a default browser" \
-                                " is configured and that XTrackCAD and the included " \
-								"HTML files are installed properly.\n" \
-                                "The expected location of the files is %s." \
-								"\nAlso make sure that the user has sufficient access rights to read these" \
- 								"files."
+#define HELPERRORTEXT \
+	N_("Help Error - help information cannot be found.\n" \
+	   "The help information you requested cannot be shown.\n" \
+	   "Usually this is an installation problem. Make sure that a default " \
+	   "browser is configured and that XTrackCAD and the included HTML " \
+	   "files are installed properly.\n" \
+	   "The expected location of the files is %s.\n" \
+	   "Also make sure that the user has sufficient access rights to read " \
+	   "these files.")
 
 /**
  * Create a fully qualified url from a topic
@@ -73,7 +74,7 @@ void wHelp(const char * topic)
 	if (rc) {
 		GString* errorText = g_string_new("");
 
-		g_string_printf(errorText, HELPERRORTEXT, url);
+		g_string_printf(errorText, _(HELPERRORTEXT), url);
 		wNotice(errorText->str, _("Cancel"), NULL);
 
 		g_string_free(errorText, TRUE);

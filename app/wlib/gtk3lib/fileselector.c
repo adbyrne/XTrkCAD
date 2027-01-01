@@ -126,11 +126,11 @@ CreateFilters(struct wFilSel_t* fileSelect, const char* filterPattern)
 	fileSelect->filters = g_ptr_array_new_with_free_func(g_object_unref);
 
 	if (fileSelect->opt & FSO_PICTURES) {
-		GtkFileFilter *filter = NewFilter("Supported Image Formats");
+		GtkFileFilter *filter = NewFilter(_("Supported Image Formats"));
 		gtk_file_filter_add_pixbuf_formats(filter);
 		g_ptr_array_add(fileSelect->filters, filter);
 
-		filter = NewFilter("All files");
+		filter = NewFilter(_("All files"));
 		gtk_file_filter_add_pattern(filter, "*");
 		g_ptr_array_add(fileSelect->filters, filter);
 		return;
@@ -451,8 +451,8 @@ int wFilSelect( struct wFilSel_t * fs, const char * dirName )
 		             NULL,
 		             (fs->mode == FS_LOAD ? GTK_FILE_CHOOSER_ACTION_OPEN :
 		              GTK_FILE_CHOOSER_ACTION_SAVE),
-		             (fs->mode == FS_LOAD ? ("Open") : ("Save")),
-		             ("Cancel"));
+		             (fs->mode == FS_LOAD ? _("Open") : _("Save")),
+		             _("Cancel"));
 
 		if (fs->window == NULL) {
 			abort();

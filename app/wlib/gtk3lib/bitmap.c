@@ -29,6 +29,7 @@
 #include <gtk/gtk.h>
 #include <gdk/gdk.h>
 #include "gtkint.h"
+#include "i18n.h"
 
 #include "xtrkcad-config.h"
 
@@ -147,7 +148,7 @@ CheckFileFormat(const char* fileName)
 	}
 
 	if (!writeFormat) {
-		wNoticeWithIcon(NT_ERROR, "WriteBitMap: invalid file format!", "Ok", NULL);
+		wNoticeWithIcon(NT_ERROR, _("WriteBitMap: invalid file format!"), _("Ok"), NULL);
 	}
 
 	return(writeFormat);
@@ -178,7 +179,7 @@ wBool_t wBitmapWriteFile(wControl_p drawingControl, const char* fileName)
 	                                     drawArea->height);
 
 	if (!pixbuf) {
-		wNoticeWithIcon(NT_ERROR, "WriteBitMap: pixbuf_get failed", "Ok", NULL);
+		wNoticeWithIcon(NT_ERROR, _("WriteBitMap: pixbuf_get failed"), _("Ok"), NULL);
 		return FALSE;
 	}
 
@@ -189,7 +190,7 @@ wBool_t wBitmapWriteFile(wControl_p drawingControl, const char* fileName)
 		if (error) {
 			g_error_free(error);
 		}
-		wNoticeWithIcon(NT_ERROR, "WriteBitMap: pixbuf_save failed", "Ok", NULL);
+		wNoticeWithIcon(NT_ERROR, _("WriteBitMap: pixbuf_save failed"), _("Ok"), NULL);
 		return FALSE;
 	}
 
@@ -219,12 +220,12 @@ wBitmapCreate(wWinPix_t w, wWinPix_t h, int arg)
 	if (arg & EXPORTBITMAP) {
 		draw->surface = cairo_image_surface_create(CAIRO_FORMAT_ARGB32, w, h);
 		if (draw->surface == NULL) {
-			wNoticeWithIcon(NT_ERROR, "image_ surface_create failed", "Ok", NULL);
+			wNoticeWithIcon(NT_ERROR, _("image_ surface_create failed"), _("Ok"), NULL);
 			return NULL;
 		}
 		draw->cr = cairo_create(draw->surface);
 		if (draw->cr == NULL) {
-			wNoticeWithIcon(NT_ERROR, "image_ surface_create failed", "Ok", NULL);
+			wNoticeWithIcon(NT_ERROR, _("image_ surface_create failed"), _("Ok"), NULL);
 			return NULL;
 		}
 		draw->drawDestination = EXPORTBITMAP;

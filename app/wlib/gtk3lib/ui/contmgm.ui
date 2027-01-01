@@ -31,7 +31,7 @@
       <object class="GtkButton" id="id_ok">
         <property name="use-underline">True</property>
         <property name="can-default">True</property>
-        <property name="label">_Done</property>
+        <property name="label" translatable="yes">_Done</property>
         <property name="visible">True</property>
       </object>
     </child>

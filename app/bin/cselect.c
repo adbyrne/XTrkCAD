@@ -2268,7 +2268,7 @@ static STATUS_T CmdRotate(
 			}
 
 			InfoMessage( _("Angle %0.3f %s"), fabs(diff_angle),
-			             clockwise?"Clockwise":"Counter-Clockwise" );
+			             clockwise?_("Clockwise"):_("Counter-Clockwise") );
 			wFlush();
 			drawEnable = TRUE;
 		} else {

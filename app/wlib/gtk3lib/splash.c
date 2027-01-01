@@ -28,6 +28,7 @@
 #include <gtk/gtk.h>
 
 #include "gtkint.h"
+#include "i18n.h"
 
 #include "xtrkcad-config.h"
 
@@ -90,7 +91,7 @@ wCreateSplash(char *appName, char *appVer)
 	gtk_label_set_justify(GTK_LABEL(label), GTK_JUSTIFY_FILL);
 	gtk_label_set_selectable(GTK_LABEL(label), FALSE);
 
-	message = GTK_LABEL(gtk_label_new("Application is starting..."));
+	message = GTK_LABEL(gtk_label_new(_("Application is starting...")));
 	gtk_widget_show(GTK_WIDGET(message));
 	gtk_grid_attach_next_to(GTK_GRID(grid), GTK_WIDGET(message), label,
 	                        GTK_POS_BOTTOM, 1, 1);

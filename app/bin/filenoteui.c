@@ -33,7 +33,7 @@
 
 #define MYMIN(x, y) (((x) < (y)) ? (x) : (y))
 
-#define DOCUMENTFILEPATTERN "All Files (*.*)|*.*"
+#define DOCUMENTFILEPATTERN N_("All Files (*.*)|*.*")
 #define DOCUMENTPATHKEY "document"
 
 struct {
@@ -138,7 +138,7 @@ static void NoteFileBrowse(void * junk)
 	// A file selector can't be destroyed: create it once
 	if (documentFile_fs == NULL) {
 		documentFile_fs = wFilSelCreate(mainW, FS_LOAD, 0, _("Add Document"),
-		                                DOCUMENTFILEPATTERN, LoadDocumentFile, NULL);
+		                                _(DOCUMENTFILEPATTERN), LoadDocumentFile, NULL);
 	}
 
 	wFilSelect(documentFile_fs, GetCurrentPath(DOCUMENTPATHKEY));
@@ -194,7 +194,7 @@ FileDlgUpdate(
 		if (!IsFileValid(fileNoteData.path)) {
 			paramData_p p = &fileNotePLs[I_PATH];
 			p->bInvalid = TRUE;
-			wTooltipSetText( p->control, "Document path is invalid" );
+			wTooltipSetText( p->control, _("Document path is invalid") );
 			wControlHilite(  p->control, TRUE );
 			return(FALSE);
 		}

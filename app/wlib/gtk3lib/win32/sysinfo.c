@@ -30,6 +30,7 @@
 #include <Shlwapi.h>
 
 #include <wlib.h>
+#include "i18n.h"
 
 #include <gtk/gtk.h>
 
@@ -165,7 +166,8 @@ const char* wGetUserHomeRootDir(void)
 	static char profileDir[MAX_PATH + 1];
 
 	if (SHGetSpecialFolderPath(NULL, profileDir, CSIDL_PROFILE, 0) == 0) {
-		wNoticeWithIcon(NT_ERROR, "Cannot get user's profile directory", "Exit", NULL);
+		wNoticeWithIcon(NT_ERROR, _("Cannot get user's profile directory"),
+		                _("Exit"), NULL);
 		wExit(0);
 		return(NULL);
 	} else {

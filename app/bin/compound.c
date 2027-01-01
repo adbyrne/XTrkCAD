@@ -1676,13 +1676,13 @@ BOOL_T ReadCompound(
 	}
 	if ( trkType == T_TURNOUT ) {
 		if ( TempEndPtsCount() <= 0 ) {
-			InputError( "Turnout defn without EndPoints", TRUE );
+			InputError( _("Turnout defn without EndPoints"), TRUE );
 			CleanSegs( &segs_da );
 			MyFree( title );
 			return FALSE;
 		}
 		if ( pathCnt <= 1 ) {
-			InputError( "Turnout defn without a Path", TRUE );
+			InputError( _("Turnout defn without a Path"), TRUE );
 			CleanSegs( &segs_da );
 			MyFree( title );
 			return FALSE;
@@ -1739,7 +1739,7 @@ BOOL_T ReadCompound(
 			}
 
 		} else {
-			InputError("Unknown special case", TRUE);
+			InputError(_("Unknown special case"), TRUE);
 			return FALSE;
 		}
 	}

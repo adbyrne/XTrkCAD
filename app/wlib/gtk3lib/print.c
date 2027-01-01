@@ -850,7 +850,7 @@ wBool_t wPrintDocRun(void)
 		        gtk_message_dialog_new(GTK_WINDOW(wlibAppWinGetMain()),
 		                               GTK_DIALOG_DESTROY_WITH_PARENT,
 		                               GTK_MESSAGE_ERROR, GTK_BUTTONS_CLOSE,
-		                               "%s", err ? err->message : "print error");
+		                               "%s", err ? err->message : _("print error"));
 		gtk_dialog_run(GTK_DIALOG(dialog));
 		gtk_widget_destroy(dialog);
 		if (err) {

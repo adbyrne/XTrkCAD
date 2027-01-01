@@ -242,7 +242,7 @@ static wBool_t EasementDlgUpdate(
 static void DoEasement( void * unused )
 {
 	if (easementW == NULL) {
-		easementW = FormCreateDialog( &easementPG, MakeWindowTitle(N_("Easement")),
+		easementW = FormCreateDialog( &easementPG, MakeWindowTitle(_("Easement")),
 		                              _("Ok"), EasementOk,
 		                              NULL, NULL,
 		                              TRUE, 0, EasementDlgUpdate );

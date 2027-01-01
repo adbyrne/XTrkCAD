@@ -40,7 +40,7 @@
                   <object class="GtkEntry" id="marginT">
                     <property name="halign">center</property>
                     <property name="input-purpose">number</property>
-                    <property name="placeholder-text">Top</property>
+                    <property name="placeholder-text" translatable="yes">Top</property>
                     <property name="visible">True</property>
                     <property name="width-chars">6</property>
                   </object>
@@ -63,7 +63,7 @@
                   <object class="GtkEntry" id="marginL">
                     <property name="halign">center</property>
                     <property name="input-purpose">number</property>
-                    <property name="placeholder-text">Left</property>
+                    <property name="placeholder-text" translatable="yes">Left</property>
                     <property name="visible">True</property>
                     <property name="width-chars">6</property>
                   </object>
@@ -75,7 +75,7 @@
                 <child>
                   <object class="GtkLabel">
                     <property name="hexpand">True</property>
-                    <property name="label">Page</property>
+                    <property name="label" translatable="yes">Page</property>
                     <property name="vexpand">True</property>
                     <property name="visible">True</property>
                     <property name="width-chars">10</property>
@@ -92,7 +92,7 @@
                   <object class="GtkEntry" id="marginR">
                     <property name="halign">center</property>
                     <property name="input-purpose">number</property>
-                    <property name="placeholder-text">Right</property>
+                    <property name="placeholder-text" translatable="yes">Right</property>
                     <property name="visible">True</property>
                     <property name="width-chars">6</property>
                   </object>
@@ -115,7 +115,7 @@
                   <object class="GtkEntry" id="marginB">
                     <property name="halign">center</property>
                     <property name="input-purpose">number</property>
-                    <property name="placeholder-text">Bottom</property>
+                    <property name="placeholder-text" translatable="yes">Bottom</property>
                     <property name="visible">True</property>
                     <property name="width-chars">6</property>
                   </object>

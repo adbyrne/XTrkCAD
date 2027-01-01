@@ -27,6 +27,7 @@
 #include <string.h>
 
 #include "include/dlayergroup.h"
+#include "i18n.h"
 
 typedef struct {
 	char name[LAYERGROUP_NAME_SIZE];
@@ -329,7 +330,7 @@ void LayerGroupNamesForLayer(int layerIdx, char *buf, size_t bufSize)
 	}
 
 	if (!found) {
-		snprintf(buf, bufSize, "(none)");
+		snprintf(buf, bufSize, "%s", _("(none)"));
 	}
 }
 

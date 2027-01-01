@@ -169,7 +169,7 @@ static STATUS_T CmdStraight( wAction_t action, coOrd pos )
 		} else { SnapPos( &pos ); }
 		dist=FindDistance( Dl.pos0, pos );
 		if (dist <= minLength) {
-			ErrorMessage( MSG_TRK_TOO_SHORT, "Straight ", PutDim(fabs(minLength-dist)) );
+			ErrorMessage( MSG_TRK_TOO_SHORT, _("Straight "), PutDim(fabs(minLength-dist)) );
 			return C_TERMINATE;
 		}
 		UndoStart( _("Create Straight Track"), "newStraight" );

@@ -855,7 +855,7 @@ EXPORT wControl_p wMain(int argc, char * argv[])
 			wDrawDoTempDraw = FALSE;
 			break;
 		case ':':
-			NoticeMessage("Missing parameter for %s", _("Ok"), NULL,
+			NoticeMessage(_("Missing parameter for %s"), _("Ok"), NULL,
 			              argv[optind - 1]);
 			exit(1);
 			break;
@@ -958,7 +958,7 @@ EXPORT wControl_p wMain(int argc, char * argv[])
 	wSetSplashInfo(_("Initializing commands"));
 	LOG1(log_init, ( "FormInit\n" ))
 	FormInit();
-	wSetSplashInfo("Scale Init...");
+	wSetSplashInfo(_("Scale Init..."));
 	LOG1(log_init, ( "ScaleInit\n" ))
 	ScaleInit();
 	LOG1(log_init, ( "initTrkTrack\n" ))

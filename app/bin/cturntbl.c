@@ -639,7 +639,7 @@ static STATUS_T ModifyTurntable( track_p trk, wAction_t action, coOrd pos )
 			ErrorMessage( MSG_POINT_INSIDE_TURNTABLE );
 		} else if ( (r-ttRadius) <= minLength ) {
 			if (action == C_MOVE) {
-				ErrorMessage( MSG_TRK_TOO_SHORT, "Stall ",
+				ErrorMessage( MSG_TRK_TOO_SHORT, _("Stall "),
 				              PutDim(fabs(minLength-(r-ttRadius))) );
 			}
 		} else {

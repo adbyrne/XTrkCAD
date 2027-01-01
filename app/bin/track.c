@@ -809,7 +809,7 @@ EXPORT void SetEndPts( track_p trk, EPINX_T cnt )
 {
 	LOG1( log_readTracks, ( "SetEndPts( T%d, %d )\n", trk->index, cnt ) )
 	if (cnt > 0 && TempEndPtsCount() != cnt) {
-		InputError( "Incorrect number of End Points for track, read %d, expected %d.\n",
+		InputError( _("Incorrect number of End Points for track, read %d, expected %d.\n"),
 		            FALSE, TempEndPtsCount(), cnt );
 		return;
 	}
