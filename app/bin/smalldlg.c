@@ -201,7 +201,7 @@ void ShowTip( void * flagsVP )
 
 /*--------------------------------------------------------------------*/
 
-#define ABOUT_TEXT DESCRIPTION \
+#define ABOUT_TEXT \
 		"\n\nXTrackCAD is Copyright 2003 by Sillub Technology and 2017-2026" \
 		" by the XTrackCAD developers.\n" \
 		"\nIcons by: Tango Desktop Project (http://tango.freedesktop.org)\n" \
@@ -250,9 +250,10 @@ void CreateAboutW(void *ptr)
 		FormRegister(&aboutPG);
 		aboutW = FormCreateDialog(&aboutPG, MakeWindowTitle(_("About")),
 		                          NULL, NULL,
-		                          "Close", FormCancel_Current,
+		                          _("Close"), FormCancel_Current,
 		                          FALSE, F_TOP | F_CENTER, NULL);
 		wMessageSetValue(aboutPLs[I_ABOUTVERSION].control, sAboutProd);
+		wTextAppend(COPYRIGHT_T, _(DESCRIPTION));
 		wTextAppend(COPYRIGHT_T, ABOUT_TEXT);
 	}
 

@@ -129,12 +129,12 @@ static STATUS_T CmdAngle( wAction_t action, coOrd pos )
 		case AN_ON:
 			An.pos0 = An.pos1 = An.pos2 = pos;
 			An.state = AN_FIRST;
-			InfoMessage( "Drag out base line" );
+			InfoMessage( _("Drag out base line") );
 			break;
 		case AN_FIRST:
 			An.pos2 = pos;
 			An.state = AN_SECOND;
-			InfoMessage( "Drag Angle" );
+			InfoMessage( _("Drag Angle") );
 			break;
 		default:
 			if ( log_cruler < 0 ) { log_cruler = LogFindIndex( "cruler" ); }
@@ -167,10 +167,10 @@ static STATUS_T CmdAngle( wAction_t action, coOrd pos )
 		default:;
 		}
 		if (An.state == AN_FIRST) {
-			InfoMessage( "Base Angle %0.3f",FindAngle(An.pos0,An.pos1));
+			InfoMessage( _("Base Angle %0.3f"),FindAngle(An.pos0,An.pos1));
 		}
 		if (An.state == AN_SECOND)
-			InfoMessage( "Base Angle %0.3f, Relative Angle %0.3f",FindAngle(An.pos0,
+			InfoMessage( _("Base Angle %0.3f, Relative Angle %0.3f"),FindAngle(An.pos0,
 			                An.pos1),
 			             fabs(DifferenceBetweenAngles(FindAngle(An.pos0,An.pos1),FindAngle(An.pos0,
 			                             An.pos2))));
@@ -231,7 +231,7 @@ STATUS_T ModifyProtractor(
 		} else if (An.modifyingEnd == 2) {
 			An.pos2 = pos;
 		}
-		InfoMessage( "Base Angle %0.3f, Relative Angle %0.3f",FindAngle(An.pos0,
+		InfoMessage( _("Base Angle %0.3f, Relative Angle %0.3f"),FindAngle(An.pos0,
 		                An.pos1),
 		             fabs(DifferenceBetweenAngles(FindAngle(An.pos0,An.pos1),FindAngle(An.pos0,
 		                             An.pos2))));

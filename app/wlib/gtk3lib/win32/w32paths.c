@@ -106,12 +106,13 @@ wGetAppLibDir(void)
 	if (!g_file_test(appLibDir, G_FILE_TEST_IS_DIR)) {
 		gchar *msg;
 
+		// not translated: the locale directory is found through this one
 		msg = g_strdup_printf(
-		              _("The required configuration files could not be located in "
-		                "the expected location:\n\n  %s\n\n"
-		                "Usually this is an installation problem. If you built "
-		                "XTrackCAD yourself, install it with cmake --install and "
-		                "run the installed program."),
+		              "The required configuration files could not be located in "
+		              "the expected location:\n\n  %s\n\n"
+		              "Usually this is an installation problem. If you built "
+		              "XTrackCAD yourself, install it with cmake --install and "
+		              "run the installed program.",
 		              appLibDir);
 		fprintf(stderr, "%s\n", msg);
 		wNoticeWithIcon(NT_ERROR, msg, _("Ok"), NULL);
@@ -169,7 +170,8 @@ const char* wGetAppWorkDir(void)
 
 	if(SHGetFolderPath(NULL, CSIDL_APPDATA, NULL, SHGFP_TYPE_CURRENT,
 	                   tempDir) != S_OK) {
-		wNoticeWithIcon(NT_ERROR, "Cannot get user's profile directory", "Exit", NULL);
+		wNoticeWithIcon(NT_ERROR, _("Cannot get user's profile directory"),
+		                _("Exit"), NULL);
 		wExit(1);
 	} else {
 		// every pre-release shares one work directory (Development Issues #94)
@@ -181,8 +183,8 @@ const char* wGetAppWorkDir(void)
 
 		if (!g_file_test(appWorkDir, G_FILE_TEST_IS_DIR )) {
 			if (g_mkdir(appWorkDir, 0x666)) {
-				wNoticeWithIcon(NT_ERROR, "Cannot create user's profile directory", "Exit",
-				                NULL);
+				wNoticeWithIcon(NT_ERROR, _("Cannot create user's profile directory"),
+				                _("Exit"), NULL);
 				wExit(1);
 			}
 		}

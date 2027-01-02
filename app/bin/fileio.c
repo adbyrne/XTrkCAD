@@ -306,7 +306,7 @@ EXPORT void SyntaxError(
         wIndex_t actual,
         wIndex_t expected )
 {
-	InputError( "%s scan returned %d (expected %d)",
+	InputError( _("%s scan returned %d (expected %d)"),
 	            TRUE, event, actual, expected );
 }
 
@@ -511,7 +511,7 @@ BOOL_T ReadTrackFile(
 		paramLineNum++;
 		if (strlen(paramLine) == (sizeof paramLine) -1 &&
 		    paramLine[(sizeof paramLine)-1] != '\n') {
-			ret = InputError( "Line too long", TRUE );
+			ret = InputError( _("Line too long"), TRUE );
 			if ( !ret ) {
 				break;
 			}
@@ -554,7 +554,7 @@ BOOL_T ReadTrackFile(
 				break;
 			}
 		} else if (!full) {
-			ret = InputError( "unknown command", TRUE );
+			ret = InputError( _("unknown command"), TRUE );
 			if ( !ret ) {
 				break;
 			}
@@ -568,14 +568,14 @@ BOOL_T ReadTrackFile(
 				/*wFloatSetValue( roomSizeXPD.control, PutDim(roomSize.x) );*/
 				/*wFloatSetValue( roomSizeYPD.control, PutDim(roomSize.y) );*/
 			} else {
-				ret = InputError( "ROOMSIZE: bad value", TRUE );
+				ret = InputError( _("ROOMSIZE: bad value"), TRUE );
 				if ( !ret ) {
 					break;
 				}
 			}
 		} else if (strncmp( paramLine, "SCALE ", 6 ) == 0) {
 			if ( !DoSetScale( paramLine+6 ) ) {
-				ret = InputError( "SCALE: bad value", TRUE );
+				ret = InputError( _("SCALE: bad value"), TRUE );
 				if ( !ret ) {
 					break;
 				}

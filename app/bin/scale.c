@@ -32,6 +32,7 @@
 #include "track.h"
 #include "cselect.h"
 #include "common-ui.h"
+#include "include/stringxtc.h"
 
 /****************************************************************************
  *
@@ -132,7 +133,7 @@ static scaleInfo_p GetScaleInfo( SCALEINX_T scaleInx )
 	}
 	// Bad index
 	altScaleInx = GetLayoutCurScale();
-	int rc = NoticeMessage( MSG_BAD_SCALE_INDEX, curScaleName, "Unknown",
+	int rc = NoticeMessage( MSG_BAD_SCALE_INDEX, curScaleName, _("Unknown"),
 	                        scaleInx, curScaleName );
 	if ( rc == 1 ) {
 		// User ok with using layout scale
@@ -580,7 +581,7 @@ static BOOL_T DoSetScaleDesc( SCALEINX_T scaleInx )
 		         scaleInfo(scaleInx).ratio );
 		scaleDescP->scaleDescStr = MyStrdup( buf );
 
-		sprintf( buf, "Standard (%.1fmm)", scaleInfo(scaleInx).gauge*25.4 );
+		sprintf( buf, _("Standard (%.1fmm)"), scaleInfo(scaleInx).gauge*25.4 );
 
 	} else {
 		/* if yes, is this a new gauge to the scale? */
@@ -686,7 +687,7 @@ static BOOL_T AddScaleFit(
 	} else if (strcmp(type,"CAR")==0) {
 		s->type = FIT_CAR;
 	} else {
-		InputError( "Invalid SCALEFIT type %s", TRUE, type );
+		InputError( _("Invalid SCALEFIT type %s"), TRUE, type );
 		return FALSE;
 	}
 	if (strcmp(result,"COMPATIBLE")==0) {
@@ -694,7 +695,7 @@ static BOOL_T AddScaleFit(
 	} else if (strcmp(result,"EXACT")==0) {
 		s->result = FIT_EXACT;
 	} else {
-		InputError( "Invalid SCALEFIT result %s", TRUE, result );
+		InputError( _("Invalid SCALEFIT result %s"), TRUE, result );
 		return FALSE;
 	}
 
@@ -848,8 +849,8 @@ static void ScaleChange( long changes )
  *
  */
 
-static char rescaleFromScaleStr[20];
-static char rescaleFromGaugeStr[20];
+static char rescaleFromScaleStr[STR_SHORT_SIZE];
+static char rescaleFromGaugeStr[STR_SHORT_SIZE];
 
 static long rescaleMode;
 static wIndex_t rescaleFromScaleInx;
@@ -1127,22 +1128,27 @@ EXPORT void DoRescale( void * unused )
 		strcpy( rescaleFromScaleStr, "*" );
 		strcpy( rescaleFromGaugeStr, "" );
 	} else if ( SCALE_MULTI == rescaleFromScaleInx ) {
-		strcpy( rescaleFromScaleStr, "Multi-Scale" );
+		strscpy( rescaleFromScaleStr, _("Multi-Scale"),
+		         sizeof rescaleFromScaleStr );
 		strcpy( rescaleFromGaugeStr, "" );
 		strcpy( rescaleFromGaugeStr, "" );
 	} else if ( SCALE_UNKNOWN == rescaleFromScaleInx ) {
-		strcpy( rescaleFromScaleStr, "Unknown" );
+		strscpy( rescaleFromScaleStr, _("Unknown"),
+		         sizeof rescaleFromScaleStr );
 		strcpy( rescaleFromGaugeStr, "" );
 	} else {
 		scaleDesc_t* scaleDescP = &scaleDesc(rescaleFromScaleInx);
-		strcpy( rescaleFromScaleStr, scaleDescP->scaleDescStr );
+		strscpy( rescaleFromScaleStr, scaleDescP->scaleDescStr,
+		         sizeof rescaleFromScaleStr );
 		CHECK( SCALE_ANY != rescaleFromGaugeInx );
 		if ( SCALE_MULTI == rescaleFromGaugeInx ) {
-			strcpy( rescaleFromGaugeStr, "Multi-Gauge" );
+			strscpy( rescaleFromGaugeStr, _("Multi-Gauge"),
+			         sizeof rescaleFromGaugeStr );
 		} else {
 			gaugeInfo_p gaugeInfoP = &(DYNARR_N(gaugeInfo_t, scaleDescP->gauges_da,
 			                                    rescaleFromGaugeInx));
-			strcpy( rescaleFromGaugeStr, gaugeInfoP->gaugeStr );
+			strscpy( rescaleFromGaugeStr, gaugeInfoP->gaugeStr,
+			         sizeof rescaleFromGaugeStr );
 		}
 	}
 

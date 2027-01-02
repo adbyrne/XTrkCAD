@@ -396,7 +396,7 @@ EXPORT STATUS_T CreateCurve(
 					                pos )*cos(D2R(angle2)) );
 					Da.pos1 = pos;
 				} else {
-					ErrorMessage( MSG_TRK_TOO_SHORT, "Curved ", PutDim(0.0) );
+					ErrorMessage( MSG_TRK_TOO_SHORT, _("Curved "), PutDim(0.0) );
 					return C_TERMINATE;
 				}
 			} else  if (mode == crvCmdFromTangent) {
@@ -413,7 +413,7 @@ EXPORT STATUS_T CreateCurve(
 				Da.pos1 = pos;
 			}
 			if (FindDistance(Da.pos0,Da.pos1)<minLength) {
-				ErrorMessage( MSG_TRK_TOO_SHORT, "Curved ", PutDim(FindDistance(Da.pos0,
+				ErrorMessage( MSG_TRK_TOO_SHORT, _("Curved "), PutDim(FindDistance(Da.pos0,
 				                Da.pos1)) );
 				return C_TERMINATE;
 			}
@@ -613,7 +613,7 @@ static STATUS_T CmdCurve( wAction_t action, coOrd pos )
 		                      || (curveMode == crvCmdFromChord && !Da.trk))) {
 			d = FindDistance(Da.pos0,Da.pos1);
 			if (d<minLength) {
-				ErrorMessage( MSG_TRK_TOO_SHORT, "Curved ", PutDim(fabs(minLength-d)) );
+				ErrorMessage( MSG_TRK_TOO_SHORT, _("Curved "), PutDim(fabs(minLength-d)) );
 				return C_TERMINATE;
 			}
 			Da.state = 1;
@@ -633,7 +633,7 @@ static STATUS_T CmdCurve( wAction_t action, coOrd pos )
 		} else if ((curveMode == crvCmdFromChord && Da.state == 0 && Da.trk)) {
 			d = FindDistance(Da.pos0,Da.pos1);
 			if (d<minLength) {
-				ErrorMessage( MSG_TRK_TOO_SHORT, "Curved ", PutDim(fabs(minLength-d)) );
+				ErrorMessage( MSG_TRK_TOO_SHORT, _("Curved "), PutDim(fabs(minLength-d)) );
 				return C_TERMINATE;
 			}
 			PlotCurve( curveMode, Da.pos0, Da.pos1, Da.middle, &Da.curveData, TRUE,
@@ -646,7 +646,7 @@ static STATUS_T CmdCurve( wAction_t action, coOrd pos )
 		if (Da.curveData.type == curveTypeStraight) {
 			d = FindDistance( Da.pos0, Da.curveData.pos1 );
 			if (d < minLength) {
-				ErrorMessage( MSG_TRK_TOO_SHORT, "Curved ", PutDim(fabs(minLength-d)) );
+				ErrorMessage( MSG_TRK_TOO_SHORT, _("Curved "), PutDim(fabs(minLength-d)) );
 				return C_TERMINATE;
 			}
 			UndoStart( _("Create Straight Track"), "newCurve - straight" );
@@ -659,7 +659,7 @@ static STATUS_T CmdCurve( wAction_t action, coOrd pos )
 		} else if (Da.curveData.type == curveTypeCurve) {
 			d = Da.curveData.curveRadius * Da.curveData.a1 *2.0*M_PI/360.0;
 			if (d < minLength) {
-				ErrorMessage( MSG_TRK_TOO_SHORT, "Curved ", PutDim(fabs(minLength-d)) );
+				ErrorMessage( MSG_TRK_TOO_SHORT, _("Curved "), PutDim(fabs(minLength-d)) );
 				return C_TERMINATE;
 			}
 

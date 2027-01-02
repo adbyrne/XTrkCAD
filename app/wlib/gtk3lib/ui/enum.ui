@@ -127,7 +127,7 @@
       <object class="GtkButton" id="id_cancel">
         <property name="can-default">True</property>
         <property name="has-default">True</property>
-        <property name="label">_Done</property>
+        <property name="label" translatable="yes">_Done</property>
         <property name="use-underline">True</property>
         <property name="visible">True</property>
       </object>

@@ -317,7 +317,7 @@ wBool_t FormStringCheckValue(paramData_p data, char * value)
 	} else {
 		if ((data->option & PDO_NOPSHUPD) == 0 && data->valueP) {
 			if (strlen(value) > data->max_string - 1) {
-				DynStringPrintf(&message, "String is too long, Max length is % u",
+				DynStringPrintf(&message, _("String is too long, Max length is %u"),
 				                data->max_string - 1);
 				data->bInvalid = TRUE;
 			}

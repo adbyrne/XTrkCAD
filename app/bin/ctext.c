@@ -221,7 +221,7 @@ static STATUS_T CmdText( wAction_t action, coOrd pos )
 				Dt.text[Dt.len++] = (char)c;
 				Dt.text[Dt.len] = '\0';
 			} else {
-				InfoMessage("Maximum length for text reached. - ignored");
+				InfoMessage(_("Maximum length for text reached. - ignored"));
 				wBeep();
 			}
 		}

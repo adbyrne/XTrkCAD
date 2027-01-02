@@ -3011,7 +3011,7 @@ static void SetupTurnoutDesignerW( toDesignDesc_t * newDesign )
 
 		// Set title
 		sprintf( message, _("%s %s Designer"), sProdName, _(curDesign->label) );
-		wWinSetTitle( newTurnW, curDesign->label );
+		wWinSetTitle( newTurnW, message );
 
 		// Show or hide float controls
 		int iDescLast = curDesign->iDescFirst;
@@ -3083,7 +3083,7 @@ static void SetupTurnoutDesignerW( toDesignDesc_t * newDesign )
 			turnDesignPLs[I_TORDESC].option &= ~PDO_DLGIGNORE;
 			turnDesignPLs[I_TORDESC+1].bShown = TRUE;
 			turnDesignPLs[I_TORDESC+1].option &= ~PDO_DLGIGNORE;
-			wMessageSetValue( turnDesignPLs[I_TOLDESC+2].control, N_("Left Description") );
+			wMessageSetValue( turnDesignPLs[I_TOLDESC+2].control, _("Left Description") );
 			break;
 		default:
 			wControlShow( turnDesignPLs[I_TORDESC].control, FALSE );
@@ -3096,7 +3096,7 @@ static void SetupTurnoutDesignerW( toDesignDesc_t * newDesign )
 			 * must not block Ok for single-part designs */
 			turnDesignPLs[I_TORDESC+1].bShown = FALSE;
 			turnDesignPLs[I_TORDESC+1].option |= PDO_DLGIGNORE;
-			wMessageSetValue( turnDesignPLs[I_TOLDESC+2].control, N_("Description") );
+			wMessageSetValue( turnDesignPLs[I_TOLDESC+2].control, _("Description") );
 			break;
 		}
 

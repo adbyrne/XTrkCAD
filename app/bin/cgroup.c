@@ -295,7 +295,7 @@ EXPORT void UngroupCompound(
 					// Found existing EP, incr it's refCount
 					segInx1 += segCnt;
 					if ( segInx1 >= refCount_da.cnt ) {
-						InputError( "Invalid segInx1 %d", TRUE, segInx1 );
+						InputError( _("Invalid segInx1 %d"), TRUE, segInx1 );
 						return;
 					}
 					refCount(segInx1)++;
@@ -312,7 +312,7 @@ EXPORT void UngroupCompound(
 					// Process remaining segs
 					GetSegInxEP( cp[0], &segInx, &segEP );
 					if ( segInx1 >= refCount_da.cnt ) {
-						InputError( "Invalid segInx1 %d", TRUE, segInx1 );
+						InputError( _("Invalid segInx1 %d"), TRUE, segInx1 );
 						return;
 					}
 					// Incr it's refCoount

@@ -33,7 +33,8 @@ XTrkCAD is a C application built from several libraries that link into one execu
 # Where to start reading {#where-to-start-reading}
 
 `track.c`/`track.h` (the base track type) and `draw.c` (the drawing and geometry core) are the
-two files most of the rest of the application builds on. Coding conventions and error-handling
+two files most of the rest of the application builds on. \ref modules-and-tiers "Modules and
+Dependencies" maps every module and suggests a reading order. Coding conventions and error-handling
 patterns follow below; building on each platform is covered on the \ref building "Building"
 page, and testing on the \ref testing "Testing" page — or use the search box or the file/class browser
 in the sidebar to jump straight to a specific symbol instead of reading top to bottom.
@@ -610,6 +611,9 @@ from scratch, or worse, "fix" something that isn't broken.
   \devissue{122}).
 
 # Topic pages {#architecture-topics}
+
+\subpage modules-and-tiers "Modules and Dependencies": which module each file belongs to, how the
+modules depend on each other, and the order in which to read the source.
 
 \subpage track-objects "Track Objects and Their Polymorphism": how the track base object, the
 per-type function tables (`trackCmd_t`) and the type-specific data fit together, and how to add a

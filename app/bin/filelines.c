@@ -39,7 +39,7 @@ EXPORT char * GetNextLine( void )
 		return NULL;
 	}
 	if (fgets( paramLine, sizeof paramLine, paramFile ) == NULL) {
-		sprintf( message, "INPUT ERROR: premature EOF on %s", paramFileName );
+		sprintf( message, _("INPUT ERROR: premature EOF on %s"), paramFileName );
 		wNoticeWithIcon( NT_ERROR, message, _("Ok"), NULL );
 		if ( paramFile ) {
 			fclose( paramFile );

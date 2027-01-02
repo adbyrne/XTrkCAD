@@ -439,7 +439,7 @@ static int CompoundCustMgmProc(
 				FormCreateDialog( &renamePG,
 				                  MakeWindowTitle(_("Rename Object")),
 				                  _("Ok"), RenameOk,
-				                  N_("Cancel"), FormCancel_Current,
+				                  _("Cancel"), FormCancel_Current,
 				                  TRUE, F_MODAL, NULL);
 			}
 			FormLoadControls( &renamePG );

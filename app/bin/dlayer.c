@@ -1114,7 +1114,7 @@ static void LayerAdd()
 	unsigned int newLayer = layerSelected + 1;
 
 	if (maxLayer >= NUM_LAYERS - 1) {
-		NoticeMessage(_("Maximum number of layers is reached\n"), "Cancel", NULL);
+		NoticeMessage(_("Maximum number of layers is reached\n"), _("Cancel"), NULL);
 		return;
 	}
 

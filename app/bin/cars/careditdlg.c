@@ -2153,8 +2153,8 @@ static wBool_t CarDlgUpdate(
 		ok = CarValidatePrice(pg->paramPtr[inx].valueP,
 		                      (FLOAT_T*)(pg->paramPtr[inx].context));
 		if(!ok) {
-			snprintf( carPriceResult, STR_SIZE, N_("%s not valid"),
-			          pg->paramPtr[inx].winLabel );
+			snprintf( carPriceResult, STR_SIZE, _("%s not valid"),
+			          _(pg->paramPtr[inx].winLabel) );
 		}
 		FormErrorState( &pg->paramPtr[inx], ok, carPriceResult );
 

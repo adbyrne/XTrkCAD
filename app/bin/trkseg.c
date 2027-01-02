@@ -1288,7 +1288,7 @@ EXPORT BOOL_T ReadSegs( dynArr_t * segs_p )
 				customLineReorder = TRUE;
 			}
 			if ( iVersion > 5 ) {
-				InputError( "Invalid segment version number, maximum is %d", TRUE, 5 );
+				InputError( _("Invalid segment version number, maximum is %d"), TRUE, 5 );
 				break;
 			}
 		}
@@ -1529,7 +1529,7 @@ EXPORT BOOL_T ReadSegs( dynArr_t * segs_p )
 			}
 			break;
 		default:
-			InputError( "Unknown segment type: %c", TRUE, type );
+			InputError( _("Unknown segment type: %c"), TRUE, type );
 			rc = FALSE;
 			break;
 		}

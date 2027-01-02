@@ -323,7 +323,7 @@ STATUS_T CmdModify(
 			} else if (ModifyProtractor( C_DOWN, pos ) == C_CONTINUE ) {
 				modifyProtractorMode = TRUE;
 			} else {
-				InfoMessage("Not on object, or Ruler, or Protractor");
+				InfoMessage(_("Not on object, or Ruler, or Protractor"));
 				wBeep();
 			}
 			return C_CONTINUE;
@@ -622,7 +622,7 @@ extendTrackMove:
 				}
 				d = Dex.params.len - Dex.jointD.d0;
 				if (d <= minLength) {
-					ErrorMessage( MSG_TRK_TOO_SHORT, "First ", PutDim(fabs(minLength-d)) );
+					ErrorMessage( MSG_TRK_TOO_SHORT, _("First "), PutDim(fabs(minLength-d)) );
 					return C_CONTINUE;
 				}
 			} else {
@@ -636,7 +636,7 @@ extendTrackMove:
 			d = FindDistance( Dex.pos01, Dex.curveData.pos1 );
 			d -= Dex.jointD.d1;
 			if (d <= minLength) {
-				ErrorMessage( MSG_TRK_TOO_SHORT, "Extending ", PutDim(fabs(minLength-d)) );
+				ErrorMessage( MSG_TRK_TOO_SHORT, _("Extending "), PutDim(fabs(minLength-d)) );
 				return C_CONTINUE;
 			}
 			Dex.valid = TRUE;
@@ -691,7 +691,7 @@ extendTrackMove:
 					}
 					d = Dex.params.len - Dex.jointD.d0;
 					if (d <= minLength) {
-						ErrorMessage( MSG_TRK_TOO_SHORT, "First ", PutDim(fabs(minLength-d)) );
+						ErrorMessage( MSG_TRK_TOO_SHORT, _("First "), PutDim(fabs(minLength-d)) );
 						return C_CONTINUE;
 					}
 				}
@@ -703,7 +703,7 @@ extendTrackMove:
 				LOG( log_modify, 2, ("A=%0.3f X=%0.3f\n", a0, Dex.jointD.x ) )
 			}
 			if (d <= minLength) {
-				ErrorMessage( MSG_TRK_TOO_SHORT, "Extending ", PutDim(fabs(minLength-d)) );
+				ErrorMessage( MSG_TRK_TOO_SHORT, _("Extending "), PutDim(fabs(minLength-d)) );
 				return C_CONTINUE;
 			}
 			DYNARR_SET( trkSeg_t, tempSegs_da, 1 );

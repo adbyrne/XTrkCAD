@@ -942,7 +942,7 @@ EXPORT void DoZoomUp(void *mode)
 				DoNewScale(zoomList[i - 1].value);
 
 			} else {
-				InfoMessage("Minimum Macro Zoom");
+				InfoMessage(_("Minimum Macro Zoom"));
 			}
 		} else {
 			InfoMessage(_("Scale 1:1 - Use Ctrl+ to go to Macro Zoom Mode"));
@@ -1446,7 +1446,7 @@ static void DoMouse(wAction_t action, coOrd pos)
 				break;
 			}
 			if (idx <= 0) {
-				InfoMessage("Minimum Macro Zoom");
+				InfoMessage(_("Minimum Macro Zoom"));
 				break;
 			}
 

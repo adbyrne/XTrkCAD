@@ -48,8 +48,8 @@ it are listed there.
    \ref macos "macOS" and \ref flatpak "Flatpak" pages hang off it.
 2. \subpage architecture "Architecture and Conventions": the source layout, where to start
    reading, the conventions the code follows, the CMake conventions and the code-quality notes,
-   with the pages on dialogs, reports, Layer Groups and Help under it. Read it before your first
-   change.
+   with the pages on modules, track objects, dialogs, reports, Layer Groups and Help under it.
+   Read it before your first change.
 3. \subpage testing "Testing": unit tests, the regression tests and their playback commands,
    sanitizers and leak checks, and debug logging. Read it before writing a test or chasing a bug.
 4. \subpage process-and-releases "Process and Releases": branches, the release process and

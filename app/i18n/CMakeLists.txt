@@ -111,6 +111,31 @@ foreach( file ${SOURCEFILES})
 endforeach()
 
 #
+# Add the GTK3 widget library. Its sources are taken from the directories, not
+# from the xtrkcad-wlib target: the platform specific ones are generator
+# expressions there, and the .pot must not depend on the platform it is made on.
+file(GLOB wlib_source_files
+	CONFIGURE_DEPENDS
+	"${XTrkCAD_SOURCE_DIR}/app/wlib/gtk3lib/*.c"
+	"${XTrkCAD_SOURCE_DIR}/app/wlib/gtk3lib/unix/*.c"
+	"${XTrkCAD_SOURCE_DIR}/app/wlib/gtk3lib/win32/*.c")
+foreach(file ${wlib_source_files})
+	cmake_path(RELATIVE_PATH file BASE_DIRECTORY ${i18n_SOURCE_DIR})
+	list(APPEND xgt_source_files ${file})
+endforeach()
+
+# The .pot is made again when one of the sources listed so far changes. The
+# generated ones are left out, their targets are dependencies of the .pot.
+set(pot_depends)
+foreach(file ${xgt_source_files})
+	cmake_path(ABSOLUTE_PATH file BASE_DIRECTORY ${i18n_SOURCE_DIR} NORMALIZE)
+	cmake_path(IS_PREFIX XTrkCAD_BINARY_DIR "${file}" NORMALIZE is_generated)
+	if(NOT is_generated)
+		list(APPEND pot_depends "${file}")
+	endif()
+endforeach()
+
+#
 # Add the GtkBuilder .ui files. xgettext recognises them as GtkBuilder XML
 # by extension and extracts every translatable="yes" property, emitting a
 # "#: <file>:<line>" source reference for each so translators can see which
@@ -145,7 +170,7 @@ add_custom_command(
 			-F
 			-o ${potfile}
 			--from-code=UTF-8 ${xgt_source_files}
-	DEPENDS custmsg msgfiles tooltips ${ui_source_files}
+	DEPENDS custmsg msgfiles tooltips ${pot_depends} ${ui_source_files}
 	WORKING_DIRECTORY ${i18n_SOURCE_DIR}
 )
 

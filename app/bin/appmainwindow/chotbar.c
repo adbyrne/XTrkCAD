@@ -487,11 +487,11 @@ static void HandleTooltip(wControl_p control, int inx)
 	                "%s\r<span color=\"grey\" font_scale=\"small-caps\">%s</span>\r"
 	                "%s\r<span color=\"grey\" font_scale=\"small-caps\">%s</span>",
 	                escManufacturer,
-	                N_("Manufacturer"),
+	                _("Manufacturer"),
 	                escDescription,
-	                N_("Description"),
+	                _("Description"),
 	                escPartno,
-	                N_("Part #"));
+	                _("Part #"));
 
 	wControlSetCustomTooltip( control, DynStringToCStr(&hotbarContextMenu.tooltip));
 

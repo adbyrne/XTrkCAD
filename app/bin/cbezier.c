@@ -697,7 +697,7 @@ EXPORT STATUS_T AdjustBezCurve(
 			} else if ( b == CUSP || b == LOOP) {
 				wBeep();
 				InfoMessage(_("Bezier Curve Invalid has %s Change End Point"),
-				            b==CUSP?"Cusp":"Loop");
+				            b==CUSP?_("Cusp"):_("Loop"));
 			} else if ( b == COINCIDENT ) {
 				wBeep();
 				InfoMessage(_("Bezier Curve Invalid has three co-incident points"));
@@ -706,11 +706,11 @@ EXPORT STATUS_T AdjustBezCurve(
 			} else
 				InfoMessage(
 				        _("Bezier %s : Min Radius=%s Length=%s fx=%0.3f fy=%0.3f cusp=%0.3f"),
-				        track?"Track":"Line",
+				        track?_("Track"):_("Line"),
 				        FormatDistance(Da.minRadius>=100000?0:Da.minRadius),
 				        FormatDistance(BezierLength(Da.pos,Da.crvSegs_da)),fx,fy,cusp);
 		} else
-			InfoMessage( _("Bezier %s : Min Radius=%s Length=%s"),track?"Track":"Line",
+			InfoMessage( _("Bezier %s : Min Radius=%s Length=%s"),track?_("Track"):_("Line"),
 			             FormatDistance(Da.minRadius>=100000?0:Da.minRadius),
 			             FormatDistance(BezierLength(Da.pos,Da.crvSegs_da)));
 		return C_CONTINUE;
@@ -760,7 +760,7 @@ EXPORT STATUS_T AdjustBezCurve(
 			} else if ( b == CUSP || b == LOOP) {
 				wBeep();
 				InfoMessage(_("Bezier curve invalid has %s Change End Point"),
-				            b==CUSP?"Cusp":"Loop");
+				            b==CUSP?_("Cusp"):_("Loop"));
 			} else if ( b == COINCIDENT ) {
 				wBeep();
 				InfoMessage(_("Bezier curve invalid has three co-incident points"));
@@ -788,7 +788,7 @@ EXPORT STATUS_T AdjustBezCurve(
 				b = AnalyseCurve(Da.pos,&fx,&fy,&cusp);
 				if ( b == CUSP || b == LOOP ) {
 					wBeep();
-					ErrorMessage(_("Invalid Bezier Curve has a %s - Adjust"),b==CUSP?"Cusp":"Loop");
+					ErrorMessage(_("Invalid Bezier Curve has a %s - Adjust"),b==CUSP?_("Cusp"):_("Loop"));
 					return C_CONTINUE;
 				} else if (b==COINCIDENT) {
 					wBeep();
@@ -882,7 +882,7 @@ STATUS_T CmdBezModify (track_p trk, wAction_t action, coOrd pos, DIST_T trackG)
 		Da.selectTrack = trk;
 
 		for (int i=0; i<4; i++) { Da.pos[i] = xx->pos[i]; }            //Copy parms from old trk
-		InfoMessage(_("%s picked - now select a Point"),track?"Track":"Line");
+		InfoMessage(_("%s picked - now select a Point"),track?_("Track"):_("Line"));
 		Da.state = TRACK_SELECTED;
 		DrawTrack(Da.selectTrack,&mainD,
 		          wDrawColorWhite);                    //Wipe out real track, draw replacement
@@ -1077,7 +1077,7 @@ STATUS_T CmdBezCurve( wAction_t action, coOrd pos )
 		Da.cp1Segs_da_cnt = 0;
 		Da.cp2Segs_da_cnt = 0;
 		InfoMessage( _("Place 1st endpoint of Bezier - snap to %s"),
-		             Da.track?"unconnected Track":"line" );
+		             Da.track?_("unconnected track"):_("line") );
 		return C_CONTINUE;
 
 
@@ -1178,12 +1178,12 @@ STATUS_T CmdBezCurve( wAction_t action, coOrd pos )
 	case C_MOVE:
 		if (Da.state == POS_1) {
 			InfoMessage( _("Place 1st endpoint of Bezier - snap to %s"),
-			             Da.track?"unconnected track":"line" );
+			             Da.track?_("unconnected track"):_("line") );
 			return C_CONTINUE;
 		}
 		if (Da.state == POS_2) {
 			InfoMessage( _("Select other end of Bezier - snap to %s end"),
-			             Da.track?"unconnected track":"line" );
+			             Da.track?_("unconnected track"):_("line") );
 		}
 		if (Da.state == CONTROL_ARM_1 ) {
 			if (Da.trk[0]) {
@@ -1225,7 +1225,7 @@ STATUS_T CmdBezCurve( wAction_t action, coOrd pos )
 			}
 			Da.state = POS_2;
 			InfoMessage( _("Select other end of Bezier - snap to %s end"),
-			             Da.track?"Unconnected Track":"Line" );
+			             Da.track?_("unconnected track"):_("line") );
 			Da.cp1Segs_da_cnt = createControlArm(Da.cp1Segs_da, Da.pos[0], Da.pos[1],
 			                                     Da.track, FALSE, Da.trk[0]!=NULL, -1, wDrawColorBlack);
 			return C_CONTINUE;

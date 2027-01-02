@@ -177,7 +177,7 @@ int wNotice3(
 	wDestroySplash();
 
 	dialog = GTK_DIALOG(gtk_dialog_new());
-	gtk_window_set_title(GTK_WINDOW(dialog), "Notice");
+	gtk_window_set_title(GTK_WINDOW(dialog), _("Notice"));
 	gtk_container_set_border_width(GTK_CONTAINER(dialog), 18);
 	gtk_window_set_resizable(GTK_WINDOW(dialog), FALSE);
 

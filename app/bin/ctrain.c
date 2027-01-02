@@ -1636,7 +1636,7 @@ EXPORT void UncoupleCars(
 	} else if (GetTrkEndTrk(car2,1) == car1) {
 		dir2 = 1;
 	} else {
-		ErrorMessage("uncoupleCars - not coupled");
+		ErrorMessage(_("uncoupleCars - not coupled"));
 		return;
 	}
 
@@ -1683,7 +1683,7 @@ static void CoupleCars(
 
 	if (car == car2) {
 		LOG(log_trainMove, 1, ("coupleCars - already coupled\n"))
-		ErrorMessage("Car coupling loop");
+		ErrorMessage(_("Car coupling loop"));
 		return;
 	}
 
@@ -1694,7 +1694,7 @@ static void CoupleCars(
 
 	if (car == car1) {
 		LOG(log_trainMove, 1, ("coupleCars - already coupled\n"))
-		ErrorMessage("Car coupling loop");
+		ErrorMessage(_("Car coupling loop"));
 		return;
 	}
 

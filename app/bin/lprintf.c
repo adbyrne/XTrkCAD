@@ -93,7 +93,7 @@ static void LogDoOpen( void )
 	if ( logFileName ) {
 		logFile = fopen( logFileName, "a" );
 		if ( logFile == NULL ) {
-			NoticeMessage( MSG_OPEN_FAIL, "Continue", NULL, "Log", logFileName,
+			NoticeMessage( MSG_OPEN_FAIL, _("Continue"), NULL, _("Log"), logFileName,
 			               strerror(errno) );
 			perror( logFileName );
 			return;

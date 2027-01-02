@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xtrkcad 4.1.3a\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 12:26+0100\n"
+"POT-Creation-Date: 2026-12-28 13:05+0100\n"
 "PO-Revision-Date: 2009-10-06 22:22-0500\n"
 "Last-Translator: Daniel Spagnol <dspagnol@yahoo.com>\n"
 "Language-Team: Brazilian Portuguese\n"
@@ -991,52 +991,69 @@ msgstr ""
 
 #: ../../build/app/help/messages.h:157
 #, c-format
-msgid "Remove Directory failed for: %s"
+msgid ""
+"MSG_REVERT_FILE_CHANGED\tThe layout file was changed by another program..."
+"\tThe layout file %s was changed by another program since you last opened or "
+"saved it.\n"
+"Revert can't return to the state you saved. Load the file as it is now? Any "
+"changes you made since then will be lost."
 msgstr ""
 
 #: ../../build/app/help/messages.h:158
 #, c-format
-msgid "Cannot save archive to %s from directory: %s"
+msgid ""
+"MSG_REVERT_FILE_GONE\tThe layout file can't be found...\tThe layout file %s "
+"can't be found. There is nothing to revert to."
 msgstr ""
 
 #: ../../build/app/help/messages.h:159
 #, c-format
-msgid "Cannot save manifest file to %s"
+msgid "Remove Directory failed for: %s"
 msgstr ""
 
 #: ../../build/app/help/messages.h:160
-#, fuzzy, c-format
-msgid "Cannot open manifest file %s"
-msgstr "Não foi possível criar %s"
+#, c-format
+msgid "Cannot save archive to %s from directory: %s"
+msgstr ""
 
 #: ../../build/app/help/messages.h:161
 #, c-format
-msgid "Cannot unpack file: %s for file: %s in directory: %s"
+msgid "Cannot save manifest file to %s"
 msgstr ""
 
 #: ../../build/app/help/messages.h:162
 #, fuzzy, c-format
-msgid "Cannot open file %s"
+msgid "Cannot open manifest file %s"
 msgstr "Não foi possível criar %s"
 
 #: ../../build/app/help/messages.h:163
 #, c-format
-msgid "Cannot copy file %s into directory %s"
+msgid "Cannot unpack file: %s for file: %s in directory: %s"
 msgstr ""
 
 #: ../../build/app/help/messages.h:164
+#, fuzzy, c-format
+msgid "Cannot open file %s"
+msgstr "Não foi possível criar %s"
+
+#: ../../build/app/help/messages.h:165
+#, c-format
+msgid "Cannot copy file %s into directory %s"
+msgstr ""
+
+#: ../../build/app/help/messages.h:166
 #, c-format
 msgid "Unrecognized Option: %s"
 msgstr ""
 
-#: ../../build/app/help/messages.h:165
+#: ../../build/app/help/messages.h:167
 #, c-format
 msgid ""
 "MSG_ICON_FILE_MISSING\tThe icon file %s could not be loaded. The "
 "installation of XTrackCAD is incomplete: please install it again."
 msgstr ""
 
-#: ../../build/app/help/messages.h:166
+#: ../../build/app/help/messages.h:168
 #, c-format
 msgid ""
 "End-Of-Line is unexpected in a quoted field.\n"
@@ -1045,7 +1062,7 @@ msgid ""
 "Do you want to continue reading the file?"
 msgstr ""
 
-#: ../../build/app/help/messages.h:167
+#: ../../build/app/help/messages.h:169
 #, c-format
 msgid ""
 "A comma was expected after this quoted field.\n"
@@ -1054,14 +1071,14 @@ msgid ""
 "Do you want to continue reading the file?"
 msgstr ""
 
-#: ../../build/app/help/messages.h:168
+#: ../../build/app/help/messages.h:170
 #, c-format
 msgid ""
 "Error \"%s\" occurred while writing %s.\n"
 "Please check disk space and system status."
 msgstr ""
 
-#: ../../build/app/help/messages.h:169
+#: ../../build/app/help/messages.h:171
 #, c-format
 msgid ""
 "At least one path for the Turnout T%d does not\n"
@@ -1069,28 +1086,28 @@ msgid ""
 "The track has been unselected."
 msgstr ""
 
-#: ../../build/app/help/messages.h:170
+#: ../../build/app/help/messages.h:172
 msgid "inv-pathEndTrk on Path."
 msgstr ""
 
-#: ../../build/app/help/messages.h:171
+#: ../../build/app/help/messages.h:173
 msgid "inv-pathStartTrk on Path"
 msgstr ""
 
-#: ../../build/app/help/messages.h:172
+#: ../../build/app/help/messages.h:174
 #, c-format
 msgid "%s:%d- %s"
 msgstr ""
 
-#: ../../build/app/help/messages.h:173
+#: ../../build/app/help/messages.h:175
 msgid "pathEndTrk not on Path."
 msgstr ""
 
-#: ../../build/app/help/messages.h:174
+#: ../../build/app/help/messages.h:176
 msgid "pathStartTrk not on Path."
 msgstr ""
 
-#: ../../build/app/help/messages.h:175
+#: ../../build/app/help/messages.h:177
 msgid ""
 "The tracks cannot be connected together.\n"
 "\n"
@@ -1099,7 +1116,7 @@ msgid ""
 "the Preferences dialog."
 msgstr ""
 
-#: ../../build/app/help/messages.h:176
+#: ../../build/app/help/messages.h:178
 msgid ""
 "The tracks cannot be connected together.\n"
 "\n"
@@ -1108,7 +1125,7 @@ msgid ""
 "Angle values on the Preferences dialog"
 msgstr ""
 
-#: ../../build/app/help/messages.h:177
+#: ../../build/app/help/messages.h:179
 msgid ""
 "The tracks cannot be connected together.\n"
 "\n"
@@ -1116,27 +1133,27 @@ msgid ""
 "or increase the Connection Distance"
 msgstr ""
 
-#: ../../build/app/help/messages.h:178
+#: ../../build/app/help/messages.h:180
 msgid ""
 "The first track for the Align\n"
 "Rotate command must be Selected."
 msgstr ""
 
-#: ../../build/app/help/messages.h:179
+#: ../../build/app/help/messages.h:181
 msgid ""
 "The second track for the Align\n"
 "Rotate command must be Unselected."
 msgstr ""
 
-#: ../../build/app/help/messages.h:180
+#: ../../build/app/help/messages.h:182
 msgid "Too many selected tracks, drawing tracks as End Point."
 msgstr ""
 
-#: ../../build/app/help/messages.h:181
+#: ../../build/app/help/messages.h:183
 msgid "Select an endpoint between two tracks."
 msgstr ""
 
-#: ../../build/app/help/messages.h:182
+#: ../../build/app/help/messages.h:184
 msgid ""
 "According to values that have been entered the diverging\n"
 "track does not connect with the tangent track. Please\n"
@@ -1145,36 +1162,36 @@ msgid ""
 "by Angle Mode radio buttons."
 msgstr ""
 
-#: ../../build/app/help/messages.h:183
+#: ../../build/app/help/messages.h:185
 msgid "Moved before the end of the turnout"
 msgstr ""
 
-#: ../../build/app/help/messages.h:184
+#: ../../build/app/help/messages.h:186
 msgid ""
 "The Coupled Length must be greater than the Car Length,\n"
 "and the Coupler Length must be greater than 0."
 msgstr ""
 
-#: ../../build/app/help/messages.h:185
+#: ../../build/app/help/messages.h:187
 msgid ""
 "The Car Length value must be greater\n"
 "than the Car Width value."
 msgstr ""
 
-#: ../../build/app/help/messages.h:186
+#: ../../build/app/help/messages.h:188
 msgid ""
 "The specified Index is already in use.\n"
 "The Index will be updated to the next available value."
 msgstr ""
 
-#: ../../build/app/help/messages.h:187
+#: ../../build/app/help/messages.h:189
 msgid ""
 "You have changed values for this object.\n"
 "\n"
 "Are you sure you want to Close?"
 msgstr ""
 
-#: ../../build/app/help/messages.h:188
+#: ../../build/app/help/messages.h:190
 #, c-format
 msgid ""
 "File version %ld is lower than the minimum\n"
@@ -1182,7 +1199,7 @@ msgid ""
 "layout file using an older version of %s"
 msgstr ""
 
-#: ../../build/app/help/messages.h:189
+#: ../../build/app/help/messages.h:191
 #, c-format
 msgid ""
 "File version %ld is lower than the minimum\n"
@@ -1190,30 +1207,30 @@ msgid ""
 "version of %s"
 msgstr ""
 
-#: ../../build/app/help/messages.h:190
+#: ../../build/app/help/messages.h:192
 #, c-format
 msgid ""
 "%s cannot read the demo file:\n"
 "%s"
 msgstr ""
 
-#: ../../build/app/help/messages.h:191
+#: ../../build/app/help/messages.h:193
 #, c-format
 msgid "doDemo: bad number (%d)"
 msgstr ""
 
-#: ../../build/app/help/messages.h:192
+#: ../../build/app/help/messages.h:194
 msgid "Playback TIMEEND without TIMESTART"
 msgstr ""
 
-#: ../../build/app/help/messages.h:193
+#: ../../build/app/help/messages.h:195
 #, c-format
 msgid ""
 "Unknown playback command (%d)\n"
 "%s"
 msgstr ""
 
-#: ../../build/app/help/messages.h:194
+#: ../../build/app/help/messages.h:196
 #, c-format
 msgid ""
 "Playback file version %ld is lower than the\n"
@@ -1222,7 +1239,7 @@ msgid ""
 "older version of %s"
 msgstr ""
 
-#: ../../build/app/help/messages.h:195
+#: ../../build/app/help/messages.h:197
 #, c-format
 msgid ""
 "MSG_BAD_SCALE_INDEX\tScale index (NNN) is not valid. Do you want use the "
@@ -1233,7 +1250,7 @@ msgid ""
 "See 'Help|Recent Messages' for details."
 msgstr ""
 
-#: ../../build/app/help/messages.h:196
+#: ../../build/app/help/messages.h:198
 #, c-format
 msgid ""
 "MSG_BAD_SCALE_NAME\tScale \"SCALE1\" is not valid.  We will substitute a "
@@ -1243,63 +1260,63 @@ msgid ""
 "See 'Help|Recent Messages' for details."
 msgstr ""
 
-#: ../../build/app/help/messages.h:197
+#: ../../build/app/help/messages.h:199
 msgid "Cannot extend a helix"
 msgstr ""
 
-#: ../../build/app/help/messages.h:198
+#: ../../build/app/help/messages.h:200
 msgid "Cannot trim a helix"
 msgstr ""
 
-#: ../../build/app/help/messages.h:199
+#: ../../build/app/help/messages.h:201
 msgid "Ignore further audit notices?"
 msgstr ""
 
-#: ../../build/app/help/messages.h:200 ../bin/cstruct.c:682
-#: ../bin/cstruct.c:684
+#: ../../build/app/help/messages.h:202 ../bin/cstruct.c:692
+#: ../bin/cstruct.c:694
 #, c-format
 msgid "%s"
 msgstr ""
 
-#: ../../build/app/help/messages.h:201
+#: ../../build/app/help/messages.h:203
 msgid "Audit Abort?"
 msgstr ""
 
-#: ../../build/app/help/messages.h:202
-msgid "Write Audit File?"
-msgstr ""
-
-#: ../../build/app/help/messages.h:203
-#, c-format
-msgid "checkTrackLength: Short track length = %0.3f"
-msgstr ""
-
 #: ../../build/app/help/messages.h:204
-#, c-format
-msgid "checkTrackLength: unknown type: %d"
+msgid "Write Audit File?"
 msgstr ""
 
 #: ../../build/app/help/messages.h:205
 #, c-format
-msgid "connectTracks: T%d[%d] T%d[%d] d=%0.3f a=%0.3f"
+msgid "checkTrackLength: Short track length = %0.3f"
 msgstr ""
 
 #: ../../build/app/help/messages.h:206
 #, c-format
-msgid "GetAngleAtPoint: bad type(%d) for T(%d)"
+msgid "checkTrackLength: unknown type: %d"
 msgstr ""
 
 #: ../../build/app/help/messages.h:207
 #, c-format
-msgid "joinTracks: invalid track type=%d"
+msgid "connectTracks: T%d[%d] T%d[%d] d=%0.3f a=%0.3f"
 msgstr ""
 
 #: ../../build/app/help/messages.h:208
 #, c-format
-msgid "resolveIndex: T%d[%d]: T%d doesn\\\\'t exist"
+msgid "GetAngleAtPoint: bad type(%d) for T(%d)"
 msgstr ""
 
 #: ../../build/app/help/messages.h:209
+#, c-format
+msgid "joinTracks: invalid track type=%d"
+msgstr ""
+
+#: ../../build/app/help/messages.h:210
+#, c-format
+msgid "resolveIndex: T%d[%d]: T%d doesn\\\\'t exist"
+msgstr ""
+
+#: ../../build/app/help/messages.h:211
 msgid "Moved beyond the end of the track"
 msgstr "Movido além do fim do trilho"
 
@@ -1463,7 +1480,7 @@ msgstr ""
 msgid "Notes about the car"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:54 ../../build/app/help/tooltiptext.c:698
+#: ../../build/app/help/tooltiptext.c:54 ../../build/app/help/tooltiptext.c:699
 msgid "Car Number"
 msgstr ""
 
@@ -1549,7 +1566,7 @@ msgstr "Eleva ou abaixa todo trecho selecionado"
 msgid "Show a protractor"
 msgstr "Exibe régua"
 
-#: ../../build/app/help/tooltiptext.c:77 ../bin/menu.c:1293 ../bin/menu.c:1295
+#: ../../build/app/help/tooltiptext.c:77 ../bin/menu.c:1277 ../bin/menu.c:1279
 #, fuzzy
 msgid "Show/Hide Background"
 msgstr "Mostrar/Ocultar camada"
@@ -2041,10 +2058,10 @@ msgstr "Seleciona a camada de desenho corrente"
 #: ../../build/app/help/tooltiptext.c:266
 #: ../../build/app/help/tooltiptext.c:267
 #: ../../build/app/help/tooltiptext.c:268 ../bin/cdraw.c:591
-#: ../bin/compound.c:748 ../bin/cturntbl.c:245 ../bin/reports.c:884
+#: ../bin/compound.c:765 ../bin/cturntbl.c:245 ../bin/reports.c:884
 #: ../bin/reports.c:1133 ../bin/reports.c:2608 ../bin/reports.c:3019
 #: ../bin/reports.c:3020 ../bin/reports.c:3515 ../bin/tbezier.c:288
-#: ../bin/tcornu.c:314 ../bin/tcurve.c:455 ../bin/tease.c:511
+#: ../bin/tcornu.c:301 ../bin/tcurve.c:455 ../bin/tease.c:511
 #: ../bin/tstraigh.c:93 ../wlib/gtk3lib/ui/reportsnotes.ui:230
 msgid "Layer"
 msgstr "Camada"
@@ -2450,18 +2467,18 @@ msgstr "Altera escala de desenho"
 
 #: ../../build/app/help/tooltiptext.c:360
 #: ../../build/app/help/tooltiptext.c:361
-#: ../../build/app/help/tooltiptext.c:632
+#: ../../build/app/help/tooltiptext.c:633
 #, fuzzy
 msgid "Zoom to Fit"
 msgstr "Afasta"
 
 #: ../../build/app/help/tooltiptext.c:362
-#: ../../build/app/help/tooltiptext.c:633
+#: ../../build/app/help/tooltiptext.c:634
 msgid "Zoom in"
 msgstr "Aproxima"
 
 #: ../../build/app/help/tooltiptext.c:363
-#: ../../build/app/help/tooltiptext.c:634
+#: ../../build/app/help/tooltiptext.c:635
 msgid "Zoom out"
 msgstr "Afasta"
 
@@ -2501,13 +2518,13 @@ msgstr "Menu editar"
 msgid "The list of control elements"
 msgstr "Elementos de controle de layout"
 
-#: ../../build/app/help/tooltiptext.c:373 ../bin/ccornu.c:2104
+#: ../../build/app/help/tooltiptext.c:373 ../bin/ccornu.c:2064
 #, fuzzy
 msgid "Modify Cornu"
 msgstr "Modificar trecho"
 
 #: ../../build/app/help/tooltiptext.c:374 ../bin/tbezier.c:271
-#: ../bin/tbezier.c:278 ../bin/tcornu.c:300 ../bin/tcornu.c:305
+#: ../bin/tbezier.c:278 ../bin/tcornu.c:287 ../bin/tcornu.c:292
 #, fuzzy
 msgid "End Angle"
 msgstr "Entrar ângulo..."
@@ -2733,14 +2750,14 @@ msgstr "Tipo de madeira"
 msgid "Width of Box"
 msgstr "Largura %s"
 
-#: ../../build/app/help/tooltiptext.c:473
+#: ../../build/app/help/tooltiptext.c:473 ../bin/drawgeom.c:2789
 #, fuzzy
 msgid "Modify Draw"
 msgstr "Modificar trecho"
 
-#: ../../build/app/help/tooltiptext.c:474 ../bin/cdraw.c:1716
-#: ../bin/cdraw.c:1723 ../bin/compound.c:720 ../bin/compound.c:725
-#: ../bin/compound.c:730 ../bin/compound.c:735 ../bin/compound.c:741
+#: ../../build/app/help/tooltiptext.c:474 ../bin/cdraw.c:1719
+#: ../bin/cdraw.c:1726 ../bin/compound.c:737 ../bin/compound.c:742
+#: ../bin/compound.c:747 ../bin/compound.c:752 ../bin/compound.c:758
 #: ../bin/cprint.c:160 ../bin/csignal.c:222 ../bin/ctodesgn.c:172
 #: ../bin/ctodesgn.c:176 ../bin/ctodesgn.c:179 ../bin/ctodesgn.c:183
 #: ../bin/ctodesgn.c:187 ../bin/ctodesgn.c:194 ../bin/ctodesgn.c:198
@@ -2749,8 +2766,8 @@ msgstr "Modificar trecho"
 #: ../bin/ctodesgn.c:232 ../bin/ctodesgn.c:239 ../bin/ctodesgn.c:243
 #: ../bin/ctodesgn.c:247 ../bin/ctodesgn.c:260 ../bin/ctrain.c:196
 #: ../bin/reports.c:184 ../bin/reports.c:669 ../bin/reports.c:2276
-#: ../bin/tease.c:504 ../wlib/gtk3lib/ui/appwindow.ui:1248
-#: ../wlib/gtk3lib/ui/appwindow.ui:1307 ../wlib/gtk3lib/ui/print.ui:612
+#: ../bin/tease.c:504 ../wlib/gtk3lib/ui/appwindow.ui:1256
+#: ../wlib/gtk3lib/ui/appwindow.ui:1315 ../wlib/gtk3lib/ui/print.ui:612
 #: ../wlib/gtk3lib/ui/reports.ui:179 ../wlib/gtk3lib/ui/signaledit.ui:114
 #: ../wlib/gtk3lib/ui/turnout-designer.ui:149
 #: ../wlib/gtk3lib/ui/turnout-designer.ui:235
@@ -2779,18 +2796,18 @@ msgid "Arc Angle"
 msgstr "Ângulo"
 
 #: ../../build/app/help/tooltiptext.c:476 ../bin/cdraw.c:570
-#: ../bin/cdraw.c:1709 ../bin/cprint.c:135 ../wlib/gtk3lib/ui/appwindow.ui:1484
+#: ../bin/cdraw.c:1712 ../bin/cprint.c:135 ../wlib/gtk3lib/ui/appwindow.ui:1492
 msgid "Height"
 msgstr "Altura"
 
 #: ../../build/app/help/tooltiptext.c:477 ../bin/cblock.c:170
-#: ../bin/cdraw.c:569 ../bin/cdraw.c:1715 ../bin/ctodesgn.c:237
+#: ../bin/cdraw.c:569 ../bin/cdraw.c:1718 ../bin/ctodesgn.c:237
 #: ../bin/ctodesgn.c:238 ../bin/ctodesgn.c:241 ../bin/ctodesgn.c:242
 #: ../bin/ctodesgn.c:245 ../bin/ctodesgn.c:246 ../bin/ctodesgn.c:249
 #: ../bin/ctodesgn.c:252 ../bin/ctodesgn.c:255 ../bin/ctrain.c:197
 #: ../bin/reports.c:2608 ../bin/reports.c:3021 ../bin/tbezier.c:283
-#: ../bin/tcornu.c:312 ../bin/tcurve.c:449 ../bin/tstraigh.c:89
-#: ../wlib/gtk3lib/ui/appwindow.ui:1224
+#: ../bin/tcornu.c:299 ../bin/tcurve.c:449 ../bin/tstraigh.c:89
+#: ../wlib/gtk3lib/ui/appwindow.ui:1232
 #: ../wlib/gtk3lib/ui/turnout-designer.ui:73
 #: ../wlib/gtk3lib/ui/turnout-designer.ui:125
 #: ../wlib/gtk3lib/ui/turnout-designer.ui:256
@@ -2824,14 +2841,14 @@ msgid "Length"
 msgstr "Comprimento"
 
 #: ../../build/app/help/tooltiptext.c:478 ../bin/ccurve.c:746
-#: ../bin/cdraw.c:568 ../bin/cdraw.c:1722 ../bin/cdraw.c:1729
-#: ../bin/compound.c:722 ../bin/compound.c:727 ../bin/compound.c:732
-#: ../bin/compound.c:737 ../bin/ctodesgn.c:188 ../bin/ctodesgn.c:190
+#: ../bin/cdraw.c:568 ../bin/cdraw.c:1725 ../bin/cdraw.c:1732
+#: ../bin/compound.c:739 ../bin/compound.c:744 ../bin/compound.c:749
+#: ../bin/compound.c:754 ../bin/ctodesgn.c:188 ../bin/ctodesgn.c:190
 #: ../bin/ctodesgn.c:203 ../bin/ctodesgn.c:209 ../bin/ctodesgn.c:212
 #: ../bin/ctodesgn.c:225 ../bin/ctodesgn.c:229 ../bin/ctodesgn.c:233
 #: ../bin/ctodesgn.c:235 ../bin/ctodesgn.c:259 ../bin/tbezier.c:272
-#: ../bin/tbezier.c:279 ../bin/tcornu.c:306 ../bin/tcurve.c:446
-#: ../wlib/gtk3lib/ui/appwindow.ui:1283 ../wlib/gtk3lib/ui/appwindow.ui:1342
+#: ../bin/tbezier.c:279 ../bin/tcornu.c:293 ../bin/tcurve.c:446
+#: ../wlib/gtk3lib/ui/appwindow.ui:1291 ../wlib/gtk3lib/ui/appwindow.ui:1350
 #: ../wlib/gtk3lib/ui/turnout-designer.ui:457
 #: ../wlib/gtk3lib/ui/turnout-designer.ui:553
 #: ../wlib/gtk3lib/ui/turnout-designer.ui:615
@@ -2867,8 +2884,9 @@ msgid "Rot Center Y"
 msgstr "Centro: X"
 
 #: ../../build/app/help/tooltiptext.c:483 ../bin/cars/careditdlg.c:278
-#: ../bin/cdraw.c:571 ../bin/cdraw.c:1708 ../bin/ctrain.c:198
-#: ../wlib/gtk3lib/ui/appwindow.ui:1460 ../wlib/gtk3lib/ui/carpart.ui:491
+#: ../bin/cdraw.c:571 ../bin/cdraw.c:1711 ../bin/ctrain.c:198
+#: ../wlib/gtk3lib/ui/appwindow.ui:1468 ../wlib/gtk3lib/ui/carpart.ui:491
+#: ../wlib/gtk3lib/ui/layer.ui:487
 msgid "Width"
 msgstr "Largura"
 
@@ -2939,7 +2957,7 @@ msgid "Print parts list"
 msgstr ""
 
 #: ../../build/app/help/tooltiptext.c:501
-#: ../../build/app/help/tooltiptext.c:755
+#: ../../build/app/help/tooltiptext.c:756
 #: ../../build/app/help/tooltiptext.c:909
 msgid "Invoke the Print Setup dialog"
 msgstr ""
@@ -2988,16 +3006,17 @@ msgid "Enter the title of the file"
 msgstr "Entra um texto no layout"
 
 #: ../../build/app/help/tooltiptext.c:512 ../bin/ccurve.c:874
-#: ../bin/cgroup.c:1853 ../bin/cnote.c:70 ../bin/command.c:485
+#: ../bin/cgroup.c:1899 ../bin/cnote.c:70 ../bin/command.c:485
 #: ../bin/command.c:552 ../bin/cprint.c:1540 ../bin/csnap.c:760
-#: ../bin/ctodesgn.c:2965 ../bin/dcmpnd.c:442 ../bin/dcustmgm.c:276
-#: ../bin/dlayergroupui.c:196 ../bin/dmanagenotesui.c:174 ../bin/doption.c:117
-#: ../bin/doption.c:192 ../bin/dpreferences.c:418 ../bin/filenoteui.c:165
-#: ../bin/filenoteui.c:259 ../bin/jsonnoteui.c:842 ../bin/layout.c:907
-#: ../bin/linknoteui.c:171 ../bin/menu.c:170 ../bin/menu.c:222
-#: ../bin/menu.c:234 ../bin/menu.c:247 ../bin/menu.c:470 ../bin/menu.c:513
-#: ../bin/problemrepui.c:101 ../bin/scale.c:1112 ../bin/svgoutput.c:453
-#: ../bin/textnoteui.c:137
+#: ../bin/ctodesgn.c:2999 ../bin/dcmpnd.c:442 ../bin/dcustmgm.c:276
+#: ../bin/dlayer.c:1117 ../bin/dlayergroupui.c:196 ../bin/dmanagenotesui.c:174
+#: ../bin/doption.c:117 ../bin/doption.c:192 ../bin/dpreferences.c:418
+#: ../bin/filenoteui.c:165 ../bin/filenoteui.c:259 ../bin/jsonnoteui.c:842
+#: ../bin/layout.c:907 ../bin/linknoteui.c:171 ../bin/menu.c:170
+#: ../bin/menu.c:222 ../bin/menu.c:234 ../bin/menu.c:247 ../bin/menu.c:454
+#: ../bin/menu.c:497 ../bin/problemrepui.c:101 ../bin/scale.c:1113
+#: ../bin/svgoutput.c:453 ../bin/textnoteui.c:137
+#: ../wlib/gtk3lib/browserhelp.c:78 ../wlib/gtk3lib/fileselector.c:455
 msgid "Cancel"
 msgstr "Anular"
 
@@ -3007,27 +3026,27 @@ msgstr "Listar"
 
 #: ../../build/app/help/tooltiptext.c:514 ../bin/appmainwindow/toolbar.c:586
 #: ../bin/archive.c:300 ../bin/archive.c:338 ../bin/cars/careditdlg.c:2200
-#: ../bin/cars/careditdlg.c:2841 ../bin/cars/careditdlg.c:3243
+#: ../bin/cars/careditdlg.c:2845 ../bin/cars/careditdlg.c:3247
 #: ../bin/cars/carinvdlg.c:220 ../bin/cars/carinvdlg.c:1195 ../bin/cblock.c:197
 #: ../bin/cblock.c:209 ../bin/cblock.c:712 ../bin/cblock.c:733
 #: ../bin/cblock.c:741 ../bin/cblock.c:849 ../bin/cblock.c:861
 #: ../bin/ccontrol.c:183 ../bin/ccontrol.c:196 ../bin/ccontrol.c:208
-#: ../bin/cdraw.c:127 ../bin/cdraw.c:3196 ../bin/cgroup.c:1120
-#: ../bin/cgroup.c:1225 ../bin/cgroup.c:1232 ../bin/cgroup.c:1286
-#: ../bin/cgroup.c:1312 ../bin/cgroup.c:1405 ../bin/cgroup.c:1798
-#: ../bin/cgroup.c:1852 ../bin/cnote.c:69 ../bin/compound.c:787
-#: ../bin/compound.c:806 ../bin/compound.c:843 ../bin/cprint.c:742
+#: ../bin/cdraw.c:127 ../bin/cdraw.c:3233 ../bin/cgroup.c:1150
+#: ../bin/cgroup.c:1265 ../bin/cgroup.c:1272 ../bin/cgroup.c:1326
+#: ../bin/cgroup.c:1352 ../bin/cgroup.c:1445 ../bin/cgroup.c:1844
+#: ../bin/cgroup.c:1898 ../bin/cnote.c:69 ../bin/compound.c:804
+#: ../bin/compound.c:823 ../bin/compound.c:860 ../bin/cprint.c:742
 #: ../bin/cprint.c:1402 ../bin/cpull.c:528 ../bin/cpull.c:544
 #: ../bin/cpull.c:546 ../bin/cpull.c:548 ../bin/cpull.c:719
-#: ../bin/cselect.c:2136 ../bin/csensor.c:173 ../bin/csensor.c:185
+#: ../bin/cselect.c:2137 ../bin/csensor.c:173 ../bin/csensor.c:185
 #: ../bin/csignal.c:251 ../bin/csnap.c:623 ../bin/csnap.c:759
-#: ../bin/cstruct.c:1159 ../bin/cstruct.c:1300 ../bin/cswitchmotor.c:310
+#: ../bin/cstruct.c:1169 ../bin/cstruct.c:1310 ../bin/cswitchmotor.c:310
 #: ../bin/cswitchmotor.c:322 ../bin/cswitchmotor.c:334
 #: ../bin/cswitchmotor.c:346 ../bin/cswitchmotor.c:650
-#: ../bin/cswitchmotor.c:739 ../bin/ctext.c:182 ../bin/ctodesgn.c:1408
-#: ../bin/ctodesgn.c:1999 ../bin/ctodesgn.c:2096 ../bin/ctodesgn.c:2334
-#: ../bin/ctodesgn.c:2963 ../bin/ctrain.c:223 ../bin/cturnout.c:3131
-#: ../bin/cturnout.c:3285 ../bin/cundo.c:251 ../bin/cundo.c:261
+#: ../bin/cswitchmotor.c:739 ../bin/ctext.c:182 ../bin/ctodesgn.c:1425
+#: ../bin/ctodesgn.c:2021 ../bin/ctodesgn.c:2118 ../bin/ctodesgn.c:2356
+#: ../bin/ctodesgn.c:2997 ../bin/ctrain.c:223 ../bin/cturnout.c:3175
+#: ../bin/cturnout.c:3329 ../bin/cundo.c:251 ../bin/cundo.c:261
 #: ../bin/dbitmap.c:173 ../bin/dbitmap.c:187 ../bin/dbitmap.c:257
 #: ../bin/dcmpnd.c:249 ../bin/dcmpnd.c:266 ../bin/dcmpnd.c:441
 #: ../bin/dcustmgm.c:266 ../bin/dcustmgm.c:275 ../bin/dcustmgm.c:288
@@ -3038,24 +3057,29 @@ msgstr "Listar"
 #: ../bin/dpreferences.c:391 ../bin/dpreferences.c:395
 #: ../bin/dpreferences.c:417 ../bin/draw.c:1572 ../bin/dxfimport.c:89
 #: ../bin/dxfimport.c:334 ../bin/dxfimport.c:336 ../bin/dxfimport.c:528
-#: ../bin/dxfimport.c:989 ../bin/dxfimport.c:1005 ../bin/fileio.c:293
-#: ../bin/fileio.c:453 ../bin/fileio.c:456 ../bin/fileio.c:465
-#: ../bin/fileio.c:546 ../bin/fileio.c:915 ../bin/fileio.c:967
-#: ../bin/fileio.c:973 ../bin/filelines.c:43 ../bin/form/checkinputs.c:525
-#: ../bin/getargs.c:71 ../bin/layout.c:621 ../bin/layout.c:906
-#: ../bin/layout.c:1100 ../bin/macro.c:1437 ../bin/macro.c:1442
-#: ../bin/macro.c:1519 ../bin/macro.c:1599 ../bin/macro.c:1829
-#: ../bin/macro.c:1850 ../bin/macro.c:2340 ../bin/macro.c:2347
-#: ../bin/macro.c:2510 ../bin/macro.c:2518 ../bin/macro.c:2548
-#: ../bin/macro.c:2842 ../bin/menu.c:169 ../bin/menu.c:221 ../bin/menu.c:233
-#: ../bin/menu.c:246 ../bin/menu.c:469 ../bin/menu.c:512 ../bin/menu.c:624
-#: ../bin/misc.c:290 ../bin/misc.c:823 ../bin/misc.c:832 ../bin/misc.c:852
-#: ../bin/misc.c:858 ../bin/misc.c:1057 ../bin/paramfile.c:347
-#: ../bin/paramfile.c:350 ../bin/paramfile.c:356 ../bin/paramfile.c:382
-#: ../bin/paramfile.c:411 ../bin/paramfile.c:417 ../bin/paramfilelist.c:134
-#: ../bin/paramfilelist.c:186 ../bin/paramfilelist.c:239 ../bin/scale.c:305
-#: ../bin/scale.c:956 ../bin/scale.c:1111 ../bin/tease.c:1143
-#: ../bin/track.c:1983
+#: ../bin/dxfimport.c:990 ../bin/dxfimport.c:1006 ../bin/fileio.c:379
+#: ../bin/fileio.c:539 ../bin/fileio.c:542 ../bin/fileio.c:551
+#: ../bin/fileio.c:632 ../bin/fileio.c:1003 ../bin/fileio.c:1055
+#: ../bin/fileio.c:1061 ../bin/fileio.c:1349 ../bin/filelines.c:43
+#: ../bin/form/checkinputs.c:525 ../bin/getargs.c:71 ../bin/layout.c:621
+#: ../bin/layout.c:906 ../bin/layout.c:1100 ../bin/macro.c:1437
+#: ../bin/macro.c:1442 ../bin/macro.c:1519 ../bin/macro.c:1599
+#: ../bin/macro.c:1829 ../bin/macro.c:1850 ../bin/macro.c:2343
+#: ../bin/macro.c:2350 ../bin/macro.c:2513 ../bin/macro.c:2521
+#: ../bin/macro.c:2551 ../bin/macro.c:2845 ../bin/menu.c:169 ../bin/menu.c:221
+#: ../bin/menu.c:233 ../bin/menu.c:246 ../bin/menu.c:453 ../bin/menu.c:496
+#: ../bin/menu.c:608 ../bin/misc.c:290 ../bin/misc.c:823 ../bin/misc.c:832
+#: ../bin/misc.c:852 ../bin/misc.c:858 ../bin/misc.c:1057
+#: ../bin/paramfile.c:347 ../bin/paramfile.c:350 ../bin/paramfile.c:356
+#: ../bin/paramfile.c:382 ../bin/paramfile.c:411 ../bin/paramfile.c:417
+#: ../bin/paramfilelist.c:134 ../bin/paramfilelist.c:186
+#: ../bin/paramfilelist.c:239 ../bin/scale.c:306 ../bin/scale.c:957
+#: ../bin/scale.c:1112 ../bin/tease.c:1143 ../bin/track.c:1983
+#: ../wlib/gtk3lib/bitmap.c:151 ../wlib/gtk3lib/bitmap.c:182
+#: ../wlib/gtk3lib/bitmap.c:193 ../wlib/gtk3lib/bitmap.c:223
+#: ../wlib/gtk3lib/bitmap.c:228 ../wlib/gtk3lib/notice.c:109
+#: ../wlib/gtk3lib/text.c:239 ../wlib/gtk3lib/unix/ixpaths.c:220
+#: ../wlib/gtk3lib/win32/w32paths.c:118
 msgid "Ok"
 msgstr "Ok"
 
@@ -3111,7 +3135,7 @@ msgstr ""
 #: ../../build/app/help/tooltiptext.c:531
 #: ../../build/app/help/tooltiptext.c:895
 #: ../../build/app/help/tooltiptext.c:896 ../bin/appmainwindow/chotbar.c:492
-#: ../bin/cars/careditdlg.c:249 ../bin/cstruct.c:73 ../bin/ctodesgn.c:3066
+#: ../bin/cars/careditdlg.c:249 ../bin/cstruct.c:73 ../bin/ctodesgn.c:3100
 #: ../bin/ctrain.c:199 ../bin/dcmpnd.c:338 ../bin/dcustmgm.c:52
 #: ../bin/denum.c:237 ../bin/denum.c:238 ../bin/denum.c:244 ../bin/denum.c:249
 #: ../wlib/gtk3lib/ui/carinv.ui:81 ../wlib/gtk3lib/ui/carinv.ui:409
@@ -3123,7 +3147,7 @@ msgstr "Descrição"
 
 #: ../../build/app/help/tooltiptext.c:532
 #: ../../build/app/help/tooltiptext.c:902 ../bin/appmainwindow/chotbar.c:490
-#: ../bin/cars/careditdlg.c:235 ../bin/compound.c:743 ../bin/cstruct.c:73
+#: ../bin/cars/careditdlg.c:235 ../bin/compound.c:760 ../bin/cstruct.c:73
 #: ../bin/ctodesgn.c:265 ../bin/dcmpnd.c:337 ../bin/dcustmgm.c:51
 #: ../wlib/gtk3lib/ui/carinv.ui:63 ../wlib/gtk3lib/ui/carinv.ui:373
 #: ../wlib/gtk3lib/ui/carpart.ui:153 ../wlib/gtk3lib/ui/custmgm.ui:59
@@ -3484,7 +3508,7 @@ msgid "Command buttons"
 msgstr "Botões dos comandos"
 
 #: ../../build/app/help/tooltiptext.c:616
-#: ../../build/app/help/tooltiptext.c:627
+#: ../../build/app/help/tooltiptext.c:628
 msgid "Main layout canvas"
 msgstr "Tela de layout principal "
 
@@ -3530,684 +3554,684 @@ msgid "Car or locomotive to place"
 msgstr ""
 
 #: ../../build/app/help/tooltiptext.c:626
+msgid "Choose a Pier number"
+msgstr ""
+
+#: ../../build/app/help/tooltiptext.c:627
 msgid "Title, Filename and Window Manager buttons"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:629
+#: ../../build/app/help/tooltiptext.c:630
 msgid "Map window"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:630
+#: ../../build/app/help/tooltiptext.c:631
 msgid "This is the portion of the layout shown in the Main Window canvas"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:631
+#: ../../build/app/help/tooltiptext.c:632
 msgid "Redraw layout"
 msgstr "Redesenha layout"
 
-#: ../../build/app/help/tooltiptext.c:635
+#: ../../build/app/help/tooltiptext.c:636
 msgid "File Menu"
 msgstr "Menu de arquivo"
 
-#: ../../build/app/help/tooltiptext.c:636
+#: ../../build/app/help/tooltiptext.c:637
 #, fuzzy
 msgid "Load and unload parameter files"
 msgstr "Carrega e descarrega arquivo de parâmetros"
 
-#: ../../build/app/help/tooltiptext.c:637
+#: ../../build/app/help/tooltiptext.c:638
 #, fuzzy
 msgid "Printer setup"
 msgstr "Setup de impressão"
 
-#: ../../build/app/help/tooltiptext.c:638
+#: ../../build/app/help/tooltiptext.c:639
 msgid "Help menu"
 msgstr "Menu de ajuda"
 
-#: ../../build/app/help/tooltiptext.c:639
+#: ../../build/app/help/tooltiptext.c:640
 msgid "Open the User Guide"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:640
+#: ../../build/app/help/tooltiptext.c:641
 msgid "Help on the current command"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:641
+#: ../../build/app/help/tooltiptext.c:642
 #, fuzzy
 msgid "Create ZIP file with problem data"
 msgstr "Cria um círculo"
 
-#: ../../build/app/help/tooltiptext.c:642
+#: ../../build/app/help/tooltiptext.c:643
 msgid "Recent error messages and explanations"
 msgstr "Últimas mensagens de erros e explicações"
 
-#: ../../build/app/help/tooltiptext.c:643
+#: ../../build/app/help/tooltiptext.c:644
 msgid "Playback/Record commands"
 msgstr "Comandos de playback e gravação"
 
-#: ../../build/app/help/tooltiptext.c:644
+#: ../../build/app/help/tooltiptext.c:645
 msgid "Options menu"
 msgstr "Menu de opções"
 
-#: ../../build/app/help/tooltiptext.c:645
+#: ../../build/app/help/tooltiptext.c:646
 msgid "Toolbar configuration"
 msgstr "Configuração da barra de ferramentas"
 
-#: ../../build/app/help/tooltiptext.c:646
+#: ../../build/app/help/tooltiptext.c:647
 #: ../../build/app/help/tooltiptext.c:872
 msgid "Tools menu"
 msgstr "Menu de ferramentas"
 
-#: ../../build/app/help/tooltiptext.c:647
+#: ../../build/app/help/tooltiptext.c:648
 msgid "View menu"
 msgstr "Menu visualizar"
 
-#: ../../build/app/help/tooltiptext.c:696
+#: ../../build/app/help/tooltiptext.c:697
 #, fuzzy
 msgid "Move by X"
 msgstr "Mover"
 
-#: ../../build/app/help/tooltiptext.c:697
+#: ../../build/app/help/tooltiptext.c:698
 #, fuzzy
 msgid "Move by Y"
 msgstr "Mover"
 
-#: ../../build/app/help/tooltiptext.c:699 ../wlib/gtk3lib/ui/carinv.ui:87
+#: ../../build/app/help/tooltiptext.c:700 ../wlib/gtk3lib/ui/carinv.ui:87
 #: ../wlib/gtk3lib/ui/carinv.ui:421
 msgid "Roadname"
 msgstr "Ferrovia"
 
-#: ../../build/app/help/tooltiptext.c:701
+#: ../../build/app/help/tooltiptext.c:702
 msgid ""
 "This is the body of the Note.  To change this select Modify from the File "
 "Menu"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:702
+#: ../../build/app/help/tooltiptext.c:703
 msgid "Specifies number of pixels per inch (or centimeter)"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:704
+#: ../../build/app/help/tooltiptext.c:705
 msgid ""
 "Specifies whether Layout Titles, Borders or Track Centerlines are printed on "
 "the BitMap"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:705
+#: ../../build/app/help/tooltiptext.c:706
 msgid ""
 "Specifies the a factor that increases the separation as the radius of the "
 "original track reduces. 0.0 means no increase."
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:706
+#: ../../build/app/help/tooltiptext.c:707
 msgid ""
 "Specifies the separation between the original track and the parallel track/"
 "line"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:707
+#: ../../build/app/help/tooltiptext.c:708
 #, fuzzy
 msgid "Manage Parameter Files"
 msgstr "Lista de parâmetros"
 
-#: ../../build/app/help/tooltiptext.c:708
+#: ../../build/app/help/tooltiptext.c:709
 msgid "Enter the key value as specified in the XTrackCAD Registration Notice"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:709
+#: ../../build/app/help/tooltiptext.c:710
 msgid "Enter your name as specified in the XTrackCAD Registration Notice"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:710
+#: ../../build/app/help/tooltiptext.c:711
 msgid "Validates the name and key.  Terminates the registration command"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:711
+#: ../../build/app/help/tooltiptext.c:712
 msgid "0 degrees is up or to the right"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:712
+#: ../../build/app/help/tooltiptext.c:713
 msgid ""
 "Number of check points between AutoSaves. 0 turns AutoSave off. Not "
 "available while check points are off."
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:713
+#: ../../build/app/help/tooltiptext.c:714
 msgid "Enable/Disable balloon popup help windows"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:714
+#: ../../build/app/help/tooltiptext.c:715
 msgid ""
 "Number of changes between check points. 0 turns check points and AutoSave "
 "off."
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:715
+#: ../../build/app/help/tooltiptext.c:716
 msgid "Minimum angle between connected End-Points"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:716
+#: ../../build/app/help/tooltiptext.c:717
 msgid "Maximum distance between connected end points"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:717
+#: ../../build/app/help/tooltiptext.c:718
 msgid "Trains will crash above this speed"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:718
+#: ../../build/app/help/tooltiptext.c:719
 msgid "How far you can move the mouse before its considered a drag"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:719
+#: ../../build/app/help/tooltiptext.c:720
 msgid "How long you can hold a mouse button down before its considered a drag"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:720
+#: ../../build/app/help/tooltiptext.c:721
 msgid "How to display length measurements"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:721
+#: ../../build/app/help/tooltiptext.c:722
 msgid "Minimum distance (in pixels) between grid lines/ticks"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:722
+#: ../../build/app/help/tooltiptext.c:723
 msgid "Do not create tracks to be shorter than this value"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:724
+#: ../../build/app/help/tooltiptext.c:725
 msgid "Resume work on last layout or start with new layout"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:725
+#: ../../build/app/help/tooltiptext.c:726
 msgid "Turn on beeps for positive confirmations and warnings"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:726
+#: ../../build/app/help/tooltiptext.c:727
 msgid "Enable/Disable show of flextrack on hotbar"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:727
+#: ../../build/app/help/tooltiptext.c:728
 msgid "Specifies the minimum angle between tracks connected to a turntable"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:728
+#: ../../build/app/help/tooltiptext.c:729
 msgid "Choose english (inches) or metric (centimeters)"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:729
+#: ../../build/app/help/tooltiptext.c:730
 msgid "Updated cost of current selected item"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:730 ../bin/cars/dcar.c:161
+#: ../../build/app/help/tooltiptext.c:731 ../bin/cars/dcar.c:161
 msgid "Item"
 msgstr "Item"
 
-#: ../../build/app/help/tooltiptext.c:731
+#: ../../build/app/help/tooltiptext.c:732
 msgid "Price of specified length of flex-track"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:732
+#: ../../build/app/help/tooltiptext.c:733
 msgid "Length of a piece of flex-track"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:733
+#: ../../build/app/help/tooltiptext.c:734
 msgid "Selection list for prices"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:735
+#: ../../build/app/help/tooltiptext.c:736
 #, fuzzy
 msgid "Print layout"
 msgstr "Imprime o layout"
 
-#: ../../build/app/help/tooltiptext.c:736
+#: ../../build/app/help/tooltiptext.c:737
 #, fuzzy
 msgid "Controls the printing of a centerline of track cmdPrint"
 msgstr "Controla o tamanho do texto inserido"
 
-#: ../../build/app/help/tooltiptext.c:737
+#: ../../build/app/help/tooltiptext.c:738
 msgid "Deselects all pages"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:738
+#: ../../build/app/help/tooltiptext.c:739
 msgid "Print page in Portrait or Landscape format"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:739
+#: ../../build/app/help/tooltiptext.c:740
 msgid "Print Snap Grid?"
 msgstr "Linha e divisão da grade"
 
-#: ../../build/app/help/tooltiptext.c:740
+#: ../../build/app/help/tooltiptext.c:741
 msgid "Sets page size to the maximum (based on scale and physical page size)"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:741
+#: ../../build/app/help/tooltiptext.c:742
 msgid "Print selected pages and terminates the print command"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:742
+#: ../../build/app/help/tooltiptext.c:743
 msgid "Order of printing pages"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:743
 #: ../../build/app/help/tooltiptext.c:744
 #: ../../build/app/help/tooltiptext.c:745
+#: ../../build/app/help/tooltiptext.c:746
 msgid ""
 "Origin of the print grid.  This is useful if you want to reprint a set of "
 "pages"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:746
+#: ../../build/app/help/tooltiptext.c:747
 msgid "Scaled page height (Scale times physical page height)"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:747
+#: ../../build/app/help/tooltiptext.c:748
 msgid "Scaled page width (Scale times physical page width)"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:748
+#: ../../build/app/help/tooltiptext.c:749
 msgid "Ignore unprintable page margins?"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:749
+#: ../../build/app/help/tooltiptext.c:750
 msgid "Print Registration Marks at 1:1?"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:750
+#: ../../build/app/help/tooltiptext.c:751
 msgid "Resets the origin and angle to 0"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:751
+#: ../../build/app/help/tooltiptext.c:752
 msgid "Print Roadbed Outline?"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:752
+#: ../../build/app/help/tooltiptext.c:753
 msgid "Print Roadbed Outline"
 msgstr "Imprimir leito dos trilhos"
 
-#: ../../build/app/help/tooltiptext.c:753
+#: ../../build/app/help/tooltiptext.c:754
 msgid "Print Rulers at the layout edge only, or on all page edges, or nowhere?"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:754
+#: ../../build/app/help/tooltiptext.c:755
 msgid "Controls the reduction (scale) of the printout"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:756
+#: ../../build/app/help/tooltiptext.c:757
 msgid "Sets scale, origin and angle for a one page printout of the layout"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:757
+#: ../../build/app/help/tooltiptext.c:758
 msgid "Print Title, Date, Author and other information at bottom of page?"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:758
+#: ../../build/app/help/tooltiptext.c:759
 msgid "Printer Abort Window"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:759
+#: ../../build/app/help/tooltiptext.c:760
 msgid "Print to filename"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:760
+#: ../../build/app/help/tooltiptext.c:761
 msgid "Specify Postscript font alias mapping"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:761
+#: ../../build/app/help/tooltiptext.c:762
 msgid ""
 "Displays the Print Setup window to change printers, orientation, paper size, "
 "etc."
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:762
+#: ../../build/app/help/tooltiptext.c:763
 msgid "Closes this dialog"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:763
+#: ../../build/app/help/tooltiptext.c:764
 msgid "Page orientation"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:764
+#: ../../build/app/help/tooltiptext.c:765
 msgid "Unprintable margins"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:765
+#: ../../build/app/help/tooltiptext.c:766
 msgid "Updates and closes this dialog"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:766
+#: ../../build/app/help/tooltiptext.c:767
 msgid "Choose paper size"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:767
+#: ../../build/app/help/tooltiptext.c:768
 msgid "Choose printer"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:768
+#: ../../build/app/help/tooltiptext.c:769
 msgid "Print test page"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:769
+#: ../../build/app/help/tooltiptext.c:770
 msgid "Toggle the shown status of the selected parameter file"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:770
+#: ../../build/app/help/tooltiptext.c:771
 msgid "Find extra parameter files from the filesystem"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:771
+#: ../../build/app/help/tooltiptext.c:772
 #, fuzzy
 msgid "Bookmark parameter files"
 msgstr "Lendo arquivos de parâmetros"
 
-#: ../../build/app/help/tooltiptext.c:772
+#: ../../build/app/help/tooltiptext.c:773
 msgid "Find parameter files from the system library"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:773
+#: ../../build/app/help/tooltiptext.c:774
 #, fuzzy
 msgid "List of loaded, shown or hidden parameter files"
 msgstr "Carrega e descarrega arquivo de parâmetros"
 
-#: ../../build/app/help/tooltiptext.c:774
+#: ../../build/app/help/tooltiptext.c:775
 msgid "Show parameter files by names or descriptions"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:775
+#: ../../build/app/help/tooltiptext.c:776
 msgid "Update parameter file list"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:776
+#: ../../build/app/help/tooltiptext.c:777
 #, fuzzy
 msgid "Reload parameter file from list"
 msgstr "Lendo arquivos de parâmetros"
 
-#: ../../build/app/help/tooltiptext.c:777
+#: ../../build/app/help/tooltiptext.c:778
 #, fuzzy
 msgid "Select all parameter files shown"
 msgstr "Lendo arquivos de parâmetros"
 
-#: ../../build/app/help/tooltiptext.c:778
+#: ../../build/app/help/tooltiptext.c:779
 #, fuzzy
 msgid "Remove parameter files from active list"
 msgstr "Lendo arquivos de parâmetros"
 
-#: ../../build/app/help/tooltiptext.c:779
+#: ../../build/app/help/tooltiptext.c:780
 msgid "Profile of specified path"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:780
+#: ../../build/app/help/tooltiptext.c:781
 msgid "Clear the profile"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:782
+#: ../../build/app/help/tooltiptext.c:783
 msgid "Print the profile"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:783
+#: ../../build/app/help/tooltiptext.c:784
 msgid "Exit the program"
 msgstr "Sai do programa"
 
-#: ../../build/app/help/tooltiptext.c:784
+#: ../../build/app/help/tooltiptext.c:785
 msgid "End a message"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:785
+#: ../../build/app/help/tooltiptext.c:786
 msgid "Insert a message"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:786
+#: ../../build/app/help/tooltiptext.c:787
 msgid "Stop recording"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:787
+#: ../../build/app/help/tooltiptext.c:788
 msgid "Message body"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:788
+#: ../../build/app/help/tooltiptext.c:789
 msgid "Possible turnouts"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:790
+#: ../../build/app/help/tooltiptext.c:791
 msgid "Skip this turnout"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:791
+#: ../../build/app/help/tooltiptext.c:792
 msgid "Description of Object"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:792
+#: ../../build/app/help/tooltiptext.c:793
 msgid "Manufacturer of Object"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:794
+#: ../../build/app/help/tooltiptext.c:795
 #, fuzzy
 msgid "Part Number of Object"
 msgstr "Número da parte"
 
-#: ../../build/app/help/tooltiptext.c:795
+#: ../../build/app/help/tooltiptext.c:796
 msgid "Change track dimensions to new scale"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:796
+#: ../../build/app/help/tooltiptext.c:797
 msgid "Original Gauge of the selected objects"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:797
+#: ../../build/app/help/tooltiptext.c:798
 msgid "Original Scale of the selected objects"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:799
+#: ../../build/app/help/tooltiptext.c:800
 msgid "Change size by this amount"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:800
+#: ../../build/app/help/tooltiptext.c:801
 msgid "New Gauge of the selected objects"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:801
+#: ../../build/app/help/tooltiptext.c:802
 msgid "New Scale of the selected objects"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:802
+#: ../../build/app/help/tooltiptext.c:803
 msgid "Rescale by Scale Conversion or by Ratio"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:803
-msgid "Revert to last saved state of layout plan"
-msgstr "Reverte para o estado do último layout salvo"
-
 #: ../../build/app/help/tooltiptext.c:804
-msgid "Border rulers, room boundaries and table edges"
+msgid "Load the layout file again, as it is on disk now"
 msgstr ""
 
 #: ../../build/app/help/tooltiptext.c:805
-msgid "Primary Axis of grid rotation"
+msgid "Border rulers, room boundaries and table edges"
 msgstr ""
 
 #: ../../build/app/help/tooltiptext.c:806
-msgid "Secondary Axis of grid rotation"
+msgid "Primary Axis of grid rotation"
 msgstr ""
 
 #: ../../build/app/help/tooltiptext.c:807
+msgid "Secondary Axis of grid rotation"
+msgstr ""
+
+#: ../../build/app/help/tooltiptext.c:808
 msgid "Color of Exceptional tracks"
 msgstr "Cor dos trechos excepcionais"
 
-#: ../../build/app/help/tooltiptext.c:808
+#: ../../build/app/help/tooltiptext.c:809
 msgid "X and Y position markers"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:809
+#: ../../build/app/help/tooltiptext.c:810
 msgid "Unselected tracks"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:810
+#: ../../build/app/help/tooltiptext.c:811
 msgid "Updates the colors"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:811
+#: ../../build/app/help/tooltiptext.c:812
 msgid "Color of tracks on the Profile path"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:812
+#: ../../build/app/help/tooltiptext.c:813
 msgid "Selected tracks"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:813
+#: ../../build/app/help/tooltiptext.c:814
 msgid "Snap Grid Line and Division"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:814
+#: ../../build/app/help/tooltiptext.c:815
 msgid "Color of track ties"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:815
+#: ../../build/app/help/tooltiptext.c:816
 msgid "Rotate object(s) by specified amount"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:816
+#: ../../build/app/help/tooltiptext.c:817
 msgid "Angle in degrees"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:817
+#: ../../build/app/help/tooltiptext.c:818
 #, fuzzy
 msgid "Sort by Condition"
 msgstr "Condição"
 
-#: ../../build/app/help/tooltiptext.c:818
+#: ../../build/app/help/tooltiptext.c:819
 #, fuzzy
 msgid "Sort by Current Price"
 msgstr "Preço atual"
 
-#: ../../build/app/help/tooltiptext.c:819
+#: ../../build/app/help/tooltiptext.c:820
 #, fuzzy
 msgid "Sort by Description"
 msgstr "Mover descrição"
 
-#: ../../build/app/help/tooltiptext.c:820
+#: ../../build/app/help/tooltiptext.c:821
 #, fuzzy
 msgid "Sort by Index"
 msgstr "Seleciona objetos"
 
-#: ../../build/app/help/tooltiptext.c:821
+#: ../../build/app/help/tooltiptext.c:822
 #, fuzzy
 msgid "Sort by Manufacturer"
 msgstr "Fabricante"
 
-#: ../../build/app/help/tooltiptext.c:822
+#: ../../build/app/help/tooltiptext.c:823
 #, fuzzy
 msgid "Sort by Part Number"
 msgstr "Digitar o número do item"
 
-#: ../../build/app/help/tooltiptext.c:823
+#: ../../build/app/help/tooltiptext.c:824
 #, fuzzy
 msgid "Sort by Purchase Date"
 msgstr "Data de compra"
 
-#: ../../build/app/help/tooltiptext.c:824
+#: ../../build/app/help/tooltiptext.c:825
 #, fuzzy
 msgid "Sort by Purchase Price"
 msgstr "Preço de compra"
 
-#: ../../build/app/help/tooltiptext.c:825
+#: ../../build/app/help/tooltiptext.c:826
 #, fuzzy
 msgid "Sort by Reporting Mark"
 msgstr "Abreviatura"
 
-#: ../../build/app/help/tooltiptext.c:826
+#: ../../build/app/help/tooltiptext.c:827
 msgid "Sort by Road Name"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:827
+#: ../../build/app/help/tooltiptext.c:828
 #, fuzzy
 msgid "Sort by Scale"
 msgstr "Imprimir escala"
 
-#: ../../build/app/help/tooltiptext.c:828
+#: ../../build/app/help/tooltiptext.c:829
 #, fuzzy
 msgid "Sort by Service Date"
 msgstr "Data do serviço"
 
-#: ../../build/app/help/tooltiptext.c:829
+#: ../../build/app/help/tooltiptext.c:830
 #, fuzzy
 msgid "Sort by Type"
 msgstr "Ordenado por"
 
-#: ../../build/app/help/tooltiptext.c:830
+#: ../../build/app/help/tooltiptext.c:831
 msgid "Save layout"
 msgstr "Salva layout"
 
-#: ../../build/app/help/tooltiptext.c:831
+#: ../../build/app/help/tooltiptext.c:832
 msgid "Save layout under a new name "
 msgstr "Salva layout com um novo nome"
 
-#: ../../build/app/help/tooltiptext.c:832
+#: ../../build/app/help/tooltiptext.c:833
 msgid "Add selected entries into parameter file list"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:833
+#: ../../build/app/help/tooltiptext.c:834
 msgid "Remove the current filter and show all files"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:834
+#: ../../build/app/help/tooltiptext.c:835
 msgid "Reload the system library contents for finding"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:835
+#: ../../build/app/help/tooltiptext.c:836
 #, fuzzy
 msgid "Find matching file descriptions"
 msgstr "Selecionar e arrastar uma descrição"
 
-#: ../../build/app/help/tooltiptext.c:836
+#: ../../build/app/help/tooltiptext.c:837
 msgid "Select how well the definitions must fit the current layout scale"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:837
+#: ../../build/app/help/tooltiptext.c:838
 msgid "Search results"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:838
+#: ../../build/app/help/tooltiptext.c:839
 msgid "Show descriptions or filenames in results"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:839
+#: ../../build/app/help/tooltiptext.c:840
 msgid "Enter one or more words as search terms"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:840
+#: ../../build/app/help/tooltiptext.c:841
 #, fuzzy
 msgid "Select All found entries"
 msgstr "Selecionar o segundo trecho"
 
-#: ../../build/app/help/tooltiptext.c:841
+#: ../../build/app/help/tooltiptext.c:842
 #, fuzzy
 msgid "Printer Setup"
 msgstr "Setup de impressão"
 
-#: ../../build/app/help/tooltiptext.c:842
+#: ../../build/app/help/tooltiptext.c:843
 msgid "Make the commands sticky"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:843
+#: ../../build/app/help/tooltiptext.c:844
 msgid "Choose commands to be sticky"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:844
+#: ../../build/app/help/tooltiptext.c:845
 msgid "Diagram of the selected structure"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:845
+#: ../../build/app/help/tooltiptext.c:846
 msgid "Hide Selection window when placing Structure"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:846
+#: ../../build/app/help/tooltiptext.c:847
 msgid "List of available structure"
 msgstr ""
 
-#: ../../build/app/help/tooltiptext.c:847
-msgid "Complete structure placement"
-msgstr ""
-
 #: ../../build/app/help/tooltiptext.c:848
-msgid "Choose a Pier number"
+msgid "Complete structure placement"
 msgstr ""
 
 #: ../../build/app/help/tooltiptext.c:849
@@ -8454,7 +8478,7 @@ msgstr "Descrição"
 
 #. i18n: /home/martin/xtrackcad/src/gtk3/app/lib/xtrkcad.xtq:439
 #: ../../build/app/i18n/custmsg.h:1196 ../bin/cars/dcar.c:225
-#: ../bin/cselect.c:3895 ../wlib/gtk3lib/ui/cmdopt.ui:109
+#: ../bin/cselect.c:3896 ../wlib/gtk3lib/ui/cmdopt.ui:109
 #: ../wlib/gtk3lib/ui/layer.ui:288
 msgid "Select"
 msgstr "Selecionar"
@@ -8678,14 +8702,14 @@ msgid "Modifying Poly-Shapes"
 msgstr "Modificando forma poligonais"
 
 #. i18n: /home/martin/xtrackcad/src/gtk3/app/lib/xtrkcad.xtq:484
-#: ../../build/app/i18n/custmsg.h:1286 ../bin/cselect.c:4074 ../bin/menu.c:220
-#: ../bin/menu.c:1322
+#: ../../build/app/i18n/custmsg.h:1286 ../bin/cselect.c:4075 ../bin/menu.c:220
+#: ../bin/menu.c:1306
 msgid "Rotate"
 msgstr "Rotacionar"
 
 #. i18n: /home/martin/xtrackcad/src/gtk3/app/lib/xtrkcad.xtq:485
 #: ../../build/app/i18n/custmsg.h:1288 ../bin/cars/careditdlg.c:255
-#: ../bin/cselect.c:4077 ../wlib/gtk3lib/ui/carpart.ui:703
+#: ../bin/cselect.c:4078 ../wlib/gtk3lib/ui/carpart.ui:703
 msgid "Flip"
 msgstr "Virar"
 
@@ -8841,6 +8865,16 @@ msgstr "Fim da gravação. Teclar \"Próximo passo\" para sair\n"
 msgid "Part #"
 msgstr "Parte"
 
+#: ../bin/appmainwindow/infobar.c:34
+#, fuzzy
+msgid "Zoom: "
+msgstr "Aproxima"
+
+#: ../bin/appmainwindow/infobar.c:36
+#, fuzzy
+msgid "Scale: "
+msgstr "Escala"
+
 #: ../bin/appmainwindow/toolbar.c:228
 #, fuzzy
 msgid "Toolbar Options"
@@ -8857,17 +8891,17 @@ msgstr "Configuração da barra de ferramentas"
 #: ../bin/cars/carinvdlg.c:1336 ../bin/cblock.c:552 ../bin/cswitchmotor.c:546
 #: ../bin/dbench.c:129 ../bin/directory.c:44 ../bin/directory.c:79
 #: ../bin/directory.c:87 ../bin/directory.c:118 ../bin/directory.c:130
-#: ../bin/dxfimport.c:473 ../bin/dxfoutput.c:206 ../bin/fileio.c:399
-#: ../bin/fileio.c:606 ../bin/fileio.c:670 ../bin/fileio.c:1024
-#: ../bin/fileio.c:1030 ../bin/fileio.c:1123 ../bin/fileio.c:1136
-#: ../bin/fileio.c:1682 ../bin/fileio.c:1731 ../bin/fileio.c:1784
-#: ../bin/getargs.c:97 ../bin/macro.c:214 ../bin/macro.c:1129
-#: ../bin/macro.c:1309 ../bin/macro.c:1329 ../bin/macro.c:1636
-#: ../bin/macro.c:2540 ../bin/paramfile.c:274 ../bin/paramfilelist.c:484
-#: ../bin/track.c:1238 ../bin/track.c:1483 ../bin/track.c:1505
-#: ../bin/track.c:1967 ../bin/track.c:2174 ../bin/track.c:2184
-#: ../bin/track.c:2189 ../bin/track.c:2204 ../bin/track.c:2231
-#: ../bin/track.c:2290
+#: ../bin/dxfimport.c:473 ../bin/dxfoutput.c:206 ../bin/fileio.c:485
+#: ../bin/fileio.c:692 ../bin/fileio.c:756 ../bin/fileio.c:1112
+#: ../bin/fileio.c:1118 ../bin/fileio.c:1211 ../bin/fileio.c:1224
+#: ../bin/fileio.c:1813 ../bin/fileio.c:1862 ../bin/fileio.c:1915
+#: ../bin/getargs.c:97 ../bin/lprintf.c:96 ../bin/macro.c:214
+#: ../bin/macro.c:1129 ../bin/macro.c:1309 ../bin/macro.c:1329
+#: ../bin/macro.c:1636 ../bin/macro.c:2543 ../bin/paramfile.c:274
+#: ../bin/paramfilelist.c:484 ../bin/track.c:1238 ../bin/track.c:1483
+#: ../bin/track.c:1505 ../bin/track.c:1967 ../bin/track.c:2174
+#: ../bin/track.c:2184 ../bin/track.c:2189 ../bin/track.c:2204
+#: ../bin/track.c:2231 ../bin/track.c:2290
 msgid "Continue"
 msgstr "Continuar"
 
@@ -8983,12 +9017,13 @@ msgid "Undecorated"
 msgstr "Sem pintura"
 
 #: ../bin/cars/careditdlg.c:558 ../bin/cars/careditdlg.c:564
-#: ../bin/cgroup.c:1799 ../bin/paramfilelist.c:484
+#: ../bin/cgroup.c:1845 ../bin/paramfilelist.c:484
 msgid "Custom"
 msgstr "Personalizado"
 
 #: ../bin/cars/careditdlg.c:569 ../bin/cars/careditdlg.c:576
-#: ../bin/cars/tabstring.c:62 ../bin/cars/tabstring.c:63
+#: ../bin/cars/tabstring.c:62 ../bin/cars/tabstring.c:63 ../bin/scale.c:136
+#: ../bin/scale.c:1136
 msgid "Unknown"
 msgstr "Desconhecido"
 
@@ -9026,7 +9061,7 @@ msgstr "Novo material rodante na escala %s"
 
 #: ../bin/cars/careditdlg.c:1181 ../bin/cars/careditdlg.c:1197
 #: ../bin/cars/careditdlg.c:1205 ../bin/cars/careditdlg.c:1216
-#: ../bin/cars/careditdlg.c:3096
+#: ../bin/cars/careditdlg.c:3100
 msgid "Add"
 msgstr "Adicionar"
 
@@ -9164,12 +9199,12 @@ msgid "Item Index %ld duplicated an existing item: updated to new value"
 msgstr "Índice do item %ld já existente. Atualizado para um novo valor"
 
 #: ../bin/cars/careditdlg.c:2571 ../bin/cars/careditdlg.c:2648
-#: ../bin/cars/careditdlg.c:2875 ../bin/cars/careditdlg.c:2884
-#: ../bin/cars/careditdlg.c:2891 ../bin/cars/carinvdlg.c:299
-#: ../bin/cars/carinvdlg.c:1234 ../bin/ccornu.c:2956 ../bin/ccornu.c:3179
-#: ../bin/cdraw.c:132 ../bin/cgroup.c:1126 ../bin/command.c:485
+#: ../bin/cars/careditdlg.c:2879 ../bin/cars/careditdlg.c:2888
+#: ../bin/cars/careditdlg.c:2895 ../bin/cars/carinvdlg.c:299
+#: ../bin/cars/carinvdlg.c:1234 ../bin/ccornu.c:2916 ../bin/ccornu.c:3139
+#: ../bin/cdraw.c:132 ../bin/cgroup.c:1156 ../bin/command.c:485
 #: ../bin/command.c:492 ../bin/command.c:552 ../bin/cpull.c:672
-#: ../bin/csignal.c:726 ../bin/ctodesgn.c:2744 ../bin/ctodesgn.c:3344
+#: ../bin/csignal.c:726 ../bin/ctodesgn.c:2778 ../bin/ctodesgn.c:3378
 #: ../bin/ctrain.c:2611 ../bin/dcontmgm.c:172 ../bin/dcustmgm.c:185
 #: ../bin/dlayergroupui.c:308 ../bin/track.c:1985 ../bin/track.c:2089
 #: ../bin/track.c:2107
@@ -9177,58 +9212,58 @@ msgid "No"
 msgstr "Não"
 
 #: ../bin/cars/careditdlg.c:2571 ../bin/cars/careditdlg.c:2648
-#: ../bin/cars/careditdlg.c:2875 ../bin/cars/careditdlg.c:2884
-#: ../bin/cars/careditdlg.c:2891 ../bin/cars/carinvdlg.c:299
-#: ../bin/cars/carinvdlg.c:1234 ../bin/ccornu.c:2955 ../bin/ccornu.c:3178
-#: ../bin/cdraw.c:132 ../bin/cgroup.c:1126 ../bin/command.c:485
+#: ../bin/cars/careditdlg.c:2879 ../bin/cars/careditdlg.c:2888
+#: ../bin/cars/careditdlg.c:2895 ../bin/cars/carinvdlg.c:299
+#: ../bin/cars/carinvdlg.c:1234 ../bin/ccornu.c:2915 ../bin/ccornu.c:3138
+#: ../bin/cdraw.c:132 ../bin/cgroup.c:1156 ../bin/command.c:485
 #: ../bin/command.c:492 ../bin/command.c:552 ../bin/cpull.c:671
-#: ../bin/csignal.c:726 ../bin/ctodesgn.c:2744 ../bin/ctodesgn.c:3344
+#: ../bin/csignal.c:726 ../bin/ctodesgn.c:2778 ../bin/ctodesgn.c:3378
 #: ../bin/ctrain.c:2611 ../bin/dcontmgm.c:171 ../bin/dcustmgm.c:185
 #: ../bin/dlayergroupui.c:308 ../bin/track.c:1985 ../bin/track.c:2089
 #: ../bin/track.c:2107
 msgid "Yes"
 msgstr "Sim"
 
-#: ../bin/cars/careditdlg.c:3006
+#: ../bin/cars/careditdlg.c:3010
 #, c-format
 msgid "Added %ld new Cars"
 msgstr "%ld novos materiais rodantes adicionados"
 
-#: ../bin/cars/careditdlg.c:3008
+#: ../bin/cars/careditdlg.c:3012
 msgid "Added new Car"
 msgstr "Adicionar novo material rodante"
 
-#: ../bin/cars/careditdlg.c:3011
+#: ../bin/cars/careditdlg.c:3015
 msgid "Updated Car"
 msgstr "Atualizar material rodante"
 
-#: ../bin/cars/careditdlg.c:3014
+#: ../bin/cars/careditdlg.c:3018
 msgid " and Part"
 msgstr " e item"
 
-#: ../bin/cars/careditdlg.c:3021
+#: ../bin/cars/careditdlg.c:3025
 #, c-format
 msgid "%s Part: %s %s %s %s %s %s"
 msgstr "Item %s: %s %s %s %s %s %s"
 
-#: ../bin/cars/careditdlg.c:3022 ../bin/cars/careditdlg.c:3027
+#: ../bin/cars/careditdlg.c:3026 ../bin/cars/careditdlg.c:3031
 msgid "Added new"
 msgstr "Adicionado um novo"
 
-#: ../bin/cars/careditdlg.c:3022 ../bin/cars/careditdlg.c:3027
+#: ../bin/cars/careditdlg.c:3026 ../bin/cars/careditdlg.c:3031
 msgid "Updated"
 msgstr "Atualizado"
 
-#: ../bin/cars/careditdlg.c:3026
+#: ../bin/cars/careditdlg.c:3030
 #, c-format
 msgid "%s Prototype: %s%s."
 msgstr "Protótipo %s: %s%s."
 
-#: ../bin/cars/careditdlg.c:3028
+#: ../bin/cars/careditdlg.c:3032
 msgid ". Enter new values or press Close"
 msgstr ". Digitar novos valores ou clicar em \"Fechar\""
 
-#: ../bin/cars/careditdlg.c:3095
+#: ../bin/cars/careditdlg.c:3099
 msgid "New Car Part"
 msgstr "Novo item de material rodante"
 
@@ -9265,7 +9300,7 @@ msgstr "Prateleira"
 msgid "Shelve"
 msgstr "Prateleira"
 
-#: ../bin/cars/carinvdlg.c:554 ../bin/menu.c:1326
+#: ../bin/cars/carinvdlg.c:554 ../bin/menu.c:1310
 #: ../wlib/gtk3lib/ui/contmgm.ui:144 ../wlib/gtk3lib/ui/custmgm.ui:152
 #: ../wlib/gtk3lib/ui/layergroup.ui:180 ../wlib/gtk3lib/ui/managenotes.ui:498
 msgid "Delete"
@@ -9327,8 +9362,8 @@ msgstr ""
 msgid "Import Cars"
 msgstr "Importar material rodante"
 
-#: ../bin/cars/carinvdlg.c:1296 ../bin/ccornu.c:3122 ../bin/ccornu.c:3243
-#: ../bin/cturnout.c:380 ../bin/paramfilelist.c:116
+#: ../bin/cars/carinvdlg.c:1296 ../bin/ccornu.c:3082 ../bin/ccornu.c:3203
+#: ../bin/cturnout.c:380 ../bin/paramfilelist.c:75 ../bin/paramfilelist.c:116
 msgid "OK"
 msgstr ""
 
@@ -9344,6 +9379,11 @@ msgstr "Valores separados por vírgulas|*.csv"
 #: ../bin/cars/carinvdlg.c:1407
 msgid "List Cars"
 msgstr "Listar material rodante"
+
+#: ../bin/cars/carinvdlg.c:1408
+#, fuzzy
+msgid "Text (*.txt)|*.txt"
+msgstr "%s importar arquivos|*.%sti"
 
 #: ../bin/cars/carinvdlg.c:1554 ../bin/cdescribe.c:516 ../bin/dcustmgm.c:473
 #: ../bin/dlayer.c:2572 ../bin/dprmfile.c:446 ../bin/filenoteui.c:258
@@ -9380,149 +9420,183 @@ msgstr "Carros de manutenção de linha"
 msgid "Other"
 msgstr "Outros"
 
-#: ../bin/cbezier.c:621
+#: ../bin/cbezier.c:620
 #, fuzzy
 msgid "Select End-Point - Ctrl unlocks end-point"
 msgstr "Selecionar primeira extremidade a conectar"
 
-#: ../bin/cbezier.c:623
+#: ../bin/cbezier.c:622
 msgid "Select End-Point"
 msgstr "Selecionar extremidade"
 
-#: ../bin/cbezier.c:655
+#: ../bin/cbezier.c:654
 msgid "Not close enough to any valid, selectable point, reselect"
 msgstr ""
 
-#: ../bin/cbezier.c:661
+#: ../bin/cbezier.c:660
 #, c-format
 msgid "Drag point %d to new location and release it"
 msgstr ""
 
-#: ../bin/cbezier.c:671 ../bin/cbezier.c:771 ../bin/cbezier.c:774
+#: ../bin/cbezier.c:670 ../bin/cbezier.c:770 ../bin/cbezier.c:773
 msgid "Pick any circle to adjust it - Enter to confirm, ESC to abort"
 msgstr ""
 
-#: ../bin/cbezier.c:697
+#: ../bin/cbezier.c:696
 msgid "Bezier Curve Invalid has identical end points Change End Point"
 msgstr ""
 
-#: ../bin/cbezier.c:700
+#: ../bin/cbezier.c:699
 #, c-format
 msgid "Bezier Curve Invalid has %s Change End Point"
 msgstr ""
 
-#: ../bin/cbezier.c:704
+#: ../bin/cbezier.c:700 ../bin/cbezier.c:763 ../bin/cbezier.c:791
+msgid "Cusp"
+msgstr ""
+
+#: ../bin/cbezier.c:700 ../bin/cbezier.c:763 ../bin/cbezier.c:791
+msgid "Loop"
+msgstr ""
+
+#: ../bin/cbezier.c:703
 msgid "Bezier Curve Invalid has three co-incident points"
 msgstr ""
 
-#: ../bin/cbezier.c:706
+#: ../bin/cbezier.c:705
 #, fuzzy
 msgid "Bezier is Straight Line"
 msgstr "Linha reta"
 
-#: ../bin/cbezier.c:709
+#: ../bin/cbezier.c:708
 #, c-format
 msgid "Bezier %s : Min Radius=%s Length=%s fx=%0.3f fy=%0.3f cusp=%0.3f"
 msgstr ""
 
-#: ../bin/cbezier.c:714
+#: ../bin/cbezier.c:709 ../bin/cbezier.c:713 ../bin/cbezier.c:885
+#: ../bin/tbezier.c:428
+msgid "Line"
+msgstr "Linha"
+
+#: ../bin/cbezier.c:709 ../bin/cbezier.c:713 ../bin/cbezier.c:885
+#: ../bin/fileio.c:692 ../bin/reports.c:184 ../bin/reports.c:669
+#: ../bin/reports.c:2408 ../bin/reports.c:2608 ../bin/reports.c:3019
+#: ../bin/reports.c:3020 ../bin/tbezier.c:428 ../wlib/gtk3lib/ui/layer.ui:548
+#: ../wlib/gtk3lib/ui/reports.ui:119 ../wlib/gtk3lib/ui/reportsshort.ui:164
+#: ../wlib/gtk3lib/ui/rgbcolor.ui:53
+msgid "Track"
+msgstr "Trilho"
+
+#: ../bin/cbezier.c:713
 #, fuzzy, c-format
 msgid "Bezier %s : Min Radius=%s Length=%s"
 msgstr "Trecho curvo: Raio=%s Comprimento=%s"
 
-#: ../bin/cbezier.c:739
+#: ../bin/cbezier.c:738
 #, fuzzy
 msgid "No unconnected End Point to lock to"
 msgstr "Selecionar segunda extremidade a conectar"
 
-#: ../bin/cbezier.c:760
+#: ../bin/cbezier.c:759
 msgid "Bezier curve invalid has identical end points Change End Point"
 msgstr ""
 
-#: ../bin/cbezier.c:763
+#: ../bin/cbezier.c:762
 #, c-format
 msgid "Bezier curve invalid has %s Change End Point"
 msgstr ""
 
-#: ../bin/cbezier.c:767
+#: ../bin/cbezier.c:766
 msgid "Bezier curve invalid has three co-incident points"
 msgstr ""
 
-#: ../bin/cbezier.c:769
+#: ../bin/cbezier.c:768
 #, fuzzy
 msgid "Bezier curve is straight line"
 msgstr "Cria uma linha reta"
 
-#: ../bin/cbezier.c:785 ../bin/cbezier.c:799
+#: ../bin/cbezier.c:784 ../bin/cbezier.c:798
 msgid "Invalid Bezier Track - end points are identical"
 msgstr ""
 
-#: ../bin/cbezier.c:792
+#: ../bin/cbezier.c:791
 #, c-format
 msgid "Invalid Bezier Curve has a %s - Adjust"
 msgstr ""
 
-#: ../bin/cbezier.c:796
+#: ../bin/cbezier.c:795
 msgid "Invalid Bezier Curve has three coincident points - Adjust"
 msgstr ""
 
-#: ../bin/cbezier.c:804
+#: ../bin/cbezier.c:803
 #, fuzzy
 msgid "Create Bezier"
 msgstr "Criar linhas"
 
-#: ../bin/cbezier.c:886
+#: ../bin/cbezier.c:885
 #, fuzzy, c-format
 msgid "%s picked - now select a Point"
 msgstr "Clicar em uma extremidade não selecionada"
 
-#: ../bin/cbezier.c:925 ../bin/ccornu.c:2082
+#: ../bin/cbezier.c:924 ../bin/ccornu.c:2042
 msgid "No changes made"
 msgstr ""
 
-#: ../bin/cbezier.c:929
+#: ../bin/cbezier.c:928
 #, fuzzy
 msgid "Modify Bezier"
 msgstr "Modificar trecho"
 
-#: ../bin/cbezier.c:943
+#: ../bin/cbezier.c:942
 #, fuzzy
 msgid "Modify Bezier Complete"
 msgstr "Modificar trecho"
 
-#: ../bin/cbezier.c:947
+#: ../bin/cbezier.c:946
 msgid "Modify Bezier Cancelled"
 msgstr ""
 
-#: ../bin/cbezier.c:1080 ../bin/cbezier.c:1181
+#: ../bin/cbezier.c:1079 ../bin/cbezier.c:1180
 #, fuzzy, c-format
 msgid "Place 1st endpoint of Bezier - snap to %s"
 msgstr "Posicionar 1ª extremidade do trecho reto"
 
-#: ../bin/cbezier.c:1100 ../bin/ccornu.c:2450 ../bin/ccurve.c:211
+#: ../bin/cbezier.c:1080 ../bin/cbezier.c:1181 ../bin/cbezier.c:1186
+#: ../bin/cbezier.c:1228
+#, fuzzy
+msgid "line"
+msgstr "Traçado"
+
+#: ../bin/cbezier.c:1080 ../bin/cbezier.c:1181 ../bin/cbezier.c:1186
+#: ../bin/cbezier.c:1228
+#, fuzzy
+msgid "unconnected track"
+msgstr "Conecta dois trilhos"
+
+#: ../bin/cbezier.c:1099 ../bin/ccornu.c:2410 ../bin/ccurve.c:211
 #: ../bin/cstraigh.c:94
 msgid "Track is different gauge"
 msgstr ""
 
-#: ../bin/cbezier.c:1121
+#: ../bin/cbezier.c:1120
 msgid "Drag end of first control arm"
 msgstr ""
 
-#: ../bin/cbezier.c:1129
+#: ../bin/cbezier.c:1128
 msgid "Drag end of second control arm"
 msgstr ""
 
-#: ../bin/cbezier.c:1186 ../bin/cbezier.c:1228
+#: ../bin/cbezier.c:1185 ../bin/cbezier.c:1227
 #, fuzzy, c-format
 msgid "Select other end of Bezier - snap to %s end"
 msgstr "Posicionar 1ª extremidade do trecho reto"
 
-#: ../bin/cbezier.c:1223
+#: ../bin/cbezier.c:1222
 msgid "Control Arm 1 is too short, try again"
 msgstr ""
 
 #: ../bin/cblock.c:109 ../bin/cblock.c:121 ../bin/cblock.c:168
-#: ../bin/ccontrol.c:151 ../bin/ccontrol.c:399 ../bin/compound.c:744
+#: ../bin/ccontrol.c:151 ../bin/ccontrol.c:399 ../bin/compound.c:761
 #: ../bin/csensor.c:143 ../bin/csensor.c:364 ../bin/csignal.c:220
 #: ../bin/csignal.c:482 ../bin/cswitchmotor.c:280 ../bin/dlayer.c:752
 #: ../bin/jsonnoteui.c:132 ../bin/reports.c:884 ../bin/reports.c:977
@@ -9542,15 +9616,15 @@ msgstr "Script"
 msgid "Segments"
 msgstr "No. de segmentos"
 
-#: ../bin/cblock.c:171 ../bin/cdraw.c:560 ../bin/compound.c:719
-#: ../bin/tbezier.c:270 ../bin/tcornu.c:299 ../bin/tcurve.c:441
+#: ../bin/cblock.c:171 ../bin/cdraw.c:560 ../bin/compound.c:736
+#: ../bin/tbezier.c:270 ../bin/tcornu.c:286 ../bin/tcurve.c:441
 #: ../bin/tease.c:499 ../bin/tstraigh.c:85
 #, fuzzy
 msgid "End Pt 1: X,Y"
 msgstr "Extremidade 1: X"
 
-#: ../bin/cblock.c:172 ../bin/cdraw.c:561 ../bin/compound.c:724
-#: ../bin/tbezier.c:277 ../bin/tcornu.c:304 ../bin/tcurve.c:443
+#: ../bin/cblock.c:172 ../bin/cdraw.c:561 ../bin/compound.c:741
+#: ../bin/tbezier.c:277 ../bin/tcornu.c:291 ../bin/tcurve.c:443
 #: ../bin/tease.c:501 ../bin/tstraigh.c:87
 #, fuzzy
 msgid "End Pt 2: X,Y"
@@ -9693,261 +9767,284 @@ msgstr "Trilho flexível"
 msgid " FLEX "
 msgstr ""
 
-#: ../bin/ccornu.c:970 ../bin/cdescribe.c:73 ../bin/cjoin.c:1026
+#: ../bin/ccornu.c:930 ../bin/cdescribe.c:73 ../bin/cjoin.c:1026
 msgid "First"
 msgstr "Primeiro"
 
-#: ../bin/ccornu.c:977 ../bin/cjoin.c:1033
+#: ../bin/ccornu.c:937 ../bin/cjoin.c:1033
 msgid "Second"
 msgstr "Segundo"
 
-#: ../bin/ccornu.c:1053 ../bin/ccornu.c:2141 ../bin/ccornu.c:2173
-#: ../bin/tcornu.c:858 ../bin/tcornu.c:1368
+#: ../bin/ccornu.c:1013 ../bin/ccornu.c:2101 ../bin/ccornu.c:2133
+#: ../bin/tcornu.c:859 ../bin/tcornu.c:1406
 #, c-format
 msgid ""
 "Cornu Create Failed for p1[%0.3f,%0.3f] p2[%0.3f,%0.3f], c1[%0.3f,%0.3f] "
 "c2[%0.3f,%0.3f], a1=%0.3f a2=%0.3f, r1=%s r2=%s"
 msgstr ""
 
-#: ../bin/ccornu.c:1140
+#: ../bin/ccornu.c:1100
 #, fuzzy
 msgid "Select Point, or Add Point"
 msgstr "Selecionar extremidade"
 
-#: ../bin/ccornu.c:1331
+#: ../bin/ccornu.c:1281
+msgid "Pin Point Added"
+msgstr ""
+
+#: ../bin/ccornu.c:1284
+#, fuzzy
+msgid "Add Point Is Not on Track"
+msgstr "Junta dois trilhos"
+
+#: ../bin/ccornu.c:1291
 msgid "Not close enough to track or point, reselect"
 msgstr ""
 
-#: ../bin/ccornu.c:1336
+#: ../bin/ccornu.c:1296
 #, fuzzy
 msgid "Drag out end of Cornu"
 msgstr "Arrastar à outra extremidade da corda"
 
-#: ../bin/ccornu.c:1338
+#: ../bin/ccornu.c:1298
 #, fuzzy
 msgid "Drag along end of track"
 msgstr "Arrastar para criar ramo"
 
-#: ../bin/ccornu.c:1340
+#: ../bin/ccornu.c:1300
 #, fuzzy
 msgid "Drag to move"
 msgstr "Arrastar para rotacionar"
 
-#: ../bin/ccornu.c:1343
+#: ../bin/ccornu.c:1303
 msgid "Drag point to new location, Delete to remove"
 msgstr ""
 
-#: ../bin/ccornu.c:1346
+#: ../bin/ccornu.c:1306
 #, fuzzy
 msgid "Drag to change end radius"
 msgstr "Arrastar para definir o raio"
 
-#: ../bin/ccornu.c:1348
+#: ../bin/ccornu.c:1308
 #, fuzzy
 msgid "Drag to change end angle"
 msgstr "Arrastar para alterar elevação"
 
-#: ../bin/ccornu.c:1366
+#: ../bin/ccornu.c:1326
 msgid "Pick any circle to adjust or add - Enter to accept, Esc to cancel"
 msgstr ""
 
-#: ../bin/ccornu.c:1378
+#: ../bin/ccornu.c:1338
 msgid "Track can't be split"
 msgstr ""
 
-#: ../bin/ccornu.c:1448
+#: ../bin/ccornu.c:1408
 #, fuzzy
 msgid "Too close to other end of selected Track"
 msgstr "Eleva ou abaixa todos os trechos selecionados"
 
-#: ../bin/ccornu.c:1458
+#: ../bin/ccornu.c:1418
 #, fuzzy
 msgid "Can't move end inside a turnout"
 msgstr "Criar AMV personalizado"
 
-#: ../bin/ccornu.c:1613
+#: ../bin/ccornu.c:1573
 msgid "Can't extend connected Bezier or Cornu"
 msgstr ""
 
-#: ../bin/ccornu.c:1691
+#: ../bin/ccornu.c:1651
 #, c-format
 msgid ""
 "Cornu : Min Radius=%s MaxRateofCurveChange/Scale=%s Length=%s Winding Arc=%s"
 msgstr ""
 
-#: ../bin/ccornu.c:1715 ../bin/ccornu.c:2429
+#: ../bin/ccornu.c:1675 ../bin/ccornu.c:2389
 msgid "Helix Already Connected"
 msgstr ""
 
-#: ../bin/ccornu.c:1731
+#: ../bin/ccornu.c:1691
 #, fuzzy
 msgid "No Valid end point on that track"
 msgstr "Posicionar 1ª extremidade do trecho reto"
 
-#: ../bin/ccornu.c:1736
+#: ../bin/ccornu.c:1696
 msgid "Track is different scale"
 msgstr ""
 
-#: ../bin/ccornu.c:1821
+#: ../bin/ccornu.c:1781
 msgid "Cornu has too complex shape - adjust end pts"
 msgstr ""
 
-#: ../bin/ccornu.c:1836
+#: ../bin/ccornu.c:1796
 #, fuzzy, c-format
 msgid "Cornu point %d too close to other end of connect track - reposition it"
 msgstr "Eleva ou abaixa todos os trechos selecionados"
 
-#: ../bin/ccornu.c:1842
+#: ../bin/ccornu.c:1802
 #, fuzzy
 msgid "Create Cornu"
 msgstr "Criar Bloco"
 
-#: ../bin/ccornu.c:2034
+#: ../bin/ccornu.c:1949 ../bin/ccornu.c:1980
+msgid "Cornu loop detected"
+msgstr ""
+
+#: ../bin/ccornu.c:1994
 msgid "Now Select or Add (+Shift) a Point"
 msgstr ""
 
-#: ../bin/ccornu.c:2099
+#: ../bin/ccornu.c:2059
 #, fuzzy, c-format
 msgid "Cornu end %d too close to other end of connect track - reposition it"
 msgstr "Eleva ou abaixa todos os trechos selecionados"
 
-#: ../bin/ccornu.c:2121
+#: ../bin/ccornu.c:2081
 #, c-format
 msgid "Cornu Extension Create Failed for end %d"
 msgstr ""
 
-#: ../bin/ccornu.c:2220
+#: ../bin/ccornu.c:2180
 #, c-format
 msgid "Connected Track End Adjust for end %d failed"
 msgstr ""
 
-#: ../bin/ccornu.c:2231
+#: ../bin/ccornu.c:2191
 msgid "Modify Cornu Cancelled"
 msgstr ""
 
-#: ../bin/ccornu.c:2401
+#: ../bin/ccornu.c:2361
 msgid "Left click - Start Cornu track"
 msgstr ""
 
-#: ../bin/ccornu.c:2403
+#: ../bin/ccornu.c:2363
 msgid "Left click - Place Flextrack"
 msgstr ""
 
-#: ../bin/ccornu.c:2406
+#: ../bin/ccornu.c:2366
 msgid "Left click - join with Cornu track"
 msgstr ""
 
-#: ../bin/ccornu.c:2409
+#: ../bin/ccornu.c:2369
 #, fuzzy
 msgid "Left click - join with Cornu track, Shift Left click - move to join"
 msgstr ""
 "Clicar com o botão esquerdo - junta um trecho, Clicar com o botão esquerdo + "
 "Shift - movimenta para juntar"
 
-#: ../bin/ccornu.c:2445
+#: ../bin/ccornu.c:2405
 #, fuzzy
 msgid "No valid open endpoint on that track"
 msgstr "Movido além do fim do trilho"
 
-#: ../bin/ccornu.c:2475 ../bin/ccornu.c:2486
+#: ../bin/ccornu.c:2435 ../bin/ccornu.c:2446
 #, fuzzy
 msgid "Drag arm in the direction of track"
 msgstr "Arrastar a extremidade em direção de curva"
 
-#: ../bin/ccornu.c:2491
+#: ../bin/ccornu.c:2451
 msgid "No Unconnected Track End there"
 msgstr ""
 
-#: ../bin/ccornu.c:2502 ../bin/ccornu.c:2527
+#: ../bin/ccornu.c:2462 ../bin/ccornu.c:2487
 msgid "No Valid Track End there"
 msgstr ""
 
-#: ../bin/ccornu.c:2515
+#: ../bin/ccornu.c:2475
 #, fuzzy
 msgid "Locked - Move 1st end point of Cornu track along track 1"
 msgstr "Posicionar 1ª extremidade do trecho reto"
 
-#: ../bin/ccornu.c:2539
+#: ../bin/ccornu.c:2499
 #, fuzzy
 msgid "Locked - Move 2nd end point of Cornu track along track 2"
 msgstr "Posicionar 1ª extremidade do trecho reto"
 
-#: ../bin/ccornu.c:2627
+#: ../bin/ccornu.c:2563
+#, fuzzy
+msgid "Place 1st end point of Cornu track"
+msgstr "Posicionar 1ª extremidade do trecho reto"
+
+#: ../bin/ccornu.c:2567
+#, fuzzy
+msgid "Place 1st end point of Cornu track on unconnected end-point"
+msgstr "Posicionar 1ª extremidade do trecho reto"
+
+#: ../bin/ccornu.c:2587
 msgid "Track can't be split - so locked to endpoint"
 msgstr ""
 
-#: ../bin/ccornu.c:2632
+#: ../bin/ccornu.c:2592
 #, fuzzy
 msgid "Point not on track 1"
 msgstr "Junta dois trilhos"
 
-#: ../bin/ccornu.c:2673
+#: ../bin/ccornu.c:2633
 #, fuzzy
 msgid "Pick other end of Cornu"
 msgstr "Arrastar à outra extremidade da corda"
 
-#: ../bin/ccornu.c:2676
+#: ../bin/ccornu.c:2636
 msgid ""
 "Select flextrack ends or anchors and drag, Enter to approve, Esc to Cancel"
 msgstr ""
 
-#: ../bin/ccornu.c:2683
+#: ../bin/ccornu.c:2643
 #, fuzzy
 msgid "Put other end of Cornu on a track with an unconnected end point"
 msgstr "Posicionar 1ª extremidade do trecho reto"
 
-#: ../bin/ccornu.c:2944 ../bin/ccornu.c:3168
+#: ../bin/ccornu.c:2904 ../bin/ccornu.c:3128
 #, fuzzy
 msgid "Not on a Track"
 msgstr "Isso não é um trilho"
 
-#: ../bin/ccornu.c:2952
+#: ../bin/ccornu.c:2912
 #, fuzzy
 msgid "Select a Track To Convert"
 msgstr "Selecionar um trilho"
 
-#: ../bin/ccornu.c:2955
+#: ../bin/ccornu.c:2915
 msgid "Convert all Selected Tracks to Cornu Tracks?"
 msgstr ""
 
-#: ../bin/ccornu.c:2961
+#: ../bin/ccornu.c:2921
 #, fuzzy
 msgid "Convert Cornu"
 msgstr "Criar Bloco"
 
-#: ../bin/ccornu.c:3122
+#: ../bin/ccornu.c:3082
 #, c-format
 msgid "Tracks Counts: %d converted %d unconvertible %d created %d deleted"
 msgstr ""
 
-#: ../bin/ccornu.c:3175
+#: ../bin/ccornu.c:3135
 msgid "Select a Cornu or Bezier Track To Convert to Fixed"
 msgstr ""
 
-#: ../bin/ccornu.c:3178
+#: ../bin/ccornu.c:3138
 msgid "Convert all Selected Tracks to Fixed Tracks?"
 msgstr ""
 
-#: ../bin/ccornu.c:3189
+#: ../bin/ccornu.c:3149
 msgid "Convert Bezier and Cornu"
 msgstr ""
 
-#: ../bin/ccornu.c:3242
+#: ../bin/ccornu.c:3202
 #, c-format
 msgid "Tracks Counts: %d converted %d unconvertible %d deleted"
 msgstr ""
 
-#: ../bin/ccornu.c:3264
+#: ../bin/ccornu.c:3224
 #, fuzzy
 msgid "Convert"
 msgstr "_Conteúdo"
 
-#: ../bin/ccornu.c:3265
+#: ../bin/ccornu.c:3225
 #, fuzzy
 msgid "Convert To Cornu"
 msgstr "Criar Bloco"
 
-#: ../bin/ccornu.c:3268
+#: ../bin/ccornu.c:3228
 #, fuzzy
 msgid "Convert From Cornu"
 msgstr "Curva a partir de uma corda"
@@ -10055,6 +10152,12 @@ msgstr "Trecho tangente: Comprimento %s Ângulo %0.3f"
 msgid "Drag out chord length=%s angle=%0.3f"
 msgstr "Trecho reto Comprimento=%s Ângulo=%0.3f"
 
+#: ../bin/ccurve.c:399 ../bin/ccurve.c:416 ../bin/ccurve.c:616
+#: ../bin/ccurve.c:636 ../bin/ccurve.c:649 ../bin/ccurve.c:662
+#: ../bin/tcurve.c:1393 ../bin/tcurve.c:1426
+msgid "Curved "
+msgstr "Curva"
+
 #: ../bin/ccurve.c:451 ../bin/cjoin.c:687
 #, fuzzy
 msgid "Desired Radius"
@@ -10095,8 +10198,8 @@ msgstr "Desvios"
 msgid "Angular Separation"
 msgstr "Separação angular"
 
-#: ../bin/ccurve.c:749 ../bin/celev.c:47 ../bin/compound.c:739
-#: ../bin/tbezier.c:284 ../bin/tcornu.c:313 ../bin/tcurve.c:453
+#: ../bin/ccurve.c:749 ../bin/celev.c:47 ../bin/compound.c:756
+#: ../bin/tbezier.c:284 ../bin/tcornu.c:300 ../bin/tcurve.c:453
 #: ../bin/tease.c:509 ../bin/tstraigh.c:91 ../wlib/gtk3lib/ui/elev.ui:168
 msgid "Grade"
 msgstr "Gradiente"
@@ -10210,6 +10313,7 @@ msgid "Middle"
 msgstr "Meio"
 
 #: ../bin/cdescribe.c:418 ../bin/tcurve.c:454 ../bin/tease.c:510
+#: ../wlib/gtk3lib/ui/layer.ui:163
 #, fuzzy
 msgid "Lock"
 msgstr "Locomotiva?"
@@ -10262,7 +10366,7 @@ msgstr "Ângulo anti-horário"
 msgid "CW Angle"
 msgstr "Ângulo horário"
 
-#: ../bin/cdraw.c:572 ../bin/compound.c:742 ../bin/tstraigh.c:92
+#: ../bin/cdraw.c:572 ../bin/compound.c:759 ../bin/tstraigh.c:92
 msgid "Pivot"
 msgstr "Pivô"
 
@@ -10337,7 +10441,7 @@ msgstr "Origem: X"
 msgid "Rotate By"
 msgstr "Rotacionar"
 
-#: ../bin/cdraw.c:1136 ../bin/cmodify.c:384 ../bin/compound.c:856
+#: ../bin/cdraw.c:1136 ../bin/cmodify.c:384 ../bin/compound.c:873
 #: ../bin/ctrain.c:236
 msgid "Change Track"
 msgstr "Substituir trecho"
@@ -10394,261 +10498,275 @@ msgstr "Polígono"
 msgid "%s(%d) Layer=%u"
 msgstr "%s: Camada=%d"
 
-#: ../bin/cdraw.c:1489 ../bin/compound.c:1170 ../bin/tbezier.c:506
+#: ../bin/cdraw.c:1489 ../bin/compound.c:1195 ../bin/tbezier.c:506
 #: ../wlib/gtk3lib/ui/display.ui:419
 msgid "Solid"
 msgstr "Sólido"
 
-#: ../bin/cdraw.c:1490 ../bin/compound.c:1171 ../bin/tbezier.c:507
+#: ../bin/cdraw.c:1490 ../bin/compound.c:1196 ../bin/tbezier.c:507
 #: ../wlib/gtk3lib/ui/display.ui:193
 msgid "Dash"
 msgstr "Tracejado"
 
-#: ../bin/cdraw.c:1491 ../bin/compound.c:1172 ../bin/tbezier.c:508
+#: ../bin/cdraw.c:1491 ../bin/compound.c:1197 ../bin/tbezier.c:508
 msgid "Dot"
 msgstr ""
 
-#: ../bin/cdraw.c:1492 ../bin/compound.c:1173 ../bin/tbezier.c:509
+#: ../bin/cdraw.c:1492 ../bin/compound.c:1198 ../bin/tbezier.c:509
 #, fuzzy
 msgid "DashDot"
 msgstr "Tracejado"
 
-#: ../bin/cdraw.c:1493 ../bin/compound.c:1175 ../bin/tbezier.c:510
+#: ../bin/cdraw.c:1493 ../bin/compound.c:1200 ../bin/tbezier.c:510
 msgid "DashDotDot"
 msgstr ""
 
-#: ../bin/cdraw.c:1494 ../bin/compound.c:1177 ../bin/tbezier.c:511
+#: ../bin/cdraw.c:1494 ../bin/compound.c:1202 ../bin/tbezier.c:511
 #, fuzzy
 msgid "CenterDot"
 msgstr "Centro: X"
 
-#: ../bin/cdraw.c:1495 ../bin/compound.c:1179 ../bin/tbezier.c:512
+#: ../bin/cdraw.c:1495 ../bin/compound.c:1204 ../bin/tbezier.c:512
 msgid "PhantomDot"
 msgstr ""
 
-#: ../bin/cdraw.c:1500 ../bin/cdraw.c:3316
+#: ../bin/cdraw.c:1500 ../bin/cdraw.c:3353
 msgid "Tiny"
 msgstr "Minúsculo"
 
-#: ../bin/cdraw.c:1501 ../bin/cdraw.c:3317
+#: ../bin/cdraw.c:1501 ../bin/cdraw.c:3354
 msgid "Small"
 msgstr "Pequeno"
 
-#: ../bin/cdraw.c:1502 ../bin/cdraw.c:3318
+#: ../bin/cdraw.c:1502 ../bin/cdraw.c:3355
 msgid "Medium"
 msgstr "Médio"
 
-#: ../bin/cdraw.c:1503 ../bin/cdraw.c:3319
+#: ../bin/cdraw.c:1503 ../bin/cdraw.c:3356
 msgid "Large"
 msgstr "Grande"
 
-#: ../bin/cdraw.c:1701 ../wlib/gtk3lib/ui/appwindow.ui:1401
+#: ../bin/cdraw.c:1704 ../wlib/gtk3lib/ui/appwindow.ui:1409
 #, fuzzy
 msgid "Seg Lth"
 msgstr "Comprimento"
 
-#: ../bin/cdraw.c:1702 ../wlib/gtk3lib/ui/appwindow.ui:1425
+#: ../bin/cdraw.c:1705 ../wlib/gtk3lib/ui/appwindow.ui:1433
 msgid "Reg Ang"
 msgstr ""
 
-#: ../bin/cdraw.c:3246
+#: ../bin/cdraw.c:1764 ../bin/drawgeom.c:2109
+msgid "Text can only be modified with Property command"
+msgstr ""
+
+#: ../bin/cdraw.c:3283
 msgid "Drag to create Table Edge"
 msgstr "Arrastar para criar limite do tablado"
 
-#: ../bin/cdraw.c:3536
+#: ../bin/cdraw.c:3573
 msgid "Draw Line"
 msgstr "Desenhar linha"
 
-#: ../bin/cdraw.c:3537
+#: ../bin/cdraw.c:3574
 msgid "Draw Dimension Line"
 msgstr "Desenhar dimensão da linha"
 
-#: ../bin/cdraw.c:3538
+#: ../bin/cdraw.c:3575
 msgid "Draw Benchwork"
 msgstr "Desenhar bancada"
 
-#: ../bin/cdraw.c:3539
+#: ../bin/cdraw.c:3576
 msgid "Draw Table Edge"
 msgstr "Desenhar borda do tablado"
 
-#: ../bin/cdraw.c:3542
+#: ../bin/cdraw.c:3579
 msgid "Draw Curve from End"
 msgstr "Desenhar curva a partir de uma extremidade"
 
-#: ../bin/cdraw.c:3543
+#: ../bin/cdraw.c:3580
 msgid "Draw Curve from Tangent"
 msgstr "Desenhar curva a partir de uma tangente"
 
-#: ../bin/cdraw.c:3544
+#: ../bin/cdraw.c:3581
 msgid "Draw Curve from Center"
 msgstr "Desenhar curva a partir de um centro"
 
-#: ../bin/cdraw.c:3545
+#: ../bin/cdraw.c:3582
 msgid "Draw Curve from Chord"
 msgstr "Desenhar curva a partir de uma corda"
 
-#: ../bin/cdraw.c:3546
+#: ../bin/cdraw.c:3583
 #, fuzzy
 msgid "Draw Bezier"
 msgstr "Desenhar linha"
 
-#: ../bin/cdraw.c:3549
+#: ../bin/cdraw.c:3586
 msgid "Draw Circle from Center"
 msgstr "Desenhar circunferência a partir de um centro"
 
-#: ../bin/cdraw.c:3550
+#: ../bin/cdraw.c:3587
 msgid "Draw Circle from Tangent"
 msgstr "Desenhar circunferência a partir de uma tangente"
 
-#: ../bin/cdraw.c:3551
+#: ../bin/cdraw.c:3588
 msgid "Draw Filled Circle from Center"
 msgstr "Desenhar círculo a partir de um centro"
 
-#: ../bin/cdraw.c:3552
+#: ../bin/cdraw.c:3589
 msgid "Draw Filled Circle from Tangent"
 msgstr "Desenhar círculo a partir de uma tangente"
 
-#: ../bin/cdraw.c:3555
+#: ../bin/cdraw.c:3592
 msgid "Draw Box"
 msgstr "Desenhar retângulo"
 
-#: ../bin/cdraw.c:3556
+#: ../bin/cdraw.c:3593
 msgid "Draw Filled Box"
 msgstr "Desenhar retângulo cheio"
 
-#: ../bin/cdraw.c:3557
+#: ../bin/cdraw.c:3594
 msgid "Draw Polygon"
 msgstr "Desenhar polígono"
 
-#: ../bin/cdraw.c:3558
+#: ../bin/cdraw.c:3595
 #, fuzzy
 msgid "Draw Filled Polygon"
 msgstr "Desenhar polígono"
 
-#: ../bin/cdraw.c:3559
+#: ../bin/cdraw.c:3596
 #, fuzzy
 msgid "Draw PolyLine"
 msgstr "Desenhar linha poligonal"
 
-#: ../bin/cdraw.c:3571
+#: ../bin/cdraw.c:3608
 msgid "Draw Straight Objects"
 msgstr "Desenhar objetos retos"
 
-#: ../bin/cdraw.c:3571
+#: ../bin/cdraw.c:3608
 msgid "Straight Objects"
 msgstr "Objetos retos"
 
-#: ../bin/cdraw.c:3572
+#: ../bin/cdraw.c:3609
 msgid "Curved Lines"
 msgstr "Linhas curvas"
 
-#: ../bin/cdraw.c:3572
+#: ../bin/cdraw.c:3609
 msgid "Draw Curved Lines"
 msgstr "Desenhar linhas curvas"
 
-#: ../bin/cdraw.c:3573
+#: ../bin/cdraw.c:3610
 msgid "Circle Lines"
 msgstr "Circunferência"
 
-#: ../bin/cdraw.c:3573
+#: ../bin/cdraw.c:3610
 msgid "Draw Circles"
 msgstr "Desenhar circunferência"
 
-#: ../bin/cdraw.c:3574
+#: ../bin/cdraw.c:3611
 msgid "Draw Shapes"
 msgstr "Desenhas formas"
 
-#: ../bin/cdraw.c:3574
+#: ../bin/cdraw.c:3611
 msgid "Shapes"
 msgstr "Formas"
 
-#: ../bin/cdraw.c:3898
+#: ../bin/cdraw.c:3833
+#, fuzzy
+msgid "Origin Mode"
+msgstr "Origem: X"
+
+#: ../bin/cdraw.c:3836
+#, fuzzy
+msgid "Points Mode"
+msgstr "Ponto de contagem"
+
+#: ../bin/cdraw.c:3935
 #, fuzzy
 msgid "Close Polygon - 'g'"
 msgstr "Retângulo preenchido"
 
-#: ../bin/cdraw.c:3900
+#: ../bin/cdraw.c:3937
 msgid "Make PolyLine - 'l'"
 msgstr ""
 
-#: ../bin/cdraw.c:3902
+#: ../bin/cdraw.c:3939
 msgid "Fill Polygon - 'f'"
 msgstr ""
 
-#: ../bin/cdraw.c:3904
+#: ../bin/cdraw.c:3941
 msgid "Empty Polygon - 'u'"
 msgstr ""
 
-#: ../bin/cdraw.c:3907
+#: ../bin/cdraw.c:3944
 msgid "Points Mode - 'p'"
 msgstr ""
 
-#: ../bin/cdraw.c:3910
+#: ../bin/cdraw.c:3947
 msgid "Delete Selected Point - 'Del'"
 msgstr ""
 
-#: ../bin/cdraw.c:3911
+#: ../bin/cdraw.c:3948
 msgid "Vertex Point - 'v'"
 msgstr ""
 
-#: ../bin/cdraw.c:3913
+#: ../bin/cdraw.c:3950
 msgid "Round Corner - 'r'"
 msgstr ""
 
-#: ../bin/cdraw.c:3915
+#: ../bin/cdraw.c:3952
 msgid "Smooth Corner - 's'"
 msgstr ""
 
-#: ../bin/cdraw.c:3918 ../bin/cselect.c:4001
+#: ../bin/cdraw.c:3955 ../bin/cselect.c:4002
 msgid "LineType..."
 msgstr ""
 
-#: ../bin/cdraw.c:3919 ../bin/cselect.c:4002
+#: ../bin/cdraw.c:3956 ../bin/cselect.c:4003
 #, fuzzy
 msgid "Solid Line"
 msgstr "Linha poligonal"
 
-#: ../bin/cdraw.c:3921 ../bin/cselect.c:4004
+#: ../bin/cdraw.c:3958 ../bin/cselect.c:4005
 #, fuzzy
 msgid "Dashed Line"
 msgstr "Desenhar linha"
 
-#: ../bin/cdraw.c:3923 ../bin/cselect.c:4006
+#: ../bin/cdraw.c:3960 ../bin/cselect.c:4007
 #, fuzzy
 msgid "Dotted Line"
 msgstr "Linha curva"
 
-#: ../bin/cdraw.c:3925
+#: ../bin/cdraw.c:3962
 #, fuzzy
 msgid "Dash-Dot Line"
 msgstr "Desenhar linha"
 
-#: ../bin/cdraw.c:3927
+#: ../bin/cdraw.c:3964
 msgid "Dash-Dot-Dot Line"
 msgstr ""
 
-#: ../bin/cdraw.c:3929
+#: ../bin/cdraw.c:3966
 #, fuzzy
 msgid "Center-Dot Line"
 msgstr "Criar linhas"
 
-#: ../bin/cdraw.c:3931
+#: ../bin/cdraw.c:3968
 msgid "Phantom-Dot Line"
 msgstr ""
 
-#: ../bin/cdraw.c:3934
+#: ../bin/cdraw.c:3971
 msgid "Origin Mode - 'o'"
 msgstr ""
 
-#: ../bin/cdraw.c:3936
+#: ../bin/cdraw.c:3973
 msgid "Reset Origin - '0'"
 msgstr ""
 
-#: ../bin/cdraw.c:3938
+#: ../bin/cdraw.c:3975
 msgid "Origin to Selected - 'l'"
 msgstr ""
 
-#: ../bin/cdraw.c:3940
+#: ../bin/cdraw.c:3977
 msgid "Origin to Middle - 'm'"
 msgstr ""
 
@@ -10758,28 +10876,33 @@ msgstr "Trilhos"
 msgid "Point selected!"
 msgstr "deselecionado"
 
-#: ../bin/cgroup.c:645
+#: ../bin/cgroup.c:298 ../bin/cgroup.c:315
+#, fuzzy, c-format
+msgid "Invalid segInx1 %d"
+msgstr "Dia inválido"
+
+#: ../bin/cgroup.c:668
 msgid "Ungroup Object"
 msgstr "Desagrupar objeto"
 
-#: ../bin/cgroup.c:658
+#: ../bin/cgroup.c:681
 #, c-format
 msgid "%d objects ungrouped"
 msgstr "%d objetos desagrupados"
 
-#: ../bin/cgroup.c:660
+#: ../bin/cgroup.c:683
 msgid "No objects ungrouped"
 msgstr "Nenhum objeto desagrupado"
 
-#: ../bin/cgroup.c:1286
+#: ../bin/cgroup.c:1326
 msgid "No endpts"
 msgstr "Nenhuma extremidade"
 
-#: ../bin/cgroup.c:1711 ../bin/cgroup.c:1777
+#: ../bin/cgroup.c:1754 ../bin/cgroup.c:1823
 msgid "Group Tracks"
 msgstr "Agrupar trechos"
 
-#: ../bin/cgroup.c:1851
+#: ../bin/cgroup.c:1897
 msgid "Group Objects"
 msgstr "Agrupar objetos"
 
@@ -10903,7 +11026,7 @@ msgstr "Além da extremidade do 1º trecho"
 msgid "First Track Type not supported for non-Cornu Join"
 msgstr ""
 
-#: ../bin/cjoin.c:1296
+#: ../bin/cjoin.c:1296 ../bin/cmodify.c:625 ../bin/cmodify.c:694
 msgid "First "
 msgstr "Primeiro "
 
@@ -10920,7 +11043,7 @@ msgstr "Segundo "
 msgid "Connecting "
 msgstr "Conectando "
 
-#: ../bin/cjoin.c:1445 ../wlib/gtk3lib/ui/appwindow.ui:580
+#: ../bin/cjoin.c:1445 ../wlib/gtk3lib/ui/appwindow.ui:588
 msgid "Select 2nd track"
 msgstr "Selecionar o segundo trecho"
 
@@ -10948,6 +11071,10 @@ msgid ""
 "flextrack"
 msgstr ""
 
+#: ../bin/cmodify.c:326
+msgid "Not on object, or Ruler, or Protractor"
+msgstr ""
+
 #: ../bin/cmodify.c:526
 msgid "Modify Track"
 msgstr "Modificar trecho"
@@ -10967,6 +11094,11 @@ msgstr "Nenhum trecho liberado"
 msgid "No track selected"
 msgstr "Nenhum trecho liberado"
 
+#: ../bin/cmodify.c:639 ../bin/cmodify.c:706
+#, fuzzy
+msgid "Extending "
+msgstr "Subtotal"
+
 #: ../bin/cmodify.c:725
 #, c-format
 msgid "Curve Track: Radius=%s Length=%s Angle=%0.3f"
@@ -10976,21 +11108,21 @@ msgstr "Trecho curvo: Raio=%s Comprimento=%s Ângulo=%0.3f"
 msgid "Extend Track"
 msgstr "Estender um trecho"
 
-#: ../bin/cmodify.c:883
+#: ../bin/cmodify.c:890
 msgid "Modify"
 msgstr "Modificar"
 
-#: ../bin/cmodify.c:896 ../bin/cselect.c:3931 ../bin/cselect.c:3953
-#: ../bin/menu.c:1262 ../bin/menu.c:1264
+#: ../bin/cmodify.c:903 ../bin/cselect.c:3932 ../bin/cselect.c:3954
+#: ../bin/menu.c:1246 ../bin/menu.c:1248
 msgid "Zoom In"
 msgstr "Aproximar"
 
-#: ../bin/cmodify.c:897 ../bin/cselect.c:3936 ../bin/cselect.c:3954
-#: ../bin/menu.c:1266 ../bin/menu.c:1268
+#: ../bin/cmodify.c:904 ../bin/cselect.c:3937 ../bin/cselect.c:3955
+#: ../bin/menu.c:1250 ../bin/menu.c:1252
 msgid "Zoom Out"
 msgstr "Afastar"
 
-#: ../bin/cmodify.c:898
+#: ../bin/cmodify.c:905
 msgid "Pan center - 'c'"
 msgstr ""
 
@@ -11021,49 +11153,49 @@ msgstr ""
 "Anulação do último comando desfazerá as alterações\n"
 "que você está fazendo. Continuar?"
 
-#: ../bin/compound.c:721 ../bin/compound.c:726 ../bin/compound.c:731
-#: ../bin/compound.c:736 ../bin/tbezier.c:273 ../bin/tbezier.c:280
-#: ../bin/tcornu.c:302 ../bin/tcornu.c:307
+#: ../bin/compound.c:738 ../bin/compound.c:743 ../bin/compound.c:748
+#: ../bin/compound.c:753 ../bin/tbezier.c:273 ../bin/tbezier.c:280
+#: ../bin/tcornu.c:289 ../bin/tcornu.c:294
 #, fuzzy
 msgid "Center X,Y"
 msgstr "Centro: X"
 
-#: ../bin/compound.c:723 ../bin/tbezier.c:274 ../bin/tcornu.c:303
+#: ../bin/compound.c:740 ../bin/tbezier.c:274 ../bin/tcornu.c:290
 #, fuzzy
 msgid "Z1"
 msgstr "Z"
 
-#: ../bin/compound.c:728 ../bin/tbezier.c:281 ../bin/tcornu.c:308
+#: ../bin/compound.c:745 ../bin/tbezier.c:281 ../bin/tcornu.c:295
 #, fuzzy
 msgid "Z2"
 msgstr "Z"
 
-#: ../bin/compound.c:729
+#: ../bin/compound.c:746
 #, fuzzy
 msgid "End Pt 3: X,Y"
 msgstr "Extremidade 1: X"
 
-#: ../bin/compound.c:733
+#: ../bin/compound.c:750
 #, fuzzy
 msgid "Z3"
 msgstr "Z"
 
-#: ../bin/compound.c:734
+#: ../bin/compound.c:751
 #, fuzzy
 msgid "End Pt 4: X,Y"
 msgstr "Extremidade 1: X"
 
-#: ../bin/compound.c:738
+#: ../bin/compound.c:755
 #, fuzzy
 msgid "Z4"
 msgstr "Z"
 
-#: ../bin/compound.c:740 ../bin/tease.c:503
+#: ../bin/compound.c:757 ../bin/tease.c:503
 #, fuzzy
 msgid "Origin: X,Y"
 msgstr "Origem: X"
 
-#: ../bin/compound.c:745 ../bin/cstruct.c:73 ../bin/dcustmgm.c:52
+#: ../bin/compound.c:762 ../bin/cstruct.c:73 ../bin/dcustmgm.c:52
 #: ../wlib/gtk3lib/ui/carinv.ui:69 ../wlib/gtk3lib/ui/carinv.ui:385
 #: ../wlib/gtk3lib/ui/custmgm.ui:85 ../wlib/gtk3lib/ui/display.ui:745
 #: ../wlib/gtk3lib/ui/display.ui:810 ../wlib/gtk3lib/ui/display.ui:874
@@ -11072,31 +11204,43 @@ msgstr "Origem: X"
 msgid "Part No"
 msgstr "No. do item"
 
-#: ../bin/compound.c:746
+#: ../bin/compound.c:763
 #, fuzzy
 msgid "LineType"
 msgstr "Tipo"
 
-#: ../bin/compound.c:747
+#: ../bin/compound.c:764
 msgid "# Segments"
 msgstr "No. de segmentos"
 
-#: ../bin/compound.c:1039 ../bin/cstruct.c:1145 ../bin/cstruct.c:1365
+#: ../bin/compound.c:1064 ../bin/cstruct.c:1155 ../bin/cstruct.c:1375
 msgid "Structure"
 msgstr "Estrutura"
 
-#: ../bin/compound.c:1041
+#: ../bin/compound.c:1066
 msgid "Sectional Track"
 msgstr "Trecho seccionado"
 
-#: ../bin/compound.c:1041 ../bin/cswitchmotor.c:284 ../bin/cturnout.c:1033
+#: ../bin/compound.c:1066 ../bin/cswitchmotor.c:284 ../bin/cturnout.c:1044
 msgid "Turnout"
 msgstr "AMV"
 
-#: ../bin/compound.c:1045
+#: ../bin/compound.c:1070
 #, fuzzy, c-format
 msgid "%s (%d) Layer= %d %s"
 msgstr "(%d): Camada=%d %s"
+
+#: ../bin/compound.c:1677
+msgid "Turnout defn without EndPoints"
+msgstr ""
+
+#: ../bin/compound.c:1682
+msgid "Turnout defn without a Path"
+msgstr ""
+
+#: ../bin/compound.c:1738 ../bin/cstruct.c:335 ../bin/cturnout.c:467
+msgid "Unknown special case"
+msgstr "Caso especial desconhecido"
 
 #: ../bin/cparalle.c:178
 msgid " Track/Line doesn't support parallel"
@@ -11234,7 +11378,7 @@ msgstr "Y"
 msgid "Setup"
 msgstr "Setup"
 
-#: ../bin/cprint.c:162 ../bin/cselect.c:3942 ../bin/menu.c:1308
+#: ../bin/cprint.c:162 ../bin/cselect.c:3943 ../bin/menu.c:1292
 #: ../wlib/gtk3lib/ui/print.ui:808
 #, fuzzy
 msgid "Select All"
@@ -11397,6 +11541,26 @@ msgstr "Conecta dois trilhos"
 msgid "Connect All Selected - 'S'"
 msgstr ""
 
+#: ../bin/cruler.c:132
+#, fuzzy
+msgid "Drag out base line"
+msgstr "Arrastar para selecionar o ângulo"
+
+#: ../bin/cruler.c:137
+#, fuzzy
+msgid "Drag Angle"
+msgstr "Ângulo"
+
+#: ../bin/cruler.c:170
+#, fuzzy, c-format
+msgid "Base Angle %0.3f"
+msgstr "Ângulo %0.3f"
+
+#: ../bin/cruler.c:173 ../bin/cruler.c:234
+#, fuzzy, c-format
+msgid "Base Angle %0.3f, Relative Angle %0.3f"
+msgstr "Comprimento = %0.3f Ângulo = %0.3f"
+
 #: ../bin/cruler.c:410
 #, fuzzy
 msgid "Measurement"
@@ -11407,346 +11571,355 @@ msgstr "Curva de transição"
 msgid "Protractor"
 msgstr "Protótipo"
 
-#: ../bin/cselect.c:714
+#: ../bin/cselect.c:715
 msgid "Change Track Width"
 msgstr "Alterar largura do trilho"
 
-#: ../bin/cselect.c:740
+#: ../bin/cselect.c:741
 #, fuzzy
 msgid "Change Line Type"
 msgstr "Muda camadas"
 
-#: ../bin/cselect.c:770
+#: ../bin/cselect.c:771
 msgid "Delete only works in Select Mode"
 msgstr ""
 
-#: ../bin/cselect.c:788
+#: ../bin/cselect.c:789
 msgid "Delete Tracks"
 msgstr "Apagar trilhos"
 
-#: ../bin/cselect.c:896
+#: ../bin/cselect.c:897
 msgid "Hide Tracks (Tunnel)"
 msgstr "Ocultar trilhos (túnel)"
 
-#: ../bin/cselect.c:916
+#: ../bin/cselect.c:917
 #, fuzzy
 msgid "Bridge Tracks "
 msgstr "Trilhos forçados"
 
-#: ../bin/cselect.c:934
+#: ../bin/cselect.c:935
 #, fuzzy
 msgid "Roadbed Tracks "
 msgstr "Rotacionar trecho"
 
-#: ../bin/cselect.c:952
+#: ../bin/cselect.c:953
 #, fuzzy
 msgid "Ties Tracks "
 msgstr "Trilhos finos"
 
-#: ../bin/cselect.c:990 ../bin/menu.c:1487
+#: ../bin/cselect.c:991 ../bin/menu.c:1471
 msgid "Move To Current Layer"
 msgstr "Mover para camada em uso"
 
-#: ../bin/cselect.c:1096 ../bin/menu.c:1703
+#: ../bin/cselect.c:1097 ../bin/menu.c:1687
 msgid "Clear Elevations"
 msgstr "Eliminar elevações"
 
-#: ../bin/cselect.c:1142
+#: ../bin/cselect.c:1143
 msgid "Add Elevations"
 msgstr "Adicionar elevações"
 
-#: ../bin/cselect.c:1554
+#: ../bin/cselect.c:1555
 msgid "Cornu too tight - it was deleted"
 msgstr ""
 
-#: ../bin/cselect.c:1609
+#: ../bin/cselect.c:1610
 msgid "Move To Join"
 msgstr "Arrastar para juntar"
 
-#: ../bin/cselect.c:1838
+#: ../bin/cselect.c:1839
 msgid "Drag to move selected tracks - Shift+Ctrl+Arrow micro-steps the move"
 msgstr ""
 
-#: ../bin/cselect.c:1859 ../bin/cselect.c:1996 ../bin/cselect.c:2421
+#: ../bin/cselect.c:1860 ../bin/cselect.c:1997 ../bin/cselect.c:2422
 msgid "Move Tracks"
 msgstr "Mover trecho"
 
-#: ../bin/cselect.c:2046
+#: ../bin/cselect.c:2047
 #, fuzzy
 msgid "Align: Click on a selected object to be aligned"
 msgstr "Clicar no objeto selecionado para alinhar"
 
-#: ../bin/cselect.c:2084
+#: ../bin/cselect.c:2085
 #, fuzzy
 msgid "Drag to rotate selected tracks, Shift+RightClick for QuickRotate Menu"
 msgstr "Arrastar para rotacionar trechos selecionados"
 
-#: ../bin/cselect.c:2100 ../bin/cselect.c:2503 ../bin/cselect.c:2530
+#: ../bin/cselect.c:2101 ../bin/cselect.c:2504 ../bin/cselect.c:2531
 msgid "Rotate Tracks"
 msgstr "Rotacionar trecho"
 
-#: ../bin/cselect.c:2115
+#: ../bin/cselect.c:2116
 msgid "Center of Rotation snapped to Turntable center"
 msgstr ""
 
-#: ../bin/cselect.c:2164 ../bin/cselect.c:2201
+#: ../bin/cselect.c:2165 ../bin/cselect.c:2202
 #, c-format
 msgid "Angle %0.3f"
 msgstr "Ângulo %0.3f"
 
-#: ../bin/cselect.c:2270
+#: ../bin/cselect.c:2271
 #, fuzzy, c-format
 msgid "Angle %0.3f %s"
 msgstr "Ângulo %0.3f"
 
-#: ../bin/cselect.c:2275
+#: ../bin/cselect.c:2272
+#, fuzzy
+msgid "Clockwise"
+msgstr "Blocos"
+
+#: ../bin/cselect.c:2272
+msgid "Counter-Clockwise"
+msgstr ""
+
+#: ../bin/cselect.c:2276
 msgid "Origin Set. Drag away to set start angle"
 msgstr ""
 
-#: ../bin/cselect.c:2290
+#: ../bin/cselect.c:2291
 #, fuzzy
 msgid "Align: Click on the 2nd unselected object"
 msgstr "Clicar no 2º objeto não selecionado"
 
-#: ../bin/cselect.c:2433
+#: ../bin/cselect.c:2434
 msgid "In module layer:"
 msgstr ""
 
-#: ../bin/cselect.c:2445
+#: ../bin/cselect.c:2446
 #, fuzzy
 msgid "Frozen Layer:"
 msgstr "Congelado"
 
-#: ../bin/cselect.c:2449
+#: ../bin/cselect.c:2450
 #, fuzzy
 msgid "Not found"
 msgstr "Ponto de contagem"
 
-#: ../bin/cselect.c:2489
+#: ../bin/cselect.c:2490
 msgid "Multiple Selected"
 msgstr ""
 
-#: ../bin/cselect.c:2543 ../bin/cselect.c:3029
+#: ../bin/cselect.c:2544 ../bin/cselect.c:3030
 msgid "Flip Tracks"
 msgstr "Virar trecho"
 
-#: ../bin/cselect.c:2555
+#: ../bin/cselect.c:2556
 #, fuzzy
 msgid "Toggle Detail"
 msgstr "Ocultar ou apresentar etiqueta"
 
-#: ../bin/cselect.c:2571
+#: ../bin/cselect.c:2572
 msgid "Toggle Label"
 msgstr "Ocultar ou apresentar etiqueta"
 
-#: ../bin/cselect.c:2770
+#: ../bin/cselect.c:2771
 #, fuzzy
 msgid "Elevation description"
 msgstr "Descrição a esquerda"
 
-#: ../bin/cselect.c:2777
+#: ../bin/cselect.c:2778
 #, fuzzy
 msgid "Hidden description - 's' to Show, 'd' Details"
 msgstr "Apresentar descrição"
 
-#: ../bin/cselect.c:2780
+#: ../bin/cselect.c:2781
 #, fuzzy
 msgid "Shown description - 'h' to Hide"
 msgstr "Apresentar descrição"
 
-#: ../bin/cselect.c:2788
+#: ../bin/cselect.c:2789
 msgid "Select and drag a description"
 msgstr "Selecionar e arrastar uma descrição"
 
-#: ../bin/cselect.c:2834
+#: ../bin/cselect.c:2835
 msgid "Hidden Label - Drag to reveal"
 msgstr ""
 
-#: ../bin/cselect.c:2836
+#: ../bin/cselect.c:2837
 #, fuzzy
 msgid "Drag label"
 msgstr "Arrastar ao destino"
 
-#: ../bin/cselect.c:2846
+#: ../bin/cselect.c:2847
 msgid "Move Label"
 msgstr "Mover etiqueta"
 
-#: ../bin/cselect.c:2890
+#: ../bin/cselect.c:2891
 msgid "To Hide, use Context Menu"
 msgstr ""
 
-#: ../bin/cselect.c:2928 ../bin/cselect.c:3982
+#: ../bin/cselect.c:2929 ../bin/cselect.c:3983
 #, fuzzy
 msgid "Show/Hide Description"
 msgstr "Apresentar descrição"
 
-#: ../bin/cselect.c:2931
+#: ../bin/cselect.c:2932
 #, fuzzy
 msgid "Toggle Detailed Description"
 msgstr "Mover descrição"
 
-#: ../bin/cselect.c:3015
+#: ../bin/cselect.c:3016
 msgid "Drag to mark mirror line"
 msgstr "Arrastar para marcar linha espelho"
 
-#: ../bin/cselect.c:3026
+#: ../bin/cselect.c:3027
 #, c-format
 msgid "Angle %0.2f"
 msgstr "Ângulo %0.2f"
 
-#: ../bin/cselect.c:3232 ../bin/cselect.c:3472
+#: ../bin/cselect.c:3233 ../bin/cselect.c:3473
 msgid "Track is in Frozen Layer"
 msgstr ""
 
-#: ../bin/cselect.c:3443
+#: ../bin/cselect.c:3444
 #, fuzzy
 msgid "Select track"
 msgstr "Selecionar trecho"
 
-#: ../bin/cselect.c:3921 ../bin/cselect.c:3950 ../bin/menu.c:1257
+#: ../bin/cselect.c:3922 ../bin/cselect.c:3951 ../bin/menu.c:1241
 msgid "Undo"
 msgstr "Desfazer"
 
-#: ../bin/cselect.c:3922 ../bin/cselect.c:3951 ../bin/menu.c:1259
+#: ../bin/cselect.c:3923 ../bin/cselect.c:3952 ../bin/menu.c:1243
 msgid "Redo"
 msgstr "Refazer"
 
-#: ../bin/cselect.c:3932 ../bin/cselect.c:3955 ../bin/draw.c:2079
+#: ../bin/cselect.c:3933 ../bin/cselect.c:3956 ../bin/draw.c:2079
 msgid "Zoom to extents - 'e'"
 msgstr ""
 
-#: ../bin/cselect.c:3934 ../bin/draw.c:2101 ../bin/menu.c:1534
+#: ../bin/cselect.c:3935 ../bin/draw.c:2101 ../bin/menu.c:1518
 #: ../wlib/gtk3lib/ui/toolbar.ui:110
 msgid "_Zoom"
 msgstr "_Zoom"
 
-#: ../bin/cselect.c:3937 ../bin/draw.c:2099
+#: ../bin/cselect.c:3938 ../bin/draw.c:2099
 msgid "Pan to Origin - 'o'/'0'"
 msgstr ""
 
-#: ../bin/cselect.c:3939 ../bin/cselect.c:3959
+#: ../bin/cselect.c:3940 ../bin/cselect.c:3960
 msgid "Pan Center Here - 'c'"
 msgstr ""
 
-#: ../bin/cselect.c:3944 ../bin/menu.c:1311 ../bin/menu.c:1495
+#: ../bin/cselect.c:3945 ../bin/menu.c:1295 ../bin/menu.c:1479
 msgid "Select Current Layer"
 msgstr "_Selecionar camada atual"
 
-#: ../bin/cselect.c:3957
+#: ../bin/cselect.c:3958
 #, fuzzy
 msgid "Zoom to selected - 's'"
 msgstr "Nenhum trecho liberado"
 
-#: ../bin/cselect.c:3963 ../bin/menu.c:1313
+#: ../bin/cselect.c:3964 ../bin/menu.c:1297
 msgid "Deselect All"
 msgstr "Deselecionar tudo"
 
-#: ../bin/cselect.c:3966
+#: ../bin/cselect.c:3967
 #, fuzzy
 msgid "Properties -'?'"
 msgstr "Propriedades"
 
-#: ../bin/cselect.c:3968
+#: ../bin/cselect.c:3969
 #, fuzzy
 msgid "Modify/Activate Track"
 msgstr "Modificar trecho"
 
-#: ../bin/cselect.c:3971 ../bin/menu.c:1299
+#: ../bin/cselect.c:3972 ../bin/menu.c:1283
 #, fuzzy
 msgid "Cut"
 msgstr "_Cortar"
 
-#: ../bin/cselect.c:3972 ../bin/menu.c:1301
+#: ../bin/cselect.c:3973 ../bin/menu.c:1285
 msgid "Copy"
 msgstr "_Copiar"
 
-#: ../bin/cselect.c:3973 ../bin/fileio.c:1781 ../bin/menu.c:1303
+#: ../bin/cselect.c:3974 ../bin/fileio.c:1912 ../bin/menu.c:1287
 msgid "Paste"
 msgstr "Colar"
 
-#: ../bin/cselect.c:3974 ../bin/menu.c:1305
+#: ../bin/cselect.c:3975 ../bin/menu.c:1289
 #, fuzzy
 msgid "Clone"
 msgstr "Fechar"
 
-#: ../bin/cselect.c:3976
+#: ../bin/cselect.c:3977
 #, fuzzy
 msgid "Rotate..."
 msgstr "Rotacionar"
 
-#: ../bin/cselect.c:3978
+#: ../bin/cselect.c:3979
 msgid "Align"
 msgstr "Alinhar"
 
-#: ../bin/cselect.c:3984 ../bin/menu.c:1513
+#: ../bin/cselect.c:3985 ../bin/menu.c:1497
 msgid "Ties/NoTies"
 msgstr ""
 
-#: ../bin/cselect.c:3986
+#: ../bin/cselect.c:3987
 msgid "Hide/NoHide"
 msgstr ""
 
-#: ../bin/cselect.c:3988
+#: ../bin/cselect.c:3989
 msgid "Bridge/NoBridge"
 msgstr ""
 
-#: ../bin/cselect.c:3990
+#: ../bin/cselect.c:3991
 msgid "Roadbed/NoRoadbed"
 msgstr ""
 
-#: ../bin/cselect.c:3992
+#: ../bin/cselect.c:3993
 msgid "NoTies/Ties"
 msgstr ""
 
-#: ../bin/cselect.c:3994
+#: ../bin/cselect.c:3995
 msgid "Thickness..."
 msgstr ""
 
-#: ../bin/cselect.c:3995 ../bin/menu.c:1521
+#: ../bin/cselect.c:3996 ../bin/menu.c:1505
 msgid "Thin Tracks"
 msgstr "Trilhos finos"
 
-#: ../bin/cselect.c:3997 ../bin/menu.c:1523
+#: ../bin/cselect.c:3998 ../bin/menu.c:1507
 msgid "Medium Tracks"
 msgstr "Trilhos médios"
 
-#: ../bin/cselect.c:3999 ../bin/menu.c:1525
+#: ../bin/cselect.c:4000 ../bin/menu.c:1509
 msgid "Thick Tracks"
 msgstr "Trilhos largos"
 
-#: ../bin/cselect.c:4008
+#: ../bin/cselect.c:4009
 msgid "Dash-Dotted Line"
 msgstr ""
 
-#: ../bin/cselect.c:4010
+#: ../bin/cselect.c:4011
 msgid "Dash-Dot-Dotted Line"
 msgstr ""
 
-#: ../bin/cselect.c:4013
+#: ../bin/cselect.c:4014
 #, fuzzy
 msgid "Move To Front"
 msgstr "Arrastar para juntar"
 
-#: ../bin/cselect.c:4014
+#: ../bin/cselect.c:4015
 #, fuzzy
 msgid "Move To Back"
 msgstr "Mover trecho"
 
-#: ../bin/cselect.c:4016
+#: ../bin/cselect.c:4017
 #, fuzzy
 msgid "Group"
 msgstr "A_grupar"
 
-#: ../bin/cselect.c:4017
+#: ../bin/cselect.c:4018
 #, fuzzy
 msgid "UnGroup"
 msgstr "_Desagrupar"
 
-#: ../bin/cselect.c:4063
+#: ../bin/cselect.c:4064
 msgid "Move Description"
 msgstr "Mover descrição"
 
-#: ../bin/cselect.c:4071 ../bin/menu.c:245 ../bin/menu.c:1320
+#: ../bin/cselect.c:4072 ../bin/menu.c:245 ../bin/menu.c:1304
 msgid "Move"
 msgstr "Mover"
 
@@ -11818,7 +11991,7 @@ msgstr "Menu editar"
 msgid "Add aspect"
 msgstr "Menu editar"
 
-#: ../bin/csignal.c:681 ../bin/jsonnoteui.c:441 ../bin/menu.c:1212
+#: ../bin/csignal.c:681 ../bin/jsonnoteui.c:441 ../bin/menu.c:1196
 #: ../wlib/gtk3lib/ui/carinv.ui:561 ../wlib/gtk3lib/ui/jsonNote.ui:309
 msgid "_Add"
 msgstr "_Adicionar"
@@ -11880,6 +12053,7 @@ msgid "No Track to Split"
 msgstr "Trilhos"
 
 #: ../bin/csplit.c:206 ../bin/dbench.c:53 ../bin/dbench.c:65
+#: ../wlib/gtk3lib/ui/printMargin.ui:66
 #: ../wlib/gtk3lib/ui/turnout-designer.ui:735
 #: ../wlib/gtk3lib/ui/turnout-designer.ui:936
 #: ../wlib/gtk3lib/ui/turnout-designer.ui:1193
@@ -11888,6 +12062,7 @@ msgid "Left"
 msgstr "Esquerda"
 
 #: ../bin/csplit.c:208 ../bin/dbench.c:54 ../bin/dbench.c:64
+#: ../wlib/gtk3lib/ui/printMargin.ui:95
 #: ../wlib/gtk3lib/ui/turnout-designer.ui:749
 #: ../wlib/gtk3lib/ui/turnout-designer.ui:964
 #: ../wlib/gtk3lib/ui/turnout-designer.ui:1221
@@ -11899,11 +12074,11 @@ msgstr "Direita"
 msgid "Both"
 msgstr "Ambos"
 
-#: ../bin/csplit.c:215
+#: ../bin/csplit.c:215 ../wlib/gtk3lib/ui/printMargin.ui:43
 msgid "Top"
 msgstr "Em cima"
 
-#: ../bin/csplit.c:217
+#: ../bin/csplit.c:217 ../wlib/gtk3lib/ui/printMargin.ui:118
 msgid "Bottom"
 msgstr "Em baixo"
 
@@ -11973,6 +12148,10 @@ msgstr "Arrastar à posição da 2ª extremidade"
 msgid "Straight Track Length=%s Angle=%0.3f"
 msgstr "Trecho reto Comprimento=%s Ângulo=%0.3f"
 
+#: ../bin/cstraigh.c:172 ../bin/tstraigh.c:839
+msgid "Straight "
+msgstr "Reto"
+
 #: ../bin/cstraigh.c:203 ../bin/tstraigh.c:244
 msgid "Straight Track"
 msgstr "Trecho reto"
@@ -11981,48 +12160,54 @@ msgstr "Trecho reto"
 msgid "Hide"
 msgstr "Esconder"
 
-#: ../bin/cstruct.c:539 ../bin/cstruct.c:567
+#: ../bin/cstruct.c:146
+#, fuzzy
+msgid "Custom Structures"
+msgstr "Estruturas"
+
+#: ../bin/cstruct.c:549 ../bin/cstruct.c:577
+#: ../wlib/gtk3lib/ui/appwindow.ui:1608
 msgid "Pier Number"
 msgstr "Número do pilar"
 
-#: ../bin/cstruct.c:680
+#: ../bin/cstruct.c:690
 #, c-format
 msgid "%d:1"
 msgstr ""
 
-#: ../bin/cstruct.c:838
+#: ../bin/cstruct.c:848
 msgid "Place Structure"
 msgstr "Posicionar estrutura"
 
-#: ../bin/cstruct.c:896 ../bin/cstruct.c:931 ../bin/cturnout.c:2890
-#: ../bin/cturnout.c:2924
+#: ../bin/cstruct.c:906 ../bin/cstruct.c:941 ../bin/cturnout.c:2934
+#: ../bin/cturnout.c:2968
 msgid "The part being placed is no longer available"
 msgstr ""
 
-#: ../bin/cstruct.c:929 ../bin/cturnout.c:2922
+#: ../bin/cstruct.c:939 ../bin/cturnout.c:2966
 msgid "The part being placed doesn't fit the layout scale"
 msgstr ""
 
-#: ../bin/cstruct.c:965 ../bin/cstruct.c:1018
+#: ../bin/cstruct.c:975 ../bin/cstruct.c:1028
 #, fuzzy
 msgid "+Alt for Magnetic Snap"
 msgstr "Habilitar grade"
 
-#: ../bin/cstruct.c:967 ../bin/cstruct.c:1020
+#: ../bin/cstruct.c:977 ../bin/cstruct.c:1030
 #, fuzzy
 msgid "+Alt to inhibit Magnetic Snap"
 msgstr "Habilitar grade"
 
-#: ../bin/cstruct.c:1002
+#: ../bin/cstruct.c:1012
 msgid "Drag to place"
 msgstr "Arrastar ao destino"
 
-#: ../bin/cstruct.c:1035
+#: ../bin/cstruct.c:1045
 msgid "Drag to rotate"
 msgstr "Arrastar para rotacionar"
 
-#: ../bin/cstruct.c:1067 ../bin/cstruct.c:1342 ../bin/cturnout.c:2983
-#: ../bin/cturnout.c:3030 ../bin/cturnout.c:3173 ../bin/cturnout.c:3324
+#: ../bin/cstruct.c:1077 ../bin/cstruct.c:1352 ../bin/cturnout.c:3027
+#: ../bin/cturnout.c:3074 ../bin/cturnout.c:3217 ../bin/cturnout.c:3368
 #, fuzzy
 msgid ""
 "Left-Drag to place, Ctrl+Left-Drag or Right-Drag to Rotate, Space or Enter "
@@ -12032,11 +12217,11 @@ msgstr ""
 "pressionar barra de espaço ou \"Enter\" para fixar trecho ou \"Esc\" para "
 "anular"
 
-#: ../bin/cstruct.c:1167
+#: ../bin/cstruct.c:1177
 msgid "Select Structure and then drag to place"
 msgstr "Selecionar estrutura e arrastar ao destino"
 
-#: ../bin/cstruct.c:1209
+#: ../bin/cstruct.c:1219
 msgid ""
 "Left drag to move, right drag to rotate, or press Return or click Ok to "
 "finalize"
@@ -12044,7 +12229,7 @@ msgstr ""
 "Arrastar clicanco o botão esquerdo do mouse para mover, botão direito para "
 "rotacionar, pressionar \"Return\" ou clicar em \"Ok\" para finalizar"
 
-#: ../bin/cstruct.c:1304 ../bin/cturnout.c:3289
+#: ../bin/cstruct.c:1314 ../bin/cturnout.c:3333
 #, c-format
 msgid "Place %s and draw into position"
 msgstr "Posicionar %s e desenhar na posição"
@@ -12124,6 +12309,10 @@ msgstr "Criar texto"
 msgid "Failed to create text - please try again"
 msgstr ""
 
+#: ../bin/ctext.c:224
+msgid "Maximum length for text reached. - ignored"
+msgstr ""
+
 #: ../bin/ctext.c:292
 msgid "Fonts..."
 msgstr "Fontes..."
@@ -12132,7 +12321,7 @@ msgstr "Fontes..."
 msgid "Degrees"
 msgstr "Graus"
 
-#: ../bin/ctodesgn.c:132 ../bin/ctodesgn.c:2550
+#: ../bin/ctodesgn.c:132 ../bin/ctodesgn.c:2572
 #: ../wlib/gtk3lib/ui/turnout-designer.ui:2638
 msgid "Frog #"
 msgstr "Jacaré No."
@@ -12192,7 +12381,7 @@ msgstr "Comprimento externo"
 msgid "Inner Length"
 msgstr "Comprimento interno"
 
-#: ../bin/ctodesgn.c:184 ../bin/tcornu.c:301
+#: ../bin/ctodesgn.c:184 ../bin/tcornu.c:288
 #, fuzzy
 msgid "Radius "
 msgstr "Raio 1"
@@ -12230,7 +12419,7 @@ msgstr "Comprimento interno"
 msgid " Length"
 msgstr "Comprimento"
 
-#: ../bin/ctodesgn.c:267 ../bin/ctodesgn.c:3053
+#: ../bin/ctodesgn.c:267 ../bin/ctodesgn.c:3087
 #: ../wlib/gtk3lib/ui/turnout-designer.ui:2432
 msgid "Left Description"
 msgstr "Descrição a esquerda"
@@ -12314,25 +12503,25 @@ msgstr "Seção reta"
 msgid "Curved Section"
 msgstr "Seção curva"
 
-#: ../bin/ctodesgn.c:2534
+#: ../bin/ctodesgn.c:2556
 #, c-format
 msgid "%s Designer"
 msgstr "Editor %s"
 
-#: ../bin/ctodesgn.c:2538
+#: ../bin/ctodesgn.c:2560
 #, c-format
 msgid "%s %d x %d (of %d x %d)"
 msgstr ""
 
-#: ../bin/ctodesgn.c:2538
+#: ../bin/ctodesgn.c:2560 ../wlib/gtk3lib/ui/printMargin.ui:78
 msgid "Page"
 msgstr "Página"
 
-#: ../bin/ctodesgn.c:2962 ../wlib/gtk3lib/ui/turnout-designer.ui:10
+#: ../bin/ctodesgn.c:2996 ../wlib/gtk3lib/ui/turnout-designer.ui:10
 msgid "Turnout Designer"
 msgstr "Editor de AMV"
 
-#: ../bin/ctodesgn.c:2980
+#: ../bin/ctodesgn.c:3014
 #, c-format
 msgid "%s %s Designer"
 msgstr "Editor %s %s"
@@ -12404,6 +12593,15 @@ msgstr "Controle do trem %d"
 msgid "Train Control"
 msgstr "Controle de trem"
 
+#: ../bin/ctrain.c:1639
+msgid "uncoupleCars - not coupled"
+msgstr ""
+
+#: ../bin/ctrain.c:1686 ../bin/ctrain.c:1697
+#, fuzzy
+msgid "Car coupling loop"
+msgstr "Velocidade máxima de engate"
+
 #: ../bin/ctrain.c:3199
 #, fuzzy
 msgid "Run Trains..."
@@ -12437,6 +12635,16 @@ msgstr "Remover material rodante"
 msgid "Remove Train"
 msgstr "Remover trem"
 
+#: ../bin/cturnout.c:177
+#, fuzzy
+msgid "Custom Turnouts"
+msgstr "Criar virador de locomotivas"
+
+#: ../bin/cturnout.c:353
+#, fuzzy, c-format
+msgid "Too many segments %d in Turnout definition %s"
+msgstr "Cria  uma nova definição de AMV"
+
 #: ../bin/cturnout.c:399 ../bin/cturnout.c:404
 #, fuzzy, c-format
 msgid "CheckPath: Turnout path[%d] %d is not a track segment"
@@ -12448,61 +12656,57 @@ msgid ""
 "CheckPath: Turnout path[%d] %d-%d not connected: %0.3f P0(%f,%f) P1(%f,%f)"
 msgstr "AMV [%d] %d-%d não conectado: %0.3f"
 
-#: ../bin/cturnout.c:467
-msgid "Unknown special case"
-msgstr "Caso especial desconhecido"
-
 #: ../bin/cturnout.c:607
 msgid "Connect Adjustable Tracks"
 msgstr "Conectar trechos ajustáveis"
 
-#: ../bin/cturnout.c:1075
+#: ../bin/cturnout.c:1086
 msgid "splitTurnout: can't find segment"
 msgstr "Dividir AMV: não foi possivel encontrar segmento"
 
-#: ../bin/cturnout.c:1535 ../bin/track.c:2573 ../bin/track.c:2695
+#: ../bin/cturnout.c:1575 ../bin/track.c:2573 ../bin/track.c:2695
 #: ../bin/tstraigh.c:832
 msgid "Drag to change track length"
 msgstr "Arrastar para alterar comprimento do trecho"
 
-#: ../bin/cturnout.c:1548
+#: ../bin/cturnout.c:1588
 #, c-format
 msgid "Length=%s"
 msgstr "Comprimento=%s"
 
-#: ../bin/cturnout.c:1901
+#: ../bin/cturnout.c:1941
 #, c-format
 msgid "Turnout %d Path: %s"
 msgstr ""
 
-#: ../bin/cturnout.c:2505
+#: ../bin/cturnout.c:2549
 #, c-format
 msgid "%d connections, max distance %0.3f (%s)"
 msgstr "%d conexões, distancia máxima %0.3f (%s)"
 
-#: ../bin/cturnout.c:2510
+#: ../bin/cturnout.c:2554
 #, c-format
 msgid "0 connections (%s)"
 msgstr "0 conexões (%s)"
 
-#: ../bin/cturnout.c:2547
+#: ../bin/cturnout.c:2591
 msgid "Place New Turnout"
 msgstr "Posicionar novo AMV"
 
-#: ../bin/cturnout.c:3020
+#: ../bin/cturnout.c:3064
 #, c-format
 msgid "Angle = %0.3f (%s)"
 msgstr "Ângulo = %0.3f (%s)"
 
-#: ../bin/cturnout.c:3120
+#: ../bin/cturnout.c:3164
 msgid "Add Fixed-Track"
 msgstr ""
 
-#: ../bin/cturnout.c:3139
+#: ../bin/cturnout.c:3183
 msgid "Pick turnout and active End Point, then place on the layout"
 msgstr "Selecionar AMV e ativar extremidade, e então posicionar no layout"
 
-#: ../bin/cturnout.c:3351
+#: ../bin/cturnout.c:3395
 #, fuzzy
 msgid "Fixed-Track"
 msgstr "Estender um trecho"
@@ -12528,6 +12732,10 @@ msgstr "Virador de locomotivas"
 #: ../bin/cturntbl.c:627
 msgid "Drag to create stall track"
 msgstr "Arrastar para criar ramo"
+
+#: ../bin/cturntbl.c:639
+msgid "Stall "
+msgstr ""
 
 #: ../bin/cturntbl.c:687
 #, fuzzy
@@ -12752,8 +12960,9 @@ msgstr "Exportar para _bitmap"
 msgid "_Ok"
 msgstr "Ok"
 
-#: ../bin/dbitmap.c:478 ../bin/menu.c:335 ../bin/misc.c:574
-#: ../wlib/gtk3lib/ui/block.ui:12 ../wlib/gtk3lib/ui/blockedit.ui:12
+#: ../bin/dbitmap.c:478 ../bin/fileio.c:1354 ../bin/fileio.c:1361
+#: ../bin/misc.c:574 ../wlib/gtk3lib/ui/block.ui:12
+#: ../wlib/gtk3lib/ui/blockedit.ui:12
 msgid "_Cancel"
 msgstr "_Anular"
 
@@ -12817,6 +13026,7 @@ msgstr "Elementos de controle de layout"
 
 #: ../bin/dcustmgm.c:52 ../bin/dlayer.c:796 ../wlib/gtk3lib/ui/carinv.ui:57
 #: ../wlib/gtk3lib/ui/carinv.ui:361 ../wlib/gtk3lib/ui/custmgm.ui:72
+#: ../wlib/gtk3lib/ui/layer.ui:359
 msgid "Scale"
 msgstr "Escala"
 
@@ -12946,7 +13156,7 @@ msgstr "Congelado"
 msgid "On Map"
 msgstr "No mapa"
 
-#: ../bin/dlayer.c:779
+#: ../bin/dlayer.c:779 ../wlib/gtk3lib/ui/layer.ui:191
 #, fuzzy
 msgid "Module"
 msgstr "Modo"
@@ -12956,7 +13166,7 @@ msgstr "Modo"
 msgid "No Button"
 msgstr "Botões de desfazer"
 
-#: ../bin/dlayer.c:789
+#: ../bin/dlayer.c:789 ../wlib/gtk3lib/ui/layer.ui:241
 #, fuzzy
 msgid "Inherit"
 msgstr "Invertido"
@@ -12975,7 +13185,7 @@ msgstr "Raio mínimo"
 msgid "  Max Track Grade (%)"
 msgstr "Inclinação máxima (%)"
 
-#: ../bin/dlayer.c:819
+#: ../bin/dlayer.c:819 ../wlib/gtk3lib/ui/layer.ui:478
 #, fuzzy
 msgid "Tie Length"
 msgstr "Comprimento total"
@@ -13010,8 +13220,8 @@ msgstr "_Selecionar camada atual"
 msgid "Default Values"
 msgstr "Valores iniciais"
 
-#: ../bin/dlayer.c:856 ../wlib/gtk3lib/ui/layergroup.ui:86
-#: ../wlib/gtk3lib/ui/reportsfilter.ui:306
+#: ../bin/dlayer.c:856 ../wlib/gtk3lib/ui/layer.ui:582
+#: ../wlib/gtk3lib/ui/layergroup.ui:86 ../wlib/gtk3lib/ui/reportsfilter.ui:306
 #: ../wlib/gtk3lib/ui/selectlayers.ui:161
 #, fuzzy
 msgid "Groups"
@@ -13031,11 +13241,11 @@ msgstr "Renomear objeto"
 msgid "All Layer Preferences"
 msgstr "Preferências"
 
-#: ../bin/dlayer.c:873 ../bin/menu.c:320 ../bin/menu.c:353
+#: ../bin/dlayer.c:873 ../bin/menu.c:320 ../bin/menu.c:337
 msgid "Load"
 msgstr "Carregar"
 
-#: ../bin/dlayer.c:877
+#: ../bin/dlayer.c:877 ../wlib/gtk3lib/fileselector.c:454
 msgid "Save"
 msgstr "Salvar"
 
@@ -13061,10 +13271,15 @@ msgstr ""
 msgid "Show/Hide Layer"
 msgstr "Mostrar/Ocultar camada"
 
-#: ../bin/dlayer.c:2572 ../wlib/gtk3lib/ui/layergroup.ui:299
-#: ../wlib/gtk3lib/ui/reportsfilter.ui:94 ../wlib/gtk3lib/ui/selectlayers.ui:95
+#: ../bin/dlayer.c:2572 ../wlib/gtk3lib/ui/layer.ui:651
+#: ../wlib/gtk3lib/ui/layergroup.ui:299 ../wlib/gtk3lib/ui/reportsfilter.ui:94
+#: ../wlib/gtk3lib/ui/selectlayers.ui:95
 msgid "Layers"
 msgstr "Camadas"
+
+#: ../bin/dlayergroup.c:333
+msgid "(none)"
+msgstr ""
 
 #: ../bin/dlayergroupui.c:100
 #, fuzzy
@@ -13431,6 +13646,15 @@ msgstr "999,9 m"
 msgid "Preferences"
 msgstr "Preferências"
 
+#: ../bin/dprmfile.c:40
+msgid "Unload"
+msgstr "Descarregar"
+
+#: ../bin/dprmfile.c:41
+#, fuzzy
+msgid "Reload"
+msgstr "Descarregar"
+
 #: ../bin/dprmfile.c:59 ../wlib/gtk3lib/ui/print.ui:522
 msgid "Content"
 msgstr ""
@@ -13465,6 +13689,10 @@ msgstr "Arquivos de parâmetros|*.xtp"
 
 #: ../bin/draw.c:938 ../bin/draw.c:1455
 msgid "Macro Zoom Mode"
+msgstr ""
+
+#: ../bin/draw.c:945 ../bin/draw.c:1449
+msgid "Minimum Macro Zoom"
 msgstr ""
 
 #: ../bin/draw.c:948 ../bin/draw.c:1445
@@ -13567,7 +13795,7 @@ msgstr ""
 msgid "Pan center here - 'c'"
 msgstr ""
 
-#: ../bin/drawgeom.c:74 ../bin/drawgeom.c:90
+#: ../bin/drawgeom.c:74 ../bin/drawgeom.c:90 ../bin/drawgeom.c:986
 msgid "Create Lines"
 msgstr "Criar linhas"
 
@@ -13632,19 +13860,55 @@ msgstr "Selecionar posição do ponto"
 msgid "Length = %s, Last angle = %0.2f"
 msgstr "Comprimento = %s, Ângulo = %0.2f"
 
+#: ../bin/drawgeom.c:1667
+msgid "Move Origin Mode: Place Origin, p for Points, Enter or Esc"
+msgstr ""
+
 #: ../bin/drawgeom.c:1750
 #, fuzzy
 msgid "Point Deleted"
 msgstr "Seleção de fonte"
+
+#: ../bin/drawgeom.c:1888
+msgid "Move Origin Mode: Place Origin, 0-4, c or l, Enter or Esc"
+msgstr ""
+
+#: ../bin/drawgeom.c:2115
+msgid "Points Mode - Select and drag Anchor Point"
+msgstr ""
 
 #: ../bin/drawgeom.c:2205
 #, fuzzy
 msgid "Not close to end of line"
 msgstr "Eleva ou abaixa todos os trechos selecionados"
 
+#: ../bin/drawgeom.c:2208
+msgid ""
+"End selected, drag to move +Ctrl to lock to other edge end, +Shift lock to "
+"line"
+msgstr ""
+
+#: ../bin/drawgeom.c:2210
+msgid "End selected, drag to reposition +Shift lock to line"
+msgstr ""
+
+#: ../bin/drawgeom.c:2234
+#, fuzzy
+msgid "Drag to Change Radius"
+msgstr "Arrastar para definir o raio"
+
 #: ../bin/drawgeom.c:2263
 msgid "Not close to ends or middle of mine, reselect"
 msgstr ""
+
+#: ../bin/drawgeom.c:2267
+msgid "Drag to move end, +Ctrl to lock to other objects"
+msgstr ""
+
+#: ../bin/drawgeom.c:2269
+#, fuzzy
+msgid "Drag to change radius"
+msgstr "Arrastar para definir o raio"
 
 #: ../bin/drawgeom.c:2315 ../bin/drawgeom.c:2564
 #, fuzzy
@@ -13666,6 +13930,10 @@ msgstr "Comprimento = %0.3f Ângulo = %0.3f"
 msgid "Drag to Move Edge"
 msgstr "Arrastar à borda"
 
+#: ../bin/drawgeom.c:2638
+msgid "Enter/Space to Accept, ESC to Reject"
+msgstr ""
+
 #: ../bin/dreportsfilter.c:283 ../wlib/gtk3lib/ui/reportsfilter.ui:39
 msgid "Filter Layers/Groups"
 msgstr ""
@@ -13680,7 +13948,7 @@ msgstr "_Selecionar camada atual"
 msgid "Layer 0 Track"
 msgstr "Salvar layout"
 
-#: ../bin/dxfimport.c:73 ../bin/fileio.c:1640
+#: ../bin/dxfimport.c:73 ../bin/fileio.c:1771
 #, fuzzy
 msgid "Import Module"
 msgstr "Importar"
@@ -13700,12 +13968,12 @@ msgstr "Importar"
 msgid "Import Dxf"
 msgstr "Importar"
 
-#: ../bin/dxfimport.c:1011 ../bin/fileio.c:1615 ../bin/fileio.c:3562
+#: ../bin/dxfimport.c:1012 ../bin/fileio.c:1746 ../bin/fileio.c:3876
 #, fuzzy, c-format
 msgid "Module - %s"
 msgstr "Elev = %s"
 
-#: ../bin/dxfimport.c:1028
+#: ../bin/dxfimport.c:1029
 #, c-format
 msgid "DXF file converted to %s"
 msgstr ""
@@ -13714,92 +13982,140 @@ msgstr ""
 msgid "Export to DXF"
 msgstr "Exportar para DXF"
 
+#: ../bin/fileio.c:309
+#, c-format
+msgid "%s scan returned %d (expected %d)"
+msgstr ""
+
 # Confirmar se "putTitle: " deve ser retirado do texto.
-#: ../bin/fileio.c:293
+#: ../bin/fileio.c:379
 #, c-format
 msgid "putTitle: title too long: %s"
 msgstr "Título muito longo: %s"
 
-#: ../bin/fileio.c:317
+#: ../bin/fileio.c:403
 msgid "Unnamed Trackplan"
 msgstr "Trackplan sem nome"
 
-#: ../bin/fileio.c:318
+#: ../bin/fileio.c:404
 msgid " (R/O)"
 msgstr ""
 
-#: ../bin/fileio.c:510
+#: ../bin/fileio.c:514
+#, fuzzy
+msgid "Line too long"
+msgstr "Cor %s"
+
+#: ../bin/fileio.c:557
+#, fuzzy
+msgid "unknown command"
+msgstr "Desfazer último comando"
+
+#: ../bin/fileio.c:571
+msgid "ROOMSIZE: bad value"
+msgstr ""
+
+#: ../bin/fileio.c:578
+msgid "SCALE: bad value"
+msgstr ""
+
+#: ../bin/fileio.c:596
 msgid "Unknown layout file object - skip until next good object?"
 msgstr ""
 
-#: ../bin/fileio.c:606 ../bin/reports.c:184 ../bin/reports.c:669
-#: ../bin/reports.c:2408 ../bin/reports.c:2608 ../bin/reports.c:3019
-#: ../bin/reports.c:3020 ../wlib/gtk3lib/ui/reports.ui:119
-#: ../wlib/gtk3lib/ui/reportsshort.ui:164 ../wlib/gtk3lib/ui/rgbcolor.ui:53
-msgid "Track"
-msgstr "Trilho"
-
-#: ../bin/fileio.c:607
+#: ../bin/fileio.c:693
 #, fuzzy
 msgid "Not Found"
 msgstr "Ponto de contagem"
 
-#: ../bin/fileio.c:770
+#: ../bin/fileio.c:858
 msgid "The layout file could not be loaded"
 msgstr ""
 
-#: ../bin/fileio.c:1193
+#: ../bin/fileio.c:1283
 msgid "Save Tracks"
 msgstr "Salvar layout"
 
-#: ../bin/fileio.c:1208
+#: ../bin/fileio.c:1298
 #, fuzzy
 msgid "Save Tracks As"
 msgstr "Salvar layout"
 
-#: ../bin/fileio.c:1218
+#: ../bin/fileio.c:1308
 msgid "Open Tracks"
 msgstr "Abrir layout"
 
-#: ../bin/fileio.c:1231
+#: ../bin/fileio.c:1321
 #, fuzzy
 msgid "Example Tracks"
 msgstr "Exportar layout"
 
-#: ../bin/fileio.c:1355 ../bin/fileio.c:1392
+#: ../bin/fileio.c:1344
+msgid "The layout has not been saved yet: nothing to revert to"
+msgstr ""
+
+#: ../bin/fileio.c:1353
+msgid "_Load from disk"
+msgstr ""
+
+#: ../bin/fileio.c:1359
+msgid ""
+"Do you want to return to the last saved state?\n"
+"\n"
+"Revert will cause all changes done since last save to be lost."
+msgstr ""
+"Retornar ao último estado salvo?\n"
+"\n"
+"Revert will cause all changes done since last save to be lost."
+
+#: ../bin/fileio.c:1361
+msgid "_Revert"
+msgstr "_Reverter"
+
+#: ../bin/fileio.c:1484 ../bin/fileio.c:1521
 #, fuzzy, c-format
 msgid "File AutoSaved as %s"
 msgstr "Botões de arquivos"
 
-#: ../bin/fileio.c:1394
+#: ../bin/fileio.c:1523
 msgid "AutoSave failed: no folder could be written"
 msgstr ""
 
-#: ../bin/fileio.c:1416
+#: ../bin/fileio.c:1545
 #, fuzzy
 msgid "File AutoSaved"
 msgstr "Botões de arquivos"
 
-#: ../bin/fileio.c:1422
+#: ../bin/fileio.c:1551
 #, c-format
 msgid "%s can't be written: AutoSaved as %s"
 msgstr ""
 
-#: ../bin/fileio.c:1620 ../bin/fileio.c:1640
+#: ../bin/fileio.c:1751 ../bin/fileio.c:1771
 msgid "Import Tracks"
 msgstr "Importar layout"
 
-#: ../bin/fileio.c:1682
+#: ../bin/fileio.c:1813
 msgid "Export"
 msgstr "Exportar"
 
-#: ../bin/fileio.c:1710
+#: ../bin/fileio.c:1841
 msgid "Export Tracks"
 msgstr "Exportar layout"
 
-#: ../bin/fileio.c:1731
+#: ../bin/fileio.c:1862
 msgid "Clipboard"
 msgstr "Área de transferência"
+
+#: ../bin/filelines.c:42
+#, c-format
+msgid "INPUT ERROR: premature EOF on %s"
+msgstr ""
+
+#: ../bin/filenoteui.c:36
+#, fuzzy
+msgid "All Files (*.*)|*.*"
+msgstr "%s Arquivos de Log|*.log"
 
 #: ../bin/filenoteui.c:140
 msgid "Add Document"
@@ -13808,6 +14124,11 @@ msgstr ""
 #: ../bin/filenoteui.c:164
 msgid "The file doesn't exist or cannot be read!"
 msgstr ""
+
+#: ../bin/filenoteui.c:197
+#, fuzzy
+msgid "Document path is invalid"
+msgstr "Data de serviço inválida"
 
 #: ../bin/filenoteui.c:225
 #, fuzzy
@@ -13882,6 +14203,11 @@ msgstr "Digitar um valor maior que %s"
 msgid "String cannot be blank"
 msgstr ""
 
+#: ../bin/form/checkinputs.c:320
+#, c-format
+msgid "String is too long, Max length is %u"
+msgstr ""
+
 #: ../bin/form/checkinputs.c:368
 msgid "Invalid input(s), please correct the hilighted field(s)"
 msgstr ""
@@ -13927,6 +14253,11 @@ msgstr "Fim de string esperado"
 msgid "Error reading stored data:"
 msgstr ""
 
+#: ../bin/getargs.c:75
+#, c-format
+msgid "INPUT ERROR: %s:%d\n"
+msgstr ""
+
 #: ../bin/getargs.c:96
 msgid ""
 "\n"
@@ -13934,6 +14265,27 @@ msgid ""
 msgstr ""
 "\n"
 "Continuar?"
+
+#: ../bin/getargs.c:165
+#, fuzzy
+msgid "EOL unexpected"
+msgstr "Caractere \"/\" esperado"
+
+#: ../bin/getargs.c:172 ../bin/getargs.c:194 ../bin/getargs.c:203
+#: ../bin/getargs.c:217 ../bin/getargs.c:226
+#, c-format
+msgid "%s: expected integer"
+msgstr ""
+
+#: ../bin/getargs.c:235 ../bin/getargs.c:248 ../bin/getargs.c:254
+#, c-format
+msgid "%s: expected float"
+msgstr ""
+
+#: ../bin/getargs.c:277
+#, c-format
+msgid "%s: value too long"
+msgstr ""
 
 #: ../bin/jsonnoteui.c:124 ../bin/reports.c:3570
 #: ../wlib/gtk3lib/ui/managenotes.ui:549
@@ -14217,10 +14569,19 @@ msgstr "Arquivo de parâmetros|*.xtp"
 msgid "Write Settings"
 msgstr "Seção reta"
 
+#: ../bin/linknoteui.c:107
+msgid "URL is invalid"
+msgstr ""
+
 #: ../bin/linknoteui.c:140
 #, fuzzy
 msgid "Update Link Note"
 msgstr "Criar texto"
+
+#: ../bin/linknoteui.c:215
+#, fuzzy, c-format
+msgid "Weblink (%d) Layer=%d %-.80s (%s)"
+msgstr "(%d): Camada=%d %s"
 
 #: ../bin/linknoteui.c:234
 #, fuzzy
@@ -14231,6 +14592,10 @@ msgstr "Atualizar"
 #, fuzzy
 msgid "Create Weblink"
 msgstr "Criar Bloco"
+
+#: ../bin/lprintf.c:96
+msgid "Log"
+msgstr ""
 
 #: ../bin/macro.c:75
 msgid "Message"
@@ -14255,6 +14620,15 @@ msgstr ""
 #: ../bin/macro.c:1309 ../bin/macro.c:1739 ../bin/macro.c:1761
 msgid "Demo"
 msgstr "Demonstração"
+
+#: ../bin/macro.c:1432
+msgid "Esc Key Pressed"
+msgstr ""
+
+#: ../bin/macro.c:1466
+#, c-format
+msgid "Zoom Set to %.0f"
+msgstr ""
 
 #: ../bin/macro.c:1522
 #, c-format
@@ -14302,7 +14676,12 @@ msgstr "Não pôde encontrar PARÂMETRO do procedimento de playback"
 msgid "_Next"
 msgstr "Próxima demonstração"
 
+#: ../bin/macro.c:1898
+msgid "Expected 'DEMO \"<Demo Name>\" <File Name>'"
+msgstr ""
+
 #: ../bin/mapwindow.c:437 ../wlib/gtk3lib/ui/display.ui:1077
+#: ../wlib/gtk3lib/ui/layer.ui:110
 msgid "Map"
 msgstr "Mapa"
 
@@ -14311,11 +14690,11 @@ msgstr "Mapa"
 msgid "Raise/lower by:"
 msgstr "Reescalar para:"
 
-#: ../bin/menu.c:168 ../bin/menu.c:1696
+#: ../bin/menu.c:168 ../bin/menu.c:1680
 msgid "Raise/Lower Elevations"
 msgstr "Aumentar / diminuir elevações"
 
-#: ../bin/menu.c:195 ../wlib/gtk3lib/ui/appwindow.ui:1095
+#: ../bin/menu.c:195 ../wlib/gtk3lib/ui/appwindow.ui:1103
 msgid "Angle:"
 msgstr "Ângulo:"
 
@@ -14393,522 +14772,508 @@ msgstr "Entrar ângulo..."
 msgid "examples"
 msgstr ""
 
-#: ../bin/menu.c:333
-msgid ""
-"Do you want to return to the last saved state?\n"
-"\n"
-"Revert will cause all changes done since last save to be lost."
-msgstr ""
-"Retornar ao último estado salvo?\n"
-"\n"
-"Revert will cause all changes done since last save to be lost."
-
-#: ../bin/menu.c:335
-msgid "_Revert"
-msgstr "_Reverter"
-
-#: ../bin/menu.c:415
+#: ../bin/menu.c:399
 msgid "XTrackCAD Font"
 msgstr "Fonte XTrackCAD"
 
-#: ../bin/menu.c:468
+#: ../bin/menu.c:452
 msgid "Sticky Commands"
 msgstr "Comandos \"grudendos\""
 
-#: ../bin/menu.c:490
+#: ../bin/menu.c:474
 msgid "Test Mallocs"
 msgstr ""
 
-#: ../bin/menu.c:511
+#: ../bin/menu.c:495
 msgid "Debug"
 msgstr "Debugar"
 
-#: ../bin/menu.c:593
+#: ../bin/menu.c:577
 msgid "No Messages"
 msgstr "Nenhuma mensagem"
 
-#: ../bin/menu.c:623
+#: ../bin/menu.c:607
 #, c-format
 msgid "No help for %s"
 msgstr "Ajuda inexistente para %s"
 
-#: ../bin/menu.c:651
+#: ../bin/menu.c:635
 msgid "No Help"
 msgstr "Nenhuma ajuda"
 
-#: ../bin/menu.c:1209 ../wlib/gtk3lib/ui/toolbar.ui:65
+#: ../bin/menu.c:1193 ../wlib/gtk3lib/ui/toolbar.ui:65
 msgid "_File"
 msgstr "_Arquivo"
 
-#: ../bin/menu.c:1210 ../wlib/gtk3lib/ui/carinv.ui:573
+#: ../bin/menu.c:1194 ../wlib/gtk3lib/ui/carinv.ui:573
 msgid "_Edit"
 msgstr "_Editar"
 
-#: ../bin/menu.c:1211
+#: ../bin/menu.c:1195
 msgid "_View"
 msgstr "_Visualizar"
 
-#: ../bin/menu.c:1213
+#: ../bin/menu.c:1197
 msgid "_Change"
 msgstr "_Alterar"
 
-#: ../bin/menu.c:1214
+#: ../bin/menu.c:1198
 msgid "_Draw"
 msgstr "_Desenhar"
 
-#: ../bin/menu.c:1215
+#: ../bin/menu.c:1199
 msgid "_Manage"
 msgstr "_Gerenciar"
 
-#: ../bin/menu.c:1216
+#: ../bin/menu.c:1200
 #, fuzzy
 msgid "_Reports"
 msgstr "Abreviaturas"
 
-#: ../bin/menu.c:1217
+#: ../bin/menu.c:1201
 msgid "_Options"
 msgstr "_Opções"
 
-#: ../bin/menu.c:1218
+#: ../bin/menu.c:1202
 msgid "Mac_ro"
 msgstr ""
 
-#: ../bin/menu.c:1219 ../wlib/gtk3lib/ui/block.ui:19
+#: ../bin/menu.c:1203 ../wlib/gtk3lib/ui/block.ui:19
 #: ../wlib/gtk3lib/ui/blockedit.ui:19
 msgid "_Help"
 msgstr "_Ajuda"
 
-#: ../bin/menu.c:1255
+#: ../bin/menu.c:1239
 #, fuzzy
 msgid "Context Commands"
 msgstr "Outros comandos"
 
-#: ../bin/menu.c:1256
+#: ../bin/menu.c:1240
 msgid "Shift Context Commands"
 msgstr ""
 
-#: ../bin/menu.c:1270 ../bin/menu.c:1272
+#: ../bin/menu.c:1254 ../bin/menu.c:1256
 #, fuzzy
 msgid "Zoom Extents"
 msgstr "Botões de zoom"
 
-#: ../bin/menu.c:1277 ../bin/menu.c:1279 ../bin/menu.c:1566
+#: ../bin/menu.c:1261 ../bin/menu.c:1263 ../bin/menu.c:1550
 msgid "Enable SnapGrid"
 msgstr "Habilitar grade"
 
-#: ../bin/menu.c:1281 ../bin/menu.c:1283 ../bin/menu.c:1571
+#: ../bin/menu.c:1265 ../bin/menu.c:1267 ../bin/menu.c:1555
 msgid "Show SnapGrid"
 msgstr "Mostrar grade"
 
-#: ../bin/menu.c:1285 ../bin/menu.c:1287 ../bin/menu.c:1583
+#: ../bin/menu.c:1269 ../bin/menu.c:1271 ../bin/menu.c:1567
 #, fuzzy
 msgid "Enable Magnetic Snap"
 msgstr "Habilitar grade"
 
-#: ../bin/menu.c:1289 ../bin/menu.c:1291 ../bin/menu.c:1588
+#: ../bin/menu.c:1273 ../bin/menu.c:1275 ../bin/menu.c:1572
 #, fuzzy
 msgid "Show/Hide Map"
 msgstr "Mostrar/Ocultar camada"
 
-#: ../bin/menu.c:1315 ../bin/menu.c:1317
+#: ../bin/menu.c:1299 ../bin/menu.c:1301
 #, fuzzy
 msgid "Select Track Index..."
 msgstr "Trilho selecionado"
 
-#: ../bin/menu.c:1329 ../bin/menu.c:1330 ../wlib/gtk3lib/ui/managenotes.ui:485
+#: ../bin/menu.c:1313 ../bin/menu.c:1314 ../wlib/gtk3lib/ui/managenotes.ui:485
 #, fuzzy
 msgid "Add..."
 msgstr "Adicionar"
 
-#: ../bin/menu.c:1333 ../bin/menu.c:1334
+#: ../bin/menu.c:1317 ../bin/menu.c:1318
 #, fuzzy
 msgid "More..."
 msgstr "Mais"
 
-#: ../bin/menu.c:1339
+#: ../bin/menu.c:1323
 msgid "_New ..."
 msgstr "_Novo ..."
 
-#: ../bin/menu.c:1341
+#: ../bin/menu.c:1325
 msgid "_Open ..."
 msgstr "_Abrir..."
 
-#: ../bin/menu.c:1345
+#: ../bin/menu.c:1329
 #, fuzzy
 msgid "Recent files"
 msgstr "Mensagens recentes"
 
-#: ../bin/menu.c:1356 ../bin/misc.c:574
+#: ../bin/menu.c:1340 ../bin/misc.c:574
 msgid "_Save"
 msgstr "_Salvar"
 
-#: ../bin/menu.c:1358
+#: ../bin/menu.c:1342
 msgid "Save _As ..."
 msgstr "Salvar _como..."
 
-#: ../bin/menu.c:1360
+#: ../bin/menu.c:1344
 msgid "Revert"
 msgstr "_Reverter"
 
-#: ../bin/menu.c:1373
+#: ../bin/menu.c:1357
 msgid "P_rint Setup ..."
 msgstr "Configuração de _impressão"
 
-#: ../bin/menu.c:1383
+#: ../bin/menu.c:1367
 msgid "_Import"
 msgstr "_Importar"
 
-#: ../bin/menu.c:1384
+#: ../bin/menu.c:1368
 msgid "_XTrackCAD Import (xti) ..."
 msgstr ""
 
-#: ../bin/menu.c:1388
+#: ../bin/menu.c:1372
 msgid "XTrackCAD _Module (xti) ..."
 msgstr ""
 
-#: ../bin/menu.c:1392
+#: ../bin/menu.c:1376
 msgid "_Drawing Interchange Format (dxf) ..."
 msgstr ""
 
-#: ../bin/menu.c:1396
+#: ../bin/menu.c:1380
 msgid "E_xport"
 msgstr "E_xportar"
 
-#: ../bin/menu.c:1397
+#: ../bin/menu.c:1381
 #, fuzzy
 msgid "_XTrackCAD Export (xti)..."
 msgstr "Fonte XTrackCAD"
 
-#: ../bin/menu.c:1400
+#: ../bin/menu.c:1384
 msgid "_Bitmap (jpg, png)..."
 msgstr ""
 
-#: ../bin/menu.c:1404
+#: ../bin/menu.c:1388
 #, fuzzy
 msgid "_Drawing Interchange Format (dxf)..."
 msgstr "Arquivos Data Exchange Format|*.dxf"
 
-#: ../bin/menu.c:1409
+#: ../bin/menu.c:1393
 msgid "_Scalable Vector Graphics (svg)..."
 msgstr ""
 
-#: ../bin/menu.c:1418
+#: ../bin/menu.c:1402
 msgid "Filter Layers/Groups for Print/Export..."
 msgstr ""
 
-#: ../bin/menu.c:1423
+#: ../bin/menu.c:1407
 msgid "Parameter _Files ..."
 msgstr "Arquivos de _parâmetro..."
 
-#: ../bin/menu.c:1425
+#: ../bin/menu.c:1409
 msgid "No_tes ..."
 msgstr "N_otas..."
 
-#: ../bin/menu.c:1432
+#: ../bin/menu.c:1416
 msgid "E_xit"
 msgstr "_Sair"
 
-#: ../bin/menu.c:1471 ../wlib/gtk3lib/ui/toolbar.ui:125
+#: ../bin/menu.c:1455 ../wlib/gtk3lib/ui/toolbar.ui:125
 msgid "_Undo"
 msgstr "_Desfazer"
 
-#: ../bin/menu.c:1473
+#: ../bin/menu.c:1457
 msgid "R_edo"
 msgstr "_Refazer"
 
-#: ../bin/menu.c:1476
+#: ../bin/menu.c:1460
 msgid "Cu_t"
 msgstr "_Cortar"
 
-#: ../bin/menu.c:1478
+#: ../bin/menu.c:1462
 msgid "_Copy"
 msgstr "_Copiar"
 
-#: ../bin/menu.c:1480
+#: ../bin/menu.c:1464
 msgid "_Paste"
 msgstr "_Colar"
 
-#: ../bin/menu.c:1482
+#: ../bin/menu.c:1466
 #, fuzzy
 msgid "C_lone"
 msgstr "Fechar"
 
-#: ../bin/menu.c:1484 ../wlib/gtk3lib/ui/jsonNote.ui:324
+#: ../bin/menu.c:1468 ../wlib/gtk3lib/ui/jsonNote.ui:324
 msgid "De_lete"
 msgstr "_Apagar"
 
-#: ../bin/menu.c:1492 ../wlib/gtk3lib/ui/prmfile.ui:137
+#: ../bin/menu.c:1476 ../wlib/gtk3lib/ui/prmfile.ui:137
 msgid "Select _All"
 msgstr "Selecionar _tudo"
 
-#: ../bin/menu.c:1497
+#: ../bin/menu.c:1481
 #, fuzzy
 msgid "Select Layers/Groups ..."
 msgstr "_Selecionar camada atual"
 
-#: ../bin/menu.c:1498
+#: ../bin/menu.c:1482
 #, fuzzy
 msgid "Select By Index"
 msgstr "Seleciona objetos"
 
-#: ../bin/menu.c:1500
+#: ../bin/menu.c:1484
 msgid "_Deselect All"
 msgstr "_Deselecionar tudo"
 
-#: ../bin/menu.c:1502 ../wlib/gtk3lib/ui/toolbar.ui:334
+#: ../bin/menu.c:1486 ../wlib/gtk3lib/ui/toolbar.ui:334
 msgid "_Invert Selection"
 msgstr "_Inverter seleção"
 
-#: ../bin/menu.c:1505
+#: ../bin/menu.c:1489
 msgid "Select Stranded Track"
 msgstr "Selecionar trecho pego"
 
-#: ../bin/menu.c:1507
+#: ../bin/menu.c:1491
 msgid "Tu_nnel"
 msgstr "_Túnel"
 
-#: ../bin/menu.c:1509
+#: ../bin/menu.c:1493
 #, fuzzy
 msgid "B_ridge"
 msgstr "Ponte"
 
-#: ../bin/menu.c:1511
+#: ../bin/menu.c:1495
 #, fuzzy
 msgid "_Roadbed"
 msgstr "Companhia"
 
-#: ../bin/menu.c:1515
+#: ../bin/menu.c:1499
 #, fuzzy
 msgid "Move to _Front"
 msgstr "Arrastar para juntar"
 
-#: ../bin/menu.c:1517
+#: ../bin/menu.c:1501
 #, fuzzy
 msgid "Move to _Back"
 msgstr "Mover trecho"
 
-#: ../bin/menu.c:1532
+#: ../bin/menu.c:1516
 msgid "Zoom _In"
 msgstr "Aproximar"
 
-#: ../bin/menu.c:1535
+#: ../bin/menu.c:1519
 msgid "Zoom _Out"
 msgstr "Afastar"
 
-#: ../bin/menu.c:1538
+#: ../bin/menu.c:1522
 #, fuzzy
 msgid "Zoom _Extents"
 msgstr "Aproximar"
 
-#: ../bin/menu.c:1549
+#: ../bin/menu.c:1533
 msgid "_Redraw"
 msgstr "_Redesenhar"
 
-#: ../bin/menu.c:1551
+#: ../bin/menu.c:1535
 msgid "Redraw All"
 msgstr "Redesenhar tudo"
 
-#: ../bin/menu.c:1595
+#: ../bin/menu.c:1579
 #, fuzzy
 msgid "_Toolbar Options..."
 msgstr "Configuração da barra de ferramentas"
 
-#: ../bin/menu.c:1647 ../bin/menu.c:1648
+#: ../bin/menu.c:1631 ../bin/menu.c:1632
 #, fuzzy
 msgid "Control Element"
 msgstr "Elementos de controle de layout"
 
-#: ../bin/menu.c:1680
+#: ../bin/menu.c:1664
 msgid "Change Scale"
 msgstr "Alterar escala"
 
-#: ../bin/menu.c:1706
+#: ../bin/menu.c:1690
 msgid "Recompute Elevations"
 msgstr "Recalcular inclinações"
 
-#: ../bin/menu.c:1724
+#: ../bin/menu.c:1708
 #, fuzzy
 msgid "L_ayout..."
 msgstr "_Layout..."
 
-#: ../bin/menu.c:1726
+#: ../bin/menu.c:1710
 #, fuzzy
 msgid "_Display..."
 msgstr "_Tela..."
 
-#: ../bin/menu.c:1728
+#: ../bin/menu.c:1712
 #, fuzzy
 msgid "Co_mmand..."
 msgstr "_Comando..."
 
-#: ../bin/menu.c:1730
+#: ../bin/menu.c:1714
 #, fuzzy
 msgid "_Easements..."
 msgstr "Curvas de _transição..."
 
-#: ../bin/menu.c:1733
+#: ../bin/menu.c:1717
 #, fuzzy
 msgid "_Fonts..."
 msgstr "_Fontes..."
 
-#: ../bin/menu.c:1735
+#: ../bin/menu.c:1719
 #, fuzzy
 msgid "Stic_ky..."
 msgstr "Comandos \"_grudendos\"..."
 
-#: ../bin/menu.c:1740
+#: ../bin/menu.c:1724
 #, fuzzy
 msgid "_Debug..."
 msgstr "_Debugar..."
 
-#: ../bin/menu.c:1743
+#: ../bin/menu.c:1727
 #, fuzzy
 msgid "_Preferences..."
 msgstr "_Preferências..."
 
-#: ../bin/menu.c:1745
+#: ../bin/menu.c:1729
 #, fuzzy
 msgid "_Colors..."
 msgstr "_Cores..."
 
-#: ../bin/menu.c:1751
+#: ../bin/menu.c:1735
 msgid "_Record ..."
 msgstr "_Gravar..."
 
-#: ../bin/menu.c:1753
+#: ../bin/menu.c:1737
 msgid "_Play Back ..."
 msgstr "_Playback..."
 
-#: ../bin/menu.c:1766
+#: ../bin/menu.c:1750
 msgid "Recent Messages"
 msgstr "Mensagens recentes"
 
-#: ../bin/menu.c:1770
+#: ../bin/menu.c:1754
 msgid "Collect Problem Info..."
 msgstr ""
 
-#: ../bin/menu.c:1775
+#: ../bin/menu.c:1759
 msgid "Tip of the Day..."
 msgstr "Dica do dia..."
 
-#: ../bin/menu.c:1777
+#: ../bin/menu.c:1761
 msgid "_Demos"
 msgstr "_Demonstrações"
 
-#: ../bin/menu.c:1778
+#: ../bin/menu.c:1762
 #, fuzzy
 msgid "Examples..."
 msgstr "Curvas de _transição..."
 
-#: ../bin/menu.c:1782 ../bin/smalldlg.c:251
+#: ../bin/menu.c:1766 ../bin/smalldlg.c:251
 msgid "About"
 msgstr "Sobre"
 
-#: ../bin/menu.c:1795
+#: ../bin/menu.c:1779
 msgid "Tur_nout Designer..."
 msgstr "Editor de _AMV"
 
-#: ../bin/menu.c:1798
+#: ../bin/menu.c:1782
 #, fuzzy
 msgid "Layout _Control Elements..."
 msgstr "Elementos de controle de layout"
 
-#: ../bin/menu.c:1800
+#: ../bin/menu.c:1784
 #, fuzzy
 msgid "_Group..."
 msgstr "A_grupar"
 
-#: ../bin/menu.c:1802
+#: ../bin/menu.c:1786
 msgid "_Ungroup"
 msgstr "_Desagrupar"
 
-#: ../bin/menu.c:1806
+#: ../bin/menu.c:1790
 #, fuzzy
 msgid "Custom defined parts..."
 msgstr "Gerenciamento personalizado"
 
-#: ../bin/menu.c:1809
+#: ../bin/menu.c:1793
 msgid "Update Turnouts and Structures"
 msgstr "Atualizar AMVs e estruturas"
 
-#: ../bin/menu.c:1812
+#: ../bin/menu.c:1796
 #, fuzzy
 msgid "Car Inventory..."
 msgstr "Invetário de material rodante"
 
-#: ../bin/menu.c:1818
+#: ../bin/menu.c:1802
 #, fuzzy
 msgid "Layers..."
 msgstr "Camadas"
 
-#: ../bin/menu.c:1820
+#: ../bin/menu.c:1804
 #, fuzzy
 msgid "Layer Groups..."
 msgstr "Camadas"
 
-#: ../bin/menu.c:1822
+#: ../bin/menu.c:1806
 #, fuzzy
 msgid "Notes..."
 msgstr "Notas"
 
-#: ../bin/menu.c:1826
+#: ../bin/menu.c:1810
 #, fuzzy
 msgid "Parts _List..."
 msgstr "Lista de itens"
 
-#: ../bin/menu.c:1829
+#: ../bin/menu.c:1813
 msgid "Price List..."
 msgstr "Lista de preços"
 
-#: ../bin/menu.c:1833
+#: ../bin/menu.c:1817
 #, fuzzy
 msgid "_Unconnected Endpoints ..."
 msgstr "Desenhar extremidades"
 
-#: ../bin/menu.c:1836
+#: ../bin/menu.c:1820
 #, fuzzy
 msgid "_Turnout Density ..."
 msgstr "Editor de _AMV"
 
-#: ../bin/menu.c:1839
+#: ../bin/menu.c:1823
 #, fuzzy
 msgid "Track _Lengths ..."
 msgstr "Comprimento do trecho mínimo"
 
-#: ../bin/menu.c:1842
+#: ../bin/menu.c:1826
 msgid "_Curve Stats ..."
 msgstr ""
 
-#: ../bin/menu.c:1845
+#: ../bin/menu.c:1829
 msgid "_Equipment Suitability ..."
 msgstr ""
 
-#: ../bin/menu.c:1848
+#: ../bin/menu.c:1832
 #, fuzzy
 msgid "_Gaps ..."
 msgstr "_Abrir..."
 
-#: ../bin/menu.c:1851
+#: ../bin/menu.c:1835
 #, fuzzy
 msgid "_Kinked Joints ..."
 msgstr "_Fontes..."
 
-#: ../bin/menu.c:1854
+#: ../bin/menu.c:1838
 #, fuzzy
 msgid "_Short Tracks ..."
 msgstr "Importar layout"
 
-#: ../bin/menu.c:1857
+#: ../bin/menu.c:1841
 #, fuzzy
 msgid "Track Cle_arance ..."
 msgstr "Comprimento do trecho mínimo"
 
-#: ../bin/menu.c:1860
+#: ../bin/menu.c:1844
 #, fuzzy
 msgid "_Notes ..."
 msgstr "N_otas..."
 
-#: ../bin/menu.c:1889 ../bin/menu.c:1890
+#: ../bin/menu.c:1873 ../bin/menu.c:1874
 #, fuzzy
 msgid "Import/Export"
 msgstr "Exportar"
@@ -14983,6 +15348,11 @@ msgstr ""
 msgid "Option -v is obsolete and has no effect\n"
 msgstr ""
 
+#: ../bin/misc.c:858
+#, fuzzy, c-format
+msgid "Missing parameter for %s"
+msgstr "Lendo arquivos de parâmetros"
+
 #: ../bin/misc.c:902
 #, c-format
 msgid "Unnamed Trackplan - %s(%s)"
@@ -14991,6 +15361,11 @@ msgstr "Layout sem nome - %s(%s)"
 #: ../bin/misc.c:958
 msgid "Initializing commands"
 msgstr "Iniciando comandos"
+
+#: ../bin/misc.c:961
+#, fuzzy
+msgid "Scale Init..."
+msgstr "Selecionar"
 
 #: ../bin/misc.c:972
 msgid "Initializing menus"
@@ -15009,6 +15384,10 @@ msgstr "Iniciação completa"
 msgid "Parameter"
 msgstr "Parâmetro"
 
+#: ../bin/paramfile.c:304
+msgid "INCLUDE - no file name"
+msgstr ""
+
 #: ../bin/paramfile.c:374
 msgid "Unknown param file line - skip until next good object?"
 msgstr ""
@@ -15020,10 +15399,23 @@ msgid ""
 "The file is removed from the active parameter file list."
 msgstr ""
 
+#: ../bin/paramfilelist.c:116
+msgid "xtrkcad.upd : invalid Update Time"
+msgstr ""
+
 #: ../bin/paramfilelist.c:129
 #, c-format
 msgid "Updating %s"
 msgstr "Atualizando %s"
+
+#: ../bin/paramfilelist.c:236
+#, fuzzy, c-format
+msgid "Parameters for %s"
+msgstr "Parâmetro"
+
+#: ../bin/paramfilesearch_ui.c:57
+msgid "Enter at least one search word"
+msgstr ""
 
 #: ../bin/paramfilesearch_ui.c:204
 #, fuzzy, c-format
@@ -15122,7 +15514,7 @@ msgstr ""
 msgid "Data for Problem Report"
 msgstr ""
 
-#: ../bin/problemrepui.c:58
+#: ../bin/problemrepui.c:58 ../bin/smalldlg.c:253
 msgid "Close"
 msgstr "Fechar"
 
@@ -15565,7 +15957,7 @@ msgstr ""
 msgid "No tracks closer than the clearance."
 msgstr ""
 
-#: ../bin/reports.c:3021
+#: ../bin/reports.c:3021 ../wlib/gtk3lib/ui/layer.ui:496
 msgid "Spacing"
 msgstr "Espaçamento"
 
@@ -15618,18 +16010,42 @@ msgstr "Ponto de contagem"
 msgid "%d note(s) found"
 msgstr "Ponto de contagem"
 
-#: ../bin/scale.c:301
+#: ../bin/scale.c:302
 #, c-format
 msgid ""
 "Invalid Scale: playback aborted\n"
 "  SCALE %s"
 msgstr ""
 
-#: ../bin/scale.c:921
+#: ../bin/scale.c:584
+#, c-format
+msgid "Standard (%.1fmm)"
+msgstr ""
+
+#: ../bin/scale.c:690
+#, c-format
+msgid "Invalid SCALEFIT type %s"
+msgstr ""
+
+#: ../bin/scale.c:698
+#, c-format
+msgid "Invalid SCALEFIT result %s"
+msgstr ""
+
+#: ../bin/scale.c:922
 msgid "Rescale Tracks"
 msgstr "Reescalar traçado"
 
-#: ../bin/scale.c:1168
+#: ../bin/scale.c:1131
+#, fuzzy
+msgid "Multi-Scale"
+msgstr "Escala"
+
+#: ../bin/scale.c:1145
+msgid "Multi-Gauge"
+msgstr ""
+
+#: ../bin/scale.c:1174
 #, c-format
 msgid "%ld Objects to be rescaled"
 msgstr ""
@@ -15699,25 +16115,25 @@ msgstr "Trecho em hélice"
 msgid "Bezier Line"
 msgstr "Criar linhas"
 
-#: ../bin/tcornu.c:229
+#: ../bin/tcornu.c:216
 #, c-format
 msgid "Cornu: L %s A %0.3f L %s MinR %s"
 msgstr ""
 
-#: ../bin/tcornu.c:309
+#: ../bin/tcornu.c:296
 #, fuzzy
 msgid "Minimum Radius"
 msgstr "Raio mínimo"
 
-#: ../bin/tcornu.c:310
+#: ../bin/tcornu.c:297
 msgid "Max Rate Of Curve Change/Scale"
 msgstr ""
 
-#: ../bin/tcornu.c:311
+#: ../bin/tcornu.c:298
 msgid "Total Winding Angle"
 msgstr ""
 
-#: ../bin/tcornu.c:456
+#: ../bin/tcornu.c:443
 #, fuzzy, c-format
 msgid ""
 "Cornu Track(%d): Layer=%u MinRadius=%s Length=%s EP=[%0.3f,%0.3f] [%0.3f,"
@@ -15726,10 +16142,15 @@ msgstr ""
 "Trecho curvo(%d): Camada=%d Raio=%s Comprimento=%s Centro=[%s,%s] "
 "Extremidades=[%0.3f,%0.3f θ%0.3f] [%0.3f,%0.3f θ%0.3f]"
 
-#: ../bin/tcornu.c:513
+#: ../bin/tcornu.c:500
 #, fuzzy
 msgid "Cornu Track"
 msgstr "Trecho curvo"
+
+#: ../bin/tcornu.c:1580
+#, fuzzy
+msgid "Create Cornu Failed"
+msgstr "Criar Bloco"
 
 #: ../bin/tcurve.c:301
 #, fuzzy, c-format
@@ -15785,10 +16206,6 @@ msgstr "Fundir curvas"
 #: ../bin/tcurve.c:1357
 msgid "Drag to change angle or create tangent"
 msgstr "Arrastar para alterar ângulo ou criar tangente"
-
-#: ../bin/tcurve.c:1393 ../bin/tcurve.c:1426
-msgid "Curved "
-msgstr "Curva"
 
 #: ../bin/tcurve.c:1399
 msgid "Tangent "
@@ -15860,6 +16277,11 @@ msgstr ""
 msgid "No track or structure pieces are selected"
 msgstr ""
 
+#: ../bin/track.c:812
+#, c-format
+msgid "Incorrect number of End Points for track, read %d, expected %d.\n"
+msgstr ""
+
 #: ../bin/track.c:1645
 msgid "Move Objects Above"
 msgstr "Mover objetos para cima"
@@ -15924,6 +16346,16 @@ msgstr "Nova nota"
 msgid "Add notes"
 msgstr "Adicionar impressora"
 
+#: ../bin/trkseg.c:1280
+#, c-format
+msgid "Invalid segment version number, maximum is %d"
+msgstr ""
+
+#: ../bin/trkseg.c:1521
+#, c-format
+msgid "Unknown segment type: %c"
+msgstr ""
+
 #: ../bin/tstraigh.c:90
 #, fuzzy
 msgid "Track Angle"
@@ -15942,105 +16374,210 @@ msgstr ""
 msgid "Extending Straight Track"
 msgstr "Estendendo trecho reto"
 
-#: ../bin/tstraigh.c:839
-msgid "Straight "
-msgstr "Reto"
+#: ../wlib/gtk3lib/bitmap.c:151
+msgid "WriteBitMap: invalid file format!"
+msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:266
+#: ../wlib/gtk3lib/bitmap.c:182
+msgid "WriteBitMap: pixbuf_get failed"
+msgstr ""
+
+#: ../wlib/gtk3lib/bitmap.c:193
+msgid "WriteBitMap: pixbuf_save failed"
+msgstr ""
+
+#: ../wlib/gtk3lib/bitmap.c:223 ../wlib/gtk3lib/bitmap.c:228
+msgid "image_ surface_create failed"
+msgstr ""
+
+#: ../wlib/gtk3lib/browserhelp.c:28
+#, c-format
+msgid ""
+"Help Error - help information cannot be found.\n"
+"The help information you requested cannot be shown.\n"
+"Usually this is an installation problem. Make sure that a default browser is "
+"configured and that XTrackCAD and the included HTML files are installed "
+"properly.\n"
+"The expected location of the files is %s.\n"
+"Also make sure that the user has sufficient access rights to read these "
+"files."
+msgstr ""
+
+#: ../wlib/gtk3lib/button.c:494
+#, fuzzy
+msgid "More options"
+msgstr "Configuração da barra de ferramentas"
+
+#: ../wlib/gtk3lib/combobox.c:558
+#, fuzzy
+msgid "Add new"
+msgstr "Adicionado um novo"
+
+#: ../wlib/gtk3lib/fileselector.c:129
+msgid "Supported Image Formats"
+msgstr ""
+
+#: ../wlib/gtk3lib/fileselector.c:133
+#, fuzzy
+msgid "All files"
+msgstr "Tipo"
+
+#: ../wlib/gtk3lib/fileselector.c:454
+#, fuzzy
+msgid "Open"
+msgstr "_Abrir..."
+
+#: ../wlib/gtk3lib/font.c:291
+msgid "Font Select"
+msgstr "Seleção de fonte"
+
+#: ../wlib/gtk3lib/help.c:78
+msgid "_Contents"
+msgstr "_Conteúdo"
+
+#: ../wlib/gtk3lib/help.c:80
+msgid "Co_mmand Context help"
+msgstr ""
+
+#: ../wlib/gtk3lib/notice.c:75
+msgid "Information"
+msgstr "Informação"
+
+#: ../wlib/gtk3lib/notice.c:80
+msgid "Warning"
+msgstr "Aviso"
+
+#: ../wlib/gtk3lib/notice.c:85
+msgid "Error"
+msgstr "Erro"
+
+#: ../wlib/gtk3lib/notice.c:90
+#, fuzzy
+msgid "Invalid call"
+msgstr "Dia inválido"
+
+#: ../wlib/gtk3lib/notice.c:180
+msgid "Notice"
+msgstr ""
+
+#: ../wlib/gtk3lib/print.c:853
+#, fuzzy
+msgid "print error"
+msgstr "Ordem de impressão"
+
+#: ../wlib/gtk3lib/recentuse.c:70
+#, fuzzy
+msgid "Empty List"
+msgstr "Lista de itens"
+
+#: ../wlib/gtk3lib/recentuse.c:152
+msgid "Empty list"
+msgstr ""
+
+#: ../wlib/gtk3lib/splash.c:94
+msgid "Application is starting..."
+msgstr ""
+
+#: ../wlib/gtk3lib/text.c:395
+#, c-format
+msgid "%d of %d"
+msgstr ""
+
+#: ../wlib/gtk3lib/ui/appwindow.ui:274
 msgid "Diameter:"
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:301
+#: ../wlib/gtk3lib/ui/appwindow.ui:309
 msgid "Font size:"
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:333 ../wlib/gtk3lib/ui/appwindow.ui:880
+#: ../wlib/gtk3lib/ui/appwindow.ui:341 ../wlib/gtk3lib/ui/appwindow.ui:888
 msgid "Color:"
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:357
+#: ../wlib/gtk3lib/ui/appwindow.ui:365
 msgid "Boxed:"
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:392
+#: ../wlib/gtk3lib/ui/appwindow.ui:400
 msgid "Filled:"
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:427
+#: ../wlib/gtk3lib/ui/appwindow.ui:435
 msgid "Bg color:"
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:462 ../wlib/gtk3lib/ui/appwindow.ui:521
+#: ../wlib/gtk3lib/ui/appwindow.ui:470 ../wlib/gtk3lib/ui/appwindow.ui:529
 msgid "Separation:"
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:486
+#: ../wlib/gtk3lib/ui/appwindow.ui:494
 msgid "Radius factor:"
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:556
+#: ../wlib/gtk3lib/ui/appwindow.ui:564
 msgid "Desired radius:"
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:603
+#: ../wlib/gtk3lib/ui/appwindow.ui:611
 msgid "End Angle:"
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:627
+#: ../wlib/gtk3lib/ui/appwindow.ui:635
 msgid "End Radius:"
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:651
+#: ../wlib/gtk3lib/ui/appwindow.ui:659
 msgid ""
 "Pick on point to adjust it along track - Delete to remove, Enter to confirm, "
 "ESC to abort"
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:674
+#: ../wlib/gtk3lib/ui/appwindow.ui:682
 msgid "Circle Radius:"
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:709
+#: ../wlib/gtk3lib/ui/appwindow.ui:717
 msgid "Desired Radius:"
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:744
+#: ../wlib/gtk3lib/ui/appwindow.ui:752
 msgid "Line Width:"
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:768
+#: ../wlib/gtk3lib/ui/appwindow.ui:776
 msgid "Line Color:"
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:845
+#: ../wlib/gtk3lib/ui/appwindow.ui:853
 msgid "Fill Color:"
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:953 ../wlib/gtk3lib/ui/appwindow.ui:1012
+#: ../wlib/gtk3lib/ui/appwindow.ui:961 ../wlib/gtk3lib/ui/appwindow.ui:1020
 msgid "Length: "
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:977 ../wlib/gtk3lib/ui/appwindow.ui:1036
+#: ../wlib/gtk3lib/ui/appwindow.ui:985 ../wlib/gtk3lib/ui/appwindow.ui:1044
 msgid "Angle: "
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:1071 ../wlib/gtk3lib/ui/appwindow.ui:1130
+#: ../wlib/gtk3lib/ui/appwindow.ui:1079 ../wlib/gtk3lib/ui/appwindow.ui:1138
 msgid "Radius:"
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:1165
+#: ../wlib/gtk3lib/ui/appwindow.ui:1173
 msgid "Line Length:"
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:1189
+#: ../wlib/gtk3lib/ui/appwindow.ui:1197
 msgid "Rel. Angle:"
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:1366
+#: ../wlib/gtk3lib/ui/appwindow.ui:1374
 msgid "X3"
 msgstr ""
 
-#: ../wlib/gtk3lib/ui/appwindow.ui:1565
+#: ../wlib/gtk3lib/ui/appwindow.ui:1573
 msgid "label text"
 msgstr ""
 
@@ -16230,6 +16767,11 @@ msgstr ""
 #: ../wlib/gtk3lib/ui/custmgm.ui:139
 msgid "Move To..."
 msgstr ""
+
+#: ../wlib/gtk3lib/ui/custmgm.ui:216
+#, fuzzy
+msgid "New Car:"
+msgstr "Novo item de material rodante"
 
 #: ../wlib/gtk3lib/ui/custmgm.ui:288
 msgid "Catalog Model"
@@ -16623,12 +17165,50 @@ msgstr "Rotaciona objetos selecionados"
 msgid "Show Layer On"
 msgstr ""
 
+#: ../wlib/gtk3lib/ui/layer.ui:124
+msgid "Canvas"
+msgstr ""
+
 #: ../wlib/gtk3lib/ui/layer.ui:143
 msgid " Object Count:"
 msgstr ""
 
+#: ../wlib/gtk3lib/ui/layer.ui:219
+msgid "Hide from toolbar"
+msgstr ""
+
+#: ../wlib/gtk3lib/ui/layer.ui:266
+#, fuzzy
+msgid "Use Layer Color"
+msgstr "Cor %s"
+
+#: ../wlib/gtk3lib/ui/layer.ui:342
+#, fuzzy
+msgid "View"
+msgstr "_Visualizar"
+
+# Seria possível remover os espaços do texto original?
+#: ../wlib/gtk3lib/ui/layer.ui:372
+#, fuzzy
+msgid "Gauge"
+msgstr "     Bitola"
+
+#: ../wlib/gtk3lib/ui/layer.ui:425
+#, fuzzy
+msgid "Min. Track Radius"
+msgstr "Raio mínimo"
+
 #: ../wlib/gtk3lib/ui/layer.ui:449 ../wlib/gtk3lib/ui/layout.ui:536
 msgid "Max Track _Grade (%)"
+msgstr ""
+
+#: ../wlib/gtk3lib/ui/layer.ui:674
+#, fuzzy
+msgid "Change settings for layer"
+msgstr "Alterar escala"
+
+#: ../wlib/gtk3lib/ui/layer.ui:712
+msgid "Settings when active"
 msgstr ""
 
 #: ../wlib/gtk3lib/ui/layergroup.ui:154
@@ -16883,6 +17463,11 @@ msgstr ""
 #: ../wlib/gtk3lib/ui/print.ui:382
 msgid "Centerline Below Scale 1:1"
 msgstr ""
+
+#: ../wlib/gtk3lib/ui/print.ui:403
+#, fuzzy
+msgid "Roadbed _Outline"
+msgstr "Imprimir leito dos trilhos"
 
 #: ../wlib/gtk3lib/ui/print.ui:421 ../wlib/gtk3lib/ui/structure.ui:198
 msgid "Width:"
@@ -17449,6 +18034,35 @@ msgstr ""
 msgid "_Hide window while placing track on layout"
 msgstr ""
 
+#: ../wlib/gtk3lib/unix/ixpaths.c:290
+#, fuzzy, c-format
+msgid "Cannot create %s"
+msgstr "Não foi possível criar %s"
+
+#: ../wlib/gtk3lib/unix/ixpaths.c:291 ../wlib/gtk3lib/unix/ixpaths.c:317
+#: ../wlib/gtk3lib/win32/sysinfo.c:170 ../wlib/gtk3lib/win32/w32paths.c:174
+#: ../wlib/gtk3lib/win32/w32paths.c:187 ../wlib/gtk3lib/win32/w32paths.c:212
+#: ../wlib/gtk3lib/wpref.c:91
+msgid "Exit"
+msgstr "Sair"
+
+#: ../wlib/gtk3lib/unix/ixpaths.c:317 ../wlib/gtk3lib/win32/w32paths.c:212
+msgid "HOME is not set"
+msgstr "Variável HOME não está configurada"
+
+#: ../wlib/gtk3lib/win32/sysinfo.c:169 ../wlib/gtk3lib/win32/w32paths.c:173
+#, fuzzy
+msgid "Cannot get user's profile directory"
+msgstr "Não foi possível criar %s"
+
+#: ../wlib/gtk3lib/win32/w32paths.c:186
+#, fuzzy
+msgid "Cannot create user's profile directory"
+msgstr "Não foi possível criar %s"
+
+#~ msgid "Revert to last saved state of layout plan"
+#~ msgstr "Reverte para o estado do último layout salvo"
+
 #~ msgid "Select a track"
 #~ msgstr "Selecionar um trilho"
 
@@ -17553,9 +18167,6 @@ msgstr ""
 #, fuzzy
 #~ msgid "Rel Angle"
 #~ msgstr "Ângulo a esquerda"
-
-#~ msgid "Line"
-#~ msgstr "Linha"
 
 #~ msgid "Curve End"
 #~ msgstr "Curva extremidade"
@@ -17724,9 +18335,6 @@ msgstr ""
 #~ msgid "999.9Mb"
 #~ msgstr "999,9"
 
-#~ msgid "Information"
-#~ msgstr "Informação"
-
 #~ msgid "Customize"
 #~ msgstr "Personalização"
 
@@ -17833,14 +18441,6 @@ msgstr ""
 #, fuzzy
 #~ msgid "Title"
 #~ msgstr "Subtítulo"
-
-#, fuzzy
-#~ msgid "Select..."
-#~ msgstr "Selecionar"
-
-#, fuzzy
-#~ msgid "Open..."
-#~ msgstr "_Abrir..."
 
 #~ msgid "Room Width"
 #~ msgstr "Largura do cômodo"
@@ -17991,15 +18591,6 @@ msgstr ""
 #~ msgid "Link"
 #~ msgstr "Linha"
 
-#~ msgid "Warning"
-#~ msgstr "Aviso"
-
-#~ msgid "Error"
-#~ msgstr "Erro"
-
-#~ msgid "_Contents"
-#~ msgstr "_Conteúdo"
-
 #~ msgid "Removes elevation from Selected tracks"
 #~ msgstr "Remove inclinação dos trechos selecionados"
 
@@ -18112,9 +18703,6 @@ msgstr ""
 #~ msgid "Purchase Date is not valid"
 #~ msgstr "Data de compra inválida"
 
-#~ msgid "Service Date is not valid"
-#~ msgstr "Data de serviço inválida"
-
 #~ msgid "Personal Preferences"
 #~ msgstr "Preferências pessoais"
 
@@ -18141,9 +18729,6 @@ msgstr ""
 #, fuzzy
 #~ msgid "Save format:"
 #~ msgstr "Formato da página"
-
-#~ msgid "Font Select"
-#~ msgstr "Seleção de fonte"
 
 #~ msgid "Home"
 #~ msgstr "Início"
@@ -18174,12 +18759,6 @@ msgstr ""
 #~ "  /usr/local/lib/%s\n"
 #~ "Se não for possível, a variável de ambiente \"%s\" deverá conter o nome "
 #~ "do diretório correto."
-
-#~ msgid "HOME is not set"
-#~ msgstr "Variável HOME não está configurada"
-
-#~ msgid "Exit"
-#~ msgstr "Sair"
 
 #, fuzzy
 #~ msgid "Space"
@@ -18263,9 +18842,6 @@ msgstr ""
 #~ msgid "Draw Moving Tracks"
 #~ msgstr "Desenhar trechos sendo arrastados"
 
-#~ msgid "Unload"
-#~ msgstr "Descarregar"
-
 #~ msgid "Commands"
 #~ msgstr "Comandos"
 
@@ -18303,9 +18879,6 @@ msgstr ""
 
 #~ msgid "First turn off the Snap Grid.\n"
 #~ msgstr "Primeiramente, desligamos a grade.\n"
-
-#~ msgid "Blocks"
-#~ msgstr "Blocos"
 
 #~ msgid "Angle=%0.3f"
 #~ msgstr "Ângulo=%0.3f"

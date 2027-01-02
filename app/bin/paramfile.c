@@ -301,7 +301,7 @@ bool ReadParams(
 				cp++;
 			}
 			if (!*cp) {
-				InputError("INCLUDE - no file name", TRUE);
+				InputError(_("INCLUDE - no file name"), TRUE);
 
 				/* Close file and reset the locale settings */
 				if (paramFile) {

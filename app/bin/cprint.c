@@ -1690,7 +1690,7 @@ EXPORT wIndex_t InitCmdPrint( wMenu_p menu )
 	long opts = (IC_LCLICK|IC_POPUP3|IC_CMDMENU|IC_TOGGLE);
 
 	printIcon = CreateToolbarIconFromResource("doc-print.png");
-	return AddMenuButton( menu, CmdPrint, "cmdPrint", N_("Print..."),
+	return AddMenuButton( menu, CmdPrint, "cmdPrint", _("_Print..."),
 	                      printIcon, LEVEL0,
 	                      opts, ACCL_PRINT, NULL );
 }

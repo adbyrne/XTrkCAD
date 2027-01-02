@@ -425,7 +425,7 @@ static void DescribeBezier( track_p trk, char * str, CSIZE_T len )
 	d = xx->length;
 	sprintf( str,
 	         _("Bezier %s(%d): Layer=%u MinRadius=%s Length=%s EP=[%0.3f,%0.3f] [%0.3f,%0.3f] CP1=[%0.3f,%0.3f] CP2=[%0.3f, %0.3f]"),
-	         GetTrkType(trk)==T_BEZIER?"Track":"Line",
+	         GetTrkType(trk)==T_BEZIER?_("Track"):_("Line"),
 	         GetTrkIndex(trk),
 	         GetTrkLayer(trk)+1,
 	         FormatDistance(xx->minCurveRadius),

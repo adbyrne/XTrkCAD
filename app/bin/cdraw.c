@@ -1765,7 +1765,7 @@ static STATUS_T ModifyDraw( track_p trk, wAction_t action, coOrd pos )
 			drawModCmdContext.open = (drawModCmdContext.subtype==POLYLINE)?TRUE:FALSE;
 			break;
 		case SEG_TEXT:
-			InfoMessage("Text can only be modified with Property command");
+			InfoMessage(_("Text can only be modified with Property command"));
 			wBeep();
 			return C_ERROR;
 		default:
@@ -3833,10 +3833,10 @@ void MenuMode(void * modeVP )
 	}
 	if (mode == 1) {
 		DrawGeomOriginMove(C_START,zero,&drawModCmdContext);
-		InfoMessage("Origin Mode");
+		InfoMessage(_("Origin Mode"));
 	} else  {
 		DrawGeomModify(C_START,zero,&drawModCmdContext);
-		InfoMessage("Points Mode");
+		InfoMessage(_("Points Mode"));
 	}
 }
 

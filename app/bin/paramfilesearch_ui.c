@@ -54,7 +54,7 @@ static char searchUiQuery[MAXQUERYLENGTH];
 //static char * searchFitLabels[] = { N_("Fit Any"), N_("Fit Compatible"), N_("Fit Exact"), NULL};
 
 
-#define QUERYPROMPTSTRING "Enter at least one search word"
+#define QUERYPROMPTSTRING N_("Enter at least one search word")
 
 static paramData_t searchUiPLs[] = {
 #define I_QUERYSTRING  (0)
@@ -66,7 +66,7 @@ static paramData_t searchUiPLs[] = {
 #define I_FITRADIO	(3)
 	{	PD_RADIO, &searchFitMode, "fit", PDO_NOPREF | PDO_DLGBOXEND, /*searchFitLabels*/NULL, NULL, BC_HORIZONTAL | BC_NOBORDER},
 #define I_MESSAGE (4)
-	{ PD_MESSAGE, N_(QUERYPROMPTSTRING), "messagetext", 0, (void *)370 },
+	{ PD_MESSAGE, QUERYPROMPTSTRING, "messagetext", 0, (void *)370 },
 #define I_STATISTICS (5)
 	{ PD_MESSAGE, "", "searchstat", PDO_DLGBOXEND, I2VP(370) },
 #define I_RESULTLIST	(6)

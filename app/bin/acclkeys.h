@@ -46,6 +46,7 @@
 #define ACCL_TURNOUT	(WCTL+'t')
 #define ACCL_TURNTABLE	(WCTL+WSHIFT+'n')
 #define ACCL_PARALLEL	(WCTL+WSHIFT+'p')
+#define ACCL_PARALLELLINE (WALT+WSHIFT+'p')
 #define ACCL_MOVE		(WCTL+WSHIFT+'m')
 #define ACCL_ROTATE		(WCTL+WSHIFT+'r')
 #define ACCL_FLIP		(0)
